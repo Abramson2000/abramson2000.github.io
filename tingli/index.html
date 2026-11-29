@@ -37473,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.67.2';
+const APP_VER = '6.67.3';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -38592,7 +38592,7 @@ const RIK_REVIEW_L3 = {
       {zh:'我一本中文书也没有。', py:'Wǒ yì běn Zhōngwén shū yě méiyǒu.', ru:'У меня нет ни одной китайской книги.'},
       {zh:'他一件新衣服都没买。', py:'Tā yí jiàn xīn yīfu dōu méi mǎi.', ru:'Он не купил ни одной новой вещи.'},
       {zh:'这个孩子什么都怕。', py:'Zhège háizi shénme dōu pà.', ru:'Этот ребёнок всего боится.'}],
-    q1:[ {q:'我___本书也没看。', opts:['一本','一个','一件'], a:0},
+    q1:[ {q:'我一本___也没看。', opts:['书','本','件'], a:0},
          {q:'他___句话也没说。', opts:['一','几','两'], a:0},
          {q:'房间里___人都没有。', opts:['一个','两个','这个'], a:0},
          {q:'他___都不怕。', opts:['什么','怎么','哪儿'], a:0},
