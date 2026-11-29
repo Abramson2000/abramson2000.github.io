@@ -37089,7 +37089,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.65.0';
+const APP_VER = '6.66.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -37110,6 +37110,11 @@ const RIK_PKEY = RIK_BETA ? 'rik_progress_beta' : RIK_SKEY;
    неудачные попытки убираем, а у пройденных уроков снимаем отметку попытки. */
 const RIK_RESET_FROM = Date.parse('2026-11-29T00:00:00+03:00');
 const RIK_RESET_TO = Date.parse('2026-11-29T15:00:00+03:00');
+/* 6.66.0: отметки, попавшие не на ту тему после перестановки уроков 28.11.
+   30 и 45 были пройдены в старой нумерации, после перестановки указывают на
+   «Всё-таки…» и «С тех пор…», которых Саша не проходил. Убираем до этой даты. */
+const RIK_DROP_BEFORE = Date.parse('2026-11-29T17:05:00+03:00');
+const RIK_DROP = { 30: 1, 45: 1 };
 function rikInReset(ms) {
   const t = +ms || 0;
   return t >= RIK_RESET_FROM && t <= RIK_RESET_TO;
@@ -37119,6 +37124,7 @@ function rikStripTodayProg(obj) {
   Object.keys(out).forEach(function (k) {
     const r = out[k] || {};
     const t = Math.max(+r.tried || 0, +r.last || 0, +r.at || 0);
+    if (RIK_DROP[k] && t <= RIK_DROP_BEFORE) { delete out[k]; return; }
     if (!rikInReset(t)) return;
     if (!r.ok) { delete out[k]; return; }
     delete r.tried; delete r.last; delete r.miss; r.rv = 0;
@@ -37129,7 +37135,9 @@ function rikStripTodayProg(obj) {
 function rikStripTodayMis(obj) {
   const out = Object.assign({}, obj || {});
   Object.keys(out).forEach(function (k) {
-    if (rikInReset(out[k] && out[k].last)) delete out[k];
+    const m = out[k] || {};
+    if (RIK_DROP[m.u] && (+m.last || 0) <= RIK_DROP_BEFORE) { delete out[k]; return; }
+    if (rikInReset(m.last)) delete out[k];
   });
   return out;
 }
