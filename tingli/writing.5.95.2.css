@@ -26,6 +26,17 @@ body.tl-writing-open > :not(.tl-writing) { visibility:hidden; }
 .tl-writing .script { background:var(--paper); border:1px solid var(--line); color:var(--ink); font-size:18px; }
 .tl-writing .hw-tools { flex-direction:column; }
 .tl-writing .hw-vd { width:100%; font-size:14px; }
+/* 6.65.0: кнопка «показать ответ» стоит над полем справа, поле занимает всю ширину.
+   Раньше кнопка сжималась до 27×26 и падала под поле. */
+.tl-writing .hw-row { display:flex !important; flex-wrap:wrap; align-items:flex-start; gap:8px; }
+.tl-writing .hw-row .hw-ans { order:2; flex:1 1 100%; width:100%; min-width:0; max-width:100%; }
+.tl-writing .hw-ex-btn { order:1; margin-left:auto; flex:0 0 42px; width:42px; height:42px; min-height:42px;
+  display:flex; align-items:center; justify-content:center; font-size:16px;
+  border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+/* Шапка панели: блок с названием занимает свободное место, подпись не вылезает */
+.tl-writing-brand { flex:1; }
+.tl-writing-titles { flex:1; min-width:0; }
+.tl-writing-brand .sub { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .tl-writing-context { margin-bottom:20px; }
 .tl-writing-context summary { color:var(--ink-2); font-size:14px; cursor:pointer; padding:4px 0 10px; }
 .tl-writing-context .script { margin:0; }
