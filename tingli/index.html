@@ -37473,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.70.2';
+const APP_VER = '6.71.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -43326,6 +43326,9 @@ function toggleFav() {
   if (b) { b.textContent = i >= 0 ? '☆' : '⭐'; b.classList.toggle('on', i < 0); }
 }
 
+/* 6.71.0: вторая серия 句子 — сленг по книге Niubi */
+const NIUBI_UNITS = [];
+
 /* 6.68.0: курс «句子» — идиомы из книг «生活中的惯用语» 1 и 2 */
 const IDIOM_UNITS = [
  { id:1, zh:'拿得起，放得下', py:'ná de qǐ, fàng de xià',
@@ -44445,24 +44448,49 @@ IDIOM_UNITS.push(
 
 /* 6.69.0: отметка «изучено» у идиом и нумерация */
 const IDIOM_DONE_KEY = 'tingli-idiom-done-v1';
-function idiomDoneMap(){ try { return JSON.parse(localStorage.getItem(IDIOM_DONE_KEY)||'{}')||{}; } catch(e){ return {}; } }
+const NIUBI_DONE_KEY = 'tingli-niubi-done-v1';
+function doneMapBy(key){ try { return JSON.parse(localStorage.getItem(key)||'{}')||{}; } catch(e){ return {}; } }
+function idiomDoneMap(){ return doneMapBy(IDIOM_DONE_KEY); }
 function idiomIsDone(id){ return !!idiomDoneMap()[id]; }
-function idiomToggle(id, ev){
+function favMarkToggle(key, id, ev){
   if (ev && ev.stopPropagation) ev.stopPropagation();
-  const m = idiomDoneMap();
+  const m = doneMapBy(key);
   if (m[id]) delete m[id]; else m[id] = Date.now();
-  try { localStorage.setItem(IDIOM_DONE_KEY, JSON.stringify(m)); } catch(e){}
+  try { localStorage.setItem(key, JSON.stringify(m)); } catch(e){}
   renderFavs();
+}
+function idiomToggle(id, ev){ favMarkToggle(IDIOM_DONE_KEY, id, ev); }
+function findFavUnit(id){
+  return IDIOM_UNITS.find(function(x){ return x.id === id; })
+      || NIUBI_UNITS.find(function(x){ return x.id === id; })
+      || null;
+}
+function favSection(list, title, doneKey){
+  if (!list.length) return '';
+  return `<div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:12px 18px 8px">${title}</div>` +
+    list.map(function(u, idx){
+      const done = !!doneMapBy(doneKey)[u.id];
+      return `<div class="fav-card" onclick="openIdiom(${u.id})" style="display:flex;gap:10px;align-items:flex-start">
+        <div style="flex:0 0 26px;font-size:13px;font-weight:700;color:var(--muted);padding-top:4px">${idx+1}</div>
+        <div style="flex:1;min-width:0">
+          <div class="fav-top"><div style="font-family:'TLKai','TLCJK',serif;font-size:19px;font-weight:700">${esc(u.zh)}</div></div>
+          <div style="font-size:14.5px;color:var(--ink-2);margin-top:4px">${esc(u.ru)}</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px">дословно: ${esc(u.lit||'')}</div>
+        </div>
+        <button class="uc-check ${done ? 'on' : ''}" type="button" onclick="favMarkToggle('${doneKey}', ${u.id}, event)" title="${done ? 'Снять отметку' : 'Отметить изученным'}" aria-label="изучено">✓</button>
+      </div>`;
+    }).join('');
 }
 
 function openIdiom(id){
-  const u = IDIOM_UNITS.find(x => x.id === id); if (!u) return;
+  const u = findFavUnit(id); if (!u) return;
+  const isNiubi = !IDIOM_UNITS.some(function(x){ return x.id === id; });
   showTabbar(false); showPlayer(false); curUnit = null; curPart = null; curIdiomId = id;
   app.innerHTML = `
     <div class="topbar"><button class="back" onclick="renderFavs()">←</button>
       <div class="logo"><img src="logo.png?v=5.35.0" alt=""></div>
       <div><div class="top-title" style="font-family:'TLKai','TLCJK',serif;font-size:30px">${esc(u.zh)}</div>
-      <div class="sub">句子 · 口语短语 · № ${IDIOM_UNITS.findIndex(function(x){return x.id===u.id;})+1}</div></div></div>
+      <div class="sub">${isNiubi ? '句子 · Сленг · 牛逼' : '句子 · 口语短语'} · № ${(isNiubi ? NIUBI_UNITS : IDIOM_UNITS).findIndex(function(x){return x.id===u.id;})+1}</div></div></div>
     <div style="padding:0 16px 30px">
       <div style="background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow-card);margin-bottom:14px">
         <div style="font-family:'TLKai','TLCJK',serif;font-size:22px;font-weight:700;margin-bottom:4px">${esc(u.zh)}</div>
@@ -44510,19 +44538,8 @@ function renderFavs() {
       <div class="logo"><img src="logo.png?v=5.35.0" alt="听"></div>
       <div class="top-title">句子</div><div class="sub">口语短语${items.length ? ' · ' + items.length : ''}</div>
     </div>
-    ${IDIOM_UNITS.length ? `
-      <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:12px 18px 8px">Идиомы · 生活中的惯用语</div>
-      ${IDIOM_UNITS.map((u,idx)=>{
-        const done = idiomIsDone(u.id);
-        return `<div class="fav-card" onclick="openIdiom(${u.id})" style="display:flex;gap:10px;align-items:flex-start">
-        <div style="flex:0 0 26px;font-size:13px;font-weight:700;color:var(--muted);padding-top:4px">${idx+1}</div>
-        <div style="flex:1;min-width:0">
-          <div class="fav-top"><div style="font-family:'TLKai','TLCJK',serif;font-size:19px;font-weight:700">${esc(u.zh)}</div></div>
-          <div style="font-size:14.5px;color:var(--ink-2);margin-top:4px">${esc(u.ru)}</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:2px">дословно: ${esc(u.lit||'')}</div>
-        </div>
-        <button class="uc-check ${done ? 'on' : ''}" type="button" onclick="idiomToggle(${u.id}, event)" title="${done ? 'Снять отметку' : 'Отметить изученным'}" aria-label="изучено">✓</button>
-      </div>`;}).join('')}` : ''}
+    ${favSection(IDIOM_UNITS, 'Идиомы · 生活中的惯用语', IDIOM_DONE_KEY)}
+    ${favSection(NIUBI_UNITS, 'Сленг · 牛逼', NIUBI_DONE_KEY)}
     ${items.length ? items.map(it => {
       const isWords = it.ti === null;
       const click = isWords ? `openPart(${it.u.unit},${it.part.id})` : `openTask(${it.u.unit},${it.part.id},${it.ti})`;
