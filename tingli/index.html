@@ -37473,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.67.1';
+const APP_VER = '6.67.2';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -37529,7 +37529,7 @@ function rikInReset(ms) {
 function rikStripTodayProg(obj) {
   const out = Object.assign({}, obj || {});
   Object.keys(out).forEach(function (k) {
-    const r = out[k] || {};
+    let r = Object.assign({}, out[k] || {});   // копия, иначе чистим исходник и сравнение не срабатывает
     const t = Math.max(+r.tried || 0, +r.last || 0, +r.at || 0);
     if (RIK_DROP[k] && t <= RIK_DROP_BEFORE) { delete out[k]; return; }
     if (!rikInReset(t)) return;
