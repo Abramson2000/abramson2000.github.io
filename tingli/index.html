@@ -41264,8 +41264,8 @@ const RIK_ORD_TIME = /^(在|从|到|今天|昨天|明天|现在|每天|早上|�
     if (cur) out.push(cur);
     const merged = [];
     out.forEach(function (p) {
-      if (/^[。！？，、；：]+$/.test(p) && merged.length) merged[merged.length - 1] += p;
-      else merged.push(p);
+      if (/^[。！？，、；：]+$/.test(p)) return;   // знаки отдельными кусками не показываем
+      merged.push(p.replace(/[。！？，、；：]+$/, ''));  // 6.66.1: точку в чипах не даём, это подсказка
     });
     return merged.filter(x => x && x.trim());
   }
