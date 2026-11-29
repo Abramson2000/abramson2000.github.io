@@ -303,6 +303,7 @@
     const content = `
       <a class="back-btn" href="?section=library">← В Библиотеку</a>
       <div class="book-layout">
+        ${book.id === 'book-tea-history' ? '<a class="back-btn" href="books/tea-history.html">Читать конспект «Истории чая» · по главам →</a>' : ''}
         ${book.id === 'book-culture' ? '<a class="back-btn" href="books/culture.html">Читать курс по культуре · 103 темы →</a>' : ''}
         ${book.id === 'book-history' ? '<a class="back-btn" href="books/history.html">Читать иллюстрированный курс по истории →</a>' : ''}
         ${book.id === 'book-geo' ? '<a class="back-btn" href="books/geography.html">Читать иллюстрированное содержание · 97 тем →</a>' : ''}
