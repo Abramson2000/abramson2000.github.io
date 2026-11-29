@@ -37473,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.67.5';
+const APP_VER = '6.68.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -43323,6 +43323,70 @@ function toggleFav() {
   const b = document.getElementById('favBtn');
   if (b) { b.textContent = i >= 0 ? '☆' : '⭐'; b.classList.toggle('on', i < 0); }
 }
+
+/* 6.68.0: курс «句子» — идиомы из книг «生活中的惯用语» 1 и 2 */
+const IDIOM_UNITS = [
+ { id:1, zh:'拿得起，放得下', py:'ná de qǐ, fàng de xià',
+   ru:'Умеет взяться и умеет отпустить',
+   meaning:'Умеет браться за дело и доводить до конца, мастер своего дела. И о человеке с широкой душой, который не держится за прошлое.',
+   note:'Одобрительная окраска. Говорят о работе, о характере, о том, кто не киснет из-за неудачи.',
+   ex:[
+     {zh:'这个女人，家务活样样拿得起、放得下。', py:'Zhège nǚrén, jiāwùhuó yàngyàng ná de qǐ, fàng de xià.', ru:'Эта женщина за любое домашнее дело берётся и всё делает хорошо.'},
+     {zh:'别看他年纪轻，公司的业务拿得起、放得下。', py:'Bié kàn tā niánjì qīng, gōngsī de yèwù ná de qǐ, fàng de xià.', ru:'Не смотри, что он молод, он тянет все дела компании.'},
+     {zh:'不论面对批评还是赞扬，都要做到拿得起、放得下。', py:'Bùlùn miànduì pīpíng háishì zànyáng, dōu yào zuòdào ná de qǐ, fàng de xià.', ru:'И к критике, и к похвале надо относиться спокойно.'}
+   ],
+   dlg:[
+     {who:'A', zh:'听说小陈失恋以后一直情绪低落。', ru:'Говорят, Сяо Чэнь после разрыва всё никак не придёт в себя.'},
+     {who:'B', zh:'在感情问题上，拿得起、放得下不容易。', ru:'В чувствах трудно научиться отпускать.'}
+   ] },
+ { id:2, zh:'爱面子', py:'ài miànzi',
+   ru:'Дорожить лицом',
+   meaning:'Беречь своё лицо, бояться, что люди станут смотреть свысока. С оттенком неодобрения.',
+   note:'Отрицательная окраска. Есть вариант 爱脸面. Часто о том, кто тратится ради вида.',
+   ex:[
+     {zh:'他特别爱面子，宁可借钱也要请客。', py:'Tā tèbié ài miànzi, nìngkě jiè qián yě yào qǐngkè.', ru:'Он очень дорожит лицом: лучше займёт денег, но угостит.'},
+     {zh:'她爱面子，不肯说自己不懂。', py:'Tā ài miànzi, bù kěn shuō zìjǐ bù dǒng.', ru:'Она боится потерять лицо и не признаётся, что не понимает.'}
+   ],
+   dlg:[
+     {who:'A', zh:'为什么他不肯承认错误？', ru:'Почему он не хочет признать ошибку?'},
+     {who:'B', zh:'他爱面子，怕别人笑话。', ru:'Он дорожит лицом и боится, что над ним посмеются.'}
+   ] }
+];
+function openIdiom(id){
+  const u = IDIOM_UNITS.find(x => x.id === id); if (!u) return;
+  showTabbar(false); showPlayer(false); curUnit = null; curPart = null;
+  app.innerHTML = `
+    <div class="topbar"><button class="back" onclick="renderFavs()">←</button>
+      <div class="logo"><img src="logo.png?v=5.35.0" alt=""></div>
+      <div><div class="top-title" style="font-family:'Zhi Mang Xing',serif;font-size:30px">${esc(u.zh)}</div>
+      <div class="sub">句子 · 口语短语</div></div></div>
+    <div style="padding:0 16px 30px">
+      <div style="background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow-card);margin-bottom:14px">
+        <div style="font-size:20px;font-weight:700;margin-bottom:4px">${esc(u.zh)}</div>
+        <div style="color:var(--ink-2);font-size:14px;margin-bottom:10px">${esc(u.py)}</div>
+        <div style="font-size:17px;font-weight:600;margin-bottom:10px">${esc(u.ru)}</div>
+        <div style="font-size:16px;line-height:1.6;margin-bottom:8px">${esc(u.meaning)}</div>
+        <div style="font-size:14.5px;line-height:1.6;color:var(--ink-2)">${esc(u.note)}</div>
+        <div style="margin-top:14px"><button class="btn" onclick="idiomToDict(${u.id})">📖 В «Мой словарь»</button></div>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:16px 4px 8px">例子 · Примеры</div>
+      ${u.ex.map(e=>`<div style="background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow-card)">
+        <div style="font-size:17.5px;line-height:1.55">${esc(e.zh)}</div>
+        <div style="font-size:13px;color:var(--ink-2);margin:4px 0">${esc(e.py)}</div>
+        <div style="font-size:15px;color:var(--ink-2)">${esc(e.ru)}</div></div>`).join('')}
+      <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:16px 4px 8px">对话 · Диалог</div>
+      <div style="background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow-card)">
+        ${u.dlg.map(l=>`<div style="margin-bottom:8px"><b>${esc(l.who)}:</b> <span style="font-size:17px">${esc(l.zh)}</span><div style="font-size:14px;color:var(--ink-2)">${esc(l.ru)}</div></div>`).join('')}
+      </div>
+    </div>`;
+  window.scrollTo(0,0);
+}
+function idiomToDict(id){
+  const u = IDIOM_UNITS.find(x => x.id === id); if (!u) return;
+  try { cidianSend([{ zh:u.zh, py:u.py, ru:u.ru + '. ' + u.meaning, ph:true, src:'Идиомы · 句子' }], 'Идиомы'); toastPlain('Отправлено в «Мой словарь», раздел Фразы'); }
+  catch(e){ alert('Не удалось отправить: '+e.message); }
+}
+
 function renderFavs() {
   showTabbar(true); partAudioKey = null; showPlayer(false);
   curUnit = null; curPart = null;
@@ -43341,6 +43405,12 @@ function renderFavs() {
       <div class="logo"><img src="logo.png?v=5.35.0" alt="听"></div>
       <div class="top-title">句子</div><div class="sub">口语短语${items.length ? ' · ' + items.length : ''}</div>
     </div>
+    ${IDIOM_UNITS.length ? `
+      <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:12px 18px 8px">Идиомы · книги 生活中的惯用语 1 и 2</div>
+      ${IDIOM_UNITS.map(u=>`<div class="fav-card" onclick="openIdiom(${u.id})">
+        <div class="fav-top"><div style="font-size:18px;font-weight:700">${esc(u.zh)}</div><div style="font-size:12px;color:var(--ink-2)">${esc(u.py)}</div></div>
+        <div style="font-size:14.5px;color:var(--ink-2);margin-top:4px">${esc(u.ru)}</div>
+      </div>`).join('')}` : ''}
     ${items.length ? items.map(it => {
       const isWords = it.ti === null;
       const click = isWords ? `openPart(${it.u.unit},${it.part.id})` : `openTask(${it.u.unit},${it.part.id},${it.ti})`;
