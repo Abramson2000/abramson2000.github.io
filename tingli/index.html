@@ -1143,7 +1143,14 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
 .rik-ord-bank{display:flex;flex-wrap:wrap;gap:8px}
 .rik-ord-chip{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font:inherit;font-size:16px;cursor:pointer}
 .rik-row-mini{margin-top:10px}
-.rik-ord-undo{border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer}
+.rik-ord-undo{border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;line-height:1;color:var(--ink-2);cursor:pointer}
+/* 6.65.0: разбор «собери предложение» — где верно, где ошибка и где слово должно стоять */
+.ord-word{display:inline-block;border-radius:8px;padding:1px 5px;margin:1px 2px}
+.ord-word.ok{color:#1f7a45;background:var(--done-soft)}
+.ord-word.bad{color:var(--danger);background:var(--danger-soft);text-decoration:line-through}
+.ord-word.fix{color:#1f7a45;background:var(--done-soft);font-weight:700}
+.ord-hint{margin:-2px 0 10px;font-size:15px;line-height:1.7;color:var(--ink-2)}
+.ord-hint-lbl{font-weight:700;color:var(--ink);margin-right:4px}
 </style>
 <style id="hw-centering-5953">
 /* ДЗ: вертикальная центровка текста и иконок внутри плашек и кнопок.
@@ -37082,7 +37089,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.64.2';
+const APP_VER = '6.65.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -37098,6 +37105,34 @@ const RIK_BETA = (function () {
    поэтому прогресс жил в одном браузере и не синхронизировался. */
 const RIK_SKEY = 'tingli-rik-v1';
 const RIK_PKEY = RIK_BETA ? 'rik_progress_beta' : RIK_SKEY;
+/* 6.65.0: окно отмены сегодняшних результатов повторов (29.11.2026).
+   В этом промежутке ответы записывались на сломанной проверке, поэтому
+   неудачные попытки убираем, а у пройденных уроков снимаем отметку попытки. */
+const RIK_RESET_FROM = Date.parse('2026-11-29T00:00:00+03:00');
+const RIK_RESET_TO = Date.parse('2026-11-29T15:00:00+03:00');
+function rikInReset(ms) {
+  const t = +ms || 0;
+  return t >= RIK_RESET_FROM && t <= RIK_RESET_TO;
+}
+function rikStripTodayProg(obj) {
+  const out = Object.assign({}, obj || {});
+  Object.keys(out).forEach(function (k) {
+    const r = out[k] || {};
+    const t = Math.max(+r.tried || 0, +r.last || 0, +r.at || 0);
+    if (!rikInReset(t)) return;
+    if (!r.ok) { delete out[k]; return; }
+    delete r.tried; delete r.last; delete r.miss; r.rv = 0;
+    out[k] = r;
+  });
+  return out;
+}
+function rikStripTodayMis(obj) {
+  const out = Object.assign({}, obj || {});
+  Object.keys(out).forEach(function (k) {
+    if (rikInReset(out[k] && out[k].last)) delete out[k];
+  });
+  return out;
+}
 // crmuro.ru снова на GitHub Pages (static), поэтому API — на своём поддомене api.crmuro.ru (D1-воркер)
 const API_HOSTS = CrmSyncTransport.HOSTS;
 const syncTransport = CrmSyncTransport.create();
@@ -39111,7 +39146,7 @@ function saveLocal(k,v) { localStorage.setItem(k,v); scheduleBackup(k); }
 function scheduleBackup(key) { if (!key || tingliSyncKey(key)) tingliSync.mark(); }
 function initialTingliMerge(k, local, remote) {
   if (k === 'tingli-schedule-v1') return JSON.stringify(CrmSyncCore.mergeSchedule(JSON.parse(remote), JSON.parse(local)));
-  if (k === 'tingli-rik-v1') return JSON.stringify(rikMergeMap(JSON.parse(local || '{}'), JSON.parse(remote || '{}')));
+  if (k === 'tingli-rik-v1') return JSON.stringify(rikStripTodayProg(rikMergeMap(JSON.parse(local || '{}'), JSON.parse(remote || '{}'))));
   if (k === RIK_MIS_KEY) {                            // журнал ошибок: объединяем по вопросам
     const l = JSON.parse(local || '{}') || {}, r = JSON.parse(remote || '{}') || {};
     const out = {};
@@ -39125,7 +39160,7 @@ function initialTingliMerge(k, local, remote) {
         last: Math.max(+a.last || 0, +b.last || 0)
       });
     });
-    return JSON.stringify(out);
+    return JSON.stringify(rikStripTodayMis(out));
   }
   if (k === 'tingli-manual-v1') return JSON.stringify(mergeMan(JSON.parse(local), JSON.parse(remote)));
   if (k === 'tingli-progress-v1') return JSON.stringify(mergeProgress(JSON.parse(local), JSON.parse(remote)));
@@ -39844,6 +39879,21 @@ function rikAvailable(n, pr) {
   }, { passive: true });
 })();
 function rikProgress() { try { return JSON.parse(localStorage.getItem(RIK_PKEY) || '{}'); } catch (e) { return {}; } }
+/* 6.65.0: чистим сегодняшние результаты сразу при запуске, чтобы они не всплыли из облака */
+setTimeout(function () {
+  try {
+    const raw = localStorage.getItem(RIK_PKEY);
+    if (raw) {
+      const p = JSON.parse(raw) || {}, c = rikStripTodayProg(p);
+      if (JSON.stringify(c) !== JSON.stringify(p)) { localStorage.setItem(RIK_PKEY, JSON.stringify(c)); if (typeof scheduleBackup === 'function') scheduleBackup(RIK_PKEY); }
+    }
+    const mraw = localStorage.getItem(RIK_MIS_KEY);
+    if (mraw) {
+      const m = JSON.parse(mraw) || {}, mc = rikStripTodayMis(m);
+      if (JSON.stringify(mc) !== JSON.stringify(m)) { localStorage.setItem(RIK_MIS_KEY, JSON.stringify(mc)); if (typeof scheduleBackup === 'function') scheduleBackup(RIK_MIS_KEY); }
+    }
+  } catch (e) {}
+}, 0);
 /* слияние прогресса грамматики: зачёт не отбираем, дата берётся по последней попытке */
 function rikMergeMap(a, b) {
   const out = {};
@@ -40811,8 +40861,8 @@ let RIK_QUEUE = false;
 (function rikAddPositionTasks() {
   const BANK = {
     'Все: наречие и прилагательное': [
-      { q: 'Куда поставить «也»?\nОн вчера не пришёл.', opts: ['Он вчера тоже не пришёл.', 'Он тоже вчера не пришёл.', 'Он вчера не тоже пришёл.'], a: 0 },
-      { q: 'Куда поставить «都»?\nМы вчера пошли в кино.', opts: ['Мы вчера все пошли в кино.', 'Мы все вчера пошли в кино.', 'Мы вчера пошли все в кино.'], a: 0 }
+      { q: 'Куда поставить «也»?\n他昨天没来。', opts: ['他昨天也没来。', '他也昨天没来。', '他昨天没也来。'], a: 0 },
+      { q: 'Куда поставить «都»?\n我们昨天去看电影了。', opts: ['我们昨天都去看电影了。', '我们都昨天去看电影了。', '我们昨天去看电影都了。'], a: 0 }
     ],
     'Что делают с предметом: 把': [
       { q: 'Куда поставить «已经»?\n我把书看完了。', opts: ['我已经把书看完了。', '我把已经书看完了。', '我把书已经看完了。'], a: 0 }
@@ -40890,6 +40940,47 @@ let RIK_QUEUE = false;
       return { q: 'Неверно:\n' + it.wrong + '\nКак правильно?', opts: opts, a: 0, err: 1 };
     });
     u.quiz = items.concat(u.quiz || []);
+  });
+})();
+
+/* 6.65.0: у заданий «Неверно… Как правильно?» варианты только из настоящих ошибок.
+   Раньше в дистракторы попадали правильные фразы из полей extra, и верный выбор
+   засчитывался как ошибка. Теперь дистрактор — всегда неверное предложение из книги. */
+(function rikFixErrDistractors() {
+  const RE = /^Неверно:\n([\s\S]*?)\nКак правильно\?$/;
+  const pool = [];
+  RIK_UNITS.forEach(function (u) {
+    (u.quiz || []).forEach(function (q) {
+      if (!q.err || !q.opts || !q.opts.length) return;
+      const m = RE.exec(String(q.q || ''));
+      if (m && q.opts[q.a] != null) pool.push({ wrong: m[1], right: q.opts[q.a] });
+    });
+  });
+  const wrongPool = [];
+  pool.forEach(function (x) { if (wrongPool.indexOf(x.wrong) < 0) wrongPool.push(x.wrong); });
+  RIK_UNITS.forEach(function (u) {
+    (u.quiz || []).forEach(function (q) {
+      if (!q.err || !q.opts || !q.opts.length) return;
+      const m = RE.exec(String(q.q || ''));
+      if (!m) return;
+      const wrong = m[1], right = q.opts[q.a];
+      if (right == null) return;
+      let seed = 7;
+      for (const ch of String(q.q)) seed = (seed * 31 + ch.codePointAt(0)) >>> 0;
+      const cand = wrongPool.filter(function (w) { return w !== wrong && w !== right; });
+      const picks = [];
+      while (picks.length < 2 && cand.length) {
+        seed = (seed * 1103515245 + 12345) >>> 0;
+        picks.push(cand.splice(seed % cand.length, 1)[0]);
+      }
+      const opts = [right].concat(picks);
+      for (let i = opts.length - 1; i > 0; i--) {
+        seed = (seed * 1103515245 + 12345) >>> 0;
+        const j = seed % (i + 1); const t = opts[i]; opts[i] = opts[j]; opts[j] = t;
+      }
+      q.opts = opts;
+      q.a = opts.indexOf(right);
+    });
   });
 })();
 
@@ -41099,7 +41190,52 @@ let RIK_QUEUE = false;
   RIK_UNITS.length = 0;
   out.forEach((u, i) => { u.n = i + 1; RIK_UNITS.push(u); });
 })();
-/* 6.64.2: задания «собери предложение» убраны по просьбе Саши */
+/* 6.65.0: по одному заданию «собери предложение» в каждый урок (возвращены) */
+const RIK_ORD_TIME = /^(在|从|到|今天|昨天|明天|现在|每天|早上|晚上|上午|下午|中午|今年|去年|明年|上个|这个|下个|星期|[\d一二三四五六七八九十两]+点|[\d一二三四五六七八九十两]+年|[\d一二三四五六七八九十两]+月|[\d一二三四五六七八九十两]+号)/;
+(function rikAddOrderTasks() {
+  const MARKS = ['我们','你们','他们','她们','什么','怎么','哪儿','为什么','可以','因为','所以','但是','如果','虽然',
+                 '一个','两个','这个','那个','这些','那些','我','你','他','她','这','那','在','把','被',
+                 '很','都','也','就','才','不','没','会','能','要','想'];
+  function chunks(s) {
+    const out = []; let cur = '';
+    for (let i = 0; i < s.length; ) {
+      let hit = null;
+      for (const m of MARKS) { if (s.startsWith(m, i)) { hit = m; break; } }
+      if (hit) { if (cur) { out.push(cur); cur = ''; } out.push(hit); i += hit.length; }
+      else { cur += s[i]; i++; }
+    }
+    if (cur) out.push(cur);
+    const merged = [];
+    out.forEach(function (p) {
+      if (/^[。！？，、；：]+$/.test(p) && merged.length) merged[merged.length - 1] += p;
+      else merged.push(p);
+    });
+    return merged.filter(x => x && x.trim());
+  }
+  function shuffled(a) {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    return b;
+  }
+  RIK_UNITS.forEach(function (u) {
+    if (u.soon || !u.ex || !u.ex.length) return;
+    if ((u.quiz || []).some(q => q.order)) return;
+    let src = null, parts = null;
+    for (const ex of u.ex) {
+      const t = ex && ex.zh;
+      if (!t) continue;
+      if (t.length < 5 || t.length > 12) continue;
+      const p = chunks(t);
+      if (p.length < 3 || p.length > 5) continue;
+      src = t; parts = p; break;
+    }
+    if (!src) return;
+    let scrambled = shuffled(parts);
+    if (scrambled.join('') === src) scrambled = shuffled(parts);
+    if (scrambled.join('') === src && scrambled.length > 1) scrambled = scrambled.slice(1).concat(scrambled.slice(0, 1));
+    u.quiz = [{ q: 'Собери предложение:', order: scrambled, answer: src, ansParts: parts.slice(), err: 1 }].concat(u.quiz || []);
+  });
+})();
 
 /* 6.54.0: два урока «比较句» объединены в один, чтобы не было дубля */
 (function rikMergeCompare() {
@@ -41525,7 +41661,7 @@ function openRik(n, review) {
         ${q.order ? `<div class="rik-ord-built" id="ordB_${qi}"></div>
         <div class="rik-ord-bank">${q.order.map((w, wi) =>
           `<button class="rik-ord-chip" data-ord="${qi}:${wi}" onclick="rikOrdPick(${qi},${wi})">${w}</button>`).join('')}</div>
-        <div class="rik-row-mini"><button class="rik-ord-undo" onclick="rikOrdUndo(${qi})">Убрать последнее</button></div>`
+        <div class="rik-row-mini"><button class="rik-ord-undo" onclick="rikOrdUndo(${qi})" aria-label="Убрать последнее" title="Убрать последнее">↩</button></div>`
         : `<div class="rik-q-opts">${q.opts.map((o, oi) =>
           `<button class="rik-opt" data-pick="${qi}:${oi}" onclick="rikPick(${n},${qi},${oi})">${o}</button>`).join('')}</div>`}
       </div>
@@ -41636,6 +41772,34 @@ function rikOrdPaint(qi) {
     b.style.visibility = used ? 'hidden' : 'visible';
   });
 }
+/* 6.65.0: после «Проверить» показываем, где слово стоит верно, а где нет и куда его ставить */
+function rikOrdMark(qi, ok, words, correct, answer) {
+  const el = document.getElementById('ordB_' + qi);
+  if (!el) return;
+  const seq = (correct && correct.length) ? correct : null;
+  if (!words.length) { el.textContent = '…'; }
+  else {
+    el.innerHTML = words.map(function (w, i) {
+      const good = seq ? seq[i] === w : false;
+      return '<span class="ord-word ' + (good ? 'ok' : 'bad') + '">' + w + '</span>';
+    }).join('');
+  }
+  let hint = document.getElementById('ordH_' + qi);
+  if (!hint) {
+    hint = document.createElement('div');
+    hint.id = 'ordH_' + qi;
+    hint.className = 'ord-hint';
+    el.parentNode.insertBefore(hint, el.nextSibling);
+  }
+  if (ok) { hint.innerHTML = '<span class="ord-word ok">Верно</span>'; return; }
+  const rightLine = seq
+    ? seq.map(function (w, i) {
+        const misplaced = words[i] !== w;
+        return '<span class="ord-word ' + (misplaced ? 'fix' : 'ok') + '">' + w + '</span>';
+      }).join('')
+    : '<span class="ord-word fix">' + (answer || '') + '</span>';
+  hint.innerHTML = '<div><span class="ord-hint-lbl">Правильно:</span>' + rightLine + '</div>';
+}
 function rikPick(n, qi, oi) {
   RIK_ANS[qi] = oi;
   document.querySelectorAll('[data-pick^="' + qi + ':"]').forEach(b => {
@@ -41649,11 +41813,21 @@ function rikCheck(n) {
   let right = 0;
   quiz.forEach((q, qi) => {
     if (q.order) {
-      const built = (RIK_ORD[qi] || []).map(wi => q.order[wi]).join('');
+      const words = (RIK_ORD[qi] || []).map(wi => q.order[wi]);
+      const built = words.join('');
       const norm = t => String(t).replace(/[。！？，、\s]/g, '');
-      const ok = norm(built) === norm(q.answer);
+      let ok = norm(built) === norm(q.answer);
+      const seq = (q.ansParts && q.ansParts.length) ? q.ansParts : null;
+      if (!ok && seq && words.length === seq.length) {
+        // один допустимый перенос: обстоятельство времени/места и подлежащее меняются местами
+        const diff = [];
+        for (let i = 0; i < words.length; i++) if (words[i] !== seq[i]) diff.push(i);
+        if (diff.length === 2 && diff[1] === diff[0] + 1 &&
+            (RIK_ORD_TIME.test(words[diff[0]]) || RIK_ORD_TIME.test(words[diff[1]]))) ok = true;
+      }
       if (ok) right++;
       else { try { rikMisAdd(n, u.zh, q.q, built, q.answer); } catch (_) {} }
+      try { rikOrdMark(qi, ok, words, seq, q.answer); } catch (_) {}
       return;
     }
     const ok = RIK_ANS[qi] === q.a;
