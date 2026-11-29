@@ -37473,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.68.3';
+const APP_VER = '6.68.4';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -43551,7 +43551,6 @@ function openIdiom(id){
         <div style="color:var(--ink-2);font-size:14px;margin-bottom:10px">${esc(u.py)}</div>
         <div style="font-size:17px;font-weight:600;margin-bottom:6px">${esc(u.ru)}</div>
         <div style="font-size:14px;color:var(--ink-2);margin-bottom:10px">Дословно: ${esc(u.lit||'')}</div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Коротко, для словаря: ${esc(u.dict||u.ru)}</div>
         <div style="font-size:16px;line-height:1.6;margin-bottom:8px">${esc(u.meaning)}</div>
         <div style="font-size:14.5px;line-height:1.6;color:var(--ink-2)">${esc(u.note)}</div>
         <div style="margin-top:14px"><button class="btn" onclick="idiomToDict(${u.id})">📖 В «Мой словарь»</button></div>
