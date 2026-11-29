@@ -37082,7 +37082,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.64.1';
+const APP_VER = '6.64.2';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -41099,52 +41099,7 @@ let RIK_QUEUE = false;
   RIK_UNITS.length = 0;
   out.forEach((u, i) => { u.n = i + 1; RIK_UNITS.push(u); });
 })();
-/* 6.64.0: по одному заданию «собери предложение» в каждый урок */
-(function rikAddOrderTasks() {
-  const MARKS = ['我们','你们','他们','她们','什么','怎么','哪儿','为什么','可以','因为','所以','但是','如果','虽然',
-                 '一个','两个','这个','那个','这些','那些','我','你','他','她','这','那','在','把','被',
-                 '很','都','也','就','才','不','没','会','能','要','想'];
-  function chunks(s) {
-    const out = []; let cur = '';
-    for (let i = 0; i < s.length; ) {
-      let hit = null;
-      for (const m of MARKS) { if (s.startsWith(m, i)) { hit = m; break; } }
-      if (hit) { if (cur) { out.push(cur); cur = ''; } out.push(hit); i += hit.length; }
-      else { cur += s[i]; i++; }
-    }
-    if (cur) out.push(cur);
-    // знаки препинания приклеиваем к предыдущему куску, отдельными чипами их не показываем
-    const merged = [];
-    out.forEach(function (p) {
-      if (/^[。！？，、；：]+$/.test(p) && merged.length) merged[merged.length - 1] += p;
-      else merged.push(p);
-    });
-    return merged.filter(x => x && x.trim());
-  }
-  function shuffled(a) {
-    const b = a.slice();
-    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
-    return b;
-  }
-  RIK_UNITS.forEach(function (u) {
-    if (u.soon || !u.ex || !u.ex.length) return;
-    if ((u.quiz || []).some(q => q.order)) return;
-    // 6.64.1: берём короткий пример, длинные фразы не даём собирать
-    let src = null, parts = null;
-    for (const ex of u.ex) {
-      const t = ex && ex.zh;
-      if (!t) continue;
-      if (t.length < 5 || t.length > 12) continue;
-      const p = chunks(t);
-      if (p.length < 3 || p.length > 5) continue;
-      src = t; parts = p; break;
-    }
-    if (!src) return;
-    let scrambled = shuffled(parts);
-    if (scrambled.join('') === src) scrambled = shuffled(parts);
-    u.quiz = [{ q: 'Собери предложение:', order: scrambled, answer: src, err: 1 }].concat(u.quiz || []);
-  });
-})();
+/* 6.64.2: задания «собери предложение» убраны по просьбе Саши */
 
 /* 6.54.0: два урока «比较句» объединены в один, чтобы не было дубля */
 (function rikMergeCompare() {
