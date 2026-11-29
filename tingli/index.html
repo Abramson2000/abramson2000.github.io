@@ -37473,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.66.4';
+const APP_VER = '6.66.5';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -42140,7 +42140,7 @@ function openRik(n, review) {
       <div class="rik-ex-ru">${e.ru}</div></div>`).join('');
   const order = (RIK_ORDER || RIK_VIEW.map((q, i) => i)).slice(0, RIK_REVIEW ? 5 : undefined);  // 6.54.1: пять вопросов в повторе
   RIK_SHOWN = order.map(i => RIK_VIEW[i]);           // 6.57.2: считаем только показанные
-  const qs = order.map((qi, pos) => { const q = RIK_VIEW[qi]; return `<div class="rik-q" data-q="${qi}">
+  const qs = order.map((qi, pos) => { const q = RIK_VIEW[qi]; q._qi = qi; return `<div class="rik-q" data-q="${qi}">
       <div class="rik-q-num">${pos + 1}</div>
       <div class="rik-q-body">
         <div class="rik-q-text">${q.q}</div>
@@ -42297,7 +42297,9 @@ function rikCheck(n) {
   const u = RIK_UNITS.find(x => x.n === n); if (!u) return;
   const quiz = (RIK_SHOWN && RIK_SHOWN.length) ? RIK_SHOWN : (RIK_VIEW || rikViewQuiz(RIK_QUIZ || u.quiz));
   let right = 0;
-  quiz.forEach((q, qi) => {
+  quiz.forEach((q, pos) => {
+    // 6.66.5: в повторе показаны не все вопросы, поэтому позиция и исходный индекс расходятся
+    const qi = (q && q._qi != null) ? q._qi : pos;
     if (q.order) {
       const words = (RIK_ORD[qi] || []).map(wi => q.order[wi]);
       const built = words.join('');
