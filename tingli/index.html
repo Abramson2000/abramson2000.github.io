@@ -37473,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.66.5';
+const APP_VER = '6.66.6';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -41888,6 +41888,77 @@ const RIK_ORD_TIME = /^(在|从|到|今天|昨天|明天|现在|每天|早上|�
 
   RIK_UNITS.length = 0;
   ordered.forEach(function (u, i) { u.n = i + 1; RIK_UNITS.push(u); });
+})();
+
+/* 6.66.6: задания «Неверно: … Как правильно?» убраны полностью по просьбе Саши.
+   Дистракторы в них были чужими фразами, проверка выходила бессмысленной. */
+(function rikDropErrTasks() {
+  const isErr = q => q && typeof q === 'object' && /^Неверно:/.test(String(q.q || ''));
+  RIK_UNITS.forEach(function (u) {
+    ['quiz', 'rvQuiz', 'rvLv2', 'rvLv3'].forEach(function (k) {
+      if (Array.isArray(u[k])) u[k] = u[k].filter(function (q) { return !isErr(q); });
+    });
+  });
+  try {
+    const K = 'tingli-rik-mistakes-v1';
+    const m = JSON.parse(localStorage.getItem(K) || '{}') || {};
+    let changed = false;
+    Object.keys(m).forEach(function (k) {
+      if (/^Неверно:/.test(String((m[k] || {}).q || ''))) { delete m[k]; changed = true; }
+    });
+    if (changed) localStorage.setItem(K, JSON.stringify(m));
+  } catch (e) {}
+})();
+
+/* 6.66.6: после удаления «Неверно…» у части уроков осталось 1–2 задания. Добираем свои. */
+(function rikRefillAfterErrRemoval() {
+  const ADD = {
+    'Уже столько-то: 都…了': [
+      { q: '___十一点了，你别看电视了。', opts: ['都', '才', '就'], a: 0 },
+      { q: '都三天了，他___没回来。', opts: ['还', '才', '就'], a: 0 },
+      { q: '都十二点了，你___不睡？', opts: ['还', '才', '就'], a: 0 }
+    ],
+    'Пусть так · чего ради': [
+      { q: '慢___慢吧，他做完就好了。', opts: ['就', '才', '也'], a: 0 },
+      { q: '舒服___啊，办公室空调坏了。', opts: ['什么', '怎么', '哪'], a: 0 }
+    ],
+    'Счётные слова: лист и длинное': [
+      { q: '请给我一___纸。', opts: ['张', '条', '件'], a: 0 },
+      { q: '这一___路很长。', opts: ['条', '张', '双'], a: 0 }
+    ],
+    'Счётные слова для пар': [
+      { q: '他们是一___夫妻。', opts: ['对', '双', '张'], a: 0 },
+      { q: '我买了一___鞋。', opts: ['双', '对', '条'], a: 0 }
+    ],
+    'Счётные: дело и сеанс': [
+      { q: '这是一___好事。', opts: ['件', '场', '双'], a: 0 },
+      { q: '昨天下了一___雨。', opts: ['场', '件', '张'], a: 0 }
+    ],
+    'Примерно: 左右, 前后': [
+      { q: '他三十岁___。', opts: ['左右', '中间', '里边'], a: 0 },
+      { q: '春节___很忙。', opts: ['前后', '左右', '上下'], a: 0 }
+    ],
+    'Перечисление: во-первых, во-вторых': [
+      { q: '一是太远，___太贵。', opts: ['二是', '二是说', '第二'], a: 0 },
+      { q: '选他，一是能力强，___人品好。', opts: ['二是', '就是', '但是'], a: 0 }
+    ],
+    'Что бы ни: 不管…都/也': [
+      { q: '不管多少钱，我___要买。', opts: ['都', '才', '就'], a: 0 },
+      { q: '不管去哪儿，能放松的地方___行。', opts: ['都', '才', '就'], a: 0 }
+    ],
+    'Иначе и «сделать так, чтобы»': [
+      { q: '早点儿睡，___我们要迟到了。', opts: ['否则', '因为', '虽然'], a: 0 },
+      { q: '这个办法___工作更简单了。', opts: ['使', '被', '把'], a: 0 }
+    ]
+  };
+  Object.keys(ADD).forEach(function (ru) {
+    const u = RIK_UNITS.find(function (x) { return x.ru === ru; });
+    if (!u) return;
+    u.quiz = u.quiz || [];
+    ADD[ru].forEach(function (t) {
+      if (!u.quiz.some(function (q) { return q.q === t.q; })) u.quiz.push(t);
+    });
+  });
 })();
 
 function rikQueueStart() {
