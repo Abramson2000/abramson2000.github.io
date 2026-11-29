@@ -152,8 +152,6 @@
 .rik-lock { font-size: 16px; opacity: .8; }
 /* пройденный урок: зелёная подсветка и галочка, как у законченных уроков */
 .rik-passed { background: linear-gradient(180deg, var(--done-soft), var(--card) 62%); }
-.unit-arrow { display: none !important; }
-.rik-check.off { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); }
 .rik-check { width: 30px; height: 30px; border-radius: 50%; background: var(--done); color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .unit-emoji { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 25px; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(29,29,33,.04); }
   .unit-zh { font-family: var(--f-kai); font-size: 16px; font-weight: 700; letter-spacing: -.2px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
@@ -37475,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.69.1';
+const APP_VER = '6.69.2';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -39199,7 +39197,7 @@ const unitLabel = u => u.label || ('Урок ' + u.unit);
 const unitName = u => { const l = unitLabel(u); if (!u.ru) return l; const sep = /^Урок[\s.]/.test(l) ? '. ' : (/^\d/.test(l) ? ' ' : ' · '); return l + sep + u.ru; };
 let prog = load();
 let tab = 'lessons';
-let curUnit = null, curPart = null, curTi = 0, slideDir = 'next';
+let curUnit = null, curPart = null, curTi = 0, slideDir = 'next', curIdiomId = null;
 const app = document.getElementById('app');
 const EMOJI = ['', '🎓', '🏫', '🏠', '✈️', '🎧', '🍽️', '🍲', '🔑', '🥚', '💡', '📱', '💻', '😟', '📝', '📚', '🛋️', '🛒', '⚖️', '✂️', '🩺', '🏦', '🚌', '🛍️', '🛫', '🚄', '🏨', '💸', '😠', '💌', '🎉'];
 const TINTS = ['', ];
@@ -39590,7 +39588,7 @@ document.addEventListener('click', function (e) {
   document.addEventListener('touchstart', function (e) {
     st = null;
     if (!narrow()) return;
-    if (!curUnit && !curPart) return;
+    if (!curUnit && !curPart && !curIdiomId) return;
     if (tabbarVisible()) return;
     const t = e.touches[0];
     if (t.clientX > 28) return;
@@ -40499,7 +40497,7 @@ function rikExamCard(to, p) {
       <div class="unit-zh-sub">测验 · 10 заданий вперемешку</div>
       <div class="unit-meta"><div class="pbar"><i style="width:${done ? 100 : 0}%"></i></div><span class="unit-progress">${status}</span></div>
     </div>
-    <div class="unit-right">${done ? '<span class="rik-check" aria-hidden="true">✓</span>' : (ready ? '<div class="unit-arrow">›</div>' : '<span class="rik-lock">🔒</span>')}</div>
+    <div class="unit-right">${done ? '<span class="rik-check" aria-hidden="true">✓</span>' : (ready ? '' : '<span class="rik-lock">🔒</span>')}</div>
   </div>`;
 }
 /* 6.35.1: дополнения из справочника Чжу Сяосина.
@@ -42060,7 +42058,7 @@ function renderRik() {
           ${ok ? (due ? '<span class="done-badge badge-due">↻ к повтору</span>' : (okRevToday ? '<span class="done-badge badge-reviewed">✓ повторено</span>' : (errToday ? '<span class="done-badge badge-err">ошибка</span>' : '<span class="done-badge badge-done">готово</span>'))) : ''}
         </div>
       </div>
-      <div class="unit-right">${ok ? (due ? '<div class="unit-arrow rik-arrow-review">›</div>' : '<span class="rik-check" aria-hidden="true">✓</span>') : (can ? '<div class="unit-arrow">›</div>' : '<span class="rik-lock">🔒</span>')}</div>
+      <div class="unit-right">${ok ? (due ? '<div class="unit-arrow rik-arrow-review">›</div>' : '<span class="rik-check" aria-hidden="true">✓</span>') : (can ? '' : '<span class="rik-lock">🔒</span>')}</div>
     </div>`;
     return (u.n % RIK_EXAM_EVERY === 0) ? card + rikExamCard(u.n, p) : card;
   }).join('');
@@ -43972,7 +43970,7 @@ function idiomToggle(id, ev){
 
 function openIdiom(id){
   const u = IDIOM_UNITS.find(x => x.id === id); if (!u) return;
-  showTabbar(false); showPlayer(false); curUnit = null; curPart = null;
+  showTabbar(false); showPlayer(false); curUnit = null; curPart = null; curIdiomId = id;
   app.innerHTML = `
     <div class="topbar"><button class="back" onclick="renderFavs()">←</button>
       <div class="logo"><img src="logo.png?v=5.35.0" alt=""></div>
@@ -44009,7 +44007,7 @@ function idiomToDict(id){
 
 function renderFavs() {
   showTabbar(true); partAudioKey = null; showPlayer(false);
-  curUnit = null; curPart = null;
+  curUnit = null; curPart = null; curIdiomId = null;
   const favs = loadFavs();
   const items = favs.map(k => {
     const p3 = k.split(':').map(Number);
@@ -44036,8 +44034,7 @@ function renderFavs() {
           <div style="font-size:14.5px;color:var(--ink-2);margin-top:4px">${esc(u.ru)}</div>
           <div style="font-size:13px;color:var(--muted);margin-top:2px">дословно: ${esc(u.lit||'')}</div>
         </div>
-        <button type="button" onclick="idiomToggle(${u.id}, event)" title="Отметить изученным"
-          style="flex:0 0 30px;background:none;border:0;padding:0;cursor:pointer"><span class="rik-check${done?'':' off'}">✓</span></button>
+        <button class="uc-check ${done ? 'on' : ''}" type="button" onclick="idiomToggle(${u.id}, event)" title="${done ? 'Снять отметку' : 'Отметить изученным'}" aria-label="изучено">✓</button>
       </div>`;}).join('')}` : ''}
     ${items.length ? items.map(it => {
       const isWords = it.ti === null;
@@ -44899,6 +44896,7 @@ async function hwCheckAll() {
    Горизонтальные свайпы отключены: экран урока двигается только вертикально.
    Назад — штатной кнопкой ← в шапке. */
 function goBack() {
+  if (curIdiomId) { curIdiomId = null; renderFavs(); return; }
   if (!curUnit) return;
   posSave();
   if (curPart) { openUnit(curUnit.unit); return; }
