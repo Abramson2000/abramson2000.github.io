@@ -37473,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.68.5';
+const APP_VER = '6.68.6';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -39191,6 +39191,8 @@ RIK_UNITS.forEach(function (u) {
 
 
 const EXTRA = (typeof EXTRA_UNITS !== 'undefined') ? EXTRA_UNITS : [];
+/* 6.68.6: из ДЗ урока 11.2 (1013, часть 6) убраны задания 25-33: непонятно, к какому они тексту */
+(function trimHw1013(){ try { const u=EXTRA.find(function(x){return x.unit===1013;}); const p=u&&u.parts.find(function(x){return x.id===6;}); if(p&&p.questions&&p.questions.length>24) p.questions=p.questions.slice(0,24); } catch(e){} })();
 const unitLabel = u => u.label || ('Урок ' + u.unit);
 const unitName = u => { const l = unitLabel(u); if (!u.ru) return l; const sep = /^Урок[\s.]/.test(l) ? '. ' : (/^\d/.test(l) ? ' ' : ' · '); return l + sep + u.ru; };
 let prog = load();
