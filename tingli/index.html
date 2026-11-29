@@ -152,6 +152,8 @@
 .rik-lock { font-size: 16px; opacity: .8; }
 /* пройденный урок: зелёная подсветка и галочка, как у законченных уроков */
 .rik-passed { background: linear-gradient(180deg, var(--done-soft), var(--card) 62%); }
+.unit-arrow { display: none !important; }
+.rik-check.off { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); }
 .rik-check { width: 30px; height: 30px; border-radius: 50%; background: var(--done); color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .unit-emoji { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 25px; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(29,29,33,.04); }
   .unit-zh { font-family: var(--f-kai); font-size: 16px; font-weight: 700; letter-spacing: -.2px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
@@ -43974,11 +43976,11 @@ function openIdiom(id){
   app.innerHTML = `
     <div class="topbar"><button class="back" onclick="renderFavs()">←</button>
       <div class="logo"><img src="logo.png?v=5.35.0" alt=""></div>
-      <div><div class="top-title" style="font-family:'Zhi Mang Xing',serif;font-size:30px">${esc(u.zh)}</div>
+      <div><div class="top-title" style="font-family:'TLKai','TLCJK',serif;font-size:30px">${esc(u.zh)}</div>
       <div class="sub">句子 · 口语短语 · № ${IDIOM_UNITS.findIndex(function(x){return x.id===u.id;})+1}</div></div></div>
     <div style="padding:0 16px 30px">
       <div style="background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow-card);margin-bottom:14px">
-        <div style="font-size:20px;font-weight:700;margin-bottom:4px">${esc(u.zh)}</div>
+        <div style="font-family:'TLKai','TLCJK',serif;font-size:22px;font-weight:700;margin-bottom:4px">${esc(u.zh)}</div>
         <div style="color:var(--ink-2);font-size:14px;margin-bottom:10px">${esc(u.py)}</div>
         <div style="font-size:17px;font-weight:600;margin-bottom:6px">${esc(u.ru)}</div>
         <div style="font-size:14px;color:var(--ink-2);margin-bottom:8px">Дословно: ${esc(u.lit||'')}</div>
@@ -43989,12 +43991,12 @@ function openIdiom(id){
       </div>
       <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:16px 4px 8px">例子 · Примеры</div>
       ${u.ex.map(e=>`<div style="background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow-card)">
-        <div style="font-size:17.5px;line-height:1.55">${esc(e.zh)}</div>
+        <div style="font-family:'TLKai','TLCJK',serif;font-size:18px;line-height:1.55">${esc(e.zh)}</div>
         <div style="font-size:13px;color:var(--ink-2);margin:4px 0">${esc(e.py)}</div>
         <div style="font-size:15px;color:var(--ink-2)">${esc(e.ru)}</div></div>`).join('')}
       <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:16px 4px 8px">对话 · Диалог</div>
       <div style="background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow-card)">
-        ${u.dlg.map(l=>`<div style="margin-bottom:8px"><b>${esc(l.who)}:</b> <span style="font-size:17px">${esc(l.zh)}</span><div style="font-size:14px;color:var(--ink-2)">${esc(l.ru)}</div></div>`).join('')}
+        ${u.dlg.map(l=>`<div style="margin-bottom:8px"><b>${esc(l.who)}:</b> <span style="font-family:'TLKai','TLCJK',serif;font-size:17.5px">${esc(l.zh)}</span><div style="font-size:14px;color:var(--ink-2)">${esc(l.ru)}</div></div>`).join('')}
       </div>
     </div>`;
   window.scrollTo(0,0);
@@ -44030,12 +44032,12 @@ function renderFavs() {
         return `<div class="fav-card" onclick="openIdiom(${u.id})" style="display:flex;gap:10px;align-items:flex-start">
         <div style="flex:0 0 26px;font-size:13px;font-weight:700;color:var(--muted);padding-top:4px">${idx+1}</div>
         <div style="flex:1;min-width:0">
-          <div class="fav-top"><div style="font-size:18px;font-weight:700">${esc(u.zh)}</div><div style="font-size:12px;color:var(--ink-2)">${esc(u.py)}</div></div>
+          <div class="fav-top"><div style="font-family:'TLKai','TLCJK',serif;font-size:19px;font-weight:700">${esc(u.zh)}</div><div style="font-size:12px;color:var(--ink-2)">${esc(u.py)}</div></div>
           <div style="font-size:14.5px;color:var(--ink-2);margin-top:4px">${esc(u.ru)}</div>
           <div style="font-size:13px;color:var(--muted);margin-top:2px">дословно: ${esc(u.lit||'')}</div>
         </div>
         <button type="button" onclick="idiomToggle(${u.id}, event)" title="Отметить изученным"
-          style="flex:0 0 34px;height:34px;border-radius:50%;border:1.5px solid ${done?'var(--done)':'var(--line)'};background:${done?'var(--done-soft)':'transparent'};color:${done?'#1f7a45':'var(--muted)'};font-size:17px;line-height:1;cursor:pointer">${done?'✓':'○'}</button>
+          style="flex:0 0 30px;background:none;border:0;padding:0;cursor:pointer"><span class="rik-check${done?'':' off'}">✓</span></button>
       </div>`;}).join('')}` : ''}
     ${items.length ? items.map(it => {
       const isWords = it.ti === null;
