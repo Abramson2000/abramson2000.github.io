@@ -37473,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.68.10';
+const APP_VER = '6.69.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -43843,6 +43843,19 @@ IDIOM_UNITS.push(
         {who:'B', zh:'所以总有人想钻空子。', ru:'Вот и находятся те, кто этим пользуется.'}] }
 );
 
+
+/* 6.69.0: отметка «изучено» у идиом и нумерация */
+const IDIOM_DONE_KEY = 'tingli-idiom-done-v1';
+function idiomDoneMap(){ try { return JSON.parse(localStorage.getItem(IDIOM_DONE_KEY)||'{}')||{}; } catch(e){ return {}; } }
+function idiomIsDone(id){ return !!idiomDoneMap()[id]; }
+function idiomToggle(id, ev){
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const m = idiomDoneMap();
+  if (m[id]) delete m[id]; else m[id] = Date.now();
+  try { localStorage.setItem(IDIOM_DONE_KEY, JSON.stringify(m)); } catch(e){}
+  renderFavs();
+}
+
 function openIdiom(id){
   const u = IDIOM_UNITS.find(x => x.id === id); if (!u) return;
   showTabbar(false); showPlayer(false); curUnit = null; curPart = null;
@@ -43850,7 +43863,7 @@ function openIdiom(id){
     <div class="topbar"><button class="back" onclick="renderFavs()">←</button>
       <div class="logo"><img src="logo.png?v=5.35.0" alt=""></div>
       <div><div class="top-title" style="font-family:'Zhi Mang Xing',serif;font-size:30px">${esc(u.zh)}</div>
-      <div class="sub">句子 · 口语短语</div></div></div>
+      <div class="sub">句子 · 口语短语 · № ${IDIOM_UNITS.findIndex(function(x){return x.id===u.id;})+1}</div></div></div>
     <div style="padding:0 16px 30px">
       <div style="background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow-card);margin-bottom:14px">
         <div style="font-size:20px;font-weight:700;margin-bottom:4px">${esc(u.zh)}</div>
@@ -43900,11 +43913,18 @@ function renderFavs() {
     </div>
     ${IDIOM_UNITS.length ? `
       <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:12px 18px 8px">Идиомы · 生活中的惯用语</div>
-      ${IDIOM_UNITS.map(u=>`<div class="fav-card" onclick="openIdiom(${u.id})">
-        <div class="fav-top"><div style="font-size:18px;font-weight:700">${esc(u.zh)}</div><div style="font-size:12px;color:var(--ink-2)">${esc(u.py)}</div></div>
-        <div style="font-size:14.5px;color:var(--ink-2);margin-top:4px">${esc(u.ru)}</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">дословно: ${esc(u.lit||'')}</div>
-      </div>`).join('')}` : ''}
+      ${IDIOM_UNITS.map((u,idx)=>{
+        const done = idiomIsDone(u.id);
+        return `<div class="fav-card" onclick="openIdiom(${u.id})" style="display:flex;gap:10px;align-items:flex-start">
+        <div style="flex:0 0 26px;font-size:13px;font-weight:700;color:var(--muted);padding-top:4px">${idx+1}</div>
+        <div style="flex:1;min-width:0">
+          <div class="fav-top"><div style="font-size:18px;font-weight:700">${esc(u.zh)}</div><div style="font-size:12px;color:var(--ink-2)">${esc(u.py)}</div></div>
+          <div style="font-size:14.5px;color:var(--ink-2);margin-top:4px">${esc(u.ru)}</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px">дословно: ${esc(u.lit||'')}</div>
+        </div>
+        <button type="button" onclick="idiomToggle(${u.id}, event)" title="Отметить изученным"
+          style="flex:0 0 34px;height:34px;border-radius:50%;border:1.5px solid ${done?'var(--done)':'var(--line)'};background:${done?'var(--done-soft)':'transparent'};color:${done?'#1f7a45':'var(--muted)'};font-size:17px;line-height:1;cursor:pointer">${done?'✓':'○'}</button>
+      </div>`;}).join('')}` : ''}
     ${items.length ? items.map(it => {
       const isWords = it.ti === null;
       const click = isWords ? `openPart(${it.u.unit},${it.part.id})` : `openTask(${it.u.unit},${it.part.id},${it.ti})`;
@@ -43923,7 +43943,7 @@ function renderFavs() {
         <div class="fav-meta">${meta}${it.part.titleZh && !isWords ? ' · ' + esc(it.part.titleZh) : ''}</div>
       </div>`;
     }).join('')
-      : '<div class="empty">Пока пусто.<br>Открой любое задание или слова и нажми ☆ — оно появится здесь.</div>'}`;
+      : ''}`;
 }
 function removeFav(k) {
   saveFavs(loadFavs().filter(x => x !== k));
