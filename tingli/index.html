@@ -45504,8 +45504,8 @@ function openIdiom(id){
   const u = findFavUnit(id); if (!u) return;
   const src = IDIOM_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM_UNITS, label: '句子 · 口语短语' }
             : IDIOM2_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM2_UNITS, label: '句子 · 口语短语 · 2 часть' }
-            : IDIOM_PIC_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM_PIC_UNITS, label: '句子 · Идиомы с картинками' }
-            : CHENGYU_UNITS.some(function(x){ return x.id === id; }) ? { list: CHENGYU_UNITS, label: '句子 · Чэнъюи с картинками' }
+            : IDIOM_PIC_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM_PIC_UNITS, label: '句子 · Идиомы 3 часть' }
+            : CHENGYU_UNITS.some(function(x){ return x.id === id; }) ? { list: CHENGYU_UNITS, label: '句子 · Идиомы 4 часть' }
             : { list: NIUBI_UNITS, label: '句子 · Обсценная лексика · 牛逼' };
   showTabbar(false); showPlayer(false); curUnit = null; curPart = null; curIdiomId = id;
   app.innerHTML = `
@@ -45564,8 +45564,8 @@ function renderFavs() {
     ${favSection(IDIOM_UNITS, 'Идиомы 1 часть · 生活中的惯用语', IDIOM_DONE_KEY, 'idiom1')}
     ${favSection(IDIOM2_UNITS, 'Идиомы 2 часть · 生活中的惯用语', IDIOM2_DONE_KEY, 'idiom2')}
     ${favSection(NIUBI_UNITS, 'Обсценная лексика · 牛逼', NIUBI_DONE_KEY, 'niubi')}
-    ${favSection(IDIOM_PIC_UNITS, 'Идиомы с картинками · 看图轻松学汉语惯用语', PIC_DONE_KEY, 'pic')}
-    ${favSection(CHENGYU_UNITS, 'Чэнъюи с картинками · 看图轻松学汉语成语', CHENGYU_DONE_KEY, 'chengyu')}
+    ${favSection(IDIOM_PIC_UNITS, 'Идиомы 3 часть · 看图轻松学汉语惯用语', PIC_DONE_KEY, 'pic')}
+    ${favSection(CHENGYU_UNITS, 'Идиомы 4 часть · 看图轻松学汉语成语', CHENGYU_DONE_KEY, 'chengyu')}
     ${items.length ? items.map(it => {
       const isWords = it.ti === null;
       const click = isWords ? `openPart(${it.u.unit},${it.part.id})` : `openTask(${it.u.unit},${it.part.id},${it.ti})`;
