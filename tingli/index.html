@@ -43328,6 +43328,8 @@ function toggleFav() {
 
 /* 6.71.0: вторая серия 句子 — сленг по книге Niubi */
 const IDIOM2_UNITS = [];
+const IDIOM_PIC_UNITS = [];   /* 看图轻松学汉语惯用语 */
+const CHENGYU_UNITS = [];     /* 看图轻松学汉语成语 */
 const NIUBI_UNITS = [];
 
 /* 6.68.0: курс «句子» — идиомы из книг «生活中的惯用语» 1 и 2 */
@@ -44987,6 +44989,8 @@ IDIOM2_UNITS.push(
 const IDIOM_DONE_KEY = 'tingli-idiom-done-v1';
 const NIUBI_DONE_KEY = 'tingli-niubi-done-v1';
 const IDIOM2_DONE_KEY = 'tingli-idiom2-done-v1';
+const PIC_DONE_KEY = 'tingli-pic-done-v1';
+const CHENGYU_DONE_KEY = 'tingli-chengyu-done-v1';
 function doneMapBy(key){ try { return JSON.parse(localStorage.getItem(key)||'{}')||{}; } catch(e){ return {}; } }
 function idiomDoneMap(){ return doneMapBy(IDIOM_DONE_KEY); }
 function idiomIsDone(id){ return !!idiomDoneMap()[id]; }
@@ -45001,6 +45005,8 @@ function idiomToggle(id, ev){ favMarkToggle(IDIOM_DONE_KEY, id, ev); }
 function findFavUnit(id){
   return IDIOM_UNITS.find(function(x){ return x.id === id; })
       || IDIOM2_UNITS.find(function(x){ return x.id === id; })
+      || IDIOM_PIC_UNITS.find(function(x){ return x.id === id; })
+      || CHENGYU_UNITS.find(function(x){ return x.id === id; })
       || NIUBI_UNITS.find(function(x){ return x.id === id; })
       || null;
 }
@@ -45037,6 +45043,8 @@ function openIdiom(id){
   const u = findFavUnit(id); if (!u) return;
   const src = IDIOM_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM_UNITS, label: '句子 · 口语短语' }
             : IDIOM2_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM2_UNITS, label: '句子 · 口语短语 · 2 часть' }
+            : IDIOM_PIC_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM_PIC_UNITS, label: '句子 · Идиомы с картинками' }
+            : CHENGYU_UNITS.some(function(x){ return x.id === id; }) ? { list: CHENGYU_UNITS, label: '句子 · Чэнъюи с картинками' }
             : { list: NIUBI_UNITS, label: '句子 · Обсценная лексика · 牛逼' };
   showTabbar(false); showPlayer(false); curUnit = null; curPart = null; curIdiomId = id;
   app.innerHTML = `
@@ -45046,6 +45054,7 @@ function openIdiom(id){
       <div class="sub">${src.label} · № ${src.list.findIndex(function(x){return x.id===u.id;})+1}</div></div></div>
     <div style="padding:0 16px 30px">
       <div style="background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow-card);margin-bottom:14px">
+        ${u.img ? `<img src="${u.img}" alt="" loading="lazy" onerror="this.style.display='none'" style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:12px">` : ''}
         <div style="font-family:'TLKai','TLCJK',serif;font-size:22px;font-weight:700;margin-bottom:4px">${esc(u.zh)}</div>
         <div style="color:var(--ink-2);font-size:14px;margin-bottom:10px">${esc(u.py)}</div>
         <div style="font-size:17px;font-weight:600;margin-bottom:6px">${esc(u.ru)}</div>
@@ -45094,6 +45103,8 @@ function renderFavs() {
     ${favSection(IDIOM_UNITS, 'Идиомы 1 часть · 生活中的惯用语', IDIOM_DONE_KEY, 'idiom1')}
     ${favSection(IDIOM2_UNITS, 'Идиомы 2 часть · 生活中的惯用语', IDIOM2_DONE_KEY, 'idiom2')}
     ${favSection(NIUBI_UNITS, 'Обсценная лексика · 牛逼', NIUBI_DONE_KEY, 'niubi')}
+    ${favSection(IDIOM_PIC_UNITS, 'Идиомы с картинками · 看图轻松学汉语惯用语', PIC_DONE_KEY, 'pic')}
+    ${favSection(CHENGYU_UNITS, 'Чэнъюи с картинками · 看图轻松学汉语成语', CHENGYU_DONE_KEY, 'chengyu')}
     ${items.length ? items.map(it => {
       const isWords = it.ti === null;
       const click = isWords ? `openPart(${it.u.unit},${it.part.id})` : `openTask(${it.u.unit},${it.part.id},${it.ti})`;
