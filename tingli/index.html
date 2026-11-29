@@ -37473,7 +37473,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.68.1';
+const APP_VER = '6.68.2';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -43428,6 +43428,48 @@ IDIOM_UNITS.push(
         {who:'B', zh:'我不是看不上，我是希望更好。', ru:'Не то чтобы не нравится, просто хочу лучше.'}] }
 );
 
+
+/* 6.68.2: дословный перевод, короткий смысл для словаря и более полные объяснения */
+const IDIOM_EXTRA = {
+ 1:{ lit:'взять умеет и опустить умеет', dict:'умеет браться за дело и отпускать',
+     meaning:'Говорят о человеке, который за любое дело берётся уверенно и доводит его до конца, мастер своего дела. Второе значение: широкая душа, умеет не держаться за прошлое и не киснуть из-за неудачи.' },
+ 2:{ lit:'любить лицо', dict:'дорожить лицом',
+     meaning:'Беречь своё лицо и бояться, что люди станут смотреть свысока. Человек готов на траты и на неудобства, лишь бы не выглядеть хуже других. Слово с оттенком неодобрения, есть вариант 爱脸面.' },
+ 3:{ lit:'есть уксус', dict:'ревновать',
+     meaning:'Испытывать ревность, чаще в отношениях мужчины и женщины. Слово разговорное, в книге помечено как обычное для пары. Говорят и о лёгкой ревности, и о настоящей.' },
+ 4:{ lit:'считать на счётах', dict:'просчитывать свою выгоду',
+     meaning:'Обдумывать, прикидывать, просчитывать, где выгода. Часто с укором: человек считает только свою пользу. Есть оборот 打小算盘, «считать свою мелкую выгоду».' },
+ 5:{ lit:'бить в барабан отступления', dict:'отступать, давать задний ход',
+     meaning:'Столкнувшись с трудностями, передумать, отступить, отказаться от начатого. Раньше так говорили о конце приёма у чиновника, теперь о любом, кто сдаёт назад. Окраска отрицательная.' },
+ 6:{ lit:'испортить аппетит', dict:'вызывать отвращение',
+     meaning:'Сначала о еде: пропал аппетит. Потом о любом деле и человеке, от которого тошнит, который надоел до неприязни. Часто о повторяющемся и приторном.' },
+ 7:{ lit:'уйти в самоволку', dict:'отлынивать, витать в облаках',
+     meaning:'Уйти с работы без разрешения или относиться к делу спустя рукава. И о рассеянности: человек сидит, а мысли далеко. Окраска критическая, раньше говорили о солдате, покинувшем часть.' },
+ 8:{ lit:'съесть толстяка за один укус', dict:'хотеть всего сразу',
+     meaning:'Хотеть мгновенно разбогатеть или добиться успеха, без терпения и без труда. Окраска ироническая. Есть вариант 一口吃成胖子.' },
+ 9:{ lit:'досадовать, что железо не стало сталью', dict:'досадовать, что человек не старается',
+     meaning:'Строго требовать от человека и досадовать, что он не выкладывается, при этом желая ему добра. Так говорят о родителях и учителях, которые ругают, потому что переживают.' },
+ 10:{ lit:'не поднимается глаз посмотреть', dict:'не по вкусу, не нравится',
+     meaning:'Не нравится, не подходит по вкусу, не вызывает уважения. С оттенком пренебрежения: человек слишком высокого мнения о своём вкусе.' }
+};
+IDIOM_UNITS.forEach(function(u){
+  const x = IDIOM_EXTRA[u.id]; if (!x) return;
+  u.lit = x.lit; u.dict = x.dict; u.meaning = x.meaning;
+});
+const IDIOM_MORE = {
+ 3:[{zh:'大卫对别的女孩太热心，当然会让女朋友吃醋。', py:`Dàwèi duì biéde nǚhái tài rèxīn, dāngrán huì ràng nǚpéngyou chīcù.`, ru:'Дэвид слишком любезен с другими девушками, конечно, его девушка ревнует.'}],
+ 4:[{zh:'咱们不能只为自己打算盘，还得为公司的发展想一想。', py:`Zánmen bù néng zhǐ wèi zìjǐ dǎ suànpan, hái děi wèi gōngsī de fāzhǎn xiǎng yi xiǎng.`, ru:'Нельзя думать только о себе, надо думать и о развитии компании.'}],
+ 5:[{zh:'决定了就要做下去，打退堂鼓的事咱不能干。', py:`Juédìng le jiù yào zuò xiàqù, dǎ tuìtánggǔ de shì zán bù néng gàn.`, ru:'Решили, значит надо доводить до конца, отступать нам нельзя.'}],
+ 6:[{zh:'就这么几个故事，讲了一遍又一遍，孩子听得都倒胃口了。', py:`Jiù zhème jǐ ge gùshi, jiǎng le yí biàn yòu yí biàn, háizi tīng de dōu dào wèikǒu le.`, ru:'Одни и те же истории по сотому разу, ребёнку уже тошно слушать.'}],
+ 7:[{zh:'同事们都在加班，只有小王开小差，跟女朋友约会去了。', py:`Tóngshìmen dōu zài jiābān, zhǐyǒu Xiǎowáng kāi xiǎochāi, gēn nǚpéngyou yuēhuì qù le.`, ru:'Все коллеги работают сверхурочно, а Сяо Ван сбежал на свидание.'}],
+ 8:[{zh:'一口吃个胖子的想法要不得，做什么事都得一步一步来。', py:`Yì kǒu chī ge pàngzi de xiǎngfǎ yàobùde, zuò shénme shì dōu děi yí bù yí bù lái.`, ru:'Мысль «всё и сразу» никуда не годится, в любом деле нужен шаг за шагом.'}],
+ 9:[{zh:'你妈妈这么做也是恨铁不成钢，她当然是为你好。', py:`Nǐ māma zhème zuò yě shì hèn tiě bù chéng gāng, tā dāngrán shì wèi nǐ hǎo.`, ru:'Мама так делает от досады, что ты не стараешься, она же хочет тебе добра.'}]
+};
+IDIOM_UNITS.forEach(function(u){
+  const more = IDIOM_MORE[u.id]; if (!more) return;
+  more.forEach(function(e){ if (!u.ex.some(function(x){return x.zh===e.zh;})) u.ex.push(e); });
+});
+
 function openIdiom(id){
   const u = IDIOM_UNITS.find(x => x.id === id); if (!u) return;
   showTabbar(false); showPlayer(false); curUnit = null; curPart = null;
@@ -43440,7 +43482,9 @@ function openIdiom(id){
       <div style="background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow-card);margin-bottom:14px">
         <div style="font-size:20px;font-weight:700;margin-bottom:4px">${esc(u.zh)}</div>
         <div style="color:var(--ink-2);font-size:14px;margin-bottom:10px">${esc(u.py)}</div>
-        <div style="font-size:17px;font-weight:600;margin-bottom:10px">${esc(u.ru)}</div>
+        <div style="font-size:17px;font-weight:600;margin-bottom:6px">${esc(u.ru)}</div>
+        <div style="font-size:14px;color:var(--ink-2);margin-bottom:10px">Дословно: ${esc(u.lit||'')}</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Коротко, для словаря: ${esc(u.dict||u.ru)}</div>
         <div style="font-size:16px;line-height:1.6;margin-bottom:8px">${esc(u.meaning)}</div>
         <div style="font-size:14.5px;line-height:1.6;color:var(--ink-2)">${esc(u.note)}</div>
         <div style="margin-top:14px"><button class="btn" onclick="idiomToDict(${u.id})">📖 В «Мой словарь»</button></div>
@@ -43459,7 +43503,7 @@ function openIdiom(id){
 }
 function idiomToDict(id){
   const u = IDIOM_UNITS.find(x => x.id === id); if (!u) return;
-  try { cidianSend([{ zh:u.zh, py:u.py, ru:u.ru + '. ' + u.meaning, ph:true, src:'Идиомы · 句子' }], 'Идиомы'); toastPlain('Отправлено в «Мой словарь», раздел Фразы'); }
+  try { cidianSend([{ zh:u.zh, py:u.py, ru:(u.dict || u.ru), ph:true, src:'Идиомы · 句子' }], 'Идиомы'); toastPlain('Отправлено в «Мой словарь», раздел Фразы'); }
   catch(e){ alert('Не удалось отправить: '+e.message); }
 }
 
@@ -43482,10 +43526,11 @@ function renderFavs() {
       <div class="top-title">句子</div><div class="sub">口语短语${items.length ? ' · ' + items.length : ''}</div>
     </div>
     ${IDIOM_UNITS.length ? `
-      <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:12px 18px 8px">Идиомы · книги 生活中的惯用语 1 и 2</div>
+      <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:12px 18px 8px">Идиомы · 生活中的惯用语</div>
       ${IDIOM_UNITS.map(u=>`<div class="fav-card" onclick="openIdiom(${u.id})">
         <div class="fav-top"><div style="font-size:18px;font-weight:700">${esc(u.zh)}</div><div style="font-size:12px;color:var(--ink-2)">${esc(u.py)}</div></div>
         <div style="font-size:14.5px;color:var(--ink-2);margin-top:4px">${esc(u.ru)}</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">дословно: ${esc(u.lit||'')}</div>
       </div>`).join('')}` : ''}
     ${items.length ? items.map(it => {
       const isWords = it.ti === null;
