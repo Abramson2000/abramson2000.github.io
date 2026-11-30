@@ -325,11 +325,60 @@
     return pageChrome(book.title, 'Подробный разбор содержания', content, side);
   }
 
+  /* Древовидная схема — условная учебная группировка по ведущим операциям.
+     Реальные производственные цепочки различаются: это не официальный стандарт
+     деления всех чаёв на две строго обособленные технологии. */
+  const teaClassifications = [
+    {id:'green',ru:'Зелёный чай',cn:'绿茶',group:'fix',symbol:'🍃',desc:'Фиксация нагревом прекращает активное окисление. Свежесть, зелень, ореховые и цветочные оттенки.',examples:[['西湖龙井','Сиху Лунцзин'],['碧螺春','Билочунь']],detail:'Варианты: 炒青 (обжарка), 烘青 (сушка нагревом), 蒸青 (паровая фиксация), 晒青 (солнечная сушка после фиксации).'},
+    {id:'yellow',ru:'Жёлтый чай',cn:'黄茶',group:'fix',symbol:'🌾',desc:'После фиксации следует 闷黄 — особое томление. Мягкий, округлый вкус с нежными растительными нотами.',examples:[['君山银针','Цзюньшань Иньчжэнь'],['蒙顶黄芽','Мэндин Хуанъя']],detail:'Подгруппы по сырью: 黄芽茶 (почковый), 黄小茶 (молодой лист), 黄大茶 (более крупный лист).'},
+    {id:'black',ru:'Чёрный чай',cn:'黑茶',group:'fix',symbol:'🫖',desc:'Микробиологическая постферментация, нередко с выдержкой. Древесные, ореховые и глубокие тона.',examples:[['安化黑茶','Аньхуа Хэйча'],['六堡茶','Любао']],detail:'Сюда относят многие постферментированные чаи, в том числе 熟普洱 (шу-пуэр). Шэн-пуэр технологически отличается: его нельзя автоматически считать шу.'},
+    {id:'white',ru:'Белый чай',cn:'白茶',group:'wither',symbol:'🌱',desc:'Преимущественно завяливание и сушка. Нежный аромат, цветочные и медовые оттенки.',examples:[['白毫银针','Байхао Иньчжэнь'],['白牡丹','Бай Мудань']],detail:'Основные категории по сырью: 白毫银针, 白牡丹, 贡眉, 寿眉.'},
+    {id:'oolong',ru:'Улун',cn:'青茶 / 乌龙茶',group:'wither',symbol:'🌿',desc:'Частичное окисление, фиксация и часто обжарка. От цветочно-свежего до плотного и пряного.',examples:[['铁观音','Те Гуань Инь'],['大红袍','Да Хун Пао']],detail:'Основные школы: 闽南乌龙, 闽北乌龙, 广东乌龙 и 台湾乌龙. Красный улун 红乌龙 остаётся улуном.'},
+    {id:'red',ru:'Красный чай',cn:'红茶',group:'wither',symbol:'🍂',desc:'Выраженное ферментативное окисление листа. Мёд, солод, фрукты, ягоды, насыщенный настой.',examples:[['祁门红茶','Цимэнь Хунча'],['滇红','Дяньхун']],detail:'Подвиды: 小种红茶, 工夫红茶, 红碎茶. 晒红 — красный чай с сушкой на солнце, не седьмой класс.'}
+  ];
+
+  function teaTreeCard(t){
+    return '<article class="tea-tree-card tea-tree-'+t.id+'">'+
+      '<button class="tea-tree-main" type="button" aria-expanded="false" aria-controls="tea-detail-'+t.id+'" data-tea-toggle="'+t.id+'">'+
+      '<span class="tea-tree-title">'+esc(t.ru)+'</span><span class="tea-tree-cn">'+esc(t.cn)+'</span>'+
+      '<span class="tea-tree-leaf" aria-hidden="true">'+t.symbol+'</span>'+
+      '<span class="tea-tree-desc">'+esc(t.desc)+'</span>'+
+      '<span class="tea-tree-open">Разновидности <span aria-hidden="true">⌄</span></span></button>'+
+      '<div class="tea-tree-examples"><b>Примеры сортов</b>'+t.examples.map(x=>
+        '<div class="tea-tree-example"><span class="tea-tree-cn-sm">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>').join('')+'</div>'+
+      '<div class="tea-tree-detail" id="tea-detail-'+t.id+'" hidden><p>'+esc(t.detail)+'</p>'+
+      '<a href="books/chinese-tea-culture.html#chapter-01">Подробнее о классификации</a></div></article>';
+  }
+
   function renderTea(){
-    const cards = data.tea.map(t => `<article class="content-card tea-card">
-      <a class="row-link" href="tea.html#${t.id}"><h3>${esc(t.title)}</h3><small>${esc(t.subtitle)} · ${esc(t.rating)}</small><p class="excerpt">${esc(t.note)}</p></a>
-      ${makeFavoriteButton({id:`tea:${t.id}`, type:'чай', title:t.title, raw:`${t.subtitle}. ${t.note}. ${t.favoriteHint}`, source:'Дао чая'})}</article>`).join('');
-    return pageChrome('Дао чая','Дегустации и заметки',`<a class="back-btn" href="tea.html">Чайный путеводитель</a><div class="cards-grid">${cards}</div>`);
+    const group=(id,title,sub)=>'<div class="tea-tree-branch tea-tree-branch-'+id+'">'+
+      '<div class="tea-tree-branch-title"><span class="tea-tree-branch-cn">'+(id==='fix'?'杀青组':'萎凋组')+
+      '</span> — '+title+'</div><p class="tea-tree-branch-sub">'+sub+'</p>'+
+      '<div class="tea-tree-columns">'+teaClassifications.filter(t=>t.group===id).map(teaTreeCard).join('')+'</div></div>';
+    const intro='<section class="tea-classification" id="tea-classification">'+
+      '<div class="tea-classification-heading"><div class="tea-classification-seal">茶道</div>'+
+      '<div class="tea-classification-kicker">ЧАЙНАЯ КАРТА</div>'+
+      '<h2>Классификация китайского чая</h2>'+
+      '<p>Шесть основных классов <span class="tea-tree-inline-cn">六大茶类</span> различаются прежде всего технологией обработки листа. Ниже — наглядное дерево с условной группировкой по ведущим операциям, не заменяющее подробную технологическую классификацию.</p></div>'+
+      '<div class="tea-tree-split">'+
+       group('fix','группа фиксации','Нагрев на ранних стадиях обработки; у чёрных чаёв затем может следовать микробиологическая постферментация.')+
+       group('wither','группа завяливания','Завяливание играет важную роль, но затем технологии расходятся: белый чай, улуны и красный чай обрабатываются по-разному.')+
+      '</div>'+
+      '<div class="tea-tree-bottom">'+
+       '<a class="tea-tree-extra" href="tea.html#terms"><span class="tea-tree-extra-symbol">✿</span><strong>Чаи повторной переработки</strong><span class="tea-tree-cn-sm">再加工茶</span><small>Цветочные, ароматизированные и другие виды на основе готового чая</small></a>'+
+       '<a class="tea-tree-extra" href="tea.html#terms"><span class="tea-tree-extra-symbol">❀</span><strong>Чаи-заменители</strong><span class="tea-tree-cn-sm">代用茶</span><small>Настои растений, которые не относятся к чайному кусту</small></a>'+
+      '</div>'+
+      '<section class="tea-gaba-feature" id="gaba"><div class="tea-gaba-emblem"><span>GABA</span><span class="tea-tree-cn">伽玛茶</span></div>'+
+        '<div class="tea-gaba-copy"><h3>GABA-чай · особая технология обработки</h3>'+
+        '<p><strong>Это не седьмой класс чая.</strong> При обработке листа в среде с ограниченным доступом кислорода увеличивается содержание γ-аминомасляной кислоты (ГАМК, GABA). Эту технологию могут применять к разным видам чая.</p>'+
+        '<div class="tea-gaba-tags"><span>GABA 乌龙 · улун</span><span>GABA 红茶 · красный</span><span>GABA 白茶 · белый</span></div>'+
+        '<a href="tea.html#terms">Технология и китайские названия →</a></div></section>'+
+      '</section>';
+    const cards = data.tea.map(t => '<article class="content-card tea-card" id="'+esc(t.id)+'">'+
+      '<a class="row-link" href="tea.html#'+esc(t.id)+'"><h3>'+esc(t.title)+'</h3><small>'+esc(t.subtitle)+' · '+esc(t.rating)+'</small><p class="excerpt">'+esc(t.note)+'</p></a>'+
+      makeFavoriteButton({id:'tea:'+t.id, type:'чай', title:t.title, raw:t.subtitle+'. '+t.note+'. '+t.favoriteHint, source:'Дао чая'})+'</article>').join('');
+    return pageChrome('Дао чая','Китайский чай: виды, технология и личные дегустации',
+      intro+'<div class="tea-personal-header"><h2>Мои чаи и дегустации</h2><a class="back-btn" href="tea.html">Подробный чайный путеводитель →</a></div><div class="cards-grid">'+cards+'</div>');
   }
 
   function renderTrips(){
@@ -441,6 +490,12 @@
     }
   }
   function bindPageEvents(){
+    document.querySelectorAll('[data-tea-toggle]').forEach(btn => btn.addEventListener('click', () => {
+      const detail = document.getElementById('tea-detail-'+btn.dataset.teaToggle);
+      if (!detail) return;
+      detail.hidden = !detail.hidden;
+      btn.setAttribute('aria-expanded', String(!detail.hidden));
+    }));
     mountMaps();
     const picker = document.getElementById('regionPicker');
     if(picker) picker.onchange = () => location.assign('?section=guide&province='+encodeURIComponent(picker.value));
