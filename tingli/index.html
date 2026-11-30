@@ -20,7 +20,7 @@
   @font-face { font-family: 'ZMTitle'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/zhimang-title-extra.woff2?v=6.33.1') format('woff2'); }
   /* общий иероглифический шрифт: подхватывает ТОЛЬКО китайские диапазоны, кириллица/латиница остаются системными */
   /* 6.35.0: один кай-шрифт на весь раздел 中国 — иероглифы + пиньинь + цифры (LXGW WenKai, OFL) */
-  @font-face { font-family: 'TLKai'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/kai-cn.woff2?v=6.75.0') format('woff2'); unicode-range: U+0020-007E, U+00A0-017F, U+01CD-01DC, U+02C7, U+02CA-02CB, U+02D9, U+2013-2014, U+2018-201D, U+2026, U+00B7, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+  @font-face { font-family: 'TLKai'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/kai-cn.woff2?v=6.79.0') format('woff2'); unicode-range: U+0020-007E, U+00A0-017F, U+01CD-01DC, U+02C7, U+02CA-02CB, U+02D9, U+2013-2014, U+2018-201D, U+2026, U+00B7, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF; }
   @font-face { font-family: 'TLCJK'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/simsun-subset.woff2?v=6.75.0') format('woff2'); unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF, U+2018-201D, U+2026, U+00B7; }
   :root {
     /* 6.16.0: китайские шрифты — 黑体 для слов и заданий, 楷体 для текстов */
@@ -41183,7 +41183,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.78.0';
+const APP_VER = '6.79.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -51937,6 +51937,12 @@ function findFavUnit(id){
       || NIUBI_UNITS.find(function(x){ return x.id === id; })
       || null;
 }
+function favBackToList(){
+  const y = window.__favScrollY || 0;
+  renderFavs();
+  requestAnimationFrame(function(){ window.scrollTo(0, y); });
+  setTimeout(function(){ window.scrollTo(0, y); }, 60);
+}
 function favSectionCollapsed(key){ try { return localStorage.getItem('tingli-favsec-' + key) === '1'; } catch(e){ return false; } }
 function favSectionToggle(key, ev){
   if (ev && ev.stopPropagation) ev.stopPropagation();
@@ -51968,6 +51974,7 @@ function favSection(list, title, doneKey, secKey){
 
 function openIdiom(id){
   const u = findFavUnit(id); if (!u) return;
+  window.__favScrollY = window.scrollY || document.documentElement.scrollTop || 0;
   const src = IDIOM_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM_UNITS, label: '句子 · 口语短语' }
             : IDIOM2_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM2_UNITS, label: '句子 · 口语短语 · 2 часть' }
             : IDIOM_PIC_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM_PIC_UNITS, label: '句子 · Идиомы 3 часть' }
@@ -51975,7 +51982,7 @@ function openIdiom(id){
             : { list: NIUBI_UNITS, label: '句子 · Обсценная лексика · 牛逼' };
   showTabbar(false); showPlayer(false); curUnit = null; curPart = null; curIdiomId = id;
   app.innerHTML = `
-    <div class="topbar"><button class="back" onclick="renderFavs()">←</button>
+    <div class="topbar"><button class="back" onclick="goBack()">←</button>
       <div class="logo"><img src="logo.png?v=5.35.0" alt=""></div>
       <div><div class="top-title" style="font-family:'TLKai','TLCJK',serif;font-size:30px">${esc(u.zh)}</div>
       <div class="sub">${src.label} · № ${src.list.findIndex(function(x){return x.id===u.id;})+1}</div></div></div>
@@ -52892,7 +52899,7 @@ async function hwCheckAll() {
    Горизонтальные свайпы отключены: экран урока двигается только вертикально.
    Назад — штатной кнопкой ← в шапке. */
 function goBack() {
-  if (curIdiomId) { curIdiomId = null; renderFavs(); return; }
+  if (curIdiomId) { curIdiomId = null; favBackToList(); return; }
   if (!curUnit) return;
   posSave();
   if (curPart) { openUnit(curUnit.unit); return; }
