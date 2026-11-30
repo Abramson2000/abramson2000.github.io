@@ -451,3 +451,76 @@ body:has(.tea-classification) .content-main{width:100%}
 .shelf-book .fav-btn{position:absolute;right:6px;top:6px;background:rgba(255,255,255,.86);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(20,40,30,.18);opacity:0;transition:opacity .16s ease}
 .shelf-book:hover .fav-btn,.shelf-book:focus-within .fav-btn{opacity:1}
 @media (max-width:520px){.shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.shelf-title{font-size:12px}.shelf-cn{display:none}.shelf-book .fav-btn{opacity:1;width:26px;height:26px;font-size:13px}}
+
+/* Классификация чая — светлый «чайный» стиль: фото листа, крупный иероглиф, группы по операции */
+.tea6{margin:5px 0 34px;padding:22px clamp(12px,2vw,28px) 22px;border:1px solid #eae1cb;border-radius:20px;
+ background:#fbf7ec;color:#1d2a22;box-shadow:0 10px 26px rgba(70,79,48,.07)}
+.tea6:before{display:none}
+.tea6-kick{font:600 10px/1 system-ui,sans-serif;letter-spacing:.34em;color:#a8763a;margin-bottom:9px}
+.tea6 h2{font:500 clamp(23px,3.2vw,38px)/1.12 Georgia,serif;margin:0 0 10px;color:#16241c}
+.tea6-lead{font:15px/1.62 Georgia,serif;color:#6f7a6f;max-width:860px;margin:0 0 6px}
+.tea6-cn{font-family:var(--cn-font)}
+.tea6-group{margin:20px 0 0}
+.tea6-group-title{font:600 12.5px/1.3 system-ui,sans-serif;color:#2f5c43;margin:0 0 11px;padding-bottom:8px;border-bottom:1px solid #e6ddc8}
+.tea6-group-title .tea6-cn{font-size:15px;color:#a8402c;margin-right:3px}
+.tea6-grid{display:grid;grid-template-columns:1fr;gap:11px}
+.tea6-card{border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(60,60,35,.10)}
+.tea6-btn{position:relative;display:block;width:100%;height:106px;border:0;padding:0;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.tea6-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tea6-btn:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,247,236,.97) 24%,rgba(251,247,236,.82) 54%,rgba(251,247,236,.05) 86%)}
+.tea6-btn:before{content:"▾";position:absolute;right:13px;top:9px;z-index:3;font:12px/1 system-ui,sans-serif;color:#a8763a;transition:transform .18s ease}
+.tea6-btn[aria-expanded=true]:before{transform:rotate(180deg)}
+.tea6-btn:focus-visible{outline:3px solid #37765d;outline-offset:-4px}
+.tea6-txt{position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:2;max-width:62%;display:block}
+.tea6-cn-big{display:block;font-family:var(--cn-font);font-size:25px;line-height:1.1;color:#22362a;letter-spacing:2px}
+.tea6-ru{display:block;font:600 12.5px/1.3 system-ui,sans-serif;color:#5c6b5c;margin-top:3px}
+.tea6-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:10.5px/1.45 system-ui,sans-serif;color:#8b8f80;margin-top:4px}
+.tea6-ex{position:absolute;right:13px;bottom:9px;z-index:2;font:10px/1.4 system-ui,sans-serif;color:#a8763a;text-align:right}
+.tea6-detail{padding:11px 14px 13px;background:#fffdf6;border-top:1px dashed #e6ddc8;font:12.5px/1.6 system-ui,sans-serif;color:#45604f}
+.tea6-detail[hidden]{display:none}
+.tea6-detail p{margin:0 0 7px}
+.tea6-detail a{color:#9d5b2a;text-decoration:underline;text-underline-offset:3px}
+.tea6-foot{margin-top:16px;font:10.5px/1.6 system-ui,sans-serif;color:#9a9481}
+.tea6 .tea-gaba-feature{margin-top:18px;background:radial-gradient(circle at 7% 30%,#f4efdd,transparent 34%),#fffaf0;border-color:#dcc69a}
+.tea6 .tea-tree-bottom{margin-top:16px}
+.tea6 .tea-tree-extra{background:#fffdf5;border-color:#e0d3b6;border-radius:14px}
+.tea6 .tea-tree-extra:hover{background:#f7f2e2;border-color:#c9ab72}
+@media (min-width:900px){
+ .tea6{padding:30px clamp(20px,3vw,40px) 28px}
+ .tea6-grid{grid-template-columns:1fr 1fr;gap:14px}
+ .tea6-btn{height:172px}
+ .tea6-txt{left:24px;max-width:58%}
+ .tea6-cn-big{font-size:34px;letter-spacing:3px}
+ .tea6-ru{font-size:15px;margin-top:4px}
+ .tea6-desc{font-size:11.5px;margin-top:6px}
+ .tea6-ex{right:20px;bottom:14px;font-size:11.5px}
+ .tea6-group-title{font-size:13.5px}
+}
+@media (max-width:520px){
+ .tea6{padding:18px 11px 18px;border-radius:16px}
+ .tea6-lead{font-size:13.5px}
+}
+
+/* Четыре узкие плашки в том же стиле, что большие карточки: фото во всю плашку, светлый градиент, иероглиф */
+.tea6-mini-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:18px}
+.tea6-mini{position:relative;display:block;height:58px;border-radius:6px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;box-shadow:0 3px 12px rgba(60,60,35,.10)}
+.tea6-mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tea6-mini:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,247,236,.97) 22%,rgba(251,247,236,.82) 52%,rgba(251,247,236,.05) 86%)}
+.tea6-mini-txt{position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:2;max-width:74%;display:block}
+.tea6-mini-cn{display:block;font-family:var(--cn-font);font-size:18px;line-height:1.1;color:#22362a;letter-spacing:1.5px}
+.tea6-mini-ru{display:block;font:600 11px/1.3 system-ui,sans-serif;color:#5c6b5c;margin-top:2px}
+.tea6-mini-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:9.5px/1.35 system-ui,sans-serif;color:#8b8f80;margin-top:2px}
+.tea6-mini:hover{box-shadow:0 5px 16px rgba(60,60,35,.16)}
+@media (min-width:900px){
+ .tea6-mini-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .tea6-mini{height:96px}
+ .tea6-mini-txt{left:20px;max-width:64%}
+ .tea6-mini-cn{font-size:25px;letter-spacing:2px}
+ .tea6-mini-ru{font-size:13px;margin-top:3px}
+ .tea6-mini-desc{font-size:10.5px;margin-top:4px}
+}
+@media (max-width:520px){
+ .tea6-mini{height:54px}
+ .tea6-mini-cn{font-size:16px}
+ .tea6-mini-desc{font-size:9px}
+}

@@ -354,48 +354,46 @@
     {id:'yellow',ru:'Жёлтый чай',cn:'黄茶',group:'fix',symbol:'🌾',desc:'После фиксации следует 闷黄 — особое томление. Мягкий, округлый вкус с нежными растительными нотами.',examples:[['君山银针','Цзюньшань Иньчжэнь'],['蒙顶黄芽','Мэндин Хуанъя']],detail:'Подгруппы по сырью: 黄芽茶 (почковый), 黄小茶 (молодой лист), 黄大茶 (более крупный лист).'},
     {id:'black',ru:'Чёрный чай',cn:'黑茶',group:'fix',symbol:'🫖',desc:'Микробиологическая постферментация, нередко с выдержкой. Древесные, ореховые и глубокие тона.',examples:[['安化黑茶','Аньхуа Хэйча'],['六堡茶','Любао']],detail:'Пуэр (普洱茶) бывает двух основных видов: 生普洱 (шэн-пуэр) — без ускоренной влажной ферментации; 熟普洱 (шу-пуэр) — с ускоренной микробной ферментацией 渥堆. Это разные технологии производства и разные вкусовые профили.'},
     {id:'white',ru:'Белый чай',cn:'白茶',group:'wither',symbol:'🌱',desc:'Преимущественно завяливание и сушка. Нежный аромат, цветочные и медовые оттенки.',examples:[['白毫银针','Байхао Иньчжэнь'],['白牡丹','Бай Мудань']],detail:'Основные категории по сырью: 白毫银针, 白牡丹, 贡眉, 寿眉.'},
-    {id:'oolong',ru:'Улун',cn:'青茶 / 乌龙茶',group:'wither',symbol:'🌿',desc:'Частичное окисление, фиксация и часто обжарка. От цветочно-свежего до плотного и пряного.',examples:[['铁观音','Те Гуань Инь'],['大红袍','Да Хун Пао']],detail:'Основные школы: 闽南乌龙, 闽北乌龙, 广东乌龙 и 台湾乌龙. Красный улун 红乌龙 остаётся улуном.'},
+    {id:'oolong',ru:'Улун',cn:'乌龙茶',group:'wither',symbol:'🌿',desc:'Частичное окисление, фиксация и часто обжарка. От цветочно-свежего до плотного и пряного.',examples:[['铁观音','Те Гуань Инь'],['大红袍','Да Хун Пао']],detail:'Основные школы: 闽南乌龙, 闽北乌龙, 广东乌龙 и 台湾乌龙. Красный улун 红乌龙 остаётся улуном.'},
     {id:'red',ru:'Красный чай',cn:'红茶',group:'wither',symbol:'🍂',desc:'Выраженное ферментативное окисление листа. Мёд, солод, фрукты, ягоды, насыщенный настой.',examples:[['祁门红茶','Цимэнь Хунча'],['滇红','Дяньхун']],detail:'Подвиды: 小种红茶, 工夫红茶, 红碎茶. 晒红 — красный чай с сушкой на солнце, не седьмой класс.'}
   ];
 
-  function teaTreeCard(t){
-    return '<article class="tea-tree-card tea-tree-'+t.id+'">'+
-      '<button class="tea-tree-main" type="button" aria-expanded="false" aria-controls="tea-detail-'+t.id+'" data-tea-toggle="'+t.id+'">'+
-      '<span class="tea-tree-title">'+esc(t.ru)+'</span><span class="tea-tree-cn">'+esc(t.cn)+'</span>'+
-      '<span class="tea-tree-leaf" aria-hidden="true"><img src="assets/tea/class-'+t.id+'.svg" alt="" loading="lazy"></span>'+
-      '<span class="tea-tree-desc">'+esc(t.desc)+'</span>'+
-      '<span class="tea-tree-open">Разновидности <span aria-hidden="true">⌄</span></span></button>'+
-      '<div class="tea-tree-examples"><b>Примеры сортов</b>'+t.examples.map(x=>
-        '<div class="tea-tree-example"><span class="tea-tree-cn-sm">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>').join('')+'</div>'+
-      '<div class="tea-tree-detail" id="tea-detail-'+t.id+'" hidden><p>'+esc(t.detail)+'</p>'+
-      '<a href="books/chinese-tea-culture.html#chapter-01">Подробнее о классификации</a></div></article>';
+  const TEA_GROUP_OF = {green:'fix',yellow:'fix',black:'fix',white:'wither',oolong:'wither',red:'wither'};
+
+  function tea6Card(t){
+    return '<article class="tea6-card">'+
+      '<button class="tea6-btn" type="button" aria-expanded="false" aria-controls="tea-detail-'+t.id+'" data-tea-toggle="'+t.id+'">'+
+        '<img src="assets/tea/leaf-'+t.id+'.webp" alt="Сухой лист: '+esc(t.ru)+'" loading="lazy">'+
+        '<span class="tea6-txt"><span class="tea6-cn-big">'+esc(t.cn)+'</span>'+
+        '<span class="tea6-ru">'+esc(t.ru)+'</span>'+
+        '<span class="tea6-desc">'+esc(t.desc)+'</span></span>'+
+        '<span class="tea6-ex">'+t.examples.map(function(x){return esc(x[0]);}).join(' · ')+'</span>'+
+      '</button>'+
+      '<div class="tea6-detail" id="tea-detail-'+t.id+'" hidden><p><b>Сорта.</b> '+t.examples.map(function(x){return esc(x[0])+' — '+esc(x[1]);}).join('; ')+'.</p><p>'+esc(t.detail)+'</p>'+
+      '<a href="books/chinese-tea-culture.html#chapter-01">Подробнее о классификации →</a></div></article>';
   }
 
   function renderTea(){
-    const group=(id,title,sub)=>'<div class="tea-tree-branch tea-tree-branch-'+id+'">'+
-      '<div class="tea-tree-branch-title"><span class="tea-tree-branch-cn">'+(id==='fix'?'杀青组':'萎凋组')+
-      '</span> — '+title+'</div><p class="tea-tree-branch-sub">'+sub+'</p>'+
-      '<svg class="tea-tree-connector" viewBox="0 0 600 52" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 V18 H100 V52 M300 18 V52 M300 18 H500 V52" fill="none" stroke="#78906e" stroke-width="2.5"/></svg>'+
-      '<div class="tea-tree-columns">'+teaClassifications.filter(t=>t.group===id).map(teaTreeCard).join('')+'</div></div>';
-    const intro='<section class="tea-classification" id="tea-classification">'+
-      '<div class="tea-classification-heading"><div class="tea-classification-seal">茶道</div>'+
-      '<div class="tea-classification-kicker">ЧАЙНАЯ КАРТА</div>'+
+    const groupBlock=(id,title)=>{
+      const items=teaClassifications.filter(function(t){return t.group===id;}).map(tea6Card).join('');
+      return '<div class="tea6-group"><div class="tea6-group-title"><span class="tea6-cn">'+
+        (id==='fix'?'杀青组':'萎凋组')+'</span> — '+title+'</div><div class="tea6-grid">'+items+'</div></div>';
+    };
+    const intro='<section class="tea-classification tea6" id="tea-classification">'+
+      '<div class="tea6-kick">六大茶类 · КЛАССИФИКАЦИЯ</div>'+
       '<h2>Классификация китайского чая</h2>'+
-      '<p>Шесть основных классов <span class="tea-tree-inline-cn">六大茶类</span> различаются прежде всего технологией обработки листа. Ниже — наглядное дерево с условной группировкой по ведущим операциям, не заменяющее подробную технологическую классификацию.</p></div>'+
-      '<div class="tea-tree-split">'+
-       group('fix','группа фиксации','Нагрев на ранних стадиях обработки; у чёрных чаёв затем может следовать микробиологическая постферментация.')+
-       group('wither','группа завяливания','Завяливание играет важную роль, но затем технологии расходятся: белый чай, улуны и красный чай обрабатываются по-разному.')+
+      '<p class="tea6-lead">Шесть основных классов <span class="tea6-cn">六大茶类</span> различаются прежде всего технологией обработки листа.</p>'+
+      groupBlock('fix','группа фиксации')+
+      groupBlock('wither','группа завяливания')+
+      '<div class="tea6-mini-grid">'+
+       '<a class="tea6-mini" href="tea.html#terms"><img src="assets/tea/extra-puer.webp" alt="Блин пуэра" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">普洱茶</span><span class="tea6-mini-ru">Пуэры</span><span class="tea6-mini-desc">生普洱 и 熟普洱 — две технологии, не два сорта</span></span></a>'+
+       '<a class="tea6-mini" href="tea.html#terms"><img src="assets/tea/extra-jasmine.webp" alt="Чай с жасмином" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">再加工茶</span><span class="tea6-mini-ru">Чаи повторной переработки</span><span class="tea6-mini-desc">Цветочные и ароматизированные на основе готового чая</span></span></a>'+
+       '<a class="tea6-mini" href="tea.html#terms"><img src="assets/tea/extra-chrys.webp" alt="Сушёная хризантема" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">代用茶</span><span class="tea6-mini-ru">Чаи-заменители</span><span class="tea6-mini-desc">Настои растений, которые не относятся к чайному кусту</span></span></a>'+
+       '<a class="tea6-mini" id="gaba" href="tea.html#terms"><img src="assets/tea/extra-gaba.webp" alt="Сферическая скрутка листа" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">伽玛茶</span><span class="tea6-mini-ru">GABA-чай</span><span class="tea6-mini-desc">Не седьмой класс: обработка в бескислородной среде, сферическая скрутка</span></span></a>'+
       '</div>'+
-      '<div class="tea-tree-bottom">'+
-       '<a class="tea-tree-extra" href="tea.html#terms"><span class="tea-tree-extra-symbol">✿</span><strong>Чаи повторной переработки</strong><span class="tea-tree-cn-sm">再加工茶</span><small>Цветочные, ароматизированные и другие виды на основе готового чая</small></a>'+
-       '<a class="tea-tree-extra" href="tea.html#terms"><span class="tea-tree-extra-symbol">❀</span><strong>Чаи-заменители</strong><span class="tea-tree-cn-sm">代用茶</span><small>Настои растений, которые не относятся к чайному кусту</small></a>'+
-      '</div>'+
-      '<section class="tea-gaba-feature" id="gaba"><div class="tea-gaba-emblem"><span>GABA</span><span class="tea-tree-cn">伽玛茶</span></div>'+
-        '<div class="tea-gaba-copy"><h3>GABA-чай · особая технология обработки</h3>'+
-        '<p><strong>Это не седьмой класс чая.</strong> При обработке листа в среде с ограниченным доступом кислорода увеличивается содержание γ-аминомасляной кислоты (ГАМК, GABA). Эту технологию могут применять к разным видам чая.</p>'+
-        '<div class="tea-gaba-tags"><span>GABA 乌龙 · улун</span><span>GABA 红茶 · красный</span><span>GABA 白茶 · белый</span></div>'+
-        '<a href="tea.html#terms">Технология и китайские названия →</a></div></section>'+
+      '<div class="tea6-foot">Фото сухого листа — Wikimedia Commons: 龙井 CC BY-SA 4.0 · 黄茶 CC0 · 普洱 CC BY-SA 3.0 · 白牡丹 CC BY 3.0 · 铁观音 CC BY-SA 4.0 · 祁门 CC BY-SA 4.0 · 茉莉 CC BY 4.0 · 菊花 CC BY-SA 3.0 · 普洱饼 CC BY-SA 4.0 · 铁观音（скрутка） CC BY-SA 4.0</div>'+
       '</section>';
+
     const cards = data.tea.map(t => '<article class="content-card tea-card" id="'+esc(t.id)+'">'+
       '<a class="row-link" href="tea.html#'+esc(t.id)+'"><h3>'+esc(t.title)+'</h3><small>'+esc(t.subtitle)+' · '+esc(t.rating)+'</small><p class="excerpt">'+esc(t.note)+'</p></a>'+
       makeFavoriteButton({id:'tea:'+t.id, type:'чай', title:t.title, raw:t.subtitle+'. '+t.note+'. '+t.favoriteHint, source:'Дао чая'})+'</article>').join('');
