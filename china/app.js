@@ -298,7 +298,8 @@
     const books = plainBooks.map(bookCard).join('');
     const shelvesHtml = shelves.map(sh =>
       `<h2 class="shelf-heading">${esc(sh.name)}</h2><div class="shelf-grid">${sh.books.map(bookCard).join('')}</div>`).join('');
-    return `<section class="library-books"><h2>Книги и материалы</h2><div class="shelf-grid">${books}</div>${shelvesHtml}</section>`;
+    const plainHtml = plainBooks.length ? `<h2>Книги и материалы</h2><div class="shelf-grid">${books}</div>` : '';
+    return `<section class="library-books">${plainHtml}${shelvesHtml}</section>`;
   }
 
   function renderBook(bookId){
@@ -307,7 +308,11 @@
       'book-tea-history': 'books/tea-history.html',
       'book-culture': 'books/culture.html',
       'book-history': 'books/history.html',
-      'book-geo': 'books/geography.html'
+      'book-geo': 'books/geography.html',
+      'book-culture-outline': 'books/culture-outline.html',
+      'book-culture-course': 'books/culture-course.html',
+      'book-china-and-chinese': 'books/china-and-chinese.html',
+      'book-tan-picture': 'books/tan-picture.html'
     };
     if (directBooks[bookId]) {
       window.location.replace(directBooks[bookId]);
