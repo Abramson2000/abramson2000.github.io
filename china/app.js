@@ -275,7 +275,7 @@
 
   function renderLibrary(){
     const bookCard = book => {
-      const page = {'book-tea-culture':'books/chinese-tea-culture.html','book-tea-history':'books/tea-history.html','book-culture':'books/culture.html','book-history':'books/history.html','book-geo':'books/geography.html','book-culture-outline':'books/culture-outline.html','book-culture-course':'books/culture-course.html','book-china-and-chinese':'books/china-and-chinese.html','book-tan-picture':'books/tan-picture.html'}[book.id];
+      const page = {'book-tea-culture':'books/chinese-tea-culture.html','book-tea-history':'books/tea-history.html','book-culture':'books/culture.html','book-history':'books/history.html','book-geo':'books/geography.html','book-culture-outline':'books/culture-outline.html','book-culture-course':'books/culture-course.html','book-china-and-chinese':'books/china-and-chinese.html','book-tan-picture':'books/tan-picture.html','book-expressions':'books/chinese-expressions.html'}[book.id];
       const href = page || `?section=library&amp;book=${book.id}`;
       return `
       <article class="shelf-book">
@@ -312,7 +312,8 @@
       'book-culture-outline': 'books/culture-outline.html',
       'book-culture-course': 'books/culture-course.html',
       'book-china-and-chinese': 'books/china-and-chinese.html',
-      'book-tan-picture': 'books/tan-picture.html'
+      'book-tan-picture': 'books/tan-picture.html',
+      'book-expressions': 'books/chinese-expressions.html'
     };
     if (directBooks[bookId]) {
       window.location.replace(directBooks[bookId]);
