@@ -1245,8 +1245,8 @@ textarea.priv-note { width: 100%; min-height: 70px; border: 1px solid var(--line
 
 .footer-version {
   margin-top: auto; flex: none;
-  font-size: 10.5px; color: var(--muted); opacity: .55;
-  padding: 14px 6px 0;
+  font-size: 11px; color: var(--muted); opacity: .7;
+  padding: 14px 6px 0; letter-spacing: .2px;
 }
 .sidebar-brand .brand-name { white-space: nowrap; }
 
@@ -2693,7 +2693,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.19.2';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.19.3';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -3477,8 +3477,9 @@ async function bootstrap(preferredUser) {
   document.getElementById('brandVersion').textContent = APP_VER;
   const dv = document.getElementById('drawerVer');
   if (dv) dv.textContent = 'v. ' + APP_VER + ' © Abramson';
+  /* 6.19.3: на десктопе шапка скрыта, поэтому версию показываем в подвале бокового меню */
   const fv = document.getElementById('footerVersion');
-  if (fv) { fv.textContent = ''; fv.style.display = 'none'; }
+  if (fv) { fv.textContent = 'v. ' + APP_VER + ' © Abramson'; fv.style.display = 'block'; }
   updateFiltersUI();
   render();
   refreshCounts();
