@@ -289,12 +289,12 @@
     };
     const readBooks = (() => { try { return JSON.parse(localStorage.getItem('my-china-read-books') || '[]'); } catch(e){ return []; } })();
     const isFresh = b => b.isNew && !readBooks.includes(b.id);
-    const freshBooks = data.books.filter(isFresh);
-    const plainBooks = data.books.filter(b => !b.shelf && !isFresh(b));
+    const freshBooks = data.books.filter(b => !b.ref && isFresh(b));
+    const plainBooks = data.books.filter(b => !b.ref && !b.shelf && !isFresh(b));
     const shelves = [];
     if (freshBooks.length) shelves.push({ name: 'Новинки', books: freshBooks });
     data.books.forEach(b => {
-      if (!b.shelf || isFresh(b)) return;
+      if (!b.shelf || b.ref || isFresh(b)) return;
       let sh = shelves.find(x => x.name === b.shelf);
       if (!sh) shelves.push(sh = { name: b.shelf, books: [] });
       sh.books.push(b);
@@ -452,7 +452,9 @@
         ${item.pretty ? `<div class="ai-result">${esc(item.pretty)}</div>` : ''}
         <div class="ref-actions"><button class="ai-btn" data-ai="${esc(item.id)}">${item.pretty ? 'ИИ · переделать' : 'ИИ · оформить'}</button>${sourceUrl(item) ? `<a class="source-link" href="${esc(sourceUrl(item))}">${esc(item.source)}</a>` : esc(item.source)}</div>
       </article>`).join('') : `<div class="empty-state">Пока здесь пусто. Добавляй материалы в избранное внутри разделов — звёздочки спрятаны внутри карточек, а не на главной.</div>`;
-    const basics = '<h2>Основы Китая</h2><div class="basic-links"><a href="books/culture.html#c4">Конфуций и его школа</a><a href="books/culture.html#c8">Лао-цзы, Чжуан-цзы и дао</a><a href="books/culture.html#c10">Буддизм в Китае</a></div>';
+    const myth = data.books.find(b=>b.id==='book-chinese-mythology');
+    const mythBlock = myth ? '<h2>Мифология</h2><div class="basic-links"><a href="books/chinese-mythology.html">Китайская мифология А–Я · боги, первопредки, духи и символы</a></div>' : '';
+    const basics = mythBlock + '<h2>Основы Китая</h2><div class="basic-links"><a href="books/culture.html#c4">Конфуций и его школа</a><a href="books/culture.html#c8">Лао-цзы, Чжуан-цзы и дао</a><a href="books/culture.html#c10">Буддизм в Китае</a></div>';
     return pageChrome('Справочники','Люди, учения и сохранённые материалы', basics+'<h2>Моё избранное</h2>'+content);
   }
 
