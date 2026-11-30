@@ -420,3 +420,12 @@ body:has(.tea-classification) .content-main{width:100%}
  .tea-tree-desc{min-height:auto;max-width:35ch}
  .tea-tree-examples{min-height:auto}
 }
+
+/* SVG connectors visible independently of CSS pseudo-elements */
+.tea-tree-connector{display:block;width:100%;height:52px;margin:-4px 0 5px;overflow:visible}
+.tea-tree-columns{margin-top:0}
+.tea-tree-columns:before,.tea-tree-columns:after,.tea-tree-card:before{display:none!important}
+.tea-tree-card.tea-tree-oolong{background:#e9e8f8!important;border-color:#8989b7!important}
+.tea-tree-card.tea-tree-oolong .tea-tree-main{background:linear-gradient(180deg,#eeecfa,#e6e9f5)!important}
+.tea-tree-card.tea-tree-oolong .tea-tree-title,.tea-tree-card.tea-tree-oolong .tea-tree-cn{color:#514b87!important}
+@media(max-width:650px){.tea-tree-connector{display:none}.tea-tree-columns{margin-top:12px}}
