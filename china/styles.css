@@ -322,3 +322,101 @@ linear-gradient(165deg,#fffdf4 5%,#f6f3e6 100%);box-shadow:0 12px 32px rgba(70,7
 @media (max-width:1350px){.tea-tree-split{grid-template-columns:1fr}.tea-tree-branch{padding-top:13px}.tea-tree-branch:before{display:none}.tea-tree-branch-sub{min-height:auto;margin-bottom:14px!important}.tea-tree-desc{max-width:31ch;min-height:75px}.tea-tree-title{min-height:auto}.tea-tree-leaf{font-size:39px}.tea-tree-examples{min-height:105px}}
 @media (max-width:690px){.tea-classification{padding:16px 10px 20px;border-radius:18px}.tea-classification-heading{margin-bottom:15px}.tea-classification-heading p{font-size:13px}.tea-tree-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tea-tree-main{padding:12px 5px 9px}.tea-tree-title{font-size:13px;min-height:38px}.tea-tree-cn{font-size:16px}.tea-tree-leaf{min-height:41px;font-size:28px}.tea-tree-desc{min-height:153px;font-size:11px;line-height:1.45}.tea-tree-examples{padding:8px 4px;min-height:118px}.tea-tree-example{font-size:10px}.tea-tree-cn-sm{font-size:12px}.tea-tree-branch-title{font-size:14px}.tea-gaba-feature{grid-template-columns:1fr;gap:10px;padding:16px}.tea-gaba-emblem{width:132px;justify-self:center}.tea-gaba-emblem>span:first-child{font-size:29px}.tea-tree-bottom{grid-template-columns:1fr}.tea-gaba-copy h3{font-size:22px}.tea-gaba-copy p{font-size:14px}}
 @media (max-width:360px){.tea-tree-columns{grid-template-columns:1fr}.tea-tree-main{padding:12px}.tea-tree-title{min-height:auto}.tea-tree-desc{min-height:auto}.tea-tree-columns:before{display:none}.tea-tree-card:before{display:none}.tea-tree-leaf{min-height:auto}.tea-tree-examples{min-height:auto}}
+
+
+/* v2.16.1 — closer implementation of the approved tea diagram. Scoped to tea section. */
+body:has(.tea-classification) .hero-copy{display:none}
+body:has(.tea-classification) .content-layout.single{max-width:1480px;margin:0 auto;padding:6px 0 34px}
+body:has(.tea-classification) .content-main{width:100%}
+.tea-classification{padding:34px clamp(18px,3.2vw,54px) 38px;margin:0 auto 35px;border:1px solid #c9cba8;border-radius:10px;background:#fbf8ec url("assets/tea/classification-landscape.svg") center top/100% auto no-repeat;box-shadow:0 4px 18px rgba(72,68,38,.09);color:#2b4937}
+.tea-classification:before{display:none}
+.tea-classification-heading{padding:6px 0 20px;margin-bottom:32px;max-width:860px}
+.tea-classification-heading h2{font-size:clamp(32px,3.1vw,47px);font-weight:500;letter-spacing:-.025em;line-height:1.15;margin:12px 0}
+.tea-classification-heading p{max-width:780px;font-size:15px;color:#475d4d;line-height:1.6;text-shadow:0 1px 2px #fbf8ee}
+.tea-classification-kicker{margin-top:16px}
+.tea-classification-seal{background:#9b382d;border-radius:2px;box-shadow:2px 3px 0 #e3d3b1}
+.tea-tree-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;position:relative;padding-top:16px;align-items:stretch}
+.tea-tree-split:before{content:"";position:absolute;top:0;left:25%;width:50%;border-top:2px solid #81966f}
+.tea-tree-split:after{content:"";position:absolute;top:-16px;left:50%;height:18px;border-left:2px solid #81966f}
+.tea-tree-branch{padding-top:19px}
+.tea-tree-branch:before{top:0;height:21px}
+.tea-tree-branch-title{border:1px solid #9ea98d;border-radius:7px;padding:11px 12px;background:linear-gradient(115deg,#f0f2df,#e6eddb);box-shadow:0 2px 6px #485b4020;font-size:clamp(15px,1.25vw,19px)}
+.tea-tree-branch-wither .tea-tree-branch-title{background:linear-gradient(115deg,#f5f1db,#eee7d0)}
+.tea-tree-branch-sub{min-height:44px;padding:0 10px;font-size:12px;margin:8px auto 17px!important}
+.tea-tree-columns{gap:10px;margin-top:19px}
+.tea-tree-columns:before{top:-21px;height:2px}
+.tea-tree-columns:after{content:"";position:absolute;top:-37px;left:50%;height:17px;border-left:2px solid #81966f}
+.tea-tree-card{border-radius:7px;overflow:visible;border-width:1.5px;box-shadow:0 3px 12px #42533c15;transition:transform .18s ease,box-shadow .18s ease}
+.tea-tree-card:hover{transform:translateY(-2px);box-shadow:0 7px 16px #42533c24}
+.tea-tree-card:before{top:-20px;height:20px;z-index:1}
+.tea-tree-main{min-height:340px;padding:14px 10px 12px;border-radius:7px 7px 0 0}
+.tea-tree-title{font-size:clamp(16px,1.35vw,21px);font-weight:600;min-height:50px}
+.tea-tree-cn{font-size:clamp(20px,1.9vw,29px);line-height:1.22}
+.tea-tree-leaf{display:block;width:100%;height:135px;min-height:unset;font-size:unset;line-height:1;margin:5px 0 8px;filter:none}
+.tea-tree-leaf img{display:block;width:100%;max-width:205px;height:100%;margin:0 auto;object-fit:contain}
+.tea-tree-desc{font-size:clamp(12px,.95vw,14px);line-height:1.46;min-height:115px;max-width:24ch}
+.tea-tree-open{padding-top:6px;margin-top:auto;font-size:12px}
+.tea-tree-examples{background:#fffdf3d9;padding:12px 9px 16px;min-height:143px;border-top:1px solid #dfdfce;border-radius:0 0 7px 7px}
+.tea-tree-examples>b{font-family:Georgia,serif;font-size:13px;color:#455e49}
+.tea-tree-example{font-size:12px;line-height:1.5;padding:7px 0}
+.tea-tree-cn-sm{font-size:17px}
+.tea-tree-oolong{background:#eef0f9;border-color:#9c9fc7}
+.tea-tree-oolong .tea-tree-examples{background:#f5f3ffdb}
+.tea-tree-oolong .tea-tree-title,.tea-tree-oolong .tea-tree-cn{color:#4b477d}
+.tea-tree-green{background:#edf4e5;border-color:#a3b99a}
+.tea-tree-yellow{background:#fcf6df;border-color:#ddcc8f}
+.tea-tree-black{background:#eee6dd;border-color:#b9a296}
+.tea-tree-white{background:#f8f8ef;border-color:#c6cdb7}
+.tea-tree-red{background:#f9eee7;border-color:#d4a594}
+.tea-tree-bottom{margin:24px 0 0;gap:13px}
+.tea-tree-extra{border-radius:8px;background:#f9f7e9;border-color:#c7c7aa;box-shadow:0 2px 5px #394a3220;padding:15px 16px}
+.tea-tree-extra strong{font-size:15px}
+.tea-gaba-feature{border-radius:8px;grid-template-columns:155px 1fr;gap:24px;margin-top:24px;padding:20px 30px;border:2px solid #c7ad6b;background:linear-gradient(115deg,#e9efe0 0%,#faf4e5 36%,#fbf8ed 100%);box-shadow:inset 0 0 0 4px #faf7ec}
+.tea-gaba-emblem{width:145px;align-self:center;justify-self:center;border:2px solid #c9b37e;box-shadow:0 0 0 7px #edecd9;background:radial-gradient(circle,#fcf4da,#e2eadb)}
+.tea-gaba-copy h3{font-size:clamp(22px,2vw,28px);font-weight:500}
+.tea-gaba-copy p{font-size:15px;line-height:1.55;max-width:90ch}
+.tea-gaba-tags span{border-radius:7px;background:#f7efd9}
+@media(max-width:1540px){
+ .tea-tree-split{grid-template-columns:1fr;gap:28px}
+ .tea-tree-split:before,.tea-tree-split:after{display:none}
+ .tea-tree-branch{padding-top:0}
+ .tea-tree-branch:before{display:none}
+ .tea-tree-branch-sub{min-height:0;margin-bottom:18px!important}
+ .tea-tree-main{min-height:305px}
+ .tea-tree-desc{min-height:88px}
+ .tea-tree-leaf{height:145px}
+ .tea-tree-title{min-height:0}
+ .tea-tree-columns:after{top:-36px}
+}
+@media(min-width:1541px){
+ .tea-tree-branch-sub{min-height:53px}
+ .tea-tree-main{min-height:335px}
+}
+@media(max-width:960px){
+ .tea-classification{padding:22px 17px;margin-top:0;border-radius:8px;background-size:auto 210px}
+ .tea-classification-heading{padding-bottom:12px;margin-bottom:19px}
+ .tea-classification-heading h2{font-size:32px}
+ .tea-tree-columns{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tea-tree-leaf{height:125px}
+}
+@media(max-width:650px){
+ .tea-tree-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .tea-tree-columns:before,.tea-tree-columns:after,.tea-tree-card:before{display:none}
+ .tea-tree-main{min-height:300px;padding:15px 10px}
+ .tea-tree-title{font-size:18px;min-height:auto}
+ .tea-tree-cn{font-size:21px}
+ .tea-tree-leaf{height:116px;min-height:unset}
+ .tea-tree-desc{min-height:80px;font-size:12px}
+ .tea-tree-examples{min-height:135px}
+ .tea-gaba-feature{grid-template-columns:1fr;padding:22px 16px}
+ .tea-gaba-emblem{width:118px;height:118px}
+ .tea-gaba-emblem>span:first-child{font-size:27px}
+ .tea-classification-heading p{font-size:14px}
+}
+@media(max-width:390px){
+ .tea-tree-columns{grid-template-columns:1fr}
+ .tea-tree-main{min-height:auto}
+ .tea-tree-leaf{height:150px}
+ .tea-tree-desc{min-height:auto;max-width:35ch}
+ .tea-tree-examples{min-height:auto}
+}
