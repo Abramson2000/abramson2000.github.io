@@ -1,4 +1,4 @@
-window.APP_VER = '2.17.5';
+window.APP_VER = '2.18.0';
 window.APP_DATA = {
   menu: [
     { id: 'guide', title: 'Путеводитель', icon: 'guide' },
