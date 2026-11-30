@@ -41183,7 +41183,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.75.11';
+const APP_VER = '6.76.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -51971,7 +51971,7 @@ function openIdiom(id){
   const src = IDIOM_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM_UNITS, label: '句子 · 口语短语' }
             : IDIOM2_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM2_UNITS, label: '句子 · 口语短语 · 2 часть' }
             : IDIOM_PIC_UNITS.some(function(x){ return x.id === id; }) ? { list: IDIOM_PIC_UNITS, label: '句子 · Идиомы 3 часть' }
-            : CHENGYU_UNITS.some(function(x){ return x.id === id; }) ? { list: CHENGYU_UNITS, label: '句子 · Чэнъюи с картинками' }
+            : CHENGYU_UNITS.some(function(x){ return x.id === id; }) ? { list: CHENGYU_UNITS, label: '句子 · Чэнъюй · 成语' }
             : { list: NIUBI_UNITS, label: '句子 · Обсценная лексика · 牛逼' };
   showTabbar(false); showPlayer(false); curUnit = null; curPart = null; curIdiomId = id;
   app.innerHTML = `
@@ -52031,7 +52031,7 @@ function renderFavs() {
     ${favSection(IDIOM2_UNITS, 'Идиомы 2 часть · 生活中的惯用语', IDIOM2_DONE_KEY, 'idiom2')}
     ${favSection(NIUBI_UNITS, 'Обсценная лексика · 牛逼', NIUBI_DONE_KEY, 'niubi')}
     ${favSection(IDIOM_PIC_UNITS, 'Идиомы 3 часть · 看图轻松学汉语惯用语', PIC_DONE_KEY, 'pic')}
-    ${favSection(CHENGYU_UNITS, 'Чэнъюи с картинками · 看图轻松学汉语成语', CHENGYU_DONE_KEY, 'chengyu')}
+    ${favSection(CHENGYU_UNITS, 'Чэнъюй · 成语', CHENGYU_DONE_KEY, 'chengyu')}
     ${items.length ? items.map(it => {
       const isWords = it.ti === null;
       const click = isWords ? `openPart(${it.u.unit},${it.part.id})` : `openTask(${it.u.unit},${it.part.id},${it.ti})`;
