@@ -1,0 +1,36 @@
+/* Единое оформление книг-читалок: те же шрифты и цвета, что в приложении «Мой Китай» */
+@font-face{font-family:'CidianSerif';src:url('../assets/fonts/noto-serif-sc-reg.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'CidianSerif';src:url('../assets/fonts/noto-serif-sc-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+:root{
+  --cn-font:'CidianSerif',"Noto Serif CJK SC","Noto Serif SC","Songti SC",serif;
+  --bg:#F7FAF7;--soft:#EDF6EF;--line:#d9e7dc;--text:#153c31;--muted:#5f746b;
+  --green:#124738;--green-2:#328563;
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:18px/1.63 Georgia,"Times New Roman",serif}
+main{max-width:860px;margin:auto;padding:30px clamp(16px,4vw,44px) 80px}
+h1,h2,h3,h4{color:var(--green);font-weight:500;line-height:1.17;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.3em 0}
+h2{font-size:2rem;margin:1.2em 0 .5em}
+h3{font-size:1.5rem;margin:.5em 0 .35em}
+h4{font-size:1.2rem}
+a{color:var(--green-2)}
+a:hover{color:var(--green)}
+small,summary,figcaption,.meta{font:14px/1.5 system-ui;color:var(--muted)}
+nav a{color:var(--green-2);padding:5px 10px;border-radius:10px}
+nav a:hover{background:var(--soft);color:var(--green)}
+nav details{border-bottom:1px solid var(--line)}
+article{border-top:1px solid var(--line)}
+section{margin:44px 0}
+.note{background:var(--soft);color:var(--text)}
+.cn{font-family:var(--cn-font);color:#496850}
+img{background:#eef3ee}
+dialog{background:var(--bg)}
+main section > h2:first-of-type::before{content:counter(chap) ". ";color:var(--green-2)}
+.small{font-size:13px;color:var(--muted)}
+.cap{color:var(--green-2);font-family:var(--cn-font)}
+main p, article p, .chapter p{color:var(--text)}
+section > h2, .chapter h2{color:var(--green)}
+.pron{color:var(--muted)}
+small,nav,figcaption,summary,label{color:var(--muted)}
+.edition-topic{color:var(--muted)}
