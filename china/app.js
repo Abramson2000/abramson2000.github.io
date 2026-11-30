@@ -273,7 +273,7 @@
   function renderLibrary(){
     const books = data.books.map(book => `
       <article class="book-card">
-        <a class="book-link" href="?section=library&amp;book=${book.id}">
+        <a class="book-link" href="${book.id === 'book-tea-culture' ? 'books/chinese-tea-culture.html' : book.id === 'book-tea-history' ? 'books/tea-history.html' : `?section=library&amp;book=${book.id}`}">
           <img src="${book.cover}" alt=""><div><h3>${esc(book.title)}</h3><span lang="zh">${esc(book.cn)}</span></div>
         </a>
         ${makeFavoriteButton({id:`book:${book.id}`, type:'книга', title:book.title, raw:book.note, source:'Библиотека'})}
@@ -288,6 +288,11 @@
   }
 
   function renderBook(bookId){
+    if (bookId === 'book-tea-culture' || bookId === 'book-tea-history') {
+      const to = bookId === 'book-tea-culture' ? 'books/chinese-tea-culture.html' : 'books/tea-history.html';
+      window.location.replace(to);
+      return '';
+    }
     const book = data.books.find(b => b.id === bookId) || data.books[0];
     const sections = book.sections.map((s, idx) => `<div class="book-section" id="part-${idx}"><div class="book-number">${idx+1}</div><div class="book-section-copy"><div class="book-section-head"><h3>${s.title}</h3>${makeFavoriteButton({ id:`book-section:${book.id}:${idx}`, type:'фрагмент книги', title:`${book.title} · ${s.title}`, raw:s.text, source:`Библиотека · ${book.title}` })}</div><p>${s.text}</p></div></div>`).join('');
     const side = `
