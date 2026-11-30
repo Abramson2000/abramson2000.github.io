@@ -2,9 +2,10 @@
 body.tl-writing-open { overflow:hidden; }
 /* Cover the whole layout viewport, including behind iOS translucent keyboard UI.
    The writing panel itself follows the smaller visual viewport above it. */
-body.tl-writing-open::after { content:""; position:fixed; inset:0; z-index:19999; background:var(--paper); pointer-events:none; }
+/* 6.83.0: в письменном задании фото-фон остаётся на месте с прозрачностью 0.18 */
+body.tl-writing-open::after { content:""; position:fixed; inset:0; z-index:19999; background:transparent; pointer-events:none; }
 body.tl-writing-open > :not(.tl-writing) { visibility:hidden; }
-.tl-writing { position:fixed; z-index:20000; inset:0; height:100dvh; background:var(--paper); color:var(--ink); display:flex; flex-direction:column; padding-top:env(safe-area-inset-top); }
+.tl-writing { position:fixed; z-index:20000; inset:0; height:100dvh; background:linear-gradient(rgba(248,248,246,.82), rgba(248,248,246,.82)), url('bg.jpg') no-repeat center 25% / cover; color:var(--ink); display:flex; flex-direction:column; padding-top:env(safe-area-inset-top); }
 .tl-writing-head { width:100%; max-width:720px; margin:0 auto; padding:14px 20px 12px; display:flex; align-items:center; gap:14px; border-bottom:1px solid var(--line); flex-shrink:0; }
 .tl-writing-back { min-width:42px; min-height:42px; flex-shrink:0; }
 .tl-writing-brand { display:flex; align-items:center; gap:12px; min-width:0; }
