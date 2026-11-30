@@ -2693,7 +2693,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.19.1';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.19.2';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -4681,10 +4681,24 @@ function prodRowSub(c) {
   if (ssx && ssx !== m) parts.push('ССХ: ' + ssx);
   return `<div class="list-row-sub">${esc(parts.join(' · '))}</div>`;
 }
-function prodMgrHit(c, mgr) {
+/* 6.19.2: в отборе по продукту менеджера берём из тега направления этого продукта
+   (LithoClast — Уро, Клей — ССХ), а не из общего поля manager.
+   Иначе Амурская ОКБ вылезала у Скоковой по Литокласту из-за тега «ССХ:Скокова». */
+function prodDirFor(product) {
+  if (product === 'EMS') return 'Уро';
+  if (product === 'Клей') return 'ССХ';
+  return '';
+}
+function prodMgrHit(c, mgr, product) {
   if (!mgr) return true;
-  if (managerHit(c, mgr)) return true;
-  return (c.tags || []).some(t => String(t).replace(/^ССХ:\s*/, '') === mgr);
+  const dir = prodDirFor(product);
+  if (dir) {
+    const d = dirMap(c);
+    if (d[dir]) return String(d[dir]).trim() === mgr;   // ответственный за направление продукта
+  }
+  // продукт без направления (ЦНС, BS, ХМ) или клиника без тега направления —
+  // решает общий менеджер клиники
+  return String((c && c.manager) || '').trim() === mgr;
 }
 
 async function renderProductList(product, title) {
@@ -4697,7 +4711,7 @@ async function renderProductList(product, title) {
     (c.region || '').toLowerCase().replace(/ё/g,'е').includes(s) || (c.manager || '').toLowerCase().replace(/ё/g,'е').includes(s));
   const f = state.filters;
   const mgr = f.manager || '';
-  clinics = clinics.filter(c => matchFilters(Object.assign({}, f, { manager: '' }), c) && prodMgrHit(c, mgr));
+  clinics = clinics.filter(c => matchFilters(Object.assign({}, f, { manager: '' }), c) && prodMgrHit(c, mgr, product));
   clinics.sort((a, b) => (b.markedDel ? 1 : 0) - (a.markedDel ? 1 : 0) || (a.name || '').localeCompare(b.name || '', 'ru'));
   view.innerHTML = `<div class="cns-head"><span>${esc(title)} · <b>${clinics.length}</b> ЛПУ</span>${prodMgrChipHtml()}</div>` + (clinics.length
     ? '<div class="list">' + clinics.map(c => {
@@ -4720,7 +4734,7 @@ async function renderCns(prod) {
   const kinds = (prod === 'EMS' || prod === 'Клей') ? ['hospital', 'ref_gos', 'ref_priv'] : ['hospital'];
   clinics = clinics.filter(c => kinds.includes(c.kind || 'hospital') && cardProducts(c).includes(prod)
     && !isRefLinkedToWorking(c) && matchFilters(Object.assign({}, state.filters, { manager: '' }), c)
-    && prodMgrHit(c, state.filters.manager || ''));
+    && prodMgrHit(c, state.filters.manager || '', prod));
   if (s) clinics = clinics.filter(c =>
     (c.name || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
     (c.city || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
