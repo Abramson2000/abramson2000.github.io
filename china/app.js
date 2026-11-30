@@ -207,9 +207,12 @@
   function renderGuide(){
     const selected = provinceById(state.selectedProvince) || provinceById('YN');
     const map = `
-      <div class="map-card">
-        <div class="map-inline" id="guideMap"></div>
-      </div>
+      <section class="library-map" aria-labelledby="visitedMapTitle">
+        <h1 id="visitedMapTitle">Карта посещённых регионов</h1>
+        <p>Нажмите на регион, чтобы отметить посещение. Повторное нажатие снимает отметку.</p>
+        <div class="map-inline" id="libMap"></div>
+        <p id="visitedTotal" aria-live="polite">Посещено регионов: ${state.visited.length}</p>
+      </section>
       <div class="region-picker">
         <label for="regionPicker">Регион</label>
         <select id="regionPicker">
@@ -293,13 +296,7 @@
     const books = plainBooks.map(bookCard).join('');
     const shelvesHtml = shelves.map(sh =>
       `<h2 class="shelf-title">${esc(sh.name)}</h2><div class="books-grid">${sh.books.map(bookCard).join('')}</div>`).join('');
-    return `<section class="library-map" aria-labelledby="visitedMapTitle">
-      <h1 id="visitedMapTitle">Карта посещённых регионов</h1>
-      <p>Нажмите на регион, чтобы отметить посещение. Повторное нажатие снимает отметку.</p>
-      <div class="map-inline" id="libMap"></div>
-      <p id="visitedTotal" aria-live="polite">Посещено регионов: ${state.visited.length}</p>
-    </section>
-    <section class="library-books"><h2>Книги и материалы</h2><div class="books-grid">${books}</div>${shelvesHtml}</section>`;
+    return `<section class="library-books"><h2>Книги и материалы</h2><div class="books-grid">${books}</div>${shelvesHtml}</section>`;
   }
 
   function renderBook(bookId){
@@ -470,20 +467,6 @@
     if (total) total.textContent = 'Посещено регионов: ' + state.visited.length;
   }
   function mountMaps(){
-    const g = document.getElementById('guideMap');
-    if (g && !g.dataset.mounted){
-      g.dataset.mounted = '1';
-      loadMap('guide').then(function(svg){
-        if (!svg) return;
-        g.innerHTML = svg;
-        const r = g.querySelector('svg');
-        if (r){ r.removeAttribute('width'); r.removeAttribute('height'); r.style.width = '100%'; r.style.height = 'auto'; }
-        g.querySelectorAll('[data-region]').forEach(function(p){
-          p.style.cursor = 'pointer';
-          p.addEventListener('click', function(){ location.assign('?section=guide&province='+encodeURIComponent(p.dataset.region)); });
-        });
-      });
-    }
     const l = document.getElementById('libMap');
     if (l && !l.dataset.mounted){
       l.dataset.mounted = '1';
