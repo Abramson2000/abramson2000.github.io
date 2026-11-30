@@ -275,11 +275,11 @@
 
   function renderLibrary(){
     const bookCard = book => {
-      const page = {'book-tea-culture':'books/chinese-tea-culture.html','book-tea-history':'books/tea-history.html','book-culture':'books/culture.html','book-history':'books/history.html','book-geo':'books/geography.html','book-culture-outline':'books/culture-outline.html','book-culture-course':'books/culture-course.html','book-china-and-chinese':'books/china-and-chinese.html','book-tan-picture':'books/tan-picture.html','book-chinese-food':'books/chinese-food.html'}[book.id];
+      const page = {'book-tea-culture':'books/chinese-tea-culture.html','book-tea-history':'books/tea-history.html','book-culture':'books/culture.html','book-history':'books/history.html','book-geo':'books/geography.html','book-culture-outline':'books/culture-outline.html','book-culture-course':'books/culture-course.html','book-china-and-chinese':'books/china-and-chinese.html','book-tan-picture':'books/tan-picture.html','book-chinese-food':'books/chinese-food.html','book-chinese-gardens':'books/chinese-gardens.html'}[book.id];
       const href = page || `?section=library&amp;book=${book.id}`;
       return `
       <article class="shelf-book">
-        <a class="shelf-link" href="${href}">
+        <a class="shelf-link" href="${href}" data-book-open="${book.id}">
           <span class="shelf-cover-wrap"><img class="shelf-cover" src="${book.cover}" alt=""></span>
           <span class="shelf-title">${esc(book.title)}</span>
           <span class="shelf-cn" lang="zh">${esc(book.cn)}</span>
@@ -287,10 +287,14 @@
         ${makeFavoriteButton({id:`book:${book.id}`, type:'книга', title:book.title, raw:book.note, source:'Библиотека'})}
       </article>`;
     };
-    const plainBooks = data.books.filter(b => !b.shelf);
+    const readBooks = (() => { try { return JSON.parse(localStorage.getItem('my-china-read-books') || '[]'); } catch(e){ return []; } })();
+    const isFresh = b => b.isNew && !readBooks.includes(b.id);
+    const freshBooks = data.books.filter(isFresh);
+    const plainBooks = data.books.filter(b => !b.shelf && !isFresh(b));
     const shelves = [];
+    if (freshBooks.length) shelves.push({ name: 'Новинки', books: freshBooks });
     data.books.forEach(b => {
-      if (!b.shelf) return;
+      if (!b.shelf || isFresh(b)) return;
       let sh = shelves.find(x => x.name === b.shelf);
       if (!sh) shelves.push(sh = { name: b.shelf, books: [] });
       sh.books.push(b);
@@ -313,7 +317,8 @@
       'book-culture-course': 'books/culture-course.html',
       'book-china-and-chinese': 'books/china-and-chinese.html',
       'book-tan-picture': 'books/tan-picture.html',
-      'book-chinese-food': 'books/chinese-food.html'
+      'book-chinese-food': 'books/chinese-food.html',
+      'book-chinese-gardens': 'books/chinese-gardens.html'
     };
     if (directBooks[bookId]) {
       window.location.replace(directBooks[bookId]);
@@ -511,6 +516,13 @@
     }
   }
   function bindPageEvents(){
+    document.querySelectorAll('[data-book-open]').forEach(a => a.addEventListener('click', () => {
+      try {
+        const id = a.dataset.bookOpen;
+        const list = JSON.parse(localStorage.getItem('my-china-read-books') || '[]');
+        if (!list.includes(id)) { list.push(id); localStorage.setItem('my-china-read-books', JSON.stringify(list)); }
+      } catch(e){}
+    }));
     document.querySelectorAll('[data-group-info]').forEach(btn => btn.addEventListener('click', () => {
       const box = document.getElementById('tea-group-info-'+btn.dataset.groupInfo);
       if(!box) return;
