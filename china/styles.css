@@ -504,8 +504,8 @@ body:has(.tea-classification) .content-main{width:100%}
 /* Четыре узкие плашки в том же стиле, что большие карточки: фото во всю плашку, светлый градиент, иероглиф */
 .tea6-mini-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:18px}
 .tea6-mini{position:relative;display:block;height:58px;border-radius:6px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;box-shadow:0 3px 12px rgba(60,60,35,.10)}
-.tea6-mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.tea6-mini:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,247,236,.97) 22%,rgba(251,247,236,.82) 52%,rgba(251,247,236,.05) 86%)}
+.tea6-mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transform:scale(1.18)}
+.tea6-mini:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,247,236,.97) 20%,rgba(251,247,236,.86) 44%,rgba(251,247,236,.22) 64%,rgba(251,247,236,0) 76%)}
 .tea6-mini-txt{position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:2;max-width:74%;display:block}
 .tea6-mini-cn{display:block;font-family:var(--cn-font);font-size:18px;line-height:1.1;color:#22362a;letter-spacing:1.5px}
 .tea6-mini-ru{display:block;font:600 11px/1.3 system-ui,sans-serif;color:#5c6b5c;margin-top:2px}
