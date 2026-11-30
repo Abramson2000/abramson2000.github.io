@@ -311,7 +311,7 @@
         <div class="book-takeaway-block"><h3>О книге</h3><p>${book.note}</p><div class="book-main-idea"><strong>Главное:</strong> ${book.takeaway}</div></div>
         <div class="book-sections">${sections}</div>
       </div>`;
-    return pageChrome(book.title, 'Краткая компиляция по книге', content, side);
+    return pageChrome(book.title, 'Подробный разбор содержания', content, side);
   }
 
   function renderTea(){
