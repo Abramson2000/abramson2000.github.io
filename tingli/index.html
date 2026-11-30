@@ -41183,7 +41183,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.77.0';
+const APP_VER = '6.78.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -52029,8 +52029,8 @@ function renderFavs() {
     </div>
     ${favSection(IDIOM_UNITS, 'Идиомы 1 часть · 生活中的惯用语', IDIOM_DONE_KEY, 'idiom1')}
     ${favSection(IDIOM2_UNITS, 'Идиомы 2 часть · 生活中的惯用语', IDIOM2_DONE_KEY, 'idiom2')}
-    ${favSection(NIUBI_UNITS, 'Обсценная лексика · 牛逼', NIUBI_DONE_KEY, 'niubi')}
     ${favSection(IDIOM_PIC_UNITS, 'Идиомы 3 часть · 看图轻松学汉语惯用语', PIC_DONE_KEY, 'pic')}
+    ${favSection(NIUBI_UNITS, 'Обсценная лексика · 牛逼', NIUBI_DONE_KEY, 'niubi')}
     ${favSection(CHENGYU_UNITS, 'Чэнъюй · 成语', CHENGYU_DONE_KEY, 'chengyu')}
     ${items.length ? items.map(it => {
       const isWords = it.ti === null;
