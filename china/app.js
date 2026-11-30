@@ -360,6 +360,15 @@
 
   const TEA_GROUP_OF = {green:'fix',yellow:'fix',black:'fix',white:'wither',oolong:'wither',red:'wither'};
 
+  const TEA_GROUPS = {
+    fix:{cn:'杀青组', ru:'группа фиксации',
+      desc:'Фиксация — прогрев листа в первые часы после сбора. Нагрев разрушает ферменты, и лист перестаёт окисляться: остаются зелёный цвет и свежий вкус. У чёрного чая 黑茶 после фиксации идёт микробиологическая постферментация, поэтому он в этой группе, но вкус у него другой.'},
+    wither:{cn:'萎凋组', ru:'группа завяливания',
+      desc:'Завяливание — лист подвяливают на воздухе: он теряет часть влаги и начинает отдавать аромат. Дальше пути расходятся: белый чай только досушивают, улун частично окисляют и обжаривают, красный окисляют полностью.'},
+    other:{cn:'其他', ru:'производные и особые случаи',
+      desc:'Это не ещё один класс, а всё, что стоит рядом с шестью. Пуэр 普洱 — разновидность чёрного чая 黑茶 с двумя технологиями, 生 и 熟. 再加工茶 — цветочные и ароматизированные чаи на основе готового листа. 代用茶 — настои растений, которые не из чайного куста. GABA — способ обработки, применимый к разным классам.'}
+  };
+
   function tea6Card(t){
     return '<article class="tea6-card tea6-'+t.id+'">'+
       '<a class="tea6-btn" href="tea/'+t.id+'.html">'+
@@ -374,8 +383,12 @@
   function renderTea(){
     const groupBlock=(id,title)=>{
       const items=teaClassifications.filter(function(t){return t.group===id;}).map(tea6Card).join('');
-      return '<div class="tea6-group"><div class="tea6-group-title"><span class="tea6-cn">'+
-        (id==='fix'?'杀青组':'萎凋组')+'</span> — '+title+'</div><div class="tea6-grid">'+items+'</div></div>';
+      const g=TEA_GROUPS[id];
+      return '<div class="tea6-group">'+
+        '<div class="tea6-group-title"><span class="tea6-group-name"><span class="tea6-cn">'+g.cn+'</span> — '+g.ru+'</span>'+
+        '<button class="tea6-chip" type="button" aria-expanded="false" aria-controls="tea-group-info-'+id+'" data-group-info="'+id+'">описание <span aria-hidden="true">▾</span></button></div>'+
+        '<div class="tea6-group-info" id="tea-group-info-'+id+'" hidden><p>'+g.desc+'</p></div>'+
+        '<div class="tea6-grid">'+items+'</div></div>';
     };
     const intro='<section class="tea-classification tea6" id="tea-classification">'+
       '<div class="tea6-kick">六大茶类 · КЛАССИФИКАЦИЯ</div>'+
@@ -383,12 +396,16 @@
       '<p class="tea6-lead">Шесть основных классов <span class="tea6-cn">六大茶类</span> различаются прежде всего технологией обработки листа.</p>'+
       groupBlock('fix','группа фиксации')+
       groupBlock('wither','группа завяливания')+
+      '<div class="tea6-group">'+
+      '<div class="tea6-group-title"><span class="tea6-group-name"><span class="tea6-cn">其他</span> — производные и особые случаи</span>'+
+      '<button class="tea6-chip" type="button" aria-expanded="false" aria-controls="tea-group-info-other" data-group-info="other">описание <span aria-hidden="true">▾</span></button></div>'+
+      '<div class="tea6-group-info" id="tea-group-info-other" hidden><p>'+TEA_GROUPS.other.desc+'</p></div>'+
       '<div class="tea6-mini-grid">'+
        '<a class="tea6-mini" href="tea/black.html#section-1"><img src="assets/tea/extra-puer.webp" alt="Блин пуэра" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">普洱茶</span><span class="tea6-mini-ru">Пуэры</span><span class="tea6-mini-desc">生茶 — шэн-пуэр · 熟茶 — шу-пуэр</span></span></a>'+
        '<a class="tea6-mini" href="tea/scented.html"><img src="assets/tea/extra-jasmine.webp" alt="Чай с жасмином" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">再加工茶</span><span class="tea6-mini-ru">Ароматизированные чаи</span><span class="tea6-mini-desc">Цветочные и ароматизированные на основе готового чая</span></span></a>'+
        '<a class="tea6-mini" href="tea.html#cand"><img src="assets/tea/extra-chrys.webp" alt="Сушёная хризантема" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">代用茶</span><span class="tea6-mini-ru">Чаи-заменители</span><span class="tea6-mini-desc">Настои растений, которые не относятся к чайному кусту</span></span></a>'+
        '<a class="tea6-mini" id="gaba" href="tea/gaba.html"><img src="assets/tea/extra-gaba.webp" alt="Сферическая скрутка листа" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">伽玛茶</span><span class="tea6-mini-ru">GABA-чай</span><span class="tea6-mini-desc">Особая технология обработки в бескислородной среде</span></span></a>'+
-      '</div>'+
+      '</div></div>'+
       '<div class="tea6-foot">Фото сухого листа — Wikimedia Commons: 龙井 CC BY-SA 4.0 · 黄茶 CC0 · 普洱 CC BY-SA 3.0 · 白牡丹 CC BY 3.0 · 铁观音 CC BY-SA 4.0 · 祁门 CC BY-SA 4.0 · 茉莉 CC BY 4.0 · 菊花 CC BY-SA 3.0 · 普洱饼 CC BY-SA 4.0 · 铁观音（скрутка） CC BY-SA 4.0</div>'+
       '</section>';
 
@@ -494,6 +511,13 @@
     }
   }
   function bindPageEvents(){
+    document.querySelectorAll('[data-group-info]').forEach(btn => btn.addEventListener('click', () => {
+      const box = document.getElementById('tea-group-info-'+btn.dataset.groupInfo);
+      if(!box) return;
+      box.hidden = !box.hidden;
+      btn.setAttribute('aria-expanded', String(!box.hidden));
+      btn.classList.toggle('open', !box.hidden);
+    }));
     document.querySelectorAll('[data-tea-toggle]').forEach(btn => btn.addEventListener('click', () => {
       const detail = document.getElementById('tea-detail-'+btn.dataset.teaToggle);
       if (!detail) return;

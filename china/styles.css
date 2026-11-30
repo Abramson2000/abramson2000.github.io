@@ -524,3 +524,22 @@ body:has(.tea-classification) .content-main{width:100%}
  .tea6-mini-cn{font-size:16px}
  .tea6-mini-desc{font-size:9px}
 }
+
+/* Заголовок группы + мелкая кнопка-чип «описание» (как фильтр в Атласе) */
+.tea6-group-title{display:flex;align-items:center;gap:10px;margin:0 0 11px;
+ padding-bottom:8px;border-bottom:1px solid #e6ddc8;font:600 12.5px/1.3 system-ui,sans-serif;color:#2f5c43}
+.tea6-group-name{min-width:0}
+.tea6-group-title .tea6-cn{font-size:15px;color:#a8402c;margin-right:2px}
+.tea6-chip{flex:0 0 auto;margin-left:auto;font:600 11px/1 system-ui,sans-serif;padding:3px 9px;border-radius:999px;
+ background:#f3efe1;color:#7d6a44;border:1px solid #ddd0b0;cursor:pointer;white-space:nowrap}
+.tea6-chip:hover{background:#efe7d0;border-color:#c9ab72;color:#6b5326}
+.tea6-chip.open{background:#efe7d0;border-color:#c9ab72;color:#6b5326}
+.tea6-chip span{display:inline-block;transition:transform .18s ease}
+.tea6-chip.open span{transform:rotate(180deg)}
+.tea6-group-info{margin:0 0 12px;padding:10px 13px;background:#f6f1e2;border:1px solid #e6ddc8;border-radius:10px}
+.tea6-group-info[hidden]{display:none}
+.tea6-group-info p{margin:0;font:12.5px/1.62 Georgia,serif;color:#5c6b5c}
+@media (min-width:900px){
+ .tea6-group-title{font-size:13.5px}
+ .tea6-group-info p{font-size:13.5px}
+}
