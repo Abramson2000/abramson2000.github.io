@@ -406,8 +406,7 @@
        '<a class="tea6-mini" href="tea.html#cand"><img src="assets/tea/extra-chrys.webp" alt="Сушёная хризантема" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">代用茶</span><span class="tea6-mini-ru">Чаи-заменители</span><span class="tea6-mini-desc">Настои растений, которые не относятся к чайному кусту</span></span></a>'+
        '<a class="tea6-mini" id="gaba" href="tea/gaba.html"><img src="assets/tea/extra-gaba.webp" alt="Сферическая скрутка листа" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">伽玛茶</span><span class="tea6-mini-ru">GABA-чай</span><span class="tea6-mini-desc">Особая технология обработки в бескислородной среде</span></span></a>'+
       '</div></div>'+
-      '<div class="tea6-foot">Фото сухого листа — Wikimedia Commons: 龙井 CC BY-SA 4.0 · 黄茶 CC0 · 普洱 CC BY-SA 3.0 · 白牡丹 CC BY 3.0 · 铁观音 CC BY-SA 4.0 · 祁门 CC BY-SA 4.0 · 茉莉 CC BY 4.0 · 菊花 CC BY-SA 3.0 · 普洱饼 CC BY-SA 4.0 · 铁观音（скрутка） CC BY-SA 4.0</div>'+
-      '</section>';
+            '</section>';
 
     const cards = data.tea.map(t => '<article class="content-card tea-card" id="'+esc(t.id)+'">'+
       '<a class="row-link" href="tea.html#'+esc(t.id)+'"><h3>'+esc(t.title)+'</h3><small>'+esc(t.subtitle)+' · '+esc(t.rating)+'</small><p class="excerpt">'+esc(t.note)+'</p></a>'+
