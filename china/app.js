@@ -354,6 +354,7 @@
     const group=(id,title,sub)=>'<div class="tea-tree-branch tea-tree-branch-'+id+'">'+
       '<div class="tea-tree-branch-title"><span class="tea-tree-branch-cn">'+(id==='fix'?'杀青组':'萎凋组')+
       '</span> — '+title+'</div><p class="tea-tree-branch-sub">'+sub+'</p>'+
+      '<svg class="tea-tree-connector" viewBox="0 0 600 52" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 V18 H100 V52 M300 18 V52 M300 18 H500 V52" fill="none" stroke="#78906e" stroke-width="2.5"/></svg>'+
       '<div class="tea-tree-columns">'+teaClassifications.filter(t=>t.group===id).map(teaTreeCard).join('')+'</div></div>';
     const intro='<section class="tea-classification" id="tea-classification">'+
       '<div class="tea-classification-heading"><div class="tea-classification-seal">茶道</div>'+
