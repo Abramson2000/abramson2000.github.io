@@ -41183,7 +41183,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.76.0';
+const APP_VER = '6.77.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -51981,7 +51981,6 @@ function openIdiom(id){
       <div class="sub">${src.label} · № ${src.list.findIndex(function(x){return x.id===u.id;})+1}</div></div></div>
     <div style="padding:0 16px 30px">
       <div style="background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow-card);margin-bottom:14px">
-        ${u.img ? `<img src="${u.img}" alt="" loading="lazy" onerror="this.style.display='none'" style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:12px">` : ''}
         <div style="font-family:'TLKai','TLCJK',serif;font-size:22px;font-weight:700;margin-bottom:4px">${esc(u.zh)}</div>
         <div style="color:var(--ink-2);font-size:14px;margin-bottom:10px">${esc(u.py)}</div>
         <div style="font-size:17px;font-weight:600;margin-bottom:6px">${esc(u.ru)}</div>
@@ -51996,6 +51995,7 @@ function openIdiom(id){
         <div style="font-family:'TLKai','TLCJK',serif;font-size:18px;line-height:1.55">${esc(e.zh)}</div>
         <div style="font-size:13px;color:var(--ink-2);margin:4px 0">${esc(e.py)}</div>
         <div style="font-size:15px;color:var(--ink-2)">${esc(e.ru)}</div></div>`).join('')}
+      ${u.img ? `<img src="${u.img}" alt="" loading="lazy" onerror="this.style.display='none'" style="display:block;width:100%;height:auto;border-radius:14px;margin:4px 0 6px">` : ''}
       <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin:16px 4px 8px">对话 · Диалог</div>
       <div style="background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow-card)">
         ${u.dlg.map(l=>`<div style="margin-bottom:8px"><b>${esc(l.who)}:</b> <span style="font-family:'TLKai','TLCJK',serif;font-size:17.5px">${esc(l.zh)}</span><div style="font-size:14px;color:var(--ink-2)">${esc(l.ru)}</div></div>`).join('')}
