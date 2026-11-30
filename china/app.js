@@ -361,16 +361,14 @@
   const TEA_GROUP_OF = {green:'fix',yellow:'fix',black:'fix',white:'wither',oolong:'wither',red:'wither'};
 
   function tea6Card(t){
-    return '<article class="tea6-card">'+
-      '<button class="tea6-btn" type="button" aria-expanded="false" aria-controls="tea-detail-'+t.id+'" data-tea-toggle="'+t.id+'">'+
+    return '<article class="tea6-card tea6-'+t.id+'">'+
+      '<a class="tea6-btn" href="tea/'+t.id+'.html">'+
         '<img src="assets/tea/leaf-'+t.id+'.webp" alt="Сухой лист: '+esc(t.ru)+'" loading="lazy">'+
         '<span class="tea6-txt"><span class="tea6-cn-big">'+esc(t.cn)+'</span>'+
         '<span class="tea6-ru">'+esc(t.ru)+'</span>'+
         '<span class="tea6-desc">'+esc(t.desc)+'</span></span>'+
-        '<span class="tea6-ex">'+t.examples.map(function(x){return esc(x[0]);}).join(' · ')+'</span>'+
-      '</button>'+
-      '<div class="tea6-detail" id="tea-detail-'+t.id+'" hidden><p><b>Сорта.</b> '+t.examples.map(function(x){return esc(x[0])+' — '+esc(x[1]);}).join('; ')+'.</p><p>'+esc(t.detail)+'</p>'+
-      '<a href="books/chinese-tea-culture.html#chapter-01">Подробнее о классификации →</a></div></article>';
+        '<span class="tea6-ex">'+t.examples.map(function(x){return esc(x[0]);}).join(' · ')+' →</span>'+
+      '</a></article>';
   }
 
   function renderTea(){
@@ -386,10 +384,10 @@
       groupBlock('fix','группа фиксации')+
       groupBlock('wither','группа завяливания')+
       '<div class="tea6-mini-grid">'+
-       '<a class="tea6-mini" href="tea.html#terms"><img src="assets/tea/extra-puer.webp" alt="Блин пуэра" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">普洱茶</span><span class="tea6-mini-ru">Пуэры</span><span class="tea6-mini-desc">生普洱 и 熟普洱 — две технологии, не два сорта</span></span></a>'+
-       '<a class="tea6-mini" href="tea.html#terms"><img src="assets/tea/extra-jasmine.webp" alt="Чай с жасмином" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">再加工茶</span><span class="tea6-mini-ru">Чаи повторной переработки</span><span class="tea6-mini-desc">Цветочные и ароматизированные на основе готового чая</span></span></a>'+
-       '<a class="tea6-mini" href="tea.html#terms"><img src="assets/tea/extra-chrys.webp" alt="Сушёная хризантема" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">代用茶</span><span class="tea6-mini-ru">Чаи-заменители</span><span class="tea6-mini-desc">Настои растений, которые не относятся к чайному кусту</span></span></a>'+
-       '<a class="tea6-mini" id="gaba" href="tea.html#terms"><img src="assets/tea/extra-gaba.webp" alt="Сферическая скрутка листа" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">伽玛茶</span><span class="tea6-mini-ru">GABA-чай</span><span class="tea6-mini-desc">Не седьмой класс: обработка в бескислородной среде, сферическая скрутка</span></span></a>'+
+       '<a class="tea6-mini" href="tea/black.html#section-1"><img src="assets/tea/extra-puer.webp" alt="Блин пуэра" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">普洱茶</span><span class="tea6-mini-ru">Пуэры</span><span class="tea6-mini-desc">生茶 — шэн-пуэр · 熟茶 — шу-пуэр</span></span></a>'+
+       '<a class="tea6-mini" href="tea/scented.html"><img src="assets/tea/extra-jasmine.webp" alt="Чай с жасмином" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">再加工茶</span><span class="tea6-mini-ru">Ароматизированные чаи</span><span class="tea6-mini-desc">Цветочные и ароматизированные на основе готового чая</span></span></a>'+
+       '<a class="tea6-mini" href="tea.html#cand"><img src="assets/tea/extra-chrys.webp" alt="Сушёная хризантема" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">代用茶</span><span class="tea6-mini-ru">Чаи-заменители</span><span class="tea6-mini-desc">Настои растений, которые не относятся к чайному кусту</span></span></a>'+
+       '<a class="tea6-mini" id="gaba" href="tea/gaba.html"><img src="assets/tea/extra-gaba.webp" alt="Сферическая скрутка листа" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">伽玛茶</span><span class="tea6-mini-ru">GABA-чай</span><span class="tea6-mini-desc">Особая технология обработки в бескислородной среде</span></span></a>'+
       '</div>'+
       '<div class="tea6-foot">Фото сухого листа — Wikimedia Commons: 龙井 CC BY-SA 4.0 · 黄茶 CC0 · 普洱 CC BY-SA 3.0 · 白牡丹 CC BY 3.0 · 铁观音 CC BY-SA 4.0 · 祁门 CC BY-SA 4.0 · 茉莉 CC BY 4.0 · 菊花 CC BY-SA 3.0 · 普洱饼 CC BY-SA 4.0 · 铁观音（скрутка） CC BY-SA 4.0</div>'+
       '</section>';
