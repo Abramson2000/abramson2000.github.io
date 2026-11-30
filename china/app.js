@@ -271,20 +271,35 @@
   }
 
   function renderLibrary(){
-    const books = data.books.map(book => `
+    const bookCard = book => {
+      const page = {'book-tea-culture':'books/chinese-tea-culture.html','book-tea-history':'books/tea-history.html','book-culture':'books/culture.html','book-history':'books/history.html','book-geo':'books/geography.html'}[book.id];
+      const href = page || `?section=library&amp;book=${book.id}`;
+      return `
       <article class="book-card">
-        <a class="book-link" href="${book.id === 'book-tea-culture' ? 'books/chinese-tea-culture.html' : book.id === 'book-tea-history' ? 'books/tea-history.html' : book.id === 'book-culture' ? 'books/culture.html' : book.id === 'book-history' ? 'books/history.html' : book.id === 'book-geo' ? 'books/geography.html' : `?section=library&amp;book=${book.id}`}">
+        <a class="book-link" href="${href}">
           <img src="${book.cover}" alt=""><div><h3>${esc(book.title)}</h3><span lang="zh">${esc(book.cn)}</span></div>
         </a>
         ${makeFavoriteButton({id:`book:${book.id}`, type:'книга', title:book.title, raw:book.note, source:'Библиотека'})}
-      </article>`).join('');
+      </article>`;
+    };
+    const plainBooks = data.books.filter(b => !b.shelf);
+    const shelves = [];
+    data.books.forEach(b => {
+      if (!b.shelf) return;
+      let sh = shelves.find(x => x.name === b.shelf);
+      if (!sh) shelves.push(sh = { name: b.shelf, books: [] });
+      sh.books.push(b);
+    });
+    const books = plainBooks.map(bookCard).join('');
+    const shelvesHtml = shelves.map(sh =>
+      `<h2 class="shelf-title">${esc(sh.name)}</h2><div class="books-grid">${sh.books.map(bookCard).join('')}</div>`).join('');
     return `<section class="library-map" aria-labelledby="visitedMapTitle">
       <h1 id="visitedMapTitle">Карта посещённых регионов</h1>
       <p>Нажмите на регион, чтобы отметить посещение. Повторное нажатие снимает отметку.</p>
       <div class="map-inline" id="libMap"></div>
       <p id="visitedTotal" aria-live="polite">Посещено регионов: ${state.visited.length}</p>
     </section>
-    <section class="library-books"><h2>Книги и материалы</h2><div class="books-grid">${books}</div></section>`;
+    <section class="library-books"><h2>Книги и материалы</h2><div class="books-grid">${books}</div>${shelvesHtml}</section>`;
   }
 
   function renderBook(bookId){

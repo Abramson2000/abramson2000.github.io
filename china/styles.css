@@ -429,3 +429,4 @@ body:has(.tea-classification) .content-main{width:100%}
 .tea-tree-card.tea-tree-oolong .tea-tree-main{background:linear-gradient(180deg,#eeecfa,#e6e9f5)!important}
 .tea-tree-card.tea-tree-oolong .tea-tree-title,.tea-tree-card.tea-tree-oolong .tea-tree-cn{color:#514b87!important}
 @media(max-width:650px){.tea-tree-connector{display:none}.tea-tree-columns{margin-top:12px}}
+.shelf-title{margin:28px 0 0;color:var(--green);font-size:28px;font-weight:500}
