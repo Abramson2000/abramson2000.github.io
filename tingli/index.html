@@ -176,8 +176,9 @@
   .unit-dl.part { background: var(--red-soft); color: var(--red); box-shadow: inset 0 0 0 1.5px var(--red); }
   .unit-dl:disabled { opacity: .55; cursor: not-allowed; pointer-events: none; }
 
-  .u-title { font-size: 21px; font-weight: 800; letter-spacing: -.4px; margin-bottom: 2px; }
-  .u-sub { font-family: var(--f-kai); font-weight: 400; font-size: 13.5px; color: var(--muted); margin-bottom: 14px; letter-spacing: .3px; }
+  /* 6.84.0: заголовок задания и китайская подпись — один шрифт для латиницы и иероглифов */
+  .u-title { font-family: 'TLKai','TLCJK',Georgia,"Times New Roman",serif; font-size: 21px; font-weight: 800; letter-spacing: -.4px; margin-bottom: 2px; }
+  .u-sub { font-family: 'TLKai','TLCJK',Georgia,"Times New Roman",serif; font-weight: 400; font-size: 13.5px; color: var(--muted); margin-bottom: 14px; letter-spacing: .3px; }
 
   /* Список частей */
   .part { background: var(--card); border-radius: 16px; margin-bottom: 11px; overflow: hidden; box-shadow: var(--shadow-card); cursor: pointer; transition: transform .12s ease; }
@@ -25875,7 +25876,7 @@ const IDV_UNITS = [
  "unit": 218,
  "label": "Урок 12",
  "emoji": "💬",
- "zh": "新词和短语",
+ "zh": "",
  "ru": "",
  "src": "idv",
  "parts": [
@@ -26029,7 +26030,7 @@ const IDV_UNITS = [
    ]
   },
   {
-     "id": 5,
+     "id": 11,
      "kind": "words",
      "title": "Новые слова (с урока)",
      "titleZh": "生词（三）",
@@ -41186,7 +41187,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.83.0';
+const APP_VER = '6.84.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {

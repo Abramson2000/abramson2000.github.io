@@ -5031,7 +5031,7 @@ const IDV_UNITS = [
  "unit": 218,
  "label": "Урок 12",
  "emoji": "💬",
- "zh": "新词和短语",
+ "zh": "",
  "ru": "",
  "src": "idv",
  "parts": [
@@ -5185,7 +5185,7 @@ const IDV_UNITS = [
    ]
   },
   {
-     "id": 5,
+     "id": 11,
      "kind": "words",
      "title": "Новые слова (с урока)",
      "titleZh": "生词（三）",
