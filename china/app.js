@@ -341,7 +341,7 @@
     return '<article class="tea-tree-card tea-tree-'+t.id+'">'+
       '<button class="tea-tree-main" type="button" aria-expanded="false" aria-controls="tea-detail-'+t.id+'" data-tea-toggle="'+t.id+'">'+
       '<span class="tea-tree-title">'+esc(t.ru)+'</span><span class="tea-tree-cn">'+esc(t.cn)+'</span>'+
-      '<span class="tea-tree-leaf" aria-hidden="true">'+t.symbol+'</span>'+
+      '<span class="tea-tree-leaf" aria-hidden="true"><img src="assets/tea/class-'+t.id+'.svg" alt="" loading="lazy"></span>'+
       '<span class="tea-tree-desc">'+esc(t.desc)+'</span>'+
       '<span class="tea-tree-open">Разновидности <span aria-hidden="true">⌄</span></span></button>'+
       '<div class="tea-tree-examples"><b>Примеры сортов</b>'+t.examples.map(x=>
