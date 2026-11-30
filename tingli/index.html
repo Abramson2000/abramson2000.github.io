@@ -289,6 +289,9 @@
   .tdot.on { background: var(--ochre); }
   .tdot.good { background: var(--ok); }
   .tdot.bad { background: var(--red); }
+  .tdot.seen { background: #E0A83C; }
+  .btn[disabled] { opacity: .45; cursor: default; }
+  .btn-row .btn-link-answer { flex: 0 0 auto; background: transparent; box-shadow: none; color: var(--ink-3); font-size: 13.5px; font-weight: 600; padding: 15px 6px; width: auto; text-decoration: underline; text-underline-offset: 3px; }
   .task-card { background: var(--card); border-radius: 20px; padding: 22px 18px; box-shadow: var(--shadow-card); }
   .task-q-ru { font-size: 18.5px; font-weight: 650; margin-bottom: 5px; line-height: 1.45; letter-spacing: -.2px; }
   .task-q-zh { font-size: 15.5px; color: var(--ink-2); margin-bottom: 15px; line-height: 1.55; font-family: var(--f-kai); }
@@ -41183,7 +41186,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.79.1';
+const APP_VER = '6.80.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -46569,6 +46572,7 @@ function renderQText(u, part) {
         </div>`;
       }).join('')}
     </div>`;
+  if (typeof refreshCheckBtn === 'function') refreshCheckBtn();
   posRestore();
 }
 function qtReveal(u, partId, i, btn) {
@@ -46875,7 +46879,7 @@ function openTask(unitRef, partRef, ti) {
   const total = part.tasks.length;
   const dots = part.tasks.map((x, i) => {
     const p = prog[u.unit] && prog[u.unit][part.id];
-    const cls = p ? (p[i] === true ? 'tdot good' : p[i] === false ? 'tdot bad' : (i === ti ? 'tdot on' : 'tdot')) : (i === ti ? 'tdot on' : 'tdot');
+    const cls = p ? (p[i] === true ? 'tdot good' : p[i] === false ? 'tdot bad' : p[i] === 'seen' ? 'tdot seen' : (i === ti ? 'tdot on' : 'tdot')) : (i === ti ? 'tdot on' : 'tdot');
     return `<div class="${cls}"></div>`;
   }).join('');
   const animCls = slideDir === 'prev' ? 'anim-prev' : 'anim-next';
@@ -46941,7 +46945,7 @@ function taskHtml(u, part, t, ti) {
     body = `
       <div class="task-q">${esc(t.q).replace('____', '______')}</div>
       ${qru}
-      <input class="fill zh-opt${isRuText(t.q) ? ' ruq' : ''}" placeholder="Введи ответ иероглифами" data-ans="${esc(t.answer)}" data-ti="${ti}" value="${esc(fillLoad(u.unit, part.id, ti))}" oninput="fillSaveFrom(this)">`;
+      <input class="fill zh-opt${isRuText(t.q) ? ' ruq' : ''}" placeholder="Введи ответ иероглифами" enterkeyhint="done" autocomplete="off" autocorrect="off" data-ans="${esc(t.answer)}" data-ti="${ti}" value="${esc(fillLoad(u.unit, part.id, ti))}" oninput="fillSaveFrom(this);refreshCheckBtn()" onkeydown="if(event.key==='Enter'){event.preventDefault();var b=document.getElementById('checkBtn');if(b&&!b.disabled)checkTask();}">`;
   } else if (t.type === 'tf') {
     body = `
       <div class="task-q${isRuText(t.q) ? ' ruq' : ''}">${esc(t.q)}</div>
@@ -46956,8 +46960,8 @@ function taskHtml(u, part, t, ti) {
   return body + `
     <div class="task-result" id="taskResult"></div>
     <div class="btn-row">
-      <button class="btn" onclick="checkTask()">Проверить</button>
-      <button class="btn ghost" onclick="showAnswer()">Показать ответ</button>
+      <button class="btn" id="checkBtn" onclick="checkTask()" disabled>Проверить</button>
+      <button class="btn btn-link-answer" onclick="showAnswer()">Показать ответ</button>
     </div>
     ${hasText}`;
 }
@@ -46965,10 +46969,18 @@ function taskHtml(u, part, t, ti) {
 function pick(el) {
   el.parentElement.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
+  refreshCheckBtn();
+}
+function refreshCheckBtn() {
+  const b = document.getElementById('checkBtn');
+  if (!b || !curPart) return;
+  const t = curPart.tasks[curTi];
+  b.disabled = getAnswer(t) === null;
 }
 function pickTf(el) {
   el.parentElement.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
   el.classList.add('selected');
+  refreshCheckBtn();
 }
 
 function getAnswer(t) {
@@ -46987,6 +46999,12 @@ function getAnswer(t) {
   return null;
 }
 
+function acceptedAnswers(t) {
+  const list = [];
+  if (t && t.answer != null) list.push(String(t.answer));
+  if (t && Array.isArray(t.answerAlt)) t.answerAlt.forEach(function(a){ if (a != null) list.push(String(a)); });
+  return list;
+}
 function checkTask() {
   const t = curPart.tasks[curTi];
   const ans = getAnswer(t);
@@ -47005,8 +47023,9 @@ function checkTask() {
     const inp = document.querySelector('#taskCard .fill');
     inp.classList.remove('ok', 'bad');
     const normA = s => String(s).normalize('NFKC').replace(/[\s\u200B-\u200F\u2028\u2029\u202A-\u202E\u2060-\u206F\uFEFF\uFE00-\uFE0F，。！？、；：""''（）《》〈〉,.!?;:'"()…—\-·]/g, '');
-    if (ans !== null && normA(ans) === normA(t.answer)) { correct = true; inp.classList.add('ok'); }
-    else if (ans !== null) { inp.classList.add('bad'); fillBadMsg = '❌ Неверно. Ожидалось: «' + t.answer + '» (ты ввёл: «' + (inp.value || ' ') + '»)'; }
+    const okAnswers = acceptedAnswers(t);
+    if (ans !== null && okAnswers.some(function(a){ return normA(ans) === normA(a); })) { correct = true; inp.classList.add('ok'); }
+    else if (ans !== null) { inp.classList.add('bad'); fillBadMsg = '❌ Неверно. Ожидалось: «' + okAnswers[0] + '» (ты ввёл: «' + (inp.value || ' ') + '»)'; }
   } else if (t.type === 'tf') {
     document.querySelectorAll('#taskCard .tf-btn').forEach(b => {
       b.classList.remove('ok', 'bad');
@@ -52079,13 +52098,20 @@ function showAnswer() {
     res.textContent = 'Ответ: ' + (t.answer ? '✓ Верно' : '✗ Неверно');
   }
   res.className = 'task-result ok';
+  // «смотрел ответ» — это не «решено»: ставим отдельную жёлтую отметку
+  prog[curUnit.unit] = prog[curUnit.unit] || {};
+  prog[curUnit.unit][curPart.id] = prog[curUnit.unit][curPart.id] || {};
+  if (prog[curUnit.unit][curPart.id][curTi] !== true) prog[curUnit.unit][curPart.id][curTi] = 'seen';
+  save(prog);
+  renderDots();
+  refreshCheckBtn();
 }
 
 function renderDots() {
   const t = curPart.tasks[curTi];
   const p = prog[curUnit.unit] && prog[curUnit.unit][curPart.id];
   const dots = curPart.tasks.map((x, i) => {
-    const cls = p ? (p[i] === true ? 'tdot good' : p[i] === false ? 'tdot bad' : (i === curTi ? 'tdot on' : 'tdot')) : (i === curTi ? 'tdot on' : 'tdot');
+    const cls = p ? (p[i] === true ? 'tdot good' : p[i] === false ? 'tdot bad' : p[i] === 'seen' ? 'tdot seen' : (i === curTi ? 'tdot on' : 'tdot')) : (i === curTi ? 'tdot on' : 'tdot');
     return `<div class="${cls}"></div>`;
   }).join('');
   const el = document.querySelector('.task-dots');
