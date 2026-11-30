@@ -273,7 +273,7 @@
   function renderLibrary(){
     const books = data.books.map(book => `
       <article class="book-card">
-        <a class="book-link" href="${book.id === 'book-tea-culture' ? 'books/chinese-tea-culture.html' : book.id === 'book-tea-history' ? 'books/tea-history.html' : `?section=library&amp;book=${book.id}`}">
+        <a class="book-link" href="${book.id === 'book-tea-culture' ? 'books/chinese-tea-culture.html' : book.id === 'book-tea-history' ? 'books/tea-history.html' : book.id === 'book-culture' ? 'books/culture.html' : book.id === 'book-history' ? 'books/history.html' : book.id === 'book-geo' ? 'books/geography.html' : `?section=library&amp;book=${book.id}`}">
           <img src="${book.cover}" alt=""><div><h3>${esc(book.title)}</h3><span lang="zh">${esc(book.cn)}</span></div>
         </a>
         ${makeFavoriteButton({id:`book:${book.id}`, type:'книга', title:book.title, raw:book.note, source:'Библиотека'})}
@@ -288,9 +288,15 @@
   }
 
   function renderBook(bookId){
-    if (bookId === 'book-tea-culture' || bookId === 'book-tea-history') {
-      const to = bookId === 'book-tea-culture' ? 'books/chinese-tea-culture.html' : 'books/tea-history.html';
-      window.location.replace(to);
+    const directBooks = {
+      'book-tea-culture': 'books/chinese-tea-culture.html',
+      'book-tea-history': 'books/tea-history.html',
+      'book-culture': 'books/culture.html',
+      'book-history': 'books/history.html',
+      'book-geo': 'books/geography.html'
+    };
+    if (directBooks[bookId]) {
+      window.location.replace(directBooks[bookId]);
       return '';
     }
     const book = data.books.find(b => b.id === bookId) || data.books[0];
@@ -342,7 +348,7 @@
     if(type.startsWith('province') && provinceById(id)) return '?section=guide&province='+id;
     if(type === 'tea') return 'tea.html#'+encodeURIComponent(id);
     if(type === 'trip') return '?section=trips#'+encodeURIComponent(id);
-    if(type.startsWith('book') && data.books.some(b=>b.id===id)) return '?section=library&book='+id+(type==='book-section'?'#part-'+Number(part):'');
+    if(type.startsWith('book') && data.books.some(b=>b.id===id)) { const pages={'book-tea-culture':'books/chinese-tea-culture.html','book-tea-history':'books/tea-history.html','book-culture':'books/culture.html','book-history':'books/history.html','book-geo':'books/geography.html'}; return pages[id] || '?section=library&book='+id+(type==='book-section'?'#part-'+Number(part):''); }
     return '';
   }
 
