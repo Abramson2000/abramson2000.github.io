@@ -430,3 +430,11 @@ body:has(.tea-classification) .content-main{width:100%}
 .tea-tree-card.tea-tree-oolong .tea-tree-title,.tea-tree-card.tea-tree-oolong .tea-tree-cn{color:#514b87!important}
 @media(max-width:650px){.tea-tree-connector{display:none}.tea-tree-columns{margin-top:12px}}
 .shelf-title{margin:28px 0 0;color:var(--green);font-size:28px;font-weight:500}
+.book-toc{margin:18px 0 6px;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.82);border:1px solid rgba(18,71,56,.08)}
+.book-toc h3{margin:0 0 10px;font-size:22px;color:var(--green);font-weight:500}
+.book-toc ol{list-style:none;margin:0;padding:0;counter-reset:toc;columns:2;column-gap:26px}
+.book-toc li{margin:0 0 6px;break-inside:avoid}
+.book-toc a{display:flex;gap:10px;align-items:baseline;color:var(--muted);text-decoration:none;font-size:17px;line-height:1.35}
+.book-toc a:hover{color:var(--green)}
+.book-toc .toc-num{flex:0 0 26px;text-align:right;font-variant-numeric:tabular-nums;color:var(--green);font-weight:600}
+@media (max-width:680px){.book-toc ol{columns:1}}

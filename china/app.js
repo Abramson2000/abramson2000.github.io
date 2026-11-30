@@ -313,6 +313,7 @@
     }
     const book = data.books.find(b => b.id === bookId) || data.books[0];
     const sections = book.sections.map((s, idx) => `<div class="book-section" id="part-${idx}"><div class="book-number">${idx+1}</div><div class="book-section-copy"><div class="book-section-head"><h3>${s.title}</h3>${makeFavoriteButton({ id:`book-section:${book.id}:${idx}`, type:'фрагмент книги', title:`${book.title} · ${s.title}`, raw:s.text, source:`Библиотека · ${book.title}` })}</div><p>${s.text}</p></div></div>`).join('');
+    const toc = book.sections.length > 2 ? `<nav class="book-toc" aria-label="Оглавление"><h3>Оглавление</h3><ol>${book.sections.map((s, idx) => `<li><a href="#part-${idx}"><span class="toc-num">${idx+1}</span><span>${s.title}</span></a></li>`).join('')}</ol></nav>` : '';
     const side = `
       <div class="side-panel book-side">
         <img src="${book.cover}" class="book-cover-large" alt="${esc(book.title)}" />
@@ -332,6 +333,7 @@
         ${book.id === 'book-history' ? '<a class="back-btn" href="books/history.html">Читать иллюстрированный курс по истории →</a>' : ''}
         ${book.id === 'book-geo' ? '<a class="back-btn" href="books/geography.html">Читать иллюстрированное содержание · 97 тем →</a>' : ''}
         <div class="book-takeaway-block"><h3>О книге</h3><p>${book.note}</p><div class="book-main-idea"><strong>Главное:</strong> ${book.takeaway}</div></div>
+        ${toc}
         <div class="book-sections">${sections}</div>
       </div>`;
     return pageChrome(book.title, 'Подробный разбор содержания', content, side);

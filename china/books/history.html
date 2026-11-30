@@ -17,4 +17,10 @@ document.addEventListener('click',event=>{
  caption.textContent=link.closest('figure').querySelector('figcaption').textContent;
  viewer.showModal();
 });
-viewer.addEventListener('click',event=>{if(event.target!==photo)viewer.close()});</script></head></html>
+viewer.addEventListener('click',event=>{if(event.target!==photo)viewer.close()});</script>
+<style id="toc-numbers">
+main{counter-reset:chap}
+main section > h2:first-of-type::before{counter-increment:chap;content:counter(chap) ". ";color:#215144}
+nav a[href^="#"]{counter-increment:none}
+</style>
+</head></html>
