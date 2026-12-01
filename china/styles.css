@@ -557,3 +557,8 @@ body:has(.tea-classification) .content-main{width:100%}
 /* складной iPhone Duo: верхний отступ под Dynamic Island и динамическая высота */
 .main{padding-top:calc(16px + env(safe-area-inset-top,0px))}
 .topbar{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+
+@media (pointer: coarse){
+  /* iPhone Duo и телефон: минимальная зона нажатия для меток карты 44×44 без изменения вида */
+  .map-label{ min-width:44px; min-height:44px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+}
