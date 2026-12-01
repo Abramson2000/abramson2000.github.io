@@ -543,3 +543,13 @@ body:has(.tea-classification) .content-main{width:100%}
  .tea6-group-title{font-size:13.5px}
  .tea6-group-info p{font-size:13.5px}
 }
+
+/* ===== вход в справочный портал мифологии ===== */
+.myth-entry{display:flex;align-items:center;gap:16px;margin:8px 0 18px;padding:18px 20px;border-radius:24px;background:linear-gradient(135deg,#f3f8f0,#e8f2e2);border:1px solid rgba(18,71,56,.10);box-shadow:var(--shadow);text-decoration:none;color:var(--green)}
+.myth-entry:hover{background:linear-gradient(135deg,#eef6ea,#dfeed6)}
+.myth-entry-cn{font-family:var(--cn-font);font-size:38px;line-height:1;color:#2f6d52}
+.myth-entry-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.myth-entry-copy b{font-size:20px;color:var(--green)}
+.myth-entry-copy small{font-size:14px;color:#5f746b;line-height:1.35}
+.myth-entry-go{margin-left:auto;font-size:24px;color:#3d7a5e}
+@media (max-width:640px){.myth-entry{padding:14px 16px;gap:12px}.myth-entry-cn{font-size:30px}.myth-entry-copy b{font-size:17px}.myth-entry-copy small{font-size:12.5px}}
