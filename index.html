@@ -309,7 +309,7 @@ body {
 .pl-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 /* v4.28.0: «План» на компьютере — во всю ширину, с воздухом в ячейках */
 body.plan-mode .view, body.plan-mode .work > #view { max-width: none; padding-left: 10px; padding-right: 10px; }
-.plan-wrap { overflow: auto; padding: 0 10px 24px; max-height: calc(100vh - 190px); }
+.plan-wrap { overflow: auto; padding: 0 10px 24px; max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); }
 .plan-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
 /* v4.26.0: сетка — вертикальные и горизонтальные линии, иначе цифры сливаются */
 .plan-tbl th, .plan-tbl td { padding: 9px 16px; border-bottom: 1px solid #e6e6e6; border-right: 1px solid #ececec; white-space: nowrap; text-align: right; }
@@ -700,7 +700,7 @@ body.logged-out .off-chip { display: none !important; }
 .sheet-back svg { color: var(--brand); }
 
 /* Login */
-#loginScreen { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
+#loginScreen { display: none; min-height: 100vh; min-height: 100dvh; align-items: center; justify-content: center; padding: 24px; }
 body.logged-out #loginScreen { display: flex; }
 body.logged-out .topbar,
 body.logged-out .tabs,
@@ -1200,7 +1200,7 @@ details.detail-block[open] > summary { margin-bottom: 6px; }
   /* v3.15.0: карточка — вторая колонка внутри .work; col ширины фиксированы, не прыгают */
   .work .hover-card {
     flex: 0 0 calc(55% - 8px); position: sticky; top: 8px;
-    max-height: calc(100vh - 24px); overflow-y: auto;
+    max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto;
   }
   /* v3.16.1: до выбора клиники плашки в правой колонке нет (ни текста, ни фона, ни рамки, ни тени),
      но место сохранено — список не дёргается и не меняет ширину при открытии карточки */
@@ -2693,7 +2693,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.19.5';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.19.6';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }

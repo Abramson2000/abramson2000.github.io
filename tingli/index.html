@@ -1239,6 +1239,15 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
 .crs-sheet .crs-grab { display: none; }
 .crs-sheet .crs-sheet-h { padding: 14px 16px 12px; }
 .crs-sheet .crs-sheet-b { padding: 12px 16px 16px; }
+
+/* ==== iPhone Duo и крупные пальцевые цели (touch-зоны ≥44px без изменения вида) ==== */
+@media (pointer: coarse){
+  .crs-nb{ min-width:44px; min-height:44px; }
+  .crs-seg button{ min-height:44px; }
+  .crs-add{ min-height:44px; }
+  .crs-more{ padding:12px 10px 14px 12px; margin:-10px -8px -8px -10px; }
+  .crs-c-join{ padding:6px 4px; }
+}
 </style>
 </head>
 <body>
@@ -41187,7 +41196,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.85.1';
+const APP_VER = '6.86.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -55783,7 +55792,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.85.1';
+  const SW_BUILD = 'offline-6.86.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
