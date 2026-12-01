@@ -42,7 +42,10 @@ body{font-family:Georgia,"Times New Roman",serif}
 dialog.myth-dlg{max-width:660px;width:min(94vw,660px);border:0;border-radius:24px;padding:0;background:#fff;box-shadow:0 30px 70px rgba(18,71,56,.28)}
 dialog.myth-dlg::backdrop{background:rgba(12,38,30,.45)}
 .myth-dlg-in{padding:0 0 18px}
-.myth-dlg-pic{height:220px;background:#eef3ee center/cover no-repeat}
+.myth-dlg-pic{background:#f2f6f1;display:flex;align-items:center;justify-content:center;padding:10px 10px 0}
+.myth-dlg-pic img{max-width:100%;max-height:62vh;width:auto;height:auto;object-fit:contain;border-radius:12px;cursor:zoom-in}
+.myth-dlg-pic a{display:flex;justify-content:center}
+.myth-open-full{display:inline-block;margin:10px 20px 0;font-size:13px;color:#3d7a5e;text-decoration:underline}
 .myth-dlg-pic.glyph{display:flex;align-items:center;justify-content:center;font-family:var(--cn-font);font-size:86px;color:#b9cfbe}
 .myth-dlg-copy{padding:16px 20px 0}
 .myth-dlg-copy .myth-name{font-size:34px}
@@ -81,7 +84,8 @@ dialog.myth-dlg::backdrop{background:rgba(12,38,30,.45)}
 
 <dialog class="myth-dlg" id="mythDlg"><div class="myth-dlg-in">
   <button class="myth-close" id="mythClose" aria-label="Закрыть">×</button>
-  <div class="myth-dlg-pic" id="mythDlgPic"></div>
+  <div class="myth-dlg-pic" id="mythDlgPic"><a id="mythDlgLink" href="#" target="_blank" rel="noopener"><img id="mythDlgImg" alt=""></a></div>
+  <a class="myth-open-full" id="mythDlgFull" href="#" target="_blank" rel="noopener">Открыть в полном размере ↗</a>
   <div class="myth-dlg-copy">
     <div class="myth-name" id="mythDlgCn"></div>
     <div class="myth-py" id="mythDlgPy"></div>
@@ -167,8 +171,23 @@ dialog.myth-dlg::backdrop{background:rgba(12,38,30,.45)}
     const f = D.figures.find(x => x.id === id);
     if (!f) return;
     const pic = document.getElementById('mythDlgPic');
-    if (f.img){ pic.className = 'myth-dlg-pic'; pic.style.backgroundImage = `url(${f.img})`; pic.textContent=''; }
-    else { pic.className = 'myth-dlg-pic glyph'; pic.style.backgroundImage = ''; pic.textContent = f.cn; }
+    const imgEl = document.getElementById('mythDlgImg');
+    const linkEl = document.getElementById('mythDlgLink');
+    const fullEl = document.getElementById('mythDlgFull');
+    if (f.img){
+      const big = f.img.replace('/myth/', '/myth/big/');
+      pic.className = 'myth-dlg-pic';
+      imgEl.style.display = '';
+      imgEl.src = big;
+      imgEl.alt = f.ru;
+      linkEl.href = big; fullEl.href = big;
+      fullEl.style.display = '';
+    } else {
+      pic.className = 'myth-dlg-pic glyph';
+      imgEl.removeAttribute('src'); imgEl.style.display = 'none';
+      pic.textContent = f.cn;
+      fullEl.style.display = 'none';
+    }
     document.getElementById('mythDlgCn').textContent = f.cn;
     document.getElementById('mythDlgPy').textContent = f.py;
     document.getElementById('mythDlgRu').textContent = f.ru;
