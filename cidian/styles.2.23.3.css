@@ -148,3 +148,6 @@ html,body{overflow-x:clip}
 
 /* 2.23.3: бейдж версии не должен вылезать за экран на узких телефонах */
 @media(max-width:520px){.title-row{flex-wrap:wrap;row-gap:4px}.ver{flex:0 0 auto}}
+
+/* складной Duo: динамическая высота */
+.shell{min-height:100vh;min-height:100dvh}

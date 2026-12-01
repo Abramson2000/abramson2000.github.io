@@ -454,3 +454,9 @@ button { color: inherit; }
 .lesson-rail::-webkit-scrollbar { width: 6px; }
 .lesson-rail::-webkit-scrollbar-thumb { background: rgba(29,29,33,.18); border-radius: 6px; }
 @media (max-width: 899px) { .lesson-rail { max-height: none; overflow: visible; } }
+
+/* ==== складной Duo: верхний вырез и динамическая высота ==== */
+.topbar { height: calc(74px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+@media (max-width: 899px){ .topbar { height: calc(64px + env(safe-area-inset-top, 0px)); } }
+body { min-height: 100vh; min-height: 100dvh; }
+.lesson-rail { max-height: calc(100vh - 130px); max-height: calc(100dvh - 130px); }
