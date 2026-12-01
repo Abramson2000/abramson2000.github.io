@@ -157,15 +157,15 @@ th{font:13px/1.3 -apple-system,sans-serif;color:#5b7367;text-transform:uppercase
 <p><small><a href="./?section=tea">← В раздел «Дао чая»</a></small></p>
 </main>
 
-<script src="data.js?v=2.21"></script>
+<script src="data.js?v=2.68.1"></script>
 <script>
 (function(){
   const items=(window.APP_DATA&&window.APP_DATA.tea)||[];
-  const liked=new Set(['tea-gaba-kv','tea-daxueshan','tea-jibian','tea-ailaoshan','tea-bj','tea-taiwan-orange']);
+  const liked=new Set(['tea-yesheng-2026','tea-gaba-kv','tea-daxueshan','tea-jibian','tea-ailaoshan','tea-bj','tea-taiwan-orange']);
   const disliked=new Set(['tea-thai-gaba','tea-hongyu','tea-hainan']);
   const neutral=new Set(['tea-mixiang','tea-longyan']);
   const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const card=t=>'<article class="card" id="'+esc(t.id)+'"><h3>'+esc(t.title)+(t.rating&&t.rating!=='?'&&t.rating!=='—'?' <span class="rating">'+esc(t.rating)+'</span>':'')+'</h3><p class="meta">'+esc(t.subtitle)+'</p><p>'+esc(t.note)+'</p><small>'+esc(t.favoriteHint)+'</small></article>';
+  const card=t=>'<article class="card" id="'+esc(t.id)+'"><h3>'+esc(t.title)+(t.rating&&t.rating!=='?'&&t.rating!=='—'?' <span class="rating">'+esc(t.rating)+'</span>':'')+'</h3><p class="meta">'+esc(t.subtitle)+'</p><p>'+esc(t.note)+'</p><small>'+esc(t.favoriteHint)+'</small>'+(t.id==='tea-yesheng-2026'?'<p><a href="https://daochai.ru/vid-chaya/krasnyj-chaj/e-shen-shaygan-huncha-dikiy-shayhun-2021-mart/">Карточка чая у продавца</a></p>':'')+'</article>';
   const groups={ 'tea-liked':[], 'tea-disliked':[], 'tea-neutral':[], 'tea-unrated':[] };
   for(const t of items){const group=liked.has(t.id)?'tea-liked':disliked.has(t.id)?'tea-disliked':neutral.has(t.id)?'tea-neutral':'tea-unrated';groups[group].push(t);}
   for(const [id,group] of Object.entries(groups)){const node=document.getElementById(id);if(node)node.innerHTML=group.map(card).join('');}
