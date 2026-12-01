@@ -1245,8 +1245,11 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
   .crs-nb{ min-width:44px; min-height:44px; }
   .crs-seg button{ min-height:44px; }
   .crs-add{ min-height:44px; }
-  .crs-more{ padding:12px 10px 14px 12px; margin:-10px -8px -8px -10px; }
-  .crs-c-join{ padding:6px 4px; }
+  .crs-more, .crs-hw-compact .crs-more, .crs-card.hw.crs-hw-compact .crs-more{
+    min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center;
+  }
+  .crs-c-join{ min-height:44px; display:inline-flex; align-items:center; padding:0 6px; }
+  .crs-sync{ min-width:44px; min-height:44px; }
 }
 </style>
 </head>
@@ -41196,7 +41199,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.86.0';
+const APP_VER = '6.86.1';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -55792,7 +55795,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.86.0';
+  const SW_BUILD = 'offline-6.86.1';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
