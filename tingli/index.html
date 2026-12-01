@@ -41634,7 +41634,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.87.0';
+const APP_VER = '6.88.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -44491,15 +44491,19 @@ function rikNextDay(rec) {             // день, с которого урок
 function rikDayKey(ts) { const d = new Date(ts || 0); d.setHours(0, 0, 0, 0); return d.getTime(); }
 function rikTodayCount(pr) {                     // новые уроки, впервые сданные сегодня
   const t = rikDayKey(Date.now());
+  const live = {}; RIK_UNITS.forEach(function (u) { if (rikVisible(u)) live[u.n] = 1; });
   return Object.keys(pr).filter(function (k) {
+    if (!live[k]) return false;                            // 6.88.0: записи без живого урока не считаем
     if (!pr[k] || !pr[k].ok || !pr[k].at) return false;
     return rikDayKey(pr[k].at) === t;
   }).length;
 }
 function rikReviewCount(pr) {                    // повторы, сделанные сегодня
   const t = rikDayKey(Date.now());
+  const live = {}; RIK_UNITS.forEach(function (u) { if (rikVisible(u)) live[u.n] = 1; });
   return Object.keys(pr).filter(function (k) {
     if (!String(k).match(/^\d+$/)) return false;          // зачёты сюда не считаем
+    if (!live[k]) return false;                            // 6.88.0: записи без живого урока не считаем
     if (!pr[k] || !pr[k].ok || !(pr[k].rv || 0)) return false;   // только успешный повтор
     if (rikDayKey(pr[k].at) === t) return false;
     return rikDayKey(pr[k].last) === t;
@@ -44509,6 +44513,7 @@ function rikReviewDue(pr) {                      // сдано раньше, п�
   if (RIK_BETA) return [];                       // в бете повторы не навязываем
   const t = rikDayKey(Date.now());
   return RIK_UNITS.filter(function (u) {
+    if (!rikVisible(u)) return false;              // 6.88.0: скрытые «скоро» в повторы не попадают
     const r = pr[u.n];
     if (!r || !r.ok) return false;
     if (rikDayKey(r.at) === t) return false;      // сдан сегодня — не повтор
@@ -44556,6 +44561,53 @@ setTimeout(function () {
       const m = JSON.parse(mraw) || {}, mc = rikStripTodayMis(m);
       if (JSON.stringify(mc) !== JSON.stringify(m)) { localStorage.setItem(RIK_MIS_KEY, JSON.stringify(mc)); if (typeof scheduleBackup === 'function') scheduleBackup(RIK_MIS_KEY); }
     }
+  } catch (e) {}
+}, 0);
+/* 6.88.0: 29.11 (6.63.0) курс грамматики перестроили — номера уроков съехали.
+   Часть отметок оказалась на скрытых уроках «скоро» (счётные слова), которые
+   пройти нельзя: отсюда «повтор 3» по уроку, которого Саша не проходил.
+   Такие записи возвращаем на их тему по старому порядку курса. Однократно. */
+setTimeout(function rikFixSoonProgress() {
+  try {
+    const FLAG = 'tingli-rik-soon-fix-6880';
+    if (localStorage.getItem(FLAG)) return;
+    localStorage.setItem(FLAG, '1');
+    var OLD_TITLES = ["都 · 全 · 所有的", "一点儿 · 有一点儿", "刚", "刚才", "刚刚", "就 · 才", "再 · 又 · …了就", "过", "比较句", "状态补语", "结果补语", "趋向补语", "补语", "把字句", "被", "是…的 · 重动句", "存现句", "一边…一边 · V着V2", "越来越 · 越…越…", "一…也不 · 什么都", "疑问代词 без вопроса", "谁…谁 · 什么…什么", "会 · 能 · 可以", "出来 · 起来 · 下去", "很 · 真 · 太", "马上 · 突然 · 渐渐 · 一直", "常常 · 往往 · 偶尔 · 一再", "大概 · 也许 · 恐怕 · 至少", "听说 · 据说 · 看样子 · 总的来说", "到底 · 毕竟 · 竟然 · 反而", "如果…就 · 只要…就", "先…再…然后", "V好 · 看出来 · 看起来", "还是 · 或者 · 呢", "感兴趣 · 时间 · 关于", "让 · 叫 · 使", "一方面…另一方面", "不是…就是 · X是X，就是", "都…了", "X就X吧 · X什么", "主谓谓语句 · 兼语句", "重动词", "V-фраза как主语 · 宾语 · 定语", "由于…因此 · 要是…就", "自从 · 由 · 朝 · 按照", "动量词 顿/口/眼 · 死了", "用「是」强调 · 不仅…还", "任何 · 随着 · 等", "X就是了 · 不过 · 并", "得 (děi)", "人家", "再三", "却", "几乎", "对于", "根据 · 作为", "在…上 / 下 / 中", "是…的 2 (мнение)", "甚至 · 于是 · 再说", "V得/不了 · 来得及", "既…又 · 各X各的 · 至少", "够 · 厉害 · 偶尔", "此 · 从来 · 再次 · 而", "在…方面 · 拿…来说 · 跟…相比", "不管…都/也", "否则 · 使", "有A有B · 有什么好X的 · 有的是", "离合词"];
+    var T663 = Date.UTC(2026, 10, 29, 6, 6, 30);       // выход 6.63.0, 09:06 МСК
+    var pos = {};
+    RIK_UNITS.forEach(function (u) { if (!u.soon) pos[u.zh] = u.n; });
+    function rep(storageKey) {
+      var raw = localStorage.getItem(storageKey);
+      if (!raw) return;
+      var p = {};
+      try { p = JSON.parse(raw) || {}; } catch (e) { return; }
+      var out = {}, changed = false;
+      Object.keys(p).forEach(function (k) {
+        var rec = p[k];
+        var u = /^\d+$/.test(k) ? RIK_UNITS.filter(function (x) { return x.n === +k; })[0] : null;
+        if (!u || !u.soon) { out[k] = rec; return; }        // запись на живом уроке — не трогаем
+        var t = (rec && rec.at && rec.at < T663) ? OLD_TITLES[(+k) - 1] : '';
+        var nn = t ? pos[t] : 0;
+        if (!nn) { changed = true; return; }                // непонятную запись просто убираем
+        var key = String(nn);
+        if (!out[key]) { out[key] = rec; changed = true; return; }
+        var a = out[key], b = rec;
+        var win = (+b.last || 0) > (+a.last || 0) ? b : a, lose = (win === b) ? a : b;
+        var m = Object.assign({}, lose, win);
+        m.ok = !!(a.ok || b.ok);
+        m.rv = Math.max(+a.rv || 0, +b.rv || 0);
+        m.miss = Math.max(+a.miss || 0, +b.miss || 0);
+        m.at = Math.min(+a.at || Infinity, +b.at || Infinity) || m.at;
+        out[key] = m;
+        changed = true;
+      });
+      if (changed) {
+        localStorage.setItem(storageKey, JSON.stringify(out));
+        if (typeof scheduleBackup === 'function') scheduleBackup(storageKey);
+      }
+    }
+    rep(RIK_SKEY);
+    if (RIK_PKEY !== RIK_SKEY) rep(RIK_PKEY);
   } catch (e) {}
 }, 0);
 /* слияние прогресса грамматики: зачёт не отбираем, дата берётся по последней попытке */
@@ -45976,7 +46028,7 @@ const RIK_ORDER_6820 = ["Порядок фразы: кто, когда, где",
 (function rikApplyOrder6820(){
   try {
     var FLAG = 'tingli-rik-order-6820';
-    if (localStorage.getItem(FLAG)) return;
+    var done = !!localStorage.getItem(FLAG);      // 6.88.0: порядок выравниваем ВСЕГДА,
     var idx = {}; RIK_ORDER_6820.forEach(function(t, i){ idx[t] = i + 1; });
     var titles = RIK_UNITS.map(function(u){ return u.ru; });
     if (titles.length !== RIK_ORDER_6820.length) return;            // состав не совпал — не трогаем
@@ -45986,6 +46038,7 @@ const RIK_ORDER_6820 = ["Порядок фразы: кто, когда, где",
 
     RIK_UNITS.sort(function(a, b){ return idx[a.ru] - idx[b.ru]; });
     RIK_UNITS.forEach(function(u, i){ u.n = i + 1; });
+    if (done) return;                               // 6.88.0: отметки переносим один раз
 
     function shift(obj){
       var out = {};
@@ -56253,7 +56306,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.87.0';
+  const SW_BUILD = 'offline-6.88.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
