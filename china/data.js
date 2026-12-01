@@ -1,10 +1,11 @@
-window.APP_VER = '2.46.0';
+window.APP_VER = '2.47.0';
 window.APP_DATA = {
   menu: [
     { id: 'guide', title: 'Путеводитель', icon: 'guide' },
     { id: 'library', title: 'Библиотека', icon: 'library' },
     { id: 'tea', title: 'Дао чая', icon: 'tea' },
     { id: 'trips', title: 'Поездки', icon: 'plane' },
+    { id: 'myth', title: 'Мифология', icon: 'myth', href: 'myth.html' },
     { id: 'references', title: 'Справочники', icon: 'help' }
   ],
   visitedDefaults: ['LN','HL','JS','ZJ','HB','HN','SC','SN','GS','XJ','SH','MO'],

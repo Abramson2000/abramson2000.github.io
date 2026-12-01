@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мифология Китая · справочник персонажей</title>
+<meta name="description" content="Справочный портал китайской мифологии: первопредки, правители, герои, боги, бессмертные, духи и чудовища — с названием на китайском, пиньинем и русским именем.">
+<link rel="stylesheet" href="styles.css">
+<style>
+:root{--myth-radius:22px}
+body{font-family:Georgia,"Times New Roman",serif}
+.myth-wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+.myth-back{display:inline-block;font-size:15px;color:var(--muted);margin-bottom:14px}
+.myth-head h1{margin:6px 0 6px;font-size:44px;line-height:1.05;color:var(--green);font-weight:500}
+.myth-head p{margin:0;color:#48675b;font-style:italic;font-size:18px;max-width:760px}
+.myth-underline{width:150px;height:7px;border-radius:999px;background:linear-gradient(90deg,#85c05c,#caed72);margin:14px 0 18px}
+.myth-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0 6px}
+.myth-search{flex:1 1 260px;min-width:220px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:16px;color:var(--text);font-family:inherit}
+.myth-search:focus{outline:2px solid #b7d9a8;border-color:#b7d9a8}
+.myth-count{font-size:14px;color:var(--muted);white-space:nowrap}
+.myth-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.myth-chip{border:1px solid rgba(18,71,56,.16);background:#fff;color:var(--green);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.myth-chip small{color:var(--muted);margin-left:6px;font-size:12px}
+.myth-chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.myth-chip.on small{color:#cfe6d6}
+.myth-cat{margin:26px 0 10px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#6d8a7c}
+.myth-cat b{color:var(--green);letter-spacing:0;text-transform:none;font-size:19px;font-weight:600;margin-right:8px;font-family:var(--cn-font)}
+.myth-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px}
+.myth-card{background:var(--panel);border:1px solid rgba(18,71,56,.08);border-radius:var(--myth-radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s ease}
+.myth-card:active{transform:scale(.99)}
+.myth-pic{height:150px;background:#eef3ee center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center}
+.myth-pic img{width:100%;height:100%;object-fit:cover}
+.myth-glyph{font-family:var(--cn-font);font-size:62px;color:#b9cfbe;line-height:1}
+.myth-body{padding:12px 14px 14px}
+.myth-name{font-family:var(--cn-font);font-size:22px;color:var(--green);line-height:1.15}
+.myth-py{font-size:13px;color:#7c9186;margin-top:2px}
+.myth-ru{font-size:17px;font-weight:600;margin-top:6px;color:var(--text)}
+.myth-role{font-size:13.5px;color:#4d6a5e;margin-top:4px;line-height:1.35}
+.myth-tag{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.9);border-radius:999px;padding:3px 9px;font-size:11px;color:#4d6a5e;letter-spacing:.04em}
+.myth-empty{padding:30px 6px;color:var(--muted)}
+.myth-foot{margin-top:34px;font-size:12.5px;color:#7c9186;line-height:1.5}
+dialog.myth-dlg{max-width:660px;width:min(94vw,660px);border:0;border-radius:24px;padding:0;background:#fff;box-shadow:0 30px 70px rgba(18,71,56,.28)}
+dialog.myth-dlg::backdrop{background:rgba(12,38,30,.45)}
+.myth-dlg-in{padding:0 0 18px}
+.myth-dlg-pic{height:220px;background:#eef3ee center/cover no-repeat}
+.myth-dlg-pic.glyph{display:flex;align-items:center;justify-content:center;font-family:var(--cn-font);font-size:86px;color:#b9cfbe}
+.myth-dlg-copy{padding:16px 20px 0}
+.myth-dlg-copy .myth-name{font-size:34px}
+.myth-dlg-copy dl{margin:14px 0 0;display:grid;grid-template-columns:112px 1fr;gap:8px 12px;font-size:15px}
+.myth-dlg-copy dt{color:#7c9186;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.myth-dlg-copy dd{margin:0;color:var(--text);line-height:1.5}
+.myth-dlg-copy p.desc{margin:14px 0 0;font-size:16px;line-height:1.6;color:#254b3f}
+.myth-close{position:absolute;right:10px;top:10px;border:0;background:rgba(255,255,255,.92);width:36px;height:36px;border-radius:50%;font-size:20px;color:#31554a;cursor:pointer}
+@media (max-width:640px){
+ .myth-head h1{font-size:32px}
+ .myth-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+ .myth-pic{height:118px}
+ .myth-name{font-size:19px}
+ .myth-ru{font-size:15px}
+ .myth-role{display:none}
+ .myth-dlg-copy dl{grid-template-columns:1fr;gap:2px 0}
+}
+</style>
+</head>
+<body>
+<main class="myth-wrap">
+  <a class="myth-back" href="./?section=references">← Справочники</a>
+  <header class="myth-head">
+    <h1>Мифология Китая</h1>
+    <p>Справочник персонажей: кто это, за что отвечает и откуда взялся. Названия — по-китайски, в пиньине и по-русски.</p>
+    <div class="myth-underline"></div>
+  </header>
+
+  <div class="myth-tools">
+    <input class="myth-search" id="mythSearch" type="search" placeholder="Поиск: 盘古, Nüwa, Нюйва, луна…" autocomplete="off" aria-label="Поиск по справочнику">
+    <div class="myth-count" id="mythCount"></div>
+  </div>
+  <div class="myth-chips" id="mythChips"></div>
+  <div id="mythList"></div>
+
+  <div class="myth-foot">
+    Справочник пополняется: это первая часть — 57 персонажей. Названия даны в трёх видах, категории — по месту в традиции.<br>
+    Изображения — Wikimedia Commons (в основном общественное достояние и свободные лицензии); при отсутствии портрета показан знак имени.
+  </div>
+</main>
+
+<dialog class="myth-dlg" id="mythDlg"><div class="myth-dlg-in">
+  <button class="myth-close" id="mythClose" aria-label="Закрыть">×</button>
+  <div class="myth-dlg-pic" id="mythDlgPic"></div>
+  <div class="myth-dlg-copy">
+    <div class="myth-name" id="mythDlgCn"></div>
+    <div class="myth-py" id="mythDlgPy"></div>
+    <div class="myth-ru" id="mythDlgRu" style="font-size:22px;margin-top:8px"></div>
+    <dl>
+      <dt>Категория</dt><dd id="mythDlgCat"></dd>
+      <dt>За что отвечает</dt><dd id="mythDlgRole"></dd>
+      <dt>Откуда известен</dt><dd id="mythDlgOrigin"></dd>
+    </dl>
+    <p class="desc" id="mythDlgDesc"></p>
+  </div>
+</div></dialog>
+
+<script src="myth-data.js"></script>
+<script>
+(() => {
+  const D = window.MYTH;
+  const cats = new Map(D.categories);
+  const listEl = document.getElementById('mythList');
+  const chipsEl = document.getElementById('mythChips');
+  const countEl = document.getElementById('mythCount');
+  const searchEl = document.getElementById('mythSearch');
+  let cat = 'all', q = '';
+
+  const order = D.categories.map(c => c[0]);
+  const norm = s => (s || '').toLowerCase();
+
+  function matches(f){
+    if (cat !== 'all' && f.cat !== cat) return false;
+    if (!q) return true;
+    const hay = [f.cn, f.py, f.ru, f.role, f.origin, f.desc].join(' ').toLowerCase();
+    return hay.includes(q);
+  }
+
+  function card(f){
+    const pic = f.img
+      ? `<div class="myth-pic"><img src="${f.img}" alt="${f.ru}" loading="lazy"><span class="myth-tag">${cats.get(f.cat) || ''}</span></div>`
+      : `<div class="myth-pic"><span class="myth-glyph">${f.cn}</span><span class="myth-tag">${cats.get(f.cat) || ''}</span></div>`;
+    return `<article class="myth-card" data-id="${f.id}" role="button" tabindex="0">
+      ${pic}
+      <div class="myth-body">
+        <div class="myth-name">${f.cn}</div>
+        <div class="myth-py">${f.py}</div>
+        <div class="myth-ru">${f.ru}</div>
+        <div class="myth-role">${f.role}</div>
+      </div>
+    </article>`;
+  }
+
+  function render(){
+    const shown = D.figures.filter(matches);
+    countEl.textContent = shown.length + ' из ' + D.figures.length;
+    if (!shown.length){ listEl.innerHTML = '<div class="myth-empty">Ничего не нашлось. Попробуй другое имя или сбрось фильтр.</div>'; return; }
+    const byCat = new Map(order.map(k => [k, []]));
+    shown.forEach(f => { (byCat.get(f.cat) || []).push(f); });
+    let html = '';
+    order.forEach(k => {
+      const arr = byCat.get(k);
+      if (!arr || !arr.length) return;
+      html += `<h2 class="myth-cat"><b>${cats.get(k)}</b>${arr.length}</h2>`;
+      html += `<div class="myth-grid">${arr.map(card).join('')}</div>`;
+    });
+    listEl.innerHTML = html;
+  }
+
+  function renderChips(){
+    const all = `<button class="myth-chip ${cat==='all'?'on':''}" data-cat="all">Все<small>${D.figures.length}</small></button>`;
+    chipsEl.innerHTML = all + D.categories.map(([k, t]) => {
+      const n = D.figures.filter(f => f.cat === k).length;
+      return `<button class="myth-chip ${cat===k?'on':''}" data-cat="${k}">${t}<small>${n}</small></button>`;
+    }).join('');
+  }
+
+  chipsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]');
+    if (!b) return;
+    cat = b.dataset.cat; renderChips(); render();
+  });
+  searchEl.addEventListener('input', () => { q = norm(searchEl.value.trim()); render(); });
+
+  const dlg = document.getElementById('mythDlg');
+  function open(id){
+    const f = D.figures.find(x => x.id === id);
+    if (!f) return;
+    const pic = document.getElementById('mythDlgPic');
+    if (f.img){ pic.className = 'myth-dlg-pic'; pic.style.backgroundImage = `url(${f.img})`; pic.textContent=''; }
+    else { pic.className = 'myth-dlg-pic glyph'; pic.style.backgroundImage = ''; pic.textContent = f.cn; }
+    document.getElementById('mythDlgCn').textContent = f.cn;
+    document.getElementById('mythDlgPy').textContent = f.py;
+    document.getElementById('mythDlgRu').textContent = f.ru;
+    document.getElementById('mythDlgCat').textContent = cats.get(f.cat) || '';
+    document.getElementById('mythDlgRole').textContent = f.role;
+    document.getElementById('mythDlgOrigin').textContent = f.origin;
+    document.getElementById('mythDlgDesc').textContent = f.desc;
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+  }
+  listEl.addEventListener('click', e => {
+    const c = e.target.closest('.myth-card');
+    if (c) open(c.dataset.id);
+  });
+  listEl.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const c = e.target.closest('.myth-card');
+    if (c){ e.preventDefault(); open(c.dataset.id); }
+  });
+  document.getElementById('mythClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  renderChips(); render();
+})();
+</script>
+</body>
+</html>

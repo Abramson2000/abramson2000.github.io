@@ -15,6 +15,7 @@
     tea: `<img class="nav-ic" src="assets/icons/menu/tea.svg" alt="" width="28" height="28">`,
     plane: `<img class="nav-ic" src="assets/icons/menu/trips.svg" alt="" width="28" height="28">`,
     help: `<img class="nav-ic" src="assets/icons/menu/reference.svg" alt="" width="28" height="28">`,
+    myth: `<img class="nav-ic" src="assets/icons/menu/myth.svg" alt="" width="28" height="28">`,
     chevron: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
     star: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3 1.1-6.5L2.7 9.4l6.5-.9z"/></svg>`,
     bookStack: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 12 3l9 3.5L12 10z"/><path d="M3 12l9 3.5 9-3.5"/><path d="M3 17.5 12 21l9-3.5"/></svg>`,
@@ -47,7 +48,7 @@
   function renderNav(){
     const nav = document.getElementById('nav');
     nav.innerHTML = data.menu.map(item => `
-      <a class="nav-item ${state.section === item.id ? 'active' : ''}" href="?section=${item.id}" ${state.section === item.id ? 'aria-current="page"' : ''}>
+      <a class="nav-item ${state.section === item.id ? 'active' : ''}" href="${item.href || ('?section=' + item.id)}" ${state.section === item.id ? 'aria-current="page"' : ''}>
         <span class="nav-icon">${icons[item.icon]}</span><span>${item.title}</span>
       </a>`).join('');
   }
