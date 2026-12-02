@@ -2693,7 +2693,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.19.7';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.19.8';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -5969,6 +5969,25 @@ async function renderVisits() {
         ${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(d => `<div class="cal-dow">${d}</div>`).join('')}
         ${weeksHtml}
       </div>`;
+    // 6.19.8: идеи с месяцем без точных дат в сетке не рисуются — показываем их списком под календарём
+    const monthIdeas = (ideas || []).filter(i => visible(i) && passMgr(i) &&
+      !String(i.from || '').trim() && String(i.month || '').slice(0, 7) === curMonth);
+    if (monthIdeas.length) {
+      calHtml += `<div class="md-gap" style="padding:0 16px 8px">
+        <div class="md-sec">В этом месяце, без точных дат · <b>${monthIdeas.length}</b></div>
+        <div class="list visits-list">${monthIdeas.map(i => {
+          const title = String(i.title || i.note || i.goal || i.kind || 'визит').trim() || 'визит';
+          const city = String(i.city || '').trim();
+          const who = [...new Set((i.participants || []).map(canonManager).filter(Boolean))];
+          const remind = i.remind ? `<span class="remind-com">Напоминание ${esc(fmtDate(i.remind))}</span>` : '';
+          return `<div class="card list-row idea-month" data-idea-month="${i.noteId}">
+            <div class="list-row-top"><span class="rn-wrap"><span class="visit-title-sm">${esc(title)}</span></span><span class="row-next">${esc(monthLabel(curMonth))}</span></div>
+            <div class="row-why"><b>${esc(city || 'без города')}</b>${i.goal ? ' · ' + esc(String(i.goal).trim()) : ''}</div>
+            <div class="row-why">${who.length ? 'Участники: ' + esc(who.join(', ')) : 'Участники: —'}${remind}</div>
+          </div>`;
+        }).join('')}</div>
+      </div>`;
+    }
   }
 
   // ---- список: прошедшие и предстоящие ----
