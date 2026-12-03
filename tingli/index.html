@@ -42024,7 +42024,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.88.3';
+const APP_VER = '6.88.4';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -44914,6 +44914,8 @@ function rikReviewDue(pr) {                      // сдано раньше, п�
 function rikVisible(u) { return !u.soon; }
 function rikAvailable(n, pr) {
   if (RIK_BETA) return true;                     // в бете открыт любой урок
+  const gu = RIK_UNITS.find(function (x) { return x.n === n; });
+  if (gu && gu.gate && !gu.soon) return true;    // 6.88.4: новые темы открыты после зачёта
   if (pr[n] && pr[n].ok) return true;                       // пройденные открыты всегда
   if (rikReviewDue(pr).length) return false;                 // сначала повторы, потом новое
   if (rikTodayCount(pr) >= RIK_PER_DAY) return false;        // дневной лимит выбран
@@ -46409,6 +46411,221 @@ const RIK_ORD_TIME = /^(在|从|到|今天|昨天|明天|现在|每天|早上|�
 
   RIK_UNITS.length = 0;
   ordered.forEach(function (u, i) { u.n = i + 1; RIK_UNITS.push(u); });
+})();
+
+
+/* 6.88.4: три новые темы из урока 12.1 — в конец курса, закрыты до зачёта */
+(function rikAddEndTopics(){
+  var ADD = [
+ {
+  "zh": "对……来说",
+  "ru": "Для кого-то: мнение и позиция",
+  "rule": "Оборот ставит точку зрения конкретного человека или стороны.\nСхема:\n对 + человек/вещь + 来说，+ полное предложение\nСтоит в начале предложения, дальше идёт обычная фраза.\n对我来说，汉语最难的是语法。— Для меня самое трудное в китайском — грамматика.\n对外国人来说，汉语声调很难。— Для иностранцев тоны в китайском трудны.\n对你的健康来说，睡觉比工作重要。— Для твоего здоровья сон важнее работы.",
+  "traps": [
+   "来说 не ставится в конец: «汉语很难对我来说» — ошибка.",
+   "После 来说 обязательно запятая и целое предложение, а не одно слово."
+  ],
+  "ex": [
+   {
+    "zh": "对我来说，汉语最难的是语法。",
+    "py": "Duì wǒ lái shuō, Hànyǔ zuì nán de shì yǔfǎ.",
+    "ru": "Для меня самое трудное в китайском — грамматика."
+   },
+   {
+    "zh": "对外国人来说，汉语声调很难。",
+    "py": "Duì wàiguó rén lái shuō, Hànyǔ shēngdiào hěn nán.",
+    "ru": "Для иностранцев тоны в китайском очень трудны."
+   },
+   {
+    "zh": "对你的健康来说，睡觉比工作重要。",
+    "py": "Duì nǐ de jiànkāng lái shuō, shuìjiào bǐ gōngzuò zhòngyào.",
+    "ru": "Для твоего здоровья сон важнее работы."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "___我___，汉语语法最难。",
+    "opts": [
+     "对 … 来说",
+     "对 … 说",
+     "在 … 来说"
+    ],
+    "a": 0
+   },
+   {
+    "q": "___学生来说，这本书很有意思。",
+    "opts": [
+     "对",
+     "给",
+     "在"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Для наших студентов это хорошая возможность.",
+    "opts": [
+     "对我们的学生来说，这是个好机会。",
+     "我们觉得对学生是好机会。",
+     "对学生我们来说好机会。"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "zh": "把…V成…",
+  "ru": "Превратить A в B: 把 + A + V + 成 + B",
+  "rule": "Конструкция с 把 показывает, что с объектом что-то сделали и получился результат B.\nСхема:\n主语 + 把 + 宾语A + 动词 + 成 + 结果B\nОбъект A стоит сразу после 把, а не после глагола.\n我把十四说成四十。— Я сказал «сорок» вместо «четырнадцать».\n她把小说改成电影。— Она переделала роман в фильм.\n把鸡肉做成宫保鸡丁。— Приготовить из курицы гунбао цзидин.",
+  "traps": [
+   "«我把汉语翻译英语成了» — ошибка: 成 идёт сразу после глагола.",
+   "Объект после 把, а не в конце: «我翻译成英语汉语了» неверно.",
+   "Без 成 это обычное 把: 我把垃圾扔掉了 — выбросил, а не «превратил»."
+  ],
+  "ex": [
+   {
+    "zh": "我把十四说成四十。",
+    "py": "Wǒ bǎ shísì shuōchéng sìshí.",
+    "ru": "Я сказал «сорок» вместо «четырнадцать»."
+   },
+   {
+    "zh": "她把小说改成电影。",
+    "py": "Tā bǎ xiǎoshuō gǎichéng diànyǐng.",
+    "ru": "Она переделала роман в фильм."
+   },
+   {
+    "zh": "我把面包切成面包片。",
+    "py": "Wǒ bǎ miànbāo qiēchéng miànbāopiàn.",
+    "ru": "Я нарезал хлеб ломтиками."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "十四 → 四十（说）",
+    "opts": [
+     "我把十四说成四十。",
+     "我说十四成四十。",
+     "我把十四说四十成。"
+    ],
+    "a": 0
+   },
+   {
+    "q": "小说 → 电影（改）",
+    "opts": [
+     "她把小说改成电影。",
+     "她改小说成电影。",
+     "她把小说改电影成。"
+    ],
+    "a": 0
+   },
+   {
+    "q": "鸡肉 → 宫保鸡丁（做）",
+    "opts": [
+     "把鸡肉做成宫保鸡丁。",
+     "把鸡肉做宫保鸡丁成。",
+     "做鸡肉成宫保鸡丁把。"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "zh": "反问句",
+  "ru": "Риторический вопрос: 难道…吗 / 不是…吗 / 哪有…的",
+  "rule": "Форма вопроса, а смысл — твёрдое утверждение или отрицание, ответа не ждёт.\nПоложительная форма означает отрицание, отрицательная — утверждение.\nСхема:\n难道……吗？\n不是……吗？\n哪有……的？\n难道你不知道？— Неужели ты не знаешь? (= должен знать)\n这不是你的书吗？— Разве это не твоя книга? (= это твоя книга)\n哪有这样的道理？— Где это видано, чтобы так было?",
+  "traps": [
+   "Ответ на 反问句 не нужен: это не вопрос, а упрёк или возражение.",
+   "С 明明 усиливает: 你明明知道，为什么不说？"
+  ],
+  "ex": [
+   {
+    "zh": "难道你不知道今天没有课吗？",
+    "py": "Nándào nǐ bù zhīdào jīntiān méiyǒu kè ma?",
+    "ru": "Разве ты не знал, что сегодня нет занятий?"
+   },
+   {
+    "zh": "这不是你的书吗？",
+    "py": "Zhè bú shì nǐ de shū ma?",
+    "ru": "Разве это не твоя книга?"
+   },
+   {
+    "zh": "这么重的箱子，他一个人怎么搬得动？",
+    "py": "Zhème zhòng de xiāngzi, tā yí ge rén zěnme bānde dòng?",
+    "ru": "Такой тяжёлый ящик — разве он один его сдвинет?"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "你没有告诉我这件事。→ 反问",
+    "opts": [
+     "你不是没告诉我吗？",
+     "你告诉我了吗？",
+     "难道你告诉我了。"
+    ],
+    "a": 0
+   },
+   {
+    "q": "你不应该对他发火。→ 反问",
+    "opts": [
+     "难道你应该对他发火吗？",
+     "你不应该发火吗？",
+     "你应该发火。"
+    ],
+    "a": 0
+   },
+   {
+    "q": "___你不知道今天没有课___？",
+    "opts": [
+     "难道 … 吗",
+     "不是 … 吗",
+     "难道 … 的"
+    ],
+    "a": 0
+   }
+  ]
+ }
+];
+  ADD.forEach(function(u){
+    u.n = RIK_UNITS.length + 1;
+    u.soon = true;                       // откроются после повторов и зачёта
+    u.gate = 'exam';
+    RIK_UNITS.push(u);
+  });
+})();
+
+/* 6.88.4: три темы закрыты, пока не пройдены все повторы и не сдан зачёт */
+function rikExamPending(pr) {
+  for (var to = RIK_EXAM_EVERY; to <= 500; to += RIK_EXAM_EVERY) {
+    if (!rikExamReady(to, pr)) continue;
+    var rec = pr['ex' + Math.round(to / RIK_EXAM_EVERY)];
+    if (!(rec && rec.ok)) return true;
+  }
+  return false;
+}
+function rikExamFresh(pr) {                     // зачёт сдан недавно — не раньше двух суток
+  var now = Date.now();
+  return Object.keys(pr || {}).some(function (k) {
+    if (!/^ex\d+$/.test(k)) return false;
+    var r = pr[k];
+    return !!(r && r.ok && r.at && (now - r.at) < 2 * 86400000);
+  });
+}
+function rikGateUnlocked() {
+  try {
+    var K = 'tingli-rik-gate-unlock-6884';
+    if (localStorage.getItem(K)) return true;
+    var p = rikProgress();
+    if (rikReviewDue(p).length) return false;   // сначала повторы
+    if (rikExamPending(p)) return false;        // и незакрытый зачёт
+    if (!rikExamFresh(p)) return false;         // нужен сданный зачёт
+    localStorage.setItem(K, '1');
+    return true;
+  } catch (e) { return false; }
+}
+(function rikApplyGate() {
+  try {
+    if (!rikGateUnlocked()) return;
+    RIK_UNITS.forEach(function (u) { if (u.gate) u.soon = false; });
+  } catch (e) {}
 })();
 
 /* 6.82.0: порядок тем по Modern Mandarin Chinese Grammar, главы 4–17.
@@ -56696,7 +56913,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.88.3';
+  const SW_BUILD = 'offline-6.88.4';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
