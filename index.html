@@ -146,14 +146,15 @@ body {
 .card.list-row { padding: 6px 12px; display: flex; flex-direction: column; gap: 1px; }
 .list-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .list-row-name { font-size: 15px; font-weight: 650; }
+.list-row-sub { font-size: 12.5px; color: var(--muted); }
 .list-row.selected { background: #eef1f5; box-shadow: inset 3px 0 0 var(--accent); }
 .list-row.hovering { background: #f7f8fa; }
 .list-row-tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
 .row-type { font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
 /* v3.29.0: единая метка клиники в списках — «ЛПУ» (государственная) / «ЧК» (частная) */
-.own-badge { font-size: 10.5px; font-weight: 700; letter-spacing: .03em; border-radius: 6px; padding: 0 5px; line-height: 15px; flex: none; }
-.own-badge.own-lpu { color: var(--brand-dark); background: #e6f4f4; }
-.own-badge.own-chk { color: #8a5a00; background: #fdf3e3; }
+.own-badge { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; border-radius: 6px; padding: 0 5px; line-height: 15px; flex: none; color: #0b6f6f; background: #eaf6f6; border: 1px solid #cfe8e8; }
+.own-badge.own-lpu { color: #0b6f6f; background: #eaf6f6; border: 1px solid #cfe8e8; }
+.own-badge.own-chk { color: #0b6f6f; background: #eaf6f6; border: 1px solid #cfe8e8; }
 .rn-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .rn-wrap .list-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .list-row-sub .own-badge, .ac-sub .own-badge { margin-right: 5px; }
@@ -229,7 +230,7 @@ body {
 .transfer-btn.on { color: var(--accent); border-color: var(--accent); }
 /* 4.64.0: подписи и высота фильтров в «Деньгах» */
 .mny-pills { display: inline-flex; gap: 4px; flex-wrap: wrap; }
-.mny-p { font: inherit; font-size: 10.5px; line-height: 1; padding: 3px 7px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; font-weight: 600; }
+.mny-p { font: inherit; font-size: 9.5px; line-height: 1; padding: 2px 6px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; font-weight: 600; }
 .mny-p:hover { color: var(--ink); border-color: #cfcfcf; }
 .mny-p.on { background: #efefef; border-color: #d8d8d8; color: var(--ink); }
 .money-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
@@ -436,9 +437,9 @@ body.visits-mode .md-sec { padding-top: 7px; padding-bottom: 4px; font-size: 15p
 @media (max-width: 600px) { .money-grid { grid-template-columns: repeat(3, 1fr); } }
 
 /* вкладка «Деньги» */
-.money-total-line { padding: 10px 14px 4px; font-size: 14px; color: var(--muted); }
-.money-total-line b { color: var(--ink); font-size: 16px; }
-.money-split { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.money-total-line { padding: 10px 14px 4px; font-size: 12.5px; color: var(--muted); }
+.money-total-line b { color: var(--ink); font-size: 12.5px; }
+.money-split { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 .sort-toggle { margin-left: 8px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--brand-dark); font-size: 12.5px; font-weight: 700; cursor: pointer; }
 .nastya-back-trigger { margin-left: 8px; padding: 10px 18px; border: none; border-radius: 12px; background: var(--brand); color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; flex: none; line-height: 1; }
 #wl-back-bottom { display: none; }
@@ -2696,7 +2697,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.19.17';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.19.18';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
