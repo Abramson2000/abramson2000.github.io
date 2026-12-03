@@ -454,7 +454,7 @@
         <div class="ref-actions"><button class="ai-btn" data-ai="${esc(item.id)}">${item.pretty ? 'ИИ · переделать' : 'ИИ · оформить'}</button>${sourceUrl(item) ? `<a class="source-link" href="${esc(sourceUrl(item))}">${esc(item.source)}</a>` : esc(item.source)}</div>
       </article>`).join('') : `<div class="empty-state">Пока здесь пусто. Добавляй материалы в избранное внутри разделов — звёздочки спрятаны внутри карточек, а не на главной.</div>`;
     const mythBlock = '<a class="myth-entry" href="myth.html"><span class="myth-entry-cn">神话</span><span class="myth-entry-copy"><b>Мифология Китая</b><small>Справочник персонажей: кто это, за что отвечает, откуда известен — 57 записей в 8 категориях</small></span><span class="myth-entry-go">→</span></a>';
-    const basics = '<h2>Справочный портал</h2>' + mythBlock + '<h2>Основы Китая</h2><div class="basic-links"><a href="books/culture.html#c4">Конфуций и его школа</a><a href="books/culture.html#c8">Лао-цзы, Чжуан-цзы и дао</a><a href="books/culture.html#c10">Буддизм в Китае</a></div>';
+    const basics = '<h2>Справочный портал</h2>' + mythBlock + '';
     return pageChrome('Справочники','Люди, учения и сохранённые материалы', basics+'<h2>Моё избранное</h2>'+content);
   }
 
