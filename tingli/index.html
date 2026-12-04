@@ -42029,7 +42029,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.89.2';
+const APP_VER = '6.89.3';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -42674,11 +42674,11 @@ const RIK_L6 = [
           '相比 требует 跟/与, а не 比 одного.'],
    ex:[ {zh:'在这个方面，我们不一样。', py:'Zài zhège fāngmiàn, wǒmen bù yíyàng.', ru:'В этом плане мы разные.'},
         {zh:'拿学汉语来说，多听多说很重要。', py:'Ná xué Hànyǔ lái shuō, duō tīng duō shuō hěn zhòngyào.', ru:'Если взять китайский — важно больше слушать и говорить.'},
-        {zh:'既然你来了，我们就吃饭吧。', py:'Jìrán nǐ lái le, wǒmen jiù chīfàn ba.', ru:'Раз ты пришёл — давай поедим.'} ],
+        {zh:'跟去年相比，今年的冬天暖和多了。', py:'Gēn qùnián xiāngbǐ, jīnnián de dōngtiān nuǎnhuo duō le.', ru:'По сравнению с прошлым годом зима теплее.'} ],
    quiz:[ {q:'___内容方面，您觉得有需要改的吗？', opts:['在','从的','对'], a:0},
           {q:'___和客户交流来说，她说得很清楚。', opts:['拿','把','被'], a:0},
           {q:'___用现金相比，手机支付更方便。', opts:['跟','从','对'], a:0},
-          {q:'___大家都同意，我们就这么做吧。', opts:['既然','虽然','因为'], a:0},
+          {q:'___去年相比，今年的生意好多了。', opts:['跟','从','对'], a:0},
           {q:'在时间安排___，你可以再想想。', opts:['方面','方面上','面'], a:0} ] },
 
  { zh:'不管…都/也 · 否则 · 使', ru:'Что бы ни · иначе · заставлять',
@@ -64503,7 +64503,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.89.2';
+  const SW_BUILD = 'offline-6.89.3';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
