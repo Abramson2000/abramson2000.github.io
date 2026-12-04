@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Избранное Telegram — Мой Китай</title>
+<meta name="theme-color" content="#124738">
+<link rel="stylesheet" href="saved.css">
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="index.html?section=references">← Справочник</a>
+  <div class="bar-title">Избранное Telegram</div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Избранное Telegram</h1>
+    <p>Всё, что сохранено в «Избранном»: посты, фото и ссылки. Ничего не выброшено — разложено по разделам.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <nav class="chips" id="chips"></nav>
+
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="Поиск по тексту и источнику" autocomplete="off">
+    <button id="clear" hidden>×</button>
+  </div>
+
+  <div id="content"></div>
+  <p class="empty" id="empty" hidden>Ничего не нашлось.</p>
+</main>
+
+<script src="saved-data.js"></script>
+<script>
+(function(){
+  const DATA = window.SAVED;
+  const order = DATA.order;
+  const bySection = {};
+  order.forEach(s => bySection[s] = []);
+  DATA.posts.forEach(p => (bySection[p.section] || bySection.other).push(p));
+
+  const stats = document.getElementById('stats');
+  stats.innerHTML = order.map(s =>
+    `<span class="stat"><b>${bySection[s].length}</b> ${DATA.sections[s][0]}</span>`).join('');
+
+  const chips = document.getElementById('chips');
+  chips.innerHTML = order.map(s =>
+    `<a class="chip" href="#${s}">${DATA.sections[s][1]} · ${DATA.sections[s][0]} <span>${bySection[s].length}</span></a>`).join('');
+
+  function mediaGrid(p){
+    const m = p.media;
+    if(!m.length) return '';
+    const cls = m.length === 1 ? 'media one' : (m.length === 2 ? 'media two' : 'media many');
+    return `<div class="${cls}">` + m.map(x =>
+      `<a href="${x.src}" target="_blank" rel="noopener"><img loading="lazy" src="${x.src}" alt=""></a>`).join('') + `</div>`;
+  }
+
+  function linkRow(p){
+    const items = [];
+    if(p.channel) items.push(`<a href="https://t.me/${encodeURIComponent(p.channel)}" target="_blank" rel="noopener">канал @${p.channel}</a>`);
+    p.links.forEach(u => {
+      let label = u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+      if(label.length > 46) label = label.slice(0,44) + '…';
+      items.push(`<a href="${u.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">${label}</a>`);
+    });
+    return items.length ? `<div class="links">${items.join('')}</div>` : '';
+  }
+
+  const content = document.getElementById('content');
+  content.innerHTML = order.map(s => {
+    const list = bySection[s];
+    if(!list.length) return '';
+    const cards = list.map(p => `
+      <article class="post" id="p${p.n}" data-text="${(p.text + ' ' + p.source).toLowerCase().replace(/"/g,'&quot;')}">
+        <div class="post-head">
+          <time>${p.date}</time>
+          <span class="src">${p.source || 'личное'}</span>
+        </div>
+        ${p.html ? `<div class="body">${p.html}</div>` : ''}
+        ${mediaGrid(p)}
+        ${linkRow(p)}
+      </article>`).join('');
+    return `<section class="sec" id="${s}">
+      <div class="sec-head">
+        <h2><span class="cn">${DATA.sections[s][1]}</span>${DATA.sections[s][0]}</h2>
+        <p>${DATA.sections[s][2]} — ${list.length}</p>
+      </div>
+      ${cards}
+    </section>`;
+  }).join('');
+
+  const q = document.getElementById('q');
+  const clear = document.getElementById('clear');
+  const empty = document.getElementById('empty');
+  function filter(){
+    const v = q.value.trim().toLowerCase();
+    clear.hidden = !v;
+    let shown = 0;
+    document.querySelectorAll('.sec').forEach(sec => {
+      let n = 0;
+      sec.querySelectorAll('.post').forEach(card => {
+        const hit = !v || card.dataset.text.indexOf(v) !== -1;
+        card.hidden = !hit;
+        if(hit) n++;
+      });
+      sec.hidden = n === 0;
+      shown += n;
+    });
+    empty.hidden = shown !== 0;
+  }
+  q.addEventListener('input', filter);
+  clear.addEventListener('click', () => { q.value=''; filter(); q.focus(); });
+})();
+</script>
+</body>
+</html>
