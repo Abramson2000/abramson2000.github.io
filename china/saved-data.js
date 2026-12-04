@@ -1114,8 +1114,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://t.me/bugfeature",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/bugfeature/8890",
+   "srcUrl": "https://t.me/bugfeature/8890",
+   "srcKind": "post"
   },
   {
    "n": 82,
@@ -1673,8 +1674,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/kit8china",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/kit8china/607",
+   "srcUrl": "https://t.me/kit8china/607",
+   "srcKind": "post"
   },
   {
    "n": 61,
@@ -2573,8 +2575,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/bugfeature",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/bugfeature/5770",
+   "srcUrl": "https://t.me/bugfeature/5770",
+   "srcKind": "post"
   },
   {
    "n": 34,
@@ -3097,8 +3100,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://t.me/bugfeature",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/bugfeature/4318",
+   "srcUrl": "https://t.me/bugfeature/4318",
+   "srcKind": "post"
   },
   {
    "n": 18,
