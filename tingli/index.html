@@ -42029,7 +42029,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.89.1';
+const APP_VER = '6.89.2';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -45055,6 +45055,14 @@ function rikMergeMap(a, b) {
     if (moved) localStorage.setItem(RIK_PKEY, JSON.stringify(p));
   }catch(e){}
 })();
+function rikForget(n) {
+  try {
+    const p = rikProgress();
+    delete p[n];
+    localStorage.setItem(RIK_PKEY, JSON.stringify(p));
+  } catch (e) {}
+  try { rikBackToList(true); } catch (e) { location.reload(); }
+}
 function rikSave(n, ok, isReview) {
   const p = rikProgress(), now = Date.now(), rec = p[n] || {};
   if (isReview && rec.ok) {                       // повтор: дата первого зачёта не меняется
@@ -46700,7 +46708,9 @@ const RIK_ORDER_6820 = ["Порядок фразы: кто, когда, где",
         const rec = raw[pair.n];
         if (!rec) return;
         const t = Math.max(+rec.at || 0, +rec.last || 0, +rec.tried || 0);
-        if (t && t < LIMIT) { delete raw[pair.n]; changed = true; }
+        const neverReviewed = (+rec.rv || 0) === 0 && (+rec.miss || 0) === 0;
+        const ghostFromOld = (pair.ru === 'С тех пор · от/кем · в сторону · согласно');
+        if (ghostFromOld || neverReviewed || (t && t < LIMIT)) { delete raw[pair.n]; changed = true; }
       });
       if (changed) { try { localStorage.setItem(K, JSON.stringify(raw)); } catch (e) {} }
     });
@@ -47122,7 +47132,8 @@ function openRik(n, review) {
       <div class="top-title" style="font-family:'TLKai','TLCJK',serif">${u.zh}</div><div class="sub">${RIK_REVIEW ? ('повтор ' + (rvN >= 2 ? '3' : String(rvN + 1))) : 'урок ' + u.n} · ${u.ru}</div>
     </div>
     ${RIK_REVIEW ? `<div class="rik-sec">复习 · Повтор</div>
-    <div class="rik-review-note">Новые примеры и новые задания по тому же правилу. Забыл правило — <b>открой урок целиком</b>.</div>
+    <div class="rik-review-note">Новые примеры и новые задания по тому же правилу. Забыл правило — <b>открой урок целиком</b>.
+      <div style="margin-top:8px"><button type="button" onclick="rikForget(${u.n})" style="border:0;background:none;padding:0;color:#8a5a2b;font:inherit;font-size:13.5px;text-decoration:underline;cursor:pointer">Этот урок я не проходил — убрать повтор</button></div></div>
     <div class="rik-sec">${RIK_EX_BOOK ? '例子 · Примеры из учебника' : '例子 · Новые примеры'}</div>
     ${ex}` : `<div class="rik-sec">理论 · Теория</div>
     <div class="rik-rule">${rikBlocks(u.rule)}</div>
@@ -64492,7 +64503,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.89.1';
+  const SW_BUILD = 'offline-6.89.2';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
