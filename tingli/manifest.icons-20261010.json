@@ -4,8 +4,8 @@
   "description": "Аудирование 发展汉语 初级听力 II",
   "start_url": "/tingli/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0b0b0d",
+  "background_color": "#F8F8F6",
+  "theme_color": "#F8F8F6",
   "icons": [
     {
       "src": "/tingli/apple-touch-icon-20261010.png",

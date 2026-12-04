@@ -10,6 +10,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/tingli/apple-touch-icon-20261010.png">
 <link rel="manifest" href="/tingli/manifest.icons-20261010.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F8F8F6">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="小山听力">
 <meta name="description" content="小山听力— тренажёр китайского на слух: уроки, фразы, слова, диктанты и повторение по расписанию.">
 
@@ -70,7 +72,7 @@
   }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { scrollbar-gutter: stable; }
+  html { scrollbar-gutter: stable; background: var(--bg); }
   body { font-family: var(--f-ui); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; letter-spacing: 0; }
   .zh, .zh-opt, .fill, .word .zh, .task-q, .opt, .hw-q-text, .hw-bank, .hw-opt, .hw-ans-btn, .part-zh, .unit-zh, .unit-zh-sub { font-family: var(--f-hei); }
   /* тексты урока, разборы, шэдоуинг —楷体 */
@@ -42036,7 +42038,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.89.4';
+const APP_VER = '6.89.5';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -64510,7 +64512,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.89.4';
+  const SW_BUILD = 'offline-6.89.5';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
