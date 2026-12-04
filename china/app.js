@@ -455,11 +455,12 @@
       </article>`).join('') : `<div class="empty-state">Пока здесь пусто. Добавляй материалы в избранное внутри разделов — звёздочки спрятаны внутри карточек, а не на главной.</div>`;
     const mythBlock = '<a class="myth-entry" href="myth.html"><span class="myth-entry-cn">神话</span><span class="myth-entry-copy"><b>Мифология Китая</b><small>Справочник персонажей: кто это, за что отвечает, откуда известен — 57 записей в 8 категориях</small></span><span class="myth-entry-go">→</span></a>';
     const savedEntry = (anchor, cn, title, note) => `<a class="myth-entry" href="saved.html#${anchor}"><span class="myth-entry-cn">${cn}</span><span class="myth-entry-copy"><b>${title}</b><small>${note}</small></span><span class="myth-entry-go">→</span></a>`;
-    const savedBlock = '<h2>Избранное Telegram</h2>'
+    const savedBlock = '<h2>Сохранённое из Telegram</h2>'
       + savedEntry('travel','旅','Поездки и маршруты','Города, маршруты, достопримечательности, практика поездок — 29 постов с фото')
       + savedEntry('lang','语','Китайский язык и учёба','Методика, фонетика, аудирование, учебники, каналы и сериалы — 17 постов')
       + savedEntry('culture','文','Культура, история и быт','Династии, эпохи, памятники, лекарства, повседневность — 7 постов')
       + savedEntry('tea','茶','Чай','Рецепты и заметки о чае — 1 пост')
+      + savedEntry('food','食','Кулинария','Рецепты из канала «Кулинарные заметки» — 206 постов с фото')
       + savedEntry('other','杂','Не по теме','Нейросети, промпты, техника, кино и прочее — 61 пост');
     const basics = '<h2>Справочный портал</h2>' + mythBlock + savedBlock + '';
     return pageChrome('Справочники','Люди, учения и сохранённые материалы', basics+'<h2>Моё избранное</h2>'+content);
