@@ -63,6 +63,9 @@
     if(!m.length) return '';
     const cls = m.length === 1 ? 'media one' : (m.length === 2 ? 'media two' : 'media many');
     return `<div class="${cls}">` + m.map(x => {
+      if(x.type === 'video'){
+        return `<div class="vwrap"><video controls playsinline preload="metadata" src="${x.src}"></video></div>`;
+      }
       const idx = allPhotos.length;
       allPhotos.push({src:x.src, alt:postId});
       return `<button type="button" data-lb="${idx}"><img loading="lazy" src="${x.src}" alt=""></button>`;
