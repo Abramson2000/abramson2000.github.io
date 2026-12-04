@@ -16,12 +16,12 @@
 <main class="wrap">
   <section class="hero">
     <h1>Города Китая</h1>
-    <p>39 городов из книги «用英语说中国 — 名城» / Talk About China in English — Famous Cities. По каждому: обзор, история и развитие, сегодняшнее положение, местные особенности.</p>
+    <p>39 городов из книги «Города Китая» (Talk About China in English — Famous Cities, 2008). По каждому: обзор, история и развитие, сегодняшнее положение, местные особенности.</p>
     <p class="warn">Текст книги 2008 года, распознан с бумажного скана. Цифры и «сегодняшнее» — на момент издания, не сейчас.</p>
   </section>
 
   <div class="searchbox">
-    <input id="q" type="search" placeholder="Поиск: город, уезд,特产…" autocomplete="off">
+    <input id="q" type="search" placeholder="Поиск: город, район, особенности…" autocomplete="off">
   </div>
 
   <div class="grid" id="grid"></div>
@@ -45,8 +45,7 @@
   grid.innerHTML = C.map((c,i) => `
     <article class="city" data-text="${(c.ru+' '+c.zh+' '+c.en+' '+c.survey+' '+c.special).toLowerCase().replace(/"/g,'&quot;')}">
       <div class="city-head">
-        <div class="cn">${c.zh}</div>
-        <div class="names"><b>${c.ru}</b><small>${c.en}</small></div>
+        <div class="names"><b>${c.ru}</b><small>${c.zh} · ${c.en}</small></div>
         <div class="chars">${c.chars}</div>
       </div>
       ${Object.keys(labels).map(k => `
