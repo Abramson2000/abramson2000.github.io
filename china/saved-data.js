@@ -1410,8 +1410,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%B5%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE%20%D1%81%20%D0%9F%D0%B5%D0%BA%D0%B8%D0%BD%D0%BE%D0%BC%3A%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BD%D0%B0%201%20%D0%B4%D0%B5%D0%BD%D1%8C%201.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/kit8china",
+   "srcKind": "channel"
   },
   {
    "n": 71,
@@ -1569,8 +1569,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D0%B3%D1%83%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BF%D0%BE%20%D0%A7%D1%8D%D0%BD%D0%B4%D1%83%201.%20%D0%A5%D1%80%D0%B0%D0%BC%20%D0%A3%D1%85%D0%BE%D1%83%20%28Wuhou%20Shrine%29%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/kit8china",
+   "srcKind": "channel"
   },
   {
    "n": 65,
@@ -1855,8 +1855,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BF%D0%BE%20%C2%AB%D1%80%D0%B0%D1%8E%20%D0%BD%D0%B0%20%D0%B7%D0%B5%D0%BC%D0%BB%D0%B5%C2%BB%3A%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE%20%D1%81%20%D0%A5%D0%B0%D0%BD%D1%87%D0%B6%D0%BE%D1%83%20%D0%B7%D0%B0%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/kit8china",
+   "srcKind": "channel"
   },
   {
    "n": 56,
@@ -1899,8 +1899,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BF%D0%BE%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D0%BE%D0%BC%D1%83%20%D0%A7%D1%8D%D0%BD%D0%B4%D1%83%20%D0%BD%D0%B0%201%20%D0%B4%D0%B5%D0%BD%D1%8C%201.%20%D0%9C%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/kit8china",
+   "srcKind": "channel"
   },
   {
    "n": 55,
@@ -1933,8 +1933,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%223%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D1%85%20%D1%84%D0%B0%D0%BA%D1%82%D0%B0%20%D0%BE%20%D0%BC%D1%83%D1%81%D1%83%D0%BB%D1%8C%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%D0%B5%20%D0%A1%D0%B8%D0%B0%D0%BD%D1%8F%201.%20%D0%A0%D0%B0%D0%B9%D0%BE%D0%BD%22",
-   "srcKind": "search"
+   "postUrl": "https://t.me/kit8china/545",
+   "srcUrl": "https://t.me/kit8china/545",
+   "srcKind": "post"
   },
   {
    "n": 54,
@@ -1977,8 +1978,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BF%D0%BE%20%D0%9D%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D1%83%20%D0%BD%D0%B0%201%20%D0%B4%D0%B5%D0%BD%D1%8C%3A%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8%201.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/kit8china",
+   "srcKind": "channel"
   },
   {
    "n": 53,
@@ -2036,8 +2037,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22Chengdu%20Du%20Fu%20Thatched%20Cottage%20Museum%20%E2%80%94%20%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B3%D0%BE%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/kit8china",
+   "srcKind": "channel"
   },
   {
    "n": 52,
@@ -2065,8 +2066,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "",
-   "srcKind": ""
+   "srcUrl": "https://t.me/kit8china",
+   "srcKind": "channel"
   },
   {
    "n": 51,
@@ -2104,8 +2105,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%83%D0%B0%D0%BD%D1%87%D0%B6%D0%BE%D1%83%20%D0%B7%D0%B0%201%20%D0%B4%D0%B5%D0%BD%D1%8C%3A%20%D0%BE%D1%82%20%D1%81%D1%82%D0%B0%D1%80%D0%BE%D0%B3%D0%BE%20%D0%9A%D0%B0%D0%BD%D1%82%D0%BE%D0%BD%D0%B0%20%D0%BA%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%83%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/kit8china",
+   "srcKind": "channel"
   },
   {
    "n": 50,
@@ -2128,8 +2129,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%225%20%D1%81%D0%B0%D0%BC%D1%8B%D1%85%20%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%BD%D1%8B%D1%85%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D1%85%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%BE%D0%B2%20%D0%9A%D0%B8%D1%82%D0%B0%D1%8F%20%D0%A1%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D0%BB%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%B0%D1%81%22",
-   "srcKind": "search"
+   "postUrl": "https://t.me/kit8china/474",
+   "srcUrl": "https://t.me/kit8china/474",
+   "srcKind": "post"
   },
   {
    "n": 49,
@@ -2177,8 +2179,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BF%D0%BE%20%D0%9B%D0%BE%D1%8F%D0%BD%D1%83%20%E2%80%94%20%D0%B4%D1%80%D0%B5%D0%B2%D0%BD%D0%B5%D0%BC%D1%83%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%D1%83%20%D0%BA%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B9%20%D1%86%D0%B8%D0%B2%D0%B8%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%201.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/kit8china",
+   "srcKind": "channel"
   },
   {
    "n": 48,
@@ -2802,8 +2804,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/aefremoff80",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/aefremoff80/5028",
+   "srcUrl": "https://t.me/aefremoff80/5028",
+   "srcKind": "post"
   },
   {
    "n": 26,
@@ -3151,8 +3154,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B9%20%D1%81%D1%8B%D1%80%20-%20%D0%B0-%D0%BB%D1%8F%20%D0%90%D0%B4%D1%8B%D0%B3%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%20%D0%BD%D0%B5%D0%B6%D0%BD%D1%8B%D0%BC%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%BC%20%D0%B2%D0%BA%D1%83%D1%81%D0%BE%D0%BC%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 17,
@@ -3193,8 +3196,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D1%83%D0%B7%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B3%D1%80%D0%B0%D1%82%D0%B5%D0%BD%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%20-%206-8%20%D1%88%D1%82.%20%D0%9B%D1%83%D0%BA%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 314,
@@ -3211,8 +3214,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A8%D0%BA%D0%BC%D0%B5%D1%80%D1%83%D0%BB%D0%B8%20%D0%B8%D0%BB%D0%B8%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B0%20%D0%BF%D0%BE-%D0%B3%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B0%20%28%D0%BE%D0%BA%D0%BE%D1%80%D0%BE%D1%87%D0%BA%D0%B0%29%20-%202%D0%BA%D0%B3%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+wXkoZ3GC_cFkZTIy",
+   "srcKind": "channel"
   },
   {
    "n": 313,
@@ -3247,8 +3250,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%CE%BF%D0%BC%D0%B0%D1%88%D0%BD%D1%8F%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%CE%BF%D1%88%D0%BA%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B0%D1%80%D1%82%CE%BF%D1%84%D0%B5%D0%BB%D1%8C%208-10%20%D1%88%D1%82.%20%28%D0%BD%D0%B5%D0%B1%CE%BF%D0%BB%D1%8C%D1%88%D0%B8%D1%85%29%20%D0%A1%D0%BB%D0%B8%D0%B2%CE%BF%D1%87%D0%BD%CE%BF%D0%B5%20%D0%BC%D0%B0%D1%81%D0%BB%CE%BF%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 311,
@@ -3265,8 +3268,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D1%83%D0%B1%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BE%D1%82%D0%BB%D0%B5%D1%82%D1%8B%20%D1%81%20%D0%BF%D1%8E%D1%80%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%D1%84%D0%B8%D0%BB%D0%B5%20-%20500%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 310,
@@ -3283,8 +3286,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%BB%D1%8E%D0%B4%CE%BF%20%D0%BD%D0%B0%20%D0%B2%D1%81%D1%8E%20%D1%81e%D0%BC%D1%8C%D1%8E%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9C%D1%8F%D1%81%CE%BF%20%D0%9A%D0%B0%D1%80%D1%82%CE%BF%D1%84%D0%B5%D0%BB%D1%8C%20%D0%91%CE%BF%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%86%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 309,
@@ -3347,8 +3350,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%A2%D0%BE%D0%BC%20%D0%AF%D0%BC%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/bon_app",
+   "srcKind": "channel"
   },
   {
    "n": 308,
@@ -3365,8 +3368,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%90%D0%97%D0%A3%20%D0%98%D0%9C%D0%95%D0%9D%D0%9D%D0%9E%20%D0%A2%D0%90%D0%9A%20%D0%AF%20%D0%95%D0%93%D0%9E%20%D0%93%D0%9E%D0%A2%D0%9E%D0%92%D0%9B%D0%AE%21%21%21%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20-%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+wXkoZ3GC_cFkZTIy",
+   "srcKind": "channel"
   },
   {
    "n": 307,
@@ -3383,8 +3386,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%BC%D1%8B%D0%B5%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B5%20%D1%85%D0%BE%D1%82-%D0%B4%D0%BE%D0%B3%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%91%D1%83%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20%D0%9A%D0%B5%D1%82%D1%87%D1%83%D0%BF/%D0%BC%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%D0%B7%20%D0%A1%D0%BE%D0%BB%D1%91%D0%BD%D1%8B%D0%B9%20%D0%BE%D0%B3%D1%83%D1%80%D0%B5%D1%86%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 306,
@@ -3407,8 +3410,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/6626",
+   "srcUrl": "https://t.me/gastronom_super/6626",
+   "srcKind": "post"
   },
   {
    "n": 305,
@@ -3425,8 +3429,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%B0%D1%8F%20%D0%B8%20%D0%B0%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D1%82%D1%80%D0%B5%D1%81%D0%BA%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D1%81%D0%BE%D1%83%D1%81%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D1%80%D0%B5%D1%81%D0%BA%D0%B0%20%D0%94%D0%BB%D1%8F%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 304,
@@ -3443,8 +3447,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%94%A5%F0%9F%94%A5%F0%9F%94%A5%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D1%8F%D1%8F%20%D0%B1%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0%20%D0%B2%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%B2%D0%B0%D1%80%D0%BA%D0%B5.%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%A1%D0%B2%D0%B8%D0%BD%D0%B8%D0%BD%D0%B0%20%28%D1%88%D0%B5%D1%8F%29.%20%E2%96%AA%EF%B8%8F%D0%98%D0%BC%D0%B1%D0%B8%D1%80%D1%8C-1%D1%87.%D0%BB.%20%E2%96%AA%EF%B8%8F%D0%91%D0%B0%D0%B7%D0%B8%D0%BB%D0%B8%D0%BA-1%D1%87.%D0%BB.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+wXkoZ3GC_cFkZTIy",
+   "srcKind": "channel"
   },
   {
    "n": 303,
@@ -3461,8 +3465,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%8B%D1%80%20%C2%AB%D0%A4%D0%B8%D0%BB%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C%D1%84%D0%B8%D1%8F%C2%BB%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%BC%D0%B5%D1%82%D0%B0%D0%BD%D0%B0%20%D0%BE%D1%82%2025%25%20500%D0%B3%D1%80.%20%D0%9A%D0%B5%D1%84%D0%B8%D1%80%20%28%D0%B8%D0%BB%D0%B8%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 302,
@@ -3479,8 +3483,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D0%AB%D0%91%D0%90%20%D0%92%20%D0%A1%D0%A3%D0%A5%D0%90%D0%A0%D0%AF%D0%A5%20%D0%A1%20%D0%A7%D0%95%D0%A1%D0%9D%D0%9E%D0%A7%D0%9D%D0%9E%D0%99%20%D0%97%D0%90%D0%9F%D0%A0%D0%90%D0%92%D0%9A%D0%9E%D0%99%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%A4%D0%B8%D0%BB%D0%B5%20%D1%80%D1%8B%D0%B1%D1%8B%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+wXkoZ3GC_cFkZTIy",
+   "srcKind": "channel"
   },
   {
    "n": 16,
@@ -3525,8 +3529,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%BB%D0%B0%D1%82%20%C2%AB%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%C2%BB%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9E%D1%82%D0%B2%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20300%D0%B3.%20%D0%AF%D0%B9%D1%86%D0%B0%204%D1%88%D1%82.%20%D0%A1%D1%8B%D1%80%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 300,
@@ -3543,8 +3547,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D1%8F%D1%81%D0%BE%20%D0%B2%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D0%A6%D0%B0%D1%85%D1%82%D0%BE%D0%BD%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%EF%BB%BF%EF%BB%BF%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20500%20%D0%B3%D1%80.%20%EF%BB%BF%EF%BB%BF%D0%93%D1%80%D0%B5%D1%86%D0%BA%D0%B8%D0%B9%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 297,
@@ -3669,8 +3673,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%D1%82%D0%BE%D0%BC%D0%BB%D0%B5%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%B8%20%D0%BD%D0%B8%D0%B7%D0%BA%D0%BE%D0%B9%20%D1%82%D0%B5%D0%BC%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D1%88%D0%B5%D1%8F%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B6%D1%8C%D1%8F%20-%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 294,
@@ -3687,8 +3691,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%AD%D1%82%D0%B0%20%D0%BA%D1%83%D1%80%D0%BE%D1%87%D0%BA%D0%B0%20%D0%B2%D0%B7%D0%BE%D1%80%D0%B2%D0%B5%D1%82%20%D1%82%D0%B2%D0%BE%D0%B8%20%D0%B2%D0%BA%D1%83%D1%81%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%81%D0%BE%D1%81%D0%BE%D1%87%D0%BA%D0%B8%F0%9F%98%8D%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%BE%D0%BA%D0%BE%D1%80%D0%BE%D1%87%D0%BA%D0%B0%202%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+wXkoZ3GC_cFkZTIy",
+   "srcKind": "channel"
   },
   {
    "n": 293,
@@ -3705,8 +3709,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%D1%81%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%20%D0%BF%D1%8E%D1%80%D0%B5%20%F0%9F%A5%94%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20-%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+wXkoZ3GC_cFkZTIy",
+   "srcKind": "channel"
   },
   {
    "n": 292,
@@ -3741,8 +3745,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%B5%D0%B9%D1%88%D0%B8%D0%B9%20%D0%91%D1%83%D1%85%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9B%D0%B0%D0%B2%D0%B0%D1%88%202%D1%88%D1%82.%20%D0%A4%D0%B0%D1%80%D1%88%20400%D0%B3%D1%80.%20%D0%9B%D1%83%D0%BA%201%D1%88%D1%82.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 289,
@@ -3839,8 +3843,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A8%D0%B5%D0%B9%D0%BA%D0%B0%20%D0%B4%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0%D1%82%D0%B5%D1%81%D0%BD%D0%B0%D1%8F%F0%9F%8D%96%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%A1%D0%B2%D0%B8%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B5%D1%8F%201.0%D0%BA%D0%B3%20%E2%96%AA%EF%B8%8F%D0%A1%D0%BE%D0%BB%D1%8C%20%D0%BD%D0%B8%D1%82%D1%80%D0%B8%D1%82%D0%BD%D0%B0%D1%8F%2020%D0%B3%D1%80%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+wXkoZ3GC_cFkZTIy",
+   "srcKind": "channel"
   },
   {
    "n": 15,
@@ -3906,8 +3910,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://t.me/kholinacook",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/kholinacook/592",
+   "srcUrl": "https://t.me/kholinacook/592",
+   "srcKind": "post"
   },
   {
    "n": 284,
@@ -3924,8 +3929,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%AF%D0%B8%D1%87%D0%BD%D1%8B%D0%B5%20%D0%B1%D0%BB%D0%B8%D0%BD%D1%87%D0%B8%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%AF%D0%B9%D1%86%D0%B0%203%D1%88%D1%82.%20%D0%A1%D0%BE%D0%BB%D1%8C%2C%20%D0%BF%D0%B5%D1%80%D0%B5%D1%86%20%D0%9C%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%20150%D0%BC%D0%BB.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 283,
@@ -4007,8 +4012,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B8%D1%80%D0%BE%D0%B3%20%D1%81%20%D0%BB%D0%B8%D1%81%D0%B8%D1%87%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%208-10%D1%88%D1%82.%20%D0%9C%D1%83%D0%BA%D0%B0%202-3%20%D1%81%D1%82.%D0%BB%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 281,
@@ -4025,8 +4030,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%8F%20%D1%81%D0%B2%D0%B8%D0%BD%D0%B8%D0%BD%D0%B0%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%96%D0%B8%D1%80%D0%BD%D0%BE-%D0%BC%D1%80%D0%B0%D0%BC%D0%BE%D1%80%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B2%D0%B8%D0%BD%D0%B8%D0%BD%D0%B0%20%28%D0%BD%D0%B0%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%29%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+wXkoZ3GC_cFkZTIy",
+   "srcKind": "channel"
   },
   {
    "n": 280,
@@ -4043,8 +4048,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%D1%84%D0%B8%D0%BB%D0%B5%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F2%20%D1%84%D0%B8%D0%BB%D0%B5%20%D0%BA%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%E2%96%AA%EF%B8%8F%D0%A1%D0%BB%D0%B8%D0%B2%D0%BE%D1%87%D0%BD%D0%BE%D0%B5%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+wXkoZ3GC_cFkZTIy",
+   "srcKind": "channel"
   },
   {
    "n": 279,
@@ -4061,8 +4066,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D1%81%D0%B5%D1%80%D0%B4%D0%B5%D1%87%D0%BA%D0%B8%20%28%D0%BF%D0%BE-%D0%BA%D0%BE%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%29%F0%9F%8D%97%E2%9D%A4%EF%B8%8F%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D1%81%D0%B5%D1%80%D0%B4%D0%B5%D1%87%D0%BA%D0%B8%20500%20%D0%B3%D1%80%20%E2%96%AA%EF%B8%8F%D0%9B%D1%83%D0%BA%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+wXkoZ3GC_cFkZTIy",
+   "srcKind": "channel"
   },
   {
    "n": 278,
@@ -4079,8 +4084,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D0%BC%20%D1%88%D0%BA%D0%BC%D0%B5%D1%80%D1%83%D0%BB%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D1%86%D0%B0%20800%D0%B3%20%D0%A1%D0%BE%D0%BB%D1%8C%200%2C5%20%D1%87.%20%D0%BB.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 277,
@@ -4115,8 +4120,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D0%BA%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%B8%D0%B7%20%D0%BA%D0%B0%D0%BF%D1%83%D1%81%D1%82%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20400%D0%B3%D1%80%20%D1%84%D0%B0%D1%80%D1%88%D0%B0%201%20%D0%BB%D1%83%D0%BA%201%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 274,
@@ -4151,8 +4156,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D0%BC%20%D0%BC%D1%8F%D1%81%D0%BE%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B9%20%D1%81%D0%BE%D1%83%D1%81%20%D0%A7%D0%B5%D1%81%D0%BD%D0%BE%D0%BA%20%D0%94%D0%B8%D0%B6%D0%BE%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B3%D0%BE%D1%80%D1%87%D0%B8%D1%86%D0%B0%20%D0%A7%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 273,
@@ -4169,8 +4174,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%80%D0%B5%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9E%D0%B3%D1%83%D1%80%D1%86%D1%8B%204%D1%88%D1%82.%20%D0%9F%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B%202%D1%88%D1%82.%20%D0%91%D0%BE%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%86%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 272,
@@ -4187,8 +4192,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%BB%D0%B0%D1%82%20%D0%B1%D0%B5%D0%B7%20%D0%BC%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%D0%B7%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9C%D1%8F%D1%81%D0%BE%20200%D0%B3.%20%D0%9B%D1%83%D0%BA%201%D1%88%D1%82.%20%D0%9E%D0%B3%D1%83%D1%80%D1%86%D1%8B%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 271,
@@ -4205,8 +4210,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D1%83%D0%B6%D0%B8%D0%BD%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%202%20%D1%81%D1%80%D0%B5%D0%B4%D0%BD%D0%B8%D1%85%20%D0%BA%D0%B0%D0%B1%D0%B0%D1%87%D0%BA%D0%B0%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%B4%D0%BA%D0%B0%20500%D0%B3%D1%80.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 270,
@@ -4223,8 +4228,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%B0%D1%80%D0%B1%D0%BE%D0%BD%D0%B0%D0%B4%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%BE%D1%80%D0%B5%D0%B9%D0%BA%D0%B0%20%D1%81%D0%B2%201.5%D0%BA%D0%B3.%20%D0%A1%D0%BE%D0%BB%D1%8C%2015%D0%B3%D1%80.%20%D0%A1%D0%BE%D0%BB%D1%8C%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 269,
@@ -4295,8 +4300,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%80%D0%B8%D0%B1%D0%BD%D0%B0%D1%8F%20%D0%BD%D0%B0%D0%BC%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D1%80%D0%B8%D0%B1%D1%8B%20300%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%20%D0%A7%D0%B5%D1%81%D0%BD%D0%BE%D0%BA%203%20%D0%B7%D1%83%D0%B1%D1%87%D0%B8%D0%BA%D0%B0%20%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D1%8C%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 267,
@@ -4361,8 +4366,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D0%BC%20%D0%BC%D1%8F%D1%81%D0%BE%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D1%82%D0%B5%D0%B9%D0%BA%D0%B8%20%28%D1%81%D0%B2%D0%B8%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B5%D1%8F%29%20-%201%2C5%20%D0%BA%D0%B3.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 11,
@@ -4403,8 +4408,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%BB%D0%B0%D1%82%20%D0%A2%D0%B1%D0%B8%D0%BB%D0%B8%D1%81%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20250%D0%B3%D1%80.%20%D0%A4%D0%B0%D1%81%D0%BE%D0%BB%D1%8C%28%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F%29%201%20%D0%B1%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%9F%D0%B5%D1%80%D0%B5%D1%86%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 264,
@@ -4457,8 +4462,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%82%D0%B5%D0%B9%D0%BA%20%D0%B8%D0%B7%20%D0%B3%D0%BE%D1%80%D0%B1%D1%83%D1%88%D0%B8%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%20%D0%9E%D1%82%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D0%B8%D0%B4%D0%B5%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D0%BE%D0%B3%D0%BE%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/bon_app",
+   "srcKind": "channel"
   },
   {
    "n": 263,
@@ -4506,8 +4511,8 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%B0%D0%B3%D0%B5%D1%82%20%D1%81%20%D1%82%D1%83%D0%BD%D1%86%D0%BE%D0%BC%20%D0%B8%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%BC%20%D0%BC%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%D0%B7%D0%BE%D0%BC%20%D0%98%D0%B7%20%D0%B1%D0%B0%D0%B3%D0%B5%D1%82%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/bon_app",
+   "srcKind": "channel"
   },
   {
    "n": 10,
@@ -4610,8 +4615,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/3857",
+   "srcUrl": "https://t.me/gastronom_super/3857",
+   "srcKind": "post"
   },
   {
    "n": 259,
@@ -4646,8 +4652,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%80%D0%B5%D1%87%D0%BA%D0%B0%20%D0%BF%D0%BE-%D1%84%D1%80%D0%B0%D0%BD%D1%86%D1%83%D0%B7%D1%81%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D1%80%D0%B5%D1%87%D0%BA%D0%B0%202%20%D1%81%D1%82%D0%B0%D0%BA%D0%B0%D0%BD%D0%B0%20%D0%92%D0%BE%D0%B4%D0%B0%204%20%D1%81%D1%82%D0%B0%D0%BA%D0%B0%D0%BD%D0%B0%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 257,
@@ -4664,8 +4670,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BE%D1%82%D0%BB%D0%B5%D1%82%D1%8B%20%D1%81%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A4%D0%B8%D0%BB%D0%B5%20%D0%BA%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%B3%D1%80%D1%83%D0%B4%D0%BA%D0%B8%20-%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 256,
@@ -4700,8 +4706,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D1%8F%D1%81%D0%BE%20%D0%BF%D0%BE-%D0%B0%D0%B7%D0%B8%D0%B0%D1%82%D1%81%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20400%20%D0%B3.%20%D0%91%D0%BE%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%86%20150%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 254,
@@ -4731,8 +4737,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/3721",
+   "srcUrl": "https://t.me/gastronom_super/3721",
+   "srcKind": "post"
   },
   {
    "n": 253,
@@ -4788,8 +4795,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%8B%D1%80%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%BC%D0%B5%D0%BD%20%D0%91%D1%83%D0%BB%D1%8C%D0%BE%D0%BD%20-%20250-300%20%D0%BC%D0%BB%20%D0%A1%D0%BB%D0%B8%D0%B2%D0%BA%D0%B8%2020%25%20-%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 251,
@@ -4806,8 +4813,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A3%D0%B6%D0%B8%D0%BD%20%D0%B7%D0%B0%2010%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D1%82%D0%B5%D0%B9%D0%BA%D0%B8%20%D1%84%D0%BE%D1%80%D0%B5%D0%BB%D0%B8/%D0%BB%D0%BE%D1%81%D0%BE%D1%81%D1%8F%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%20%D0%9F%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 8,
@@ -4844,8 +4851,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9B%D0%BE%D1%81%D0%BE%D1%81%D1%8C%20%D0%B2%20%D1%81%D0%BB%D0%B8%D0%B2%D0%BE%D1%87%D0%BD%D0%BE%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D1%81%20%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B0%D0%BC%D0%B8%20%D0%B8%20%D1%88%D0%BF%D0%B8%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 7,
@@ -4922,8 +4929,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%B5%D0%B9%D1%88%D0%B0%D1%8F%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D1%8F%D1%8F%20%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B0%20%E2%A0%80%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%BE%D1%82%D0%B2%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BA%D1%83%D1%80%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%B4%D0%BA%D0%B0%20200%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 248,
@@ -4964,8 +4971,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9B%D0%B0%D0%B3%D0%BC%D0%B0%D0%BD%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%94%D0%BB%D1%8F%20%D0%BF%D0%BE%D0%B4%D0%BB%D0%B8%D0%B2%D1%8B%3A%20%D0%9C%D1%8F%D1%81%D0%BE%28%D0%B1%D0%B5%D0%B7%20%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%B9%29%20%D0%9B%D1%83%D0%BA/%D0%BC%D0%BE%D1%80%D0%BA%D0%BE%D0%B2%D1%8C/%D1%80%D0%B5%D0%BF%D0%B0/%D0%BF%D0%B0%D0%BF%D1%80%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE%201%D1%88%D1%82.%20%D0%A2%D0%BE%D0%BC%D0%B0%D1%82-1%D1%87.%D0%BB.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 4,
@@ -5024,8 +5031,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D1%8F%20%D0%B2%20%D0%B4%D1%83%D1%85%D0%BE%D0%B2%D0%BA%D0%B5%20%D1%81%20%D0%BC%D0%BE%D0%BB%D0%BE%D0%B4%D0%BE%D0%B9%20%D0%B0%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%88%D0%B5%D1%87%D0%BA%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D1%8F%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 245,
@@ -5050,8 +5057,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/3331",
+   "srcUrl": "https://t.me/gastronom_super/3331",
+   "srcKind": "post"
   },
   {
    "n": 244,
@@ -5086,8 +5094,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D1%8F%D1%8F%20%D1%81%D0%B5%D0%BB%D0%B5%D0%B4%D0%BA%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%B5%D0%BB%D1%91%D0%B4%D0%BA%D0%B0%20%D0%B8%D0%BB%D0%B8%20%D1%81%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D1%8F%20%28%D1%81%D1%80%D0%B5%D0%B4%D0%BD%D0%B8%D0%B5%29%202%D1%88%D1%82.%20%D0%A0%D0%B5%D0%BF%D1%87%D0%B0%D1%82%D1%8B%D0%B9%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 242,
@@ -5106,8 +5114,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D1%85%20%D1%81%D1%8B%D1%80%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D1%82%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%209%25%20500%20%D0%B3%D1%80%20%D1%8F%D0%B9%D1%86%D0%BE%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 241,
@@ -5124,8 +5132,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B8%D0%BD%D1%82%D0%B0%D0%B9%20%D1%81%20%D0%BB%D1%83%D1%87%D0%BA%D0%BE%D0%BC%20%D0%B8%20%D0%BF%D1%8E%D1%80%D0%B5%20%E2%A0%80%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9C%D0%B8%D0%BD%D1%82%D0%B0%D0%B9%20%D0%9B%D1%83%D0%BA%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 240,
@@ -5184,8 +5192,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9B%D0%BE%D1%81%D0%BE%D1%81%D1%8C%20%D0%B2%20%D1%81%D0%BB%D0%B8%D0%B2%D0%BE%D1%87%D0%BD%D0%BE%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D1%81%20%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B0%D0%BC%D0%B8%20%D0%B8%20%D1%88%D0%BF%D0%B8%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 237,
@@ -5202,8 +5210,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B0%D1%81%D1%82%D0%B0%20%D0%B1%D0%B5%D1%84%D1%81%D1%82%D1%80%D0%BE%D0%B3%D0%B0%D0%BD%D0%BE%D0%B2%20%D1%81%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B5%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%D1%84%D0%B8%D0%BB%D0%B5%20%28%D0%B1%D0%B5%D0%B4%D1%80%D0%B0%29%20-%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 236,
@@ -5222,8 +5230,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%D0%B2%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D0%BA%D1%8E%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20-%20700-800%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 235,
@@ -5242,8 +5250,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B8%D1%80%D0%BE%D0%B6%D0%BE%D0%BA%20%D1%81%20%D0%BA%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B5%D1%84%D0%B8%D1%80%20-%20350%20%D0%B3%D1%80%20%D0%AF%D0%B9%D1%86%D0%BE%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 2,
@@ -5393,8 +5401,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2709",
+   "srcUrl": "https://t.me/gastronom_super/2709",
+   "srcKind": "post"
   },
   {
    "n": 228,
@@ -5485,8 +5494,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D0%BA%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%BA%D0%B0%D0%B1%D0%B0%D1%87%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%81%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BE%D1%87%D0%B5%D0%BD%D1%8C%20%D0%BB%D0%B5%D0%B3%D0%BA%D0%BE%2C%20%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B0%D0%B5%D1%82%D1%81%D1%8F%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 226,
@@ -5505,8 +5514,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9E%D0%BB%D0%B0%D0%B4%D1%83%D1%88%D0%BA%D0%B8%20%D0%B8%D0%B7%20%D0%BC%D1%8F%D0%B3%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%82%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9C%D1%8F%D0%B3%D0%BA%D0%B8%D0%B9%20%D1%82%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%20-%20130%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 225,
@@ -5529,8 +5538,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2640",
+   "srcUrl": "https://t.me/gastronom_super/2640",
+   "srcKind": "post"
   },
   {
    "n": 224,
@@ -5549,8 +5559,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B5%20%D0%B8%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%BE%D0%B5%20%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE%20%D0%B4%D0%BB%D1%8F%20%D0%BB%D1%8E%D0%B1%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9%20%D0%B0%D0%B7%D0%B8%D0%B0%D1%82%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D1%83%D1%85%D0%BD%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 223,
@@ -5587,8 +5597,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%8B%D1%88%D0%BD%D1%8B%D0%B5%20%D0%BB%D0%B5%D0%BD%D0%B8%D0%B2%D1%8B%D0%B5%20%D0%B2%D0%B0%D1%80%D0%B5%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%B8%D0%B7%20%D1%82%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%20%E2%80%93%20400%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 221,
@@ -5611,8 +5621,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2599",
+   "srcUrl": "https://t.me/gastronom_super/2599",
+   "srcKind": "post"
   },
   {
    "n": 220,
@@ -5631,8 +5642,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B5%20%D1%82%D1%80%D0%B5%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%B8%D0%B7%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%D0%B0%20%D1%81%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%B8%20%D0%B2%D0%B5%D1%82%D1%87%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 219,
@@ -5655,8 +5666,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2595",
+   "srcUrl": "https://t.me/gastronom_super/2595",
+   "srcKind": "post"
   },
   {
    "n": 218,
@@ -5675,8 +5687,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A7%D0%BA%D0%BC%D0%B5%D1%80%D1%83%D0%BB%D0%B8%20-%20%D0%BE%D1%87%D0%B5%D0%BD%D1%8C%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%BE%D0%B5%20%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE%20%D0%B3%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D1%83%D1%85%D0%BD%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%3A%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 217,
@@ -5695,8 +5707,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9B%D0%B5%D1%82%D0%BD%D0%B8%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D0%B8%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%20%D1%81%20%D0%B6%D0%B0%D1%80%D0%B5%D0%BD%D1%8B%D0%BC%20%D0%BB%D1%83%D0%BA%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%E2%81%A3%E2%81%A3%20%D0%9F%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 216,
@@ -5713,8 +5725,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B8%D0%BD%D0%B8%20%D1%80%D0%BE%D0%BB%D0%BB%20%D0%B8%D0%B7%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%D0%B0%20%D1%81%20%D0%BE%D1%87%D0%B5%D0%BD%D1%8C%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%BE%D0%B9%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%BE%D0%B9%20%F0%9F%8C%AF%F0%9F%8C%AF%F0%9F%8C%AF%22",
-   "srcKind": "search"
+   "postUrl": "https://t.me/bon_app/11855",
+   "srcUrl": "https://t.me/bon_app/11855",
+   "srcKind": "post"
   },
   {
    "n": 215,
@@ -5733,8 +5746,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B9%20%D0%B8%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D1%81%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D0%B8%20%D0%B2%20%D0%B4%D1%83%D1%85%D0%BE%D0%B2%D0%BA%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D1%8F%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 214,
@@ -5753,8 +5766,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%BB%D0%B8%D0%B2%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%B1%D1%91%D0%B4%D1%80%D1%8B%D1%88%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D0%B1%D1%91%D0%B4%D1%80%D0%B0%20-%20800%20%D0%B3%D1%80%20%D0%A0%D0%B0%D1%81%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 213,
@@ -5815,8 +5828,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A2%D0%BE%D1%80%D1%82%D0%B8%D0%BA%20%D0%BA%D0%B0%D0%BA%20%D0%B2%20%D0%B4%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%20%D0%B8%D0%B7%204%20%D0%B8%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%E2%A0%80%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 210,
@@ -5835,8 +5848,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%80%D0%B5%D1%87%D0%B0%20%D1%81%20%D1%82%D1%83%D1%88%D0%B5%D0%BD%D0%BA%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D1%80%D0%B5%D1%87%D0%BA%D0%B0-1%20%D1%81%D1%82%D0%B0%D0%BA%D0%B0%D0%BD%20%D0%A2%D1%83%D1%88%D0%B5%D0%BD%D0%BA%D0%B0-1%20%D0%B1%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%9B%D1%83%D0%BA-1%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 209,
@@ -5855,8 +5868,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%B5%D0%B9%D1%88%D0%B8%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D0%B8%D0%B7%20%D0%BE%D0%B2%D0%BE%D1%89%D0%B5%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%91%D0%B0%D0%BA%D0%BB%D0%B0%D0%B6%D0%B0%D0%BD-1%20%D1%88%D1%82%20%28%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9%29%E2%A0%80%E2%A0%80%20%D0%9F%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B-2%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 208,
@@ -5875,8 +5888,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A5%D0%BE%D0%BB%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B2%D0%B5%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%90%D0%B9%D1%80%D0%B0%D0%BD%20850%20%D0%BC%D0%BB%20%D0%A1%D0%B2%D0%B5%D0%BA%D0%BB%D0%B0%201%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 207,
@@ -5895,8 +5908,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%83%D0%BB%D1%8F%D1%88%20%D0%B8%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D1%8B%20%D1%81%20%D0%BE%D0%B2%D0%BE%D1%89%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B0%D1%81%D0%BB%D0%BE%20%D0%B4%D0%BB%D1%8F%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 206,
@@ -5913,8 +5926,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%20%F0%9F%8D%97%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%E2%80%94%201%22",
-   "srcKind": "search"
+   "postUrl": "https://t.me/bon_app/11784",
+   "srcUrl": "https://t.me/bon_app/11784",
+   "srcKind": "post"
   },
   {
    "n": 205,
@@ -5937,8 +5951,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2525",
+   "srcUrl": "https://t.me/gastronom_super/2525",
+   "srcKind": "post"
   },
   {
    "n": 204,
@@ -5961,8 +5976,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2522",
+   "srcUrl": "https://t.me/gastronom_super/2522",
+   "srcKind": "post"
   },
   {
    "n": 198,
@@ -5981,8 +5997,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%98%D0%B4%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%88%D0%BA%D0%B8%20%D1%81%20%D0%BC%D1%8F%D1%81%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%B2%D0%B8%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B5%D1%8F%20-%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 199,
@@ -6005,8 +6021,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2508",
+   "srcUrl": "https://t.me/gastronom_super/2508",
+   "srcKind": "post"
   },
   {
    "n": 200,
@@ -6029,8 +6046,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2509",
+   "srcUrl": "https://t.me/gastronom_super/2509",
+   "srcKind": "post"
   },
   {
    "n": 201,
@@ -6053,8 +6071,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2510",
+   "srcUrl": "https://t.me/gastronom_super/2510",
+   "srcKind": "post"
   },
   {
    "n": 202,
@@ -6073,8 +6092,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D0%BE%D0%BB%D0%BB%20%D1%81%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B5%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9B%D0%B0%D0%B2%D0%B0%D1%88%201%20%D1%88%D1%82%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%B4%D0%BA%D0%B0%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 203,
@@ -6093,8 +6112,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%C2%AB%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%C2%BB%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%BA%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B0%20-%201/2%20%D0%BA%D0%BE%D1%87%D0%B0%D0%BD%D0%B0%20%D1%8F%D0%B9%D1%86%D0%B0%20-%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 197,
@@ -6113,8 +6132,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9B%D0%B5%D0%BD%D0%B8%D0%B2%D1%8B%D0%B5%20%D0%B2%D0%B0%D1%80%D0%B5%D0%BD%D0%B8%D0%BA%D0%B8%2C%20%D0%BE%D1%82%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D1%85%D0%BE%D1%87%D0%B5%D1%88%D1%8C%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D0%BE%20%D0%BF%D0%BE%D0%BA%D1%83%D1%88%D0%B0%D1%82%D1%8C%20%D0%9A%D0%91%D0%96%D0%A3%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 192,
@@ -6133,8 +6152,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%BE%D1%80%D0%BE%D0%B6%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%B4%D0%BE%D0%BC%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%BB%D0%B8%D0%B2%D0%BA%D0%B8%2033%25%20500%D0%BC%D0%BB%20%D0%A1%D0%B3%D1%83%D1%89%D0%B5%D0%BD%D0%BA%D0%B0%201%20%D0%B1%D0%B0%D0%BD%D0%BA%D0%B0%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 193,
@@ -6151,8 +6170,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2378",
+   "srcUrl": "https://t.me/gastronom_super/2378",
+   "srcKind": "post"
   },
   {
    "n": 194,
@@ -6171,8 +6191,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D1%83%D0%B1%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BE%D1%82%D0%BB%D0%B5%D1%82%D0%BA%D0%B8%20%D1%81%20%D0%B3%D1%80%D0%B8%D0%B1%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%D1%84%D0%B8%D0%BB%D0%B5%20-%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 195,
@@ -6189,8 +6209,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2381",
+   "srcUrl": "https://t.me/gastronom_super/2381",
+   "srcKind": "post"
   },
   {
    "n": 196,
@@ -6209,8 +6230,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%BB%D0%B0%D1%82%20%C2%AB%D0%A8%D0%B0%D1%85%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9%C2%BB%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%D0%BE%D1%82%D0%B2%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20-%20300%20%D0%B3%20%D0%9B%D1%83%D0%BA%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 186,
@@ -6229,8 +6250,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D1%80%D1%8B%D0%B1%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D1%84%D0%B8%D0%BB%D0%B5%20%D1%80%D1%8B%D0%B1%D1%8B%20%28%D0%B7%D0%B4%D0%B5%D1%81%D1%8C%20%D0%BC%D0%B8%D0%BD%D1%82%D0%B0%D0%B9%29%20%D0%BB%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D1%86%D0%B0%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 187,
@@ -6253,8 +6274,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2172",
+   "srcUrl": "https://t.me/gastronom_super/2172",
+   "srcKind": "post"
   },
   {
    "n": 188,
@@ -6273,8 +6295,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B9%20%D1%81%D1%8B%D1%80%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%20%D0%B7%D0%B5%D1%80%D0%BD%D0%BE%D0%B2%D0%BE%D0%B9%20600%D0%B3%20%D0%9C%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%20500%D0%BC%D0%BB%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 189,
@@ -6293,8 +6315,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%B4%D0%B6%20%D0%B8%D0%B7%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D1%8B%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%BA%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%D1%84%D0%B8%D0%BB%D0%B5%20-%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 190,
@@ -6313,8 +6335,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D0%BE%D0%BB%D1%8F%D0%BD%D0%BA%D0%B0%20%D1%81%20%D1%81%D0%BE%D1%81%D0%B8%D1%81%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B0%20-%201%20%D1%88%D1%82.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 191,
@@ -6331,8 +6353,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2309",
+   "srcUrl": "https://t.me/gastronom_super/2309",
+   "srcKind": "post"
   },
   {
    "n": 178,
@@ -6351,8 +6374,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B8%D1%88%20%D1%81%20%D0%B3%D1%80%D0%B8%D0%B1%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%20-%20800%20%D0%B3%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 179,
@@ -6371,8 +6394,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A2%D1%80%D0%B5%D1%81%D0%BA%D0%B0%20%D1%81%20%D0%B4%D0%B8%D0%B6%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%20%D0%B3%D0%BE%D1%80%D1%87%D0%B8%D1%86%D0%B5%D0%B9%20%D0%B8%20%D1%81%D0%B5%D0%B7%D0%BE%D0%BD%D0%BD%D1%8B%D0%BC%D0%B8%20%D0%BE%D0%B2%D0%BE%D1%89%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D1%80%D0%B5%D1%81%D0%BA%D0%B0%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 180,
@@ -6391,8 +6414,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%96%D0%B0%D1%80%D0%B5%D1%85%D0%B0%20%D0%B8%D0%B7%20%D1%81%D0%B2%D0%B8%D0%BD%D0%B8%D0%BD%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%B2%D0%B8%D0%BD%D0%B8%D0%BD%D0%B0%20500%20%D0%B3%D1%80.%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%207-8%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 181,
@@ -6417,8 +6440,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/receptOK",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/receptOK/20813",
+   "srcUrl": "https://t.me/receptOK/20813",
+   "srcKind": "post"
   },
   {
    "n": 182,
@@ -6437,8 +6461,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%20%D0%B7%D0%B0%205%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%20%D0%B8%D0%B7%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%D0%B0%20%D0%9A%D0%91%D0%96%D0%A3%20%D0%BD%D0%B0%20%D0%B2%D1%81%D1%8E%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 183,
@@ -6457,8 +6481,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B0%20%D1%81%20%D1%80%D1%8B%D0%B1%D0%BA%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%94%D1%80%D0%BE%D0%B6%D0%B6%D0%B5%D0%B2%D0%BE%D0%B5%20%D1%81%D0%BB%D0%BE%D0%B5%D0%BD%D0%BE%D0%B5%20%D1%82%D0%B5%D1%81%D1%82%D0%BE%20%D0%A2%D1%83%D0%BD%D0%B5%D1%86%28%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 184,
@@ -6481,8 +6505,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2066",
+   "srcUrl": "https://t.me/gastronom_super/2066",
+   "srcKind": "post"
   },
   {
    "n": 185,
@@ -6505,8 +6530,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/2067",
+   "srcUrl": "https://t.me/gastronom_super/2067",
+   "srcKind": "post"
   },
   {
    "n": 161,
@@ -6525,8 +6551,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A2%D1%80%D0%B5%D1%81%D0%BA%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D0%BE%D0%B2%D0%BE%D1%89%D0%BD%D0%BE%D0%B9%20%D1%88%D0%B0%D0%BF%D0%BA%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A4%D0%B8%D0%BB%D0%B5%20%D1%82%D1%80%D0%B5%D1%81%D0%BA%D0%B8%20500%D0%B3%20%D0%A8%D0%B0%D0%BC%D0%BF%D0%B8%D0%BD%D1%8C%D0%BE%D0%BD%D1%8B%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 162,
@@ -6545,8 +6571,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BB%D0%B8%D0%B2%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B8%D1%80%D0%BE%D0%B3%20%D1%81%20%D0%BB%D1%83%D0%BA%D0%BE%D0%BC%20%D0%B8%20%D1%8F%D0%B9%D1%86%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%94%D0%BB%D1%8F%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%B8%3A%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 163,
@@ -6565,8 +6591,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D1%8F%D0%BB%D0%B5%D0%BD%D1%8B%D0%B5%20%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B%20%D0%A7%D0%B5%D1%80%D1%80%D0%B8%20-%201%20%D0%BA%D0%B3%20%D1%87%D0%B5%D1%81%D0%BD%D0%BE%D0%BA%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 164,
@@ -6585,8 +6611,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://t.me/receptOK",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/receptOK/4274",
+   "srcUrl": "https://t.me/receptOK/4274",
+   "srcKind": "post"
   },
   {
    "n": 165,
@@ -6665,8 +6692,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%82%D0%B8%D0%BA%D0%B8%20%D0%BA%20%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%D1%83%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%A0%80%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%20%D1%81%D0%BC%D0%B5%D1%82%D0%B0%D0%BD%D0%B0%20%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%B9%20%D0%BB%D1%83%D0%BA%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 169,
@@ -6685,8 +6712,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B0%D1%81%D1%82%D0%B0%20%D1%81%20%D0%B2%D0%B5%D1%82%D1%87%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%B8%20%D0%B3%D1%80%D0%B8%D0%B1%D0%B0%D0%BC%D0%B8%20%D0%9A%D0%91%D0%96%D0%A3%20%D0%BD%D0%B0%20100%20%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 170,
@@ -6705,8 +6732,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D1%81%D1%82%D1%80%D0%B8%D0%BF%D1%81%D1%8B%20%D0%B2%20%D0%B4%D1%83%D1%85%D0%BE%D0%B2%D0%BA%D0%B5%20%D1%81%20%D1%81%D1%8B%D1%80%D0%BD%D1%8B%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20500%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 171,
@@ -6779,8 +6806,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D1%83%D0%B1%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BE%D1%82%D0%BB%D0%B5%D1%82%D0%BA%D0%B8%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D0%BD%D0%B0%2010-12%20%D1%88%D1%82%D1%83%D0%BA%3A%20400-500%20%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 175,
@@ -6799,8 +6826,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%98%D0%B4%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%20%D0%BB%D0%B5%D0%B3%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%83%D0%B6%D0%B8%D0%BD%D0%B0%20-%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D1%81%20%D1%82%D1%83%D0%BD%D1%86%D0%BE%D0%BC.%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 176,
@@ -6819,8 +6846,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D1%80%D0%B8%D0%B7%D0%BE%D0%BB%D1%8C%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%284%20%D1%88%D1%82%29%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B6%D0%B8%D0%B9%20%D1%84%D0%B0%D1%80%D1%88%20-%20400%20%D0%B3%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 177,
@@ -6839,8 +6866,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B5%D0%B6%D0%BD%D0%B5%D0%B9%D1%88%D0%B0%D1%8F%20%D1%80%D1%8B%D0%B1%D0%BA%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D0%B2%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B9%20%D1%81%D1%8B%D1%80%20-%202%20%D1%81%D1%82.%D0%BB%20%D0%A4%D0%BE%D1%80%D0%B5%D0%BB%D1%8C%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 160,
@@ -6859,8 +6886,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%2C%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%20%D0%B7%D0%B0%2010%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%20%D0%B8%D0%BB%D0%B8%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 158,
@@ -6915,8 +6942,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%20%D0%B7%D0%B0%202%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9B%D0%B0%D0%B2%D0%B0%D1%88%20%D1%82%D0%BE%D0%BD%D0%BA%D0%B8%D0%B8%CC%86%20%D0%A1%D1%8B%D1%80%20%D0%9A%D0%BE%D0%BB%D0%B1%D0%B0%D1%81%D0%B0%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 142,
@@ -6996,8 +7023,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%99%D0%BE%D1%80%D0%BA%D1%88%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%83%D0%B4%D0%B8%D0%BD%D0%B3%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%82%D1%8C%20%D1%81%D0%BE%20%D1%81%D0%BB%D0%B0%D0%B4%D0%BA%D0%BE%D0%B9%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%BE%D0%B9%3A%20%D1%81%D0%B3%D1%83%D1%89%D0%B5%D0%BD%D0%BA%D0%B0%2C%20%D1%88%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 146,
@@ -7057,8 +7084,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BB%D0%B8%D0%B2%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B8%D1%80%D0%BE%D0%B3%20%D1%81%20%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%BC%20%D0%BB%D1%83%D0%BA%D0%BE%D0%BC%20%D0%B8%20%D1%8F%D0%B9%D1%86%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%BA%D0%B5%D1%84%D0%B8%D1%80%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 149,
@@ -7077,8 +7104,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A6%D1%8B%D0%BF%D0%BB%D0%B5%D0%BD%D0%BE%D0%BA%20%D1%82%D0%B0%D0%B1%D0%B0%D0%BA%D0%B0%20%D0%9E%D1%87%D0%B5%D0%BD%D1%8C%20%D0%BC%D1%8F%D0%B3%D0%BA%D0%BE%D0%B5%2C%20%D0%BD%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5%20%D0%BC%D1%8F%D1%81%D0%BE%20%D1%81%20%D1%85%D1%80%D1%83%D1%81%D1%82%D1%8F%D1%89%D0%B5%D0%B9%20%D0%B0%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%BD%D0%BE%D0%B9%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 150,
@@ -7097,8 +7124,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D1%80%D0%BE%D1%85%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%D1%83%D0%BF%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%BE%D0%B6%D0%BA%D0%B8%20%E2%80%93%202%20%D1%88%D1%82.%20%D0%9A%D0%BE%D0%BF%D1%87%D0%B5%D0%BD%D1%8B%D0%B5%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 151,
@@ -7252,8 +7279,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%8D%D0%BD%D0%B4%D0%B2%D0%B8%D1%87%20%D1%81%20%D1%8F%D0%B9%D1%86%D0%BE%D0%BC%20%D0%B8%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%BE%D0%B9%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%20%D1%81%D1%8B%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 140,
@@ -7292,8 +7319,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B0%D1%81%D1%82%D1%83%D1%88%D0%B8%D0%B9%20%D0%BF%D0%B8%D1%80%D0%BE%D0%B3%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B6%D0%B8%D0%B8%CC%86%20%D1%84%D0%B0%D1%80%D1%88%20-%20450%20%D0%B3%D1%80%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 131,
@@ -7312,8 +7339,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B9%20%D0%B8%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D1%80%D1%83%D0%BB%D0%B5%D1%82%20%D1%81%20%D0%B2%D0%B5%D1%82%D1%87%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%B8%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%97%D0%B0%D0%BF%D0%B5%D0%BA%D0%B0%D1%82%D1%8C%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 132,
@@ -7332,8 +7359,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%B5%D0%BB%D0%B0%D1%8F%20%D1%80%D1%8B%D0%B1%D0%B0%20%D1%81%20%D0%BF%D1%8E%D1%80%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9C%D0%B8%D0%BD%D1%82%D0%B0%D0%B8%CC%86/%D1%82%D1%80%D0%B5%D1%81%D0%BA%D0%B0/%D0%BF%D0%B0%D0%BB%D1%82%D1%83%D1%81%20%D0%B8%D0%BB%D0%B8%20%D0%B4%D1%80%D1%83%D0%B3%D0%B0%D1%8F%20%D0%B1%D0%B5%D0%BB%D0%B0%D1%8F%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 133,
@@ -7372,8 +7399,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B5%D0%B6%D0%BD%D0%B5%D0%B9%D1%88%D0%B0%D1%8F%20%D1%82%D0%B2%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%B0%D0%BF%D0%B5%D0%BA%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%20-%20750%D0%B3.%20%28%D0%BE%D1%82%205%25%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 135,
@@ -7686,8 +7713,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/1398",
+   "srcUrl": "https://t.me/gastronom_super/1398",
+   "srcKind": "post"
   },
   {
    "n": 119,
@@ -7710,8 +7738,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/1381",
+   "srcUrl": "https://t.me/gastronom_super/1381",
+   "srcKind": "post"
   },
   {
    "n": 120,
@@ -7734,8 +7763,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/1350",
+   "srcUrl": "https://t.me/gastronom_super/1350",
+   "srcKind": "post"
   },
   {
    "n": 121,
@@ -7778,8 +7808,9 @@ window.SAVED = {
      ]
     }
    ],
-   "srcUrl": "https://t.me/gastronom_super",
-   "srcKind": "channel"
+   "postUrl": "https://t.me/gastronom_super/1421",
+   "srcUrl": "https://t.me/gastronom_super/1421",
+   "srcKind": "post"
   },
   {
    "n": 115,
@@ -7798,8 +7829,8 @@ window.SAVED = {
      "media": []
     }
    ],
-   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%BE%D1%82%D0%BB%D0%B5%D1%82%D1%8B%20%D0%B1%D0%B5%D0%B7%20%D0%B6%D0%B0%D1%80%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%84%D0%B0%D1%80%D1%88%20%E2%80%93%201%2C5%20%D0%BA%D0%B3.%22",
-   "srcKind": "search"
+   "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
+   "srcKind": "channel"
   },
   {
    "n": 0,
