@@ -30,7 +30,7 @@
   <p class="empty" id="empty" hidden>Ничего не нашлось.</p>
 </main>
 
-<button class="totop" id="totop" aria-label="Наверх">↑</button>
+<button class="totop" id="totop" aria-label="Наверх" title="Наверх">上</button>
 
 <div class="lb" id="lb" aria-hidden="true">
   <button class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
@@ -92,9 +92,13 @@
       <article class="post" id="p${p.n}" data-text="${(p.text + ' ' + p.source).toLowerCase().replace(/"/g,'&quot;')}">
         <div class="post-head">
           <time>${p.date}</time>
-          ${p.postUrl
-            ? `<a class="src src-link" href="${p.postUrl}" target="_blank" rel="noopener">${p.source || 'пост'} ↗</a>`
-            : `<span class="src">${p.source || 'личное'}</span>`}
+          ${p.srcUrl && p.srcKind === 'post'
+            ? `<a class="src src-link" href="${p.srcUrl}" target="_blank" rel="noopener" title="Открыть оригинальный пост">${p.source || 'пост'} ↗</a>`
+            : p.srcUrl && p.srcKind === 'channel'
+              ? `<a class="src src-link" href="${p.srcUrl}" target="_blank" rel="noopener" title="Пост не найден — открыть канал">${p.source || 'канал'} ↗</a>`
+              : p.srcUrl && p.srcKind === 'search'
+                ? `<a class="src src-link src-search" href="${p.srcUrl}" target="_blank" rel="noopener" title="Искать оригинал в Telegram">${p.source || 'источник'} · искать</a>`
+                : `<span class="src">${p.source || 'личное'}</span>`}
           ${p.merged ? '<span class="merged-tag">склеено</span>' : ''}
         </div>
         ${parts}

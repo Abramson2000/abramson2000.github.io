@@ -3,11 +3,15 @@
   --shadow:0 10px 26px rgba(18,71,56,.07);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;color:var(--text);
-  background:radial-gradient(900px 500px at 85% 0%,rgba(202,237,114,.16),transparent 60%),
-    radial-gradient(700px 480px at 0% 35%,rgba(140,191,154,.20),transparent 60%),
-    linear-gradient(180deg,#eef4ee 0%,#dfeade 100%);background-attachment:fixed;
-  font-family:Georgia,"Times New Roman",serif;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0;color:var(--text);min-height:100%;
+  background:linear-gradient(180deg,#fbfdfb 0%,#eef5ef 100%);}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(1200px 600px at 60% 10%,rgba(179,214,189,.28),transparent 60%),
+  radial-gradient(900px 500px at 20% 100%,rgba(140,191,154,.18),transparent 55%),
+  linear-gradient(180deg,rgba(255,255,255,.85),rgba(241,247,242,.92));}
+body::after{content:"";position:fixed;inset:0;z-index:-3;
+  background:url('assets/guide/china-relief-map.webp') center/1000px no-repeat;
+  opacity:.05;filter:blur(6px) saturate(.8);pointer-events:none}
 a{color:var(--green)}
 .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
   padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(251,253,251,.94);
@@ -51,7 +55,7 @@ summary span{margin-left:auto;font-size:11.5px;color:#93a49b}
 
 .totop{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;
   width:46px;height:46px;border-radius:50%;border:1px solid rgba(18,71,56,.18);
-  background:#124738;color:#f2f8f3;font-size:20px;line-height:1;cursor:pointer;
+  background:#124738;color:#f2f8f3;font-family:var(--cn-font);font-size:23px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
   box-shadow:0 10px 24px rgba(18,71,56,.28);opacity:0;pointer-events:none;transform:translateY(8px);
   transition:opacity .18s,transform .18s}
 .totop.show{opacity:1;pointer-events:auto;transform:none}

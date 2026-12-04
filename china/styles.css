@@ -562,3 +562,13 @@ body:has(.tea-classification) .content-main{width:100%}
   /* iPhone Duo и телефон: минимальная зона нажатия для меток карты 44×44 без изменения вида */
   .map-label{ min-width:44px; min-height:44px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
 }
+
+.totop{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;
+  width:50px;height:50px;border-radius:50%;border:1px solid rgba(18,71,56,.18);
+  background:#124738;color:#f2f8f3;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-family:var(--cn-font);font-size:24px;line-height:1;
+  box-shadow:0 12px 28px rgba(18,71,56,.30);opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .18s ease,transform .18s ease}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:#185a47}
+@media (max-width:640px){.totop{width:44px;height:44px;font-size:21px;right:14px}}

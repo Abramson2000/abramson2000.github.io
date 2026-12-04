@@ -5,13 +5,15 @@
   --shadow:0 8px 22px rgba(18,71,56,.10);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;color:var(--text);-webkit-text-size-adjust:100%;
-  font-family:Georgia,"Times New Roman",serif;
-  background:
-    radial-gradient(900px 500px at 80% 0%,rgba(202,237,114,.18),transparent 60%),
-    radial-gradient(700px 500px at 0% 40%,rgba(140,191,154,.22),transparent 60%),
-    linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
-  background-attachment:fixed}
+html,body{margin:0;padding:0;color:var(--text);min-height:100%;
+  background:linear-gradient(180deg,#fbfdfb 0%,#eef5ef 100%);}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(1200px 600px at 60% 10%,rgba(179,214,189,.28),transparent 60%),
+  radial-gradient(900px 500px at 20% 100%,rgba(140,191,154,.18),transparent 55%),
+  linear-gradient(180deg,rgba(255,255,255,.85),rgba(241,247,242,.92));}
+body::after{content:"";position:fixed;inset:0;z-index:-3;
+  background:url('assets/guide/china-relief-map.webp') center/1000px no-repeat;
+  opacity:.05;filter:blur(6px) saturate(.8);pointer-events:none}
 img{display:block;max-width:100%}
 a{color:var(--green)}
 
@@ -105,7 +107,7 @@ a{color:var(--green)}
 /* ── кнопка наверх ── */
 .totop{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;
   width:46px;height:46px;border-radius:50%;border:1px solid rgba(18,71,56,.18);
-  background:#124738;color:#f2f8f3;font-size:20px;line-height:1;cursor:pointer;
+  background:#124738;color:#f2f8f3;font-family:var(--cn-font);font-size:23px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
   box-shadow:0 10px 24px rgba(18,71,56,.28);opacity:0;pointer-events:none;transform:translateY(8px);
   transition:opacity .18s,transform .18s}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
@@ -137,3 +139,6 @@ a{color:var(--green)}
 
 .src-link{text-decoration:none;color:#1b6649;background:#eaf4ec;border-color:rgba(27,102,73,.22)}
 .src-link:hover{background:#dcecdd}
+
+.src-search{background:#f4f2e8;color:#6b5a2a;border-color:rgba(107,90,42,.18)}
+.src-search:hover{background:#ece9d8}

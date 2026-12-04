@@ -683,6 +683,19 @@
       });
     }).catch(() => {});
   }
+  (function backToTop(){
+    const btn = document.getElementById('totop');
+    if(!btn) return;
+    let ticking = false;
+    const upd = () => { btn.classList.toggle('show', window.scrollY > 500); ticking = false; };
+    window.addEventListener('scroll', () => {
+      if(!ticking){ ticking = true; requestAnimationFrame(upd); }
+    }, {passive:true});
+    window.addEventListener('resize', upd, {passive:true});
+    btn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+    upd();
+  })();
+
   const params = new URLSearchParams(location.search);
   state.section = data.menu.find(m=>m.id===params.get('section'))?.id || 'guide';
   state.selectedProvince = provinceById(params.get('province'))?.id || 'YN';

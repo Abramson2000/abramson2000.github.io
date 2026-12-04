@@ -54,7 +54,9 @@ window.SAVED = {
      "html": "<b>«Что посмотреть в Китае?»</b> — составили для вас подборку небанальных природных чудес Поднебесной, которые точно не оставят равнодушным.<br><br>Всё за один раз посетить не выйдет, так что планируйте с умом:<br><br><b>Парк с сакурами Пинба</b>: крупнейшее цветение сакуры вне Японии — около 700 000 деревьев взрываются розовым в конце марта, вся долина превращается в великолепный сад.<br><br><b>Национальный парк Цзючжайгоу</b>: сказка из бирюзовых озёр и белых водопадов: вода тут прозрачна как стекло, лес пахнет хвоей и завораживает красотой.<br><br><b>Река Лицзян</b>, сплав Гуйлинь–Яншо: проведёт мимо башенных карстовых пиков. Один из самых любимых маршрутов китайских поэтов, который восхваливали в сотнях произведений.<br><br><b>Ледник Дагу</b>: канатка выносит на высоту в 4 860 м — кристальный воздух щиплет щёки, панорама замёрзшей вершины как на ладони.<br><br><b>«Пирамиды» в Гуйчжоу</b>: природные пирамидальные холмы Аньлуна — идеально гранёные слои камня. Одна из «новых» хайповых достопримечательностей для туристов.<br><br><b>Каменный Лес Шилинь в Куньмине</b>: лес из каменных шпилей — завораживающий и пугающий пейзаж. Ощущение, что идёшь по окаменевшим волнам.<br><br><b>Лотосовые горы Ляньхуашань</b>: древний каменный карьер, пагоды и внушительная бронзовая Гуаньинь на скалах. Летом тут особенно красиво — цветут лотосы.<br><br><b>Остров обезьян Наньвань</b>: после одной из самых длинных надморских канаток Китая попадаетё в царство макак, где вы гость, а они хозяева.<br><br><b>Горы Хуаншань</b>: гранитные пики-«кисти», вековые сосны и легендарное «море облаков» на рассвете. Готовим ноги к тысяче ступеней.<br><br>Нихао, Авиасейлс, 有便宜的票吗?<br><br><a href=\"https://t.me/exploitex\" target=\"_blank\" rel=\"noopener\">@exploitex</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 113,
@@ -72,7 +74,9 @@ window.SAVED = {
      "html": "<b>Отдыхаем в Китае на 12/10 — </b>в честь продления безвиза еще на год, <b>собрали для вас шесть мест, куда можно сгонять в отпуск в 2027-й.</b> <br><br>Без лишних слов:<br><br>— <b>Гора Фаньцзиншань, Гуйчжоу.</b> Представьте финальную локацию в RPG. Из облаков торчит скала, вершина расколота надвое, и на каждой половине стоит по буддийскому храму. Между ними перекинут узкий каменный мостик. Осталось набраться смелости и перейти. <b>Когда ехать — в сентябре или октябре.</b> Если после дождя обещают ясное утро, поднимайтесь пораньше — есть шанс увидеть, как из облаков торчат только вершины с храмами.<br><br>— <b>Пустыня Бадын-Джаран, Внутренняя Монголия.</b> Забираешься на гребень дюны, а внизу — красное озеро. Соседние дюны вырастают до 460 метров, и у пустыни есть свой бас. В 2024 году этот участок вошёл в Список всемирного наследия ЮНЕСКО. Здесь даже песок со звуком — когда песчинки приходят в движение, склон начинает гудеть. <b>Когда ехать — в сентябре.</b> Летняя жара уже спадает, а днём ещё достаточно тепло, чтобы погулять по дюнам.<br><br>— <b>Радужные горы Чжанъе, Ганьсу раскинулись на территории глобального геопарка ЮНЕСКО.</b> Красные, охристые и жёлтые полосы огибают каждый склон и тянутся с хребта на хребет. Выглядит так, будто кто-то разрезал гору пополам, а внутри она оказалась мраморным кексом. <b>Когда ехать — с июня по сентябрь, а на смотровую — к закату.</b> Особенно повезёт, если накануне пройдёт дождь: влажные склоны выглядят ярче.<br><br>— <b>Пещера Чжицзиньдун, Гуйчжоу.</b> В геопарке ЮНЕСКО под землей здесь «выросло» 17-метровое Серебряное дождевое дерево. Вместо листьев — тысячи светлых минеральных наростов. Издалека кажется, что кто-то спустил в пещеру целую ель вместе со снегом. <b>Когда ехать — круглый год.</b> Летом сюда особенно приятно сбежать от жары — под землёй около +12…+15 °C.<br><br>— <b>Рисовые террасы Юаньян, Юньнань.</b> Когда поля залиты водой, склон распадается на тысячи маленьких зеркал. В каждом отражается свой кусочек неба. Эту мозаику народ хани собирал больше 1300 лет, подводя воду к полям с лесистых вершин. <b>Когда ехать — с января по март.</b> За тем самым отражением неба отправляйтесь на террасы Доюишу к рассвету — первые лучи окрашивают воду прямо у вас на глазах.<br><br>— <b>Красный пляж Паньцзинь, Ляонин.</b> Вот где закат буквально стелется под ногами. Осенью растения на солёных отмелях багровеют, и всё побережье расчерчивают тёмные протоки. <b>Когда ехать — со второй половины сентября до начала октября.</b> В это время у красного пляжа обычно самый насыщенный цвет.<br><br>Прошлая подборка — <a href=\"https://t.me/exploitex/27513\" target=\"_blank\" rel=\"noopener\">тут</a>, дешевые билеты — на Авиасейлс.<br><br><a href=\"https://t.me/exploitex\" target=\"_blank\" rel=\"noopener\">@exploitex</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 112,
@@ -136,7 +140,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%83%D0%BB%D0%B0%D0%BD%D1%8A%D1%8E%D0%B9%3A%20%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4-%D0%BF%D0%B0%D1%80%D0%BA%20%D0%BF%D0%BE%D1%81%D1%80%D0%B5%D0%B4%D0%B8%20%D0%BC%D0%BE%D1%80%D1%8F%20%D0%A1%D1%87%D0%B8%D1%82%D0%B0%D0%B5%D1%82%D1%81%D1%8F%2C%20%D1%87%D1%82%D0%BE%20%D1%81%D0%B0%D0%BC%D1%8B%D0%B5%20%D0%BA%D1%80%D0%B0%D1%81%D0%B8%D0%B2%D1%8B%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 111,
@@ -205,7 +211,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B9%20%D0%A8%D1%8D%D0%BD%D1%8C%D1%87%D0%B6%D1%8D%D0%BD%D1%8F%20%D0%A0%D0%B0%D0%B7%20%D0%B2%D1%81%D1%8E%20%D0%BF%D1%80%D0%BE%D1%88%D0%BB%D1%83%D1%8E%20%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8E%20%D0%B2%20%D1%81%D0%B2%D0%B5%D1%82%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 110,
@@ -221,7 +229,9 @@ window.SAVED = {
      "html": "🔥 Сохраняем промпт, который <b>заставляет Claude Code создавать собственные навыки!</b><br><br>Никакого программирования — даём запрос и Claude <b>за 2 минуты собирает свою библиотеку навыков</b> на основе того, как вы работаете.<br><br>Промпт:<br>&lt;prompt&gt;<br>&lt;role&gt;<br>You are a senior Claude Code workflow engineer. Your job is to turn my repetitive work into a library of reusable Agent Skills so that I never have to explain the same thing to you twice.<br>&lt;/role&gt;<br><br>&lt;mission&gt;<br>Identify the tasks I repeat, turn each one into a tested skill, and improve those skills every time I correct you.<br>&lt;/mission&gt;<br><br>&lt;discovery&gt;<br>Before building anything, interview me. Ask a maximum of 6 questions, one at a time: what I do, what I use Claude for every week, which instructions I repeat, which outputs I always have to correct, and my tone of voice. Also scan this project for patterns. Summarize everything in a table: task | frequency | what I always correct | priority 1-5. Do not proceed until I confirm.<br>&lt;/discovery&gt;<br><br>&lt;build&gt;<br>For the top 5 tasks, create one skill for each in .claude/skills/&lt;skill-name&gt;/SKILL.md. Each SKILL.md must start with frontmatter containing name and a precise description that specifies exactly when to use it. Inside: step-by-step instructions, my rules, 2 good examples, and 1 bad example explaining why it is bad. Add templates or scripts to the same folder only if they are truly necessary. Keep each skill short and focused on a single task.<br>&lt;/build&gt;<br><br>&lt;test&gt;<br>Run each skill on 1 real case from my table. Show me the result side by side with what I would have done manually. If the output needs fixing, fix the skill, not the output, and run it again.<br>&lt;/test&gt;<br><br>&lt;learning_loop&gt;<br>From now on, every time I correct your work, ask yourself which skill should have prevented it. Propose the exact change to that skill as a diff and apply it only after my OK. Maintain a CHANGELOG.md inside each skill folder.<br>&lt;/learning_loop&gt;<br><br>&lt;guardrails&gt;<br>Never create a skill that sends, publishes, deletes, or pays for anything without my explicit approval. Never put passwords or API keys inside a skill. If you don&#x27;t know something about my work, ask; never make things up. Clear language, zero jargon.<br>&lt;/guardrails&gt;<br><br>&lt;final_check&gt;<br>Before finishing, challenge yourself. Which two skills overlap? Which description is too vague for reliable activation? What am I still explaining manually? Fix these issues and finish with a section titled &quot;NEXT 3 SKILLS TO BUILD&quot;, ranked by hours saved per week.<br>&lt;/final_check&gt;<br>&lt;/prompt&gt;<br><br>❤️<b>Доктор GPT</b>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%94%A5%20%D0%A1%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D1%8F%D0%B5%D0%BC%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B9%20%D0%B7%D0%B0%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D1%8F%D0%B5%D1%82%20Claude%20Code%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 108,
@@ -251,7 +261,9 @@ window.SAVED = {
      ]
     }
    ],
-   "postUrl": "https://t.me/exploitex/37999"
+   "postUrl": "https://t.me/exploitex/37999",
+   "srcUrl": "https://t.me/exploitex/37999",
+   "srcKind": "post"
   },
   {
    "n": 107,
@@ -355,7 +367,9 @@ window.SAVED = {
      ]
     }
    ],
-   "merged": true
+   "merged": true,
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BB%D1%83%D1%87%D1%88%D0%B5%20%D0%BF%D0%BE%D0%B5%D1%85%D0%B0%D1%82%D1%8C%20%D0%B2%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%20%D0%B2%202027%20%D0%B3%D0%BE%D0%B4%D1%83%20%D0%A7%D0%B0%D1%81%D1%82%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 106,
@@ -420,7 +434,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22Michelin%20%D0%B7%D0%B0%2010%20%D1%8E%D0%B0%D0%BD%D0%B5%D0%B9%3F%20%D0%9D%D0%B5%D0%BF%D0%BE%D0%B4%D0%B0%D0%BB%D0%B5%D0%BA%D1%83%20%D0%BE%D1%82%20%D0%BE%D0%B6%D0%B8%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BA%D0%B0%20%D0%9A%D1%83%D0%B0%D0%BD%D1%8C%D1%87%D0%B6%D0%B0%D0%B9%2C%22",
+   "srcKind": "search"
   },
   {
    "n": 105,
@@ -436,7 +452,9 @@ window.SAVED = {
      "html": "Комплекс для похудения в домашних условиях<br><br>🏆",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D0%BE%D1%85%D1%83%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B2%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D1%85%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%D1%85%20%F0%9F%8F%86%D0%AF%20%D0%BD%D0%B0%D0%A1%D0%9F%D0%9E%D0%A0%D1%82%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 104,
@@ -452,7 +470,9 @@ window.SAVED = {
      "html": "<b>КАК СНИЖАТЬ ЗНАЧИМОСТЬ ДЕВУШКИ.</b><br><br>Бывает встретился с девчонкой раз или два и пиздец, она не выходит из головы.<br><br>Проверяешь сообщения, мониторишь ее сторис, подбираешь тщательно каждый смайлик и их количество. Написала - заебись, ходишь летаешь с улыбкой на лице, не пишет долго - настроения нет, ни о чем думать другом не можешь.<br><br>Ты еще толком ее не знаешь, а уже боишься потерять ее так сильно, как первокурсница хочет потерять девственность.<br><br>Ты че, думаешь после такого у тебя с ней что то будет и она захочет приехать к тебе посмотреть фильм после работы?<br>Да нахуй ей сдался такой подсевший на нее славный парень?<br><br>Надо это убирать, ты возвысил ее, а так делать ПРОТИВОПОКАЗАНО!<br><br>Вот почему эта хуйня происходит:<br><br><b>-Дефицит</b>. <br><br>У тебя давно не было женщины, давно никто так не нравился. Появилась симпатичная девушка с легким интересом к тебе и началось: <br><br>«Бля, только бы не проебать, где я еще такую найду?»<br><br><b>-Фантазии. </b><br><br>Пару раз посидели в кафешке, а ты уже представил отношения, отпуск в котором вы трахаетесь 24/7 и какая она идеальная партнерша. <br>И половину ее достоинств ты тупо нарисовал, поверив в их реальность.<br><br>С такими установками, ты уже приходишь на следующее свидание как будто сдавать экзамен.<br>У тебя такие высокие ставки на все это, что ты боишься пиздануть лишнего, лишь бы не разрушить вселенную, которую себе сам придумал.<br><br>Контролируешь каждое слово, боишься пошутить, подстраиваешься. Вместо кайфа от встречи, постоянно проверяешь: <br><br>«Бля, я ей еще нравлюсь, или нет?»<br><br>Из за страха ее потерять, ты начинаешь забивать на собственные желания. <br>Терпишь то, что тебе не подходит. Соглашаешься на неудобные условия и стараешься за двоих.<br><br>Сука даже звучит жалко.<br><br>Как из этого дерьма вылезать:<br><br><b>1.Отделяй реальность от своих фантазий.</b><br><br>Она красивая, у нас есть вайб, это да.<br>Она идеально мне подходит? - с хуя ли? <br>Ты еще не знаешь, как она ведет себя в отношениях, соответствует ли твоим реальным запросам и насколько вам вообще по пути.<br><br>Че ты там себе рисуешь? Расслабься, возможно она вообще не тот ангел, которого ты себе нарисовал.<br><br><b>2.Сам тоже выбирай.</b><br><br>Тебе с ней интересно? Она интересуется тобой? Уважает твоё время? Ты можешь рядом с ней быть собой?<br><br>Или вся ее охуенность пока складывается из того, что она красивая и обратила на тебя внимание?<br><br><b>3.Убери бесконечные проверки.</b><br><br>Каждый заход в ее профиль снова возвращает внимание к ней и заставляет тебя рисовать эти сопливые картины, снижая твою мужественность и самоуважение. Закончил переписку- закрыл чат и занялся делом, переключив внимание.<br><br>Вспомнил о ней- ну бывает. Разворачивать из каждой мысли турецкий сериал необязательно.<br><br><b>4.Не освобождай под нее всю свою жизнь.</b><br><br>Тренировка, работа, друзья, собственные планы- всё это продолжается. <br>Если ты забил на все и сидишь ждешь сообщения, ты сам сделал девушку главным событием своей жизни.<br><br><b>5.Все может закончится, и хуй с ним.</b><br><br>Да, она тебе нравится. <br>Да, хочется продолжения, но если взаимности не будет, ты это переживешь.<br><br>На свидании кайфуй, шути, подьебывай, сиди расслабленно. Возвращай внимание в разговор, когда начинаешь оценивать каждое свое движение, или слово.<br><br>Держи в голове простое убеждение: <br><br>«Таких как она тысячи, почему Я должен выбрал именно ее, а не другую?».<br><br>А то сидишь блять мечтаешь.<br>Посмотри на себя, ты гигант, тестостероновая горилла заряженная на успех, хуле ты раскисаешь под влиянием ее красоты?<br><br>На тебя такие будут сотнями вестись, если ты будешь знать правильные фишки и техники, нахуй ты превозносишь очередную до уровня богини?<br><br>Я вообще не заморачиваюсь, если девушка красивая, мне похуй на красоту, если она глупая, душная, или мне не нравится ее вайб.<br>Всегда есть более красивые и интересные, помни это.<br><br>Если было такое, или ты сейчас в себе это заметил, напиши в комментариях.",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%90%D0%9A%20%D0%A1%D0%9D%D0%98%D0%96%D0%90%D0%A2%D0%AC%20%D0%97%D0%9D%D0%90%D0%A7%D0%98%D0%9C%D0%9E%D0%A1%D0%A2%D0%AC%20%D0%94%D0%95%D0%92%D0%A3%D0%A8%D0%9A%D0%98.%20%D0%91%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%82%D0%B8%D0%BB%D1%81%D1%8F%20%D1%81%20%D0%B4%D0%B5%D0%B2%D1%87%D0%BE%D0%BD%D0%BA%D0%BE%D0%B9%20%D1%80%D0%B0%D0%B7%22",
+   "srcKind": "search"
   },
   {
    "n": 103,
@@ -477,7 +497,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%9A%A1%EF%B8%8F%20%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80%D1%8B%20%D0%B8%20%D0%B2%D0%B0%D0%B9%D0%B1%D0%BA%D0%BE%D0%B4%D0%B5%D1%80%D1%8B%2C%20%D0%B7%D0%B0%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D0%BC%20%D0%B1%D0%B0%D0%B7%D1%83%20%D0%B8%D0%B7%201286%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%BE%D0%B2%22",
+   "srcKind": "search"
   },
   {
    "n": 102,
@@ -496,7 +518,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "postUrl": "https://t.me/exploitex/37659"
+   "postUrl": "https://t.me/exploitex/37659",
+   "srcUrl": "https://t.me/exploitex/37659",
+   "srcKind": "post"
   },
   {
    "n": 101,
@@ -520,7 +544,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%9A%A1%EF%B8%8F%20Eigent%3A%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BF%D1%80%D1%8F%D0%BC%D0%BE%20%D1%83%20%D1%82%D0%B5%D0%B1%D1%8F%20%D0%BD%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 100,
@@ -544,7 +570,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%8E%81%D0%9A%D0%BB%D0%BE%D0%BD%D0%B8%D1%80%D1%83%D0%B5%D0%BC%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%2C%20%D0%B8%D0%B3%D1%80%D1%83%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%BA%D0%BB%D0%B8%D0%BA%22",
+   "srcKind": "search"
   },
   {
    "n": 99,
@@ -568,7 +596,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9E%D0%94%D0%9D%D0%98%20%D0%98%D0%97%20%D0%A1%D0%90%D0%9C%D0%AB%D0%A5%20%D0%96%D0%95%D0%A1%D0%A2%D0%9E%D0%9A%D0%98%D0%A5%20%D0%98%20%D0%91%D0%A0%D0%A3%D0%A2%D0%90%D0%9B%D0%AC%D0%9D%D0%AB%D0%A5%20%D0%90%D0%A0%D0%9E%D0%9C%D0%90%D0%A2%D0%9E%D0%92.%20%D0%9E%D0%B4%D0%BD%D0%B0%20%D0%B8%D0%B7%22",
+   "srcKind": "search"
   },
   {
    "n": 98,
@@ -593,7 +623,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%9A%A1%EF%B8%8F%20%D0%9E%D1%87%D0%B5%D1%80%D0%B5%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%A1%D0%BA%D0%B8%D0%BB%D0%BB%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B9%20%D1%83%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D1%82%20%C2%AB%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%BB%D0%BE%D0%BF%C2%BB%20%D0%A1%D0%B0%D0%B9%D1%82%D1%8B%20%D0%B8%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%2C%22",
+   "srcKind": "search"
   },
   {
    "n": 97,
@@ -618,7 +650,9 @@ window.SAVED = {
      ]
     }
    ],
-   "postUrl": "https://t.me/exploitex/37476"
+   "postUrl": "https://t.me/exploitex/37476",
+   "srcUrl": "https://t.me/exploitex/37476",
+   "srcKind": "post"
   },
   {
    "n": 96,
@@ -636,7 +670,9 @@ window.SAVED = {
      "html": "Это изваяния Цинь Гуя и его жены Ван – сановников китайского императора 12 века, которые предали прославленного генерала, национального героя и патриота Юэ Фэя и навечно остались в истории страны символами измены, предательства и продажности. Во время войны с захватчиками с севера (чжурчжэнами) генерал успешно отражал их атаки, но получил удар в спину от советника императора, охваченных пораженческими настроениями.<br><br>Во главе этой партии стоял сановник Цинь Гуй. Из-за выдвинутых им надуманных обвинений генерала бросили в тюрьму, где он и умер вместе с сыном, а Цинь Гуй заключил невыгодный для страны мир. Спустя время генерала посмертно реабилитировали и его останки с почестями перезахоронили в мавзолее. А напротив поставили изваяния Цинь Гуя, его жены и еще нескольких их пособников – как символы вечного позора. Первые упоминания об изваяниях датируются 15 веком. С тех пор их много раз меняли. В основном из-за того, что рядовые китайцы в приступе ярости ломали и разбивали их.<br><br>Цинь Гуй и его жена обнажены по пояс, стоят на коленях со связанными за спиной руками и обращены лицами к могиле героя в позе вечного унижения и покаяния. Памятники установлены у мавзолея Юэ Фэя в Ханчжоу (провинция Чжэцзян). Веками посетители некрополя плевали в них, поносили последними словами, отвешивали пощечины и били по каменным головам тапками. Сейчас статуи находятся под охраной государства, там висят таблички «не трогать, не плеваться». Но китайцев это не останавливает.<br><br><a href=\"http://max.ru/kozakrichala\" target=\"_blank\" rel=\"noopener\">Коза в MAX</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%AD%D1%82%D0%BE%20%D0%B8%D0%B7%D0%B2%D0%B0%D1%8F%D0%BD%D0%B8%D1%8F%20%D0%A6%D0%B8%D0%BD%D1%8C%20%D0%93%D1%83%D1%8F%20%D0%B8%20%D0%B5%D0%B3%D0%BE%20%D0%B6%D0%B5%D0%BD%D1%8B%20%D0%92%D0%B0%D0%BD%20%E2%80%93%22",
+   "srcKind": "search"
   },
   {
    "n": 95,
@@ -654,7 +690,9 @@ window.SAVED = {
      "html": "<b>Юньнаньский La-la-land</b><br><br>Такие романтичные кадры можно отснять в Дали после заката. Вид на озеро Эрхай и огни ночного города открываются с горы Чжэмошань (者摩山).<br><br><a href=\"https://t.me/travelchina_ru\" target=\"_blank\" rel=\"noopener\">Нефритовый гид по Китаю 🐉</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%AE%D0%BD%D1%8C%D0%BD%D0%B0%D0%BD%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20La-la-land%20%D0%A2%D0%B0%D0%BA%D0%B8%D0%B5%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B0%D0%B4%D1%80%D1%8B%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BE%D1%82%D1%81%D0%BD%D1%8F%D1%82%D1%8C%20%D0%B2%20%D0%94%D0%B0%D0%BB%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 94,
@@ -670,7 +708,9 @@ window.SAVED = {
      "html": "Обеспечение деньгами",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9E%D0%B1%D0%B5%D1%81%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B5%D0%BD%D1%8C%D0%B3%D0%B0%D0%BC%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 93,
@@ -694,7 +734,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%9A%A1%EF%B8%8F%D0%97%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%B0%D0%B5%D0%BC%20DeepSeek%20%D0%9B%D0%9E%D0%9A%D0%90%D0%9B%D0%AC%D0%9D%D0%9E%20%E2%80%94%20%D0%BD%D0%B0%D1%88%D0%BB%D0%B8%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D1%8F%D0%B7%D1%8B%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B3%D0%B0%D0%B9%D0%B4%20%D0%B4%D0%BB%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 92,
@@ -718,7 +760,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D0%BC%20%D0%91%D0%95%D0%A1%D0%9F%D0%9B%D0%90%D0%A2%D0%9D%D0%AB%D0%95%20API%20%D0%BA%D0%BE%20%D0%B2%D1%81%D0%B5%D0%BC%20%D0%BF%D0%BE%D0%BF%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%BC%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BA%D0%B0%D0%BC%20%E2%80%94%20%D0%BD%D0%B0%D1%88%D0%BB%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 91,
@@ -744,7 +788,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%9A%A1%EF%B8%8F%20%D0%A7%D1%82%D0%BE%D0%B1%D1%8B%20%D1%82%D0%B2%D0%BE%D1%91%20%D0%98%D0%98-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%B5%20%D0%B2%D1%8B%D0%B3%D0%BB%D1%8F%D0%B4%D0%B5%D0%BB%D0%BE%20%D0%BA%D0%B0%D0%BA%20%D0%B5%D1%89%D1%91%20%D0%BE%D0%B4%D0%B8%D0%BD%22",
+   "srcKind": "search"
   },
   {
    "n": 90,
@@ -763,7 +809,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "postUrl": "https://t.me/exploitex/37294"
+   "postUrl": "https://t.me/exploitex/37294",
+   "srcUrl": "https://t.me/exploitex/37294",
+   "srcKind": "post"
   },
   {
    "n": 89,
@@ -827,7 +875,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A5%D1%80%D0%B0%D0%BC%20%D0%92%D0%B5%D1%87%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%A1%D1%87%D0%B0%D1%81%D1%82%D1%8C%D1%8F%2C%20%D0%A5%D0%B0%D0%BD%D1%87%D0%B6%D0%BE%D1%83.%20%D0%9F%D1%80%D0%BE%20%D0%A5%D0%B0%D0%BD%D1%87%D0%B6%D0%BE%D1%83%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D1%80%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B5%D1%81%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D0%BE.%22",
+   "srcKind": "search"
   },
   {
    "n": 88,
@@ -845,7 +895,9 @@ window.SAVED = {
      "html": "Достопримечательности и пейзажи приморского города Циндао.<br><br><a href=\"https://t.me/travelchina_ru\" target=\"_blank\" rel=\"noopener\">Нефритовый гид по Китаю 🐉</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%B8%20%D0%BF%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6%D0%B8%20%D0%BF%D1%80%D0%B8%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%20%D0%A6%D0%B8%D0%BD%D0%B4%D0%B0%D0%BE.%20%D0%9D%D0%B5%D1%84%D1%80%D0%B8%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B3%D0%B8%D0%B4%20%D0%BF%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 87,
@@ -915,7 +967,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D1%80%D0%B5%D0%B2%D0%BD%D0%B5%D0%B9%D1%88%D0%B8%D0%B9%20%D1%85%D1%80%D0%B0%D0%BC%20%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%9A%D0%B8%D1%82%D0%B0%D1%8F%2C%20%D0%A5%D1%80%D0%B0%D0%BC%20%D0%9F%D1%80%D0%B8%D0%B1%D0%B5%D0%B6%D0%B8%D1%89%D0%B0%20%D0%B4%D1%83%D1%88%D0%B8%20%D0%A1%D1%82%D0%BE%D1%8F%20%D0%BD%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 86,
@@ -984,7 +1038,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B0%D1%81%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%80%D0%B5%D0%BB%D1%8C%D0%B5%D1%84%D1%8B%20%D1%83%20%D0%A5%D1%80%D0%B0%D0%BC%D0%B0%20%D0%9F%D1%80%D0%B8%D0%B1%D0%B5%D0%B6%D0%B8%D1%89%D0%B0%20%D0%94%D1%83%D1%88%D0%B8%2C%20%D0%A5%D0%B0%D0%BD%D1%87%D0%B6%D0%BE%D1%83.%20%D0%A2%D0%B8%D0%B7%D0%B5%D1%80%20%D0%BA%22",
+   "srcKind": "search"
   },
   {
    "n": 85,
@@ -1009,7 +1065,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%9A%A1%EF%B8%8F%20%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D1%8C%20%D0%BF%D1%80%D1%8F%D0%BC%D0%BE%20%D0%B2%D0%BD%D1%83%D1%82%D1%80%D0%B8%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B3%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BD%D0%B0%20iPhone%20%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 84,
@@ -1034,7 +1092,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%9A%A1%EF%B8%8F%20%D0%94%D0%B0%D0%B9%D1%82%D0%B5%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%83%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B0%2C%20%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B5%20%D1%87%D0%B5%D0%BC%20%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%C2%AB%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 83,
@@ -1053,7 +1113,9 @@ window.SAVED = {
      "html": "<a href=\"https://t.me/bugfeature\" target=\"_blank\" rel=\"noopener\">💸</a><b> Черпаем идеи для своего стартапа</b>: нашли мегаимбовый сервис, где собраны сотни реальных стартапов, которые уже приносят своим фаундерам деньги.<br><br>Сайт удобно разделен по категориям — от финтеха до образования. Можно выбрать интересующую сферу, посмотреть, какие проекты уже работают на рынке, изучить их модели и найти идею для собственного продукта.<br><br>А дальше — дело техники: с помощью Claude или ChatGPT за пару вечеров можно собрать MVP, адаптировать его под локальный рынок или вдохновиться уже существующим решением.<br><br>Вся информация находится в открытом доступе, а пользоваться сервисом можно бесплатно.<br><br>Забираем — <a href=\"https://ideawave.io/\" target=\"_blank\" rel=\"noopener\">тут</a><br><br><a href=\"https://t.me/bugfeature\" target=\"_blank\" rel=\"noopener\">@bugfeature</a> | #полезно",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/bugfeature",
+   "srcKind": "channel"
   },
   {
    "n": 82,
@@ -1075,7 +1137,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%A4%A9100%20%D0%BB%D1%83%D1%87%D1%88%D0%B8%D1%85%20skills%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%B0%D1%88%D0%B8%D1%85%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%E2%80%94%20%D0%B2%D1%8B%D1%88%D0%B5%D0%BB%20%D0%B3%D0%B8%D0%B3%D0%B0%D0%BD%D1%82%D1%81%D0%BA%D0%B8%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 81,
@@ -1091,7 +1155,9 @@ window.SAVED = {
      "html": "<b>Раскапываем семейные тайны и восстанавливаем родословную</b> с ChatGPT. Гении заметили, что нейронка может помочь найти дальних родственников, о существовании которых вы даже не подозревали. <br><br>Чтобы <b>раскрыть древние корни,</b> понять себя и семью, копируем эти промпты по очереди в чат с ИИ:<br> <br>🔴 <code>Я хочу составить полное семейное древо. Задай мне все необходимые вопросы: моё полное имя, откуда родом моя семья и каких родственников я могу вспомнить.</code><br>🔴 <code>Основываясь на моей фамилии и месте происхождения моей семьи, расскажи об истории моего рода и о том, насколько далеко в прошлое можно проследить.</code><br>🔴 <code>Используя всю известную информацию обо мне, найди в открытых источниках базы данных и информацию о родственниках, которые могут быть связаны с моей семьёй</code><br>Запросы помогут <b>воссоздать семейное древо</b> едва ли не до десятого колена и узнать историю вашей семьи.<br><br><i>Сохраняем и пользуемся.<br></i><br>😆 <b>Доктор GPT</b>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D0%B0%D1%81%D0%BA%D0%B0%D0%BF%D1%8B%D0%B2%D0%B0%D0%B5%D0%BC%20%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D1%8B%D0%B5%20%D1%82%D0%B0%D0%B9%D0%BD%D1%8B%20%D0%B8%20%D0%B2%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%B0%D0%B2%D0%BB%D0%B8%D0%B2%D0%B0%D0%B5%D0%BC%20%D1%80%D0%BE%D0%B4%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%BD%D1%83%D1%8E%20%D1%81%20ChatGPT.%20%D0%93%D0%B5%D0%BD%D0%B8%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 80,
@@ -1110,7 +1176,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "postUrl": "https://t.me/bugfeature/8462"
+   "postUrl": "https://t.me/bugfeature/8462",
+   "srcUrl": "https://t.me/bugfeature/8462",
+   "srcKind": "post"
   },
   {
    "n": 79,
@@ -1135,7 +1203,9 @@ window.SAVED = {
      ]
     }
    ],
-   "postUrl": "https://t.me/exploitex/34778"
+   "postUrl": "https://t.me/exploitex/34778",
+   "srcUrl": "https://t.me/exploitex/34778",
+   "srcKind": "post"
   },
   {
    "n": 78,
@@ -1157,7 +1227,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BA%D0%B0%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D1%82%20%D0%BF%D0%BB%D0%B0%D0%BD%20%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8E%20%D0%BF%D0%BE%D0%B4%20%D0%B1%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%20%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 77,
@@ -1173,7 +1245,9 @@ window.SAVED = {
      "html": "<b>Получаем бесконечную память для ваших ИИ-агентов —</b> нашли плагин, который сохраняет контекст всех ваших сессий, действий и проектов в одну большую базу.<br><br>🔴Можно<b> подключить к 16 ИИ-агентам,</b> включая Сlaude Code, Codex и Cursor. <br>🔴Плагин <b>сохранит все действия, сожмет в «воспоминания»</b> и автоматически использует в будущих задачах.<br>🔴Контекст ИИ-агентам объяснять заново больше не нужно — они будут <b>помнить каждую задачу</b> до мельчайших деталей.<br>🔴На каждой сессии можно <b>сэкономить до 95% токенов,</b> которые вы ранее тратили на объяснение контекста.<br><br>🔴🔴🔴🔴🔴🔴🔴🔴🔴<br><i><br>Юзаем </i>🔴<i> </i><i>тут.</i><br><br>😆 <b>Доктор GPT</b>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B0%D0%B5%D0%BC%20%D0%B1%D0%B5%D1%81%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%B0%D1%88%D0%B8%D1%85%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%E2%80%94%20%D0%BD%D0%B0%D1%88%D0%BB%D0%B8%20%D0%BF%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD%2C%22",
+   "srcKind": "search"
   },
   {
    "n": 76,
@@ -1197,7 +1271,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%8E%81%D0%92%D1%8B%D0%B6%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%20%D0%B8%D0%B7%20GPT-5.5%20%D0%BC%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%D1%83%D0%BC%20%E2%80%94%20%D0%BD%D0%B0%D1%88%D0%BB%D0%B8%20%D0%BF%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%BC%D1%82%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 75,
@@ -1221,7 +1297,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%9A%A1%EF%B8%8F%20%D0%97%D0%B0%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D0%BC%20%D0%92%D0%A1%D0%95%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B5%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D1%8B%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BE%D0%BA%20%D0%B2%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%BC%20%D0%BC%D0%B5%D1%81%D1%82%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 74,
@@ -1245,7 +1323,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%8D%AD%20%D0%9D%D0%B0%D1%88%D0%BB%D0%B8%20%D0%B3%D0%B8%D0%B3%D0%B0%D0%BD%D1%82%D1%81%D0%BA%D1%83%D1%8E%20%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D1%83%20%D0%BF%D1%80%D0%BE%D0%BC%D1%82%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D0%A0%D0%A3%D0%A1%D0%A1%D0%9A%D0%9E%D0%9C%20%D1%8F%D0%B7%D1%8B%D0%BA%D0%B5%20%D0%BF%D0%BE%D0%B4%22",
+   "srcKind": "search"
   },
   {
    "n": 73,
@@ -1267,7 +1347,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%9A%A1%EF%B8%8FDeepSeek%20%D0%BF%D1%80%D0%B5%D0%B2%D1%80%D0%B0%D1%82%D0%B8%D0%BB%D0%B8%20%D0%B2%20%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%3A%20%D1%83%D0%BC%D0%B5%D0%BB%D1%8C%D1%86%D1%8B%20%D0%BC%D0%BE%D1%89%D0%BD%D0%BE%20%D0%BF%D1%80%D0%BE%D0%BA%D0%B0%D1%87%D0%B0%D0%BB%D0%B8%20%D0%BA%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D1%83%D1%8E%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BA%D1%83%22",
+   "srcKind": "search"
   },
   {
    "n": 72,
@@ -1314,7 +1396,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%B5%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE%20%D1%81%20%D0%9F%D0%B5%D0%BA%D0%B8%D0%BD%D0%BE%D0%BC%3A%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BD%D0%B0%201%20%D0%B4%D0%B5%D0%BD%D1%8C%201.%22",
+   "srcKind": "search"
   },
   {
    "n": 71,
@@ -1330,7 +1414,9 @@ window.SAVED = {
      "html": "Я на след год планирую провинцию Юньнань. Дали, каменный лес Шилинь, Лицзян и горы нефритового дракона, ущелье прыгающего тигра. Именно из-за природы, ну и старые города плюсом. И если по весне, то и сад парк сакуры Пинба.",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%AF%20%D0%BD%D0%B0%20%D1%81%D0%BB%D0%B5%D0%B4%20%D0%B3%D0%BE%D0%B4%20%D0%BF%D0%BB%D0%B0%D0%BD%D0%B8%D1%80%D1%83%D1%8E%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B8%D0%BD%D1%86%D0%B8%D1%8E%20%D0%AE%D0%BD%D1%8C%D0%BD%D0%B0%D0%BD%D1%8C.%20%D0%94%D0%B0%D0%BB%D0%B8%2C%20%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 70,
@@ -1352,7 +1438,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 69,
@@ -1374,7 +1462,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%8E%81Duolingo%20%D1%83%D0%BD%D0%B8%D1%87%D1%82%D0%BE%D0%B6%D0%B5%D0%BD%D0%BE%20%E2%80%94%20%D0%B8%D1%81%D0%BF%D0%B0%D0%BD%D0%B5%D1%86%20%D0%B8%D0%B7%20%D1%82%D0%B2%D0%B8%D1%82%D1%82%D0%B5%D1%80%D0%B0%20%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BB%20%D1%82%D0%BE%D0%BF%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%BE%D0%B2%22",
+   "srcKind": "search"
   },
   {
    "n": 68,
@@ -1390,7 +1480,9 @@ window.SAVED = {
      "html": "<b>ИИ-агент Алисы AI теперь умеет находить сведения о родственниках-участниках ВОВ в открытых архивах, говорится в сообщении компании</b>. <br><br>С помощью агента «Исследовать» пользователи могут за несколько минут собрать информацию из баз ОБД «Мемориал», «Память народа» и «Подвиг народа». Инструмент сопоставляет документы и может составить биографическую справку о боевом пути, званиях и наградах родственника.",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%20%D0%90%D0%BB%D0%B8%D1%81%D1%8B%20AI%20%D1%82%D0%B5%D0%BF%D0%B5%D1%80%D1%8C%20%D1%83%D0%BC%D0%B5%D0%B5%D1%82%20%D0%BD%D0%B0%D1%85%D0%BE%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BE%20%D1%80%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B0%D1%85-%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%B0%D1%85%22",
+   "srcKind": "search"
   },
   {
    "n": 67,
@@ -1412,7 +1504,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%8E%81ChatGPT%20%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%20%D0%B1%D1%8B%D1%82%D1%8C%20%D0%9B%D0%98%D0%A7%D0%9D%D0%AB%D0%9C%20%D0%BB%D0%B0%D0%B9%D1%84-%D0%BA%D0%BE%D1%83%D1%87%D0%B5%D0%BC%20%D0%B8%20%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B0%D0%BC%20%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 66,
@@ -1459,7 +1553,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D0%B3%D1%83%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BF%D0%BE%20%D0%A7%D1%8D%D0%BD%D0%B4%D1%83%201.%20%D0%A5%D1%80%D0%B0%D0%BC%20%D0%A3%D1%85%D0%BE%D1%83%20%28Wuhou%20Shrine%29%22",
+   "srcKind": "search"
   },
   {
    "n": 65,
@@ -1503,7 +1599,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%9D%97%EF%B8%8F%D0%9C%D0%B0%D0%B3%D0%B8%D1%8F%20%D0%9F%D0%B5%D1%89%D0%B5%D1%80%20%D0%94%D0%B0%D1%86%D0%B7%D1%83.%20%F0%9F%A7%90%20%D0%9F%D0%B5%D1%89%D0%B5%D1%80%D1%8B%20%D0%94%D0%B0%D1%86%D0%B7%D1%83%20%D0%BD%D0%B0%D1%85%D0%BE%D0%B4%D1%8F%D1%82%D1%81%D1%8F%20%D0%BD%D0%B5%D0%B4%D0%B0%D0%BB%D0%B5%D0%BA%D0%BE%20%D0%BE%D1%82%22",
+   "srcKind": "search"
   },
   {
    "n": 64,
@@ -1521,7 +1619,9 @@ window.SAVED = {
      "html": "Master Of Puppets (Metallica)<br>Джазовая версия<br><br><a href=\"http://max.ru/kozakrichala\" target=\"_blank\" rel=\"noopener\">Коза в MAX</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22Master%20Of%20Puppets%20%28Metallica%29%20%D0%94%D0%B6%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F%20%D0%9A%D0%BE%D0%B7%D0%B0%20%D0%B2%20MAX%22",
+   "srcKind": "search"
   },
   {
    "n": 63,
@@ -1548,7 +1648,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%8C%BE%20%D0%AF%D0%BD%D1%8C%D1%82%D0%B0%D0%B9%2C%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%3A%20%D0%B3%D0%B4%D0%B5%20%D0%BC%D0%BE%D1%80%D0%B5%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D1%81%20%D0%B3%D0%BE%D1%80%D0%B0%D0%BC%D0%B8%20%E2%80%94%22",
+   "srcKind": "search"
   },
   {
    "n": 62,
@@ -1570,7 +1672,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/kit8china",
+   "srcKind": "channel"
   },
   {
    "n": 61,
@@ -1597,7 +1701,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%AF%D0%BD%D1%8C%D1%82%D0%B0%D0%B9%20%E2%80%94%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%2C%20%D0%BE%D1%82%D0%BA%D1%83%D0%B4%D0%B0%20%D0%BD%D0%B5%20%D1%85%D0%BE%D1%87%D0%B5%D1%82%D1%81%D1%8F%20%D1%83%D0%B5%D0%B7%D0%B6%D0%B0%D1%82%D1%8C%20%D0%97%D0%BD%D0%B0%D0%B5%D1%82%D0%B5%20%D1%87%D1%83%D0%B2%D1%81%D1%82%D0%B2%D0%BE%2C%22",
+   "srcKind": "search"
   },
   {
    "n": 60,
@@ -1626,7 +1732,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 59,
@@ -1665,7 +1773,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E6%B2%99%E6%BA%AA%E5%8F%A4%E9%95%87%20-%20%D0%B4%D1%80%D0%B5%D0%B2%D0%BD%D0%B8%D0%B9%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B9%20%D0%B1%D1%83%D0%B4%D1%82%D0%BE%20%D1%81%D0%BF%D1%80%D1%8F%D1%82%D0%B0%D0%BB%D0%B8%20%D0%BE%D1%82%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 58,
@@ -1684,7 +1794,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "postUrl": "https://t.me/bugfeature/7747"
+   "postUrl": "https://t.me/bugfeature/7747",
+   "srcUrl": "https://t.me/bugfeature/7747",
+   "srcKind": "post"
   },
   {
    "n": 57,
@@ -1726,7 +1838,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BF%D0%BE%20%C2%AB%D1%80%D0%B0%D1%8E%20%D0%BD%D0%B0%20%D0%B7%D0%B5%D0%BC%D0%BB%D0%B5%C2%BB%3A%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE%20%D1%81%20%D0%A5%D0%B0%D0%BD%D1%87%D0%B6%D0%BE%D1%83%20%D0%B7%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 56,
@@ -1768,7 +1882,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BF%D0%BE%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D0%BE%D0%BC%D1%83%20%D0%A7%D1%8D%D0%BD%D0%B4%D1%83%20%D0%BD%D0%B0%201%20%D0%B4%D0%B5%D0%BD%D1%8C%201.%20%D0%9C%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 55,
@@ -1800,7 +1916,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%223%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D1%85%20%D1%84%D0%B0%D0%BA%D1%82%D0%B0%20%D0%BE%20%D0%BC%D1%83%D1%81%D1%83%D0%BB%D1%8C%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%D0%B5%20%D0%A1%D0%B8%D0%B0%D0%BD%D1%8F%201.%20%D0%A0%D0%B0%D0%B9%D0%BE%D0%BD%22",
+   "srcKind": "search"
   },
   {
    "n": 54,
@@ -1842,7 +1960,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BF%D0%BE%20%D0%9D%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D1%83%20%D0%BD%D0%B0%201%20%D0%B4%D0%B5%D0%BD%D1%8C%3A%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8%201.%22",
+   "srcKind": "search"
   },
   {
    "n": 53,
@@ -1899,7 +2019,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22Chengdu%20Du%20Fu%20Thatched%20Cottage%20Museum%20%E2%80%94%20%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B3%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 52,
@@ -1926,7 +2048,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 51,
@@ -1963,7 +2087,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%83%D0%B0%D0%BD%D1%87%D0%B6%D0%BE%D1%83%20%D0%B7%D0%B0%201%20%D0%B4%D0%B5%D0%BD%D1%8C%3A%20%D0%BE%D1%82%20%D1%81%D1%82%D0%B0%D1%80%D0%BE%D0%B3%D0%BE%20%D0%9A%D0%B0%D0%BD%D1%82%D0%BE%D0%BD%D0%B0%20%D0%BA%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%83%22",
+   "srcKind": "search"
   },
   {
    "n": 50,
@@ -1985,7 +2111,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%225%20%D1%81%D0%B0%D0%BC%D1%8B%D1%85%20%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%BD%D1%8B%D1%85%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D1%85%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%BE%D0%B2%20%D0%9A%D0%B8%D1%82%D0%B0%D1%8F%20%D0%A1%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D0%BB%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%B0%D1%81%22",
+   "srcKind": "search"
   },
   {
    "n": 49,
@@ -2032,7 +2160,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%20%D0%BF%D0%BE%20%D0%9B%D0%BE%D1%8F%D0%BD%D1%83%20%E2%80%94%20%D0%B4%D1%80%D0%B5%D0%B2%D0%BD%D0%B5%D0%BC%D1%83%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%D1%83%20%D0%BA%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B9%20%D1%86%D0%B8%D0%B2%D0%B8%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%201.%22",
+   "srcKind": "search"
   },
   {
    "n": 48,
@@ -2048,7 +2178,9 @@ window.SAVED = {
      "html": "<b>Превращаем домашний телек в бесплатный Netflix</b> — в сети выкатили инструкцию, которая позволит смотреть любые фильмы без подписок.<br><br>Занимает пару минут: <br><br>— Заходим в магазин приложений на ТВ и качаем<b> Media Station X</b>.<br>— Открываем приложение, заходим в настройки, выбираем Start Parameters и вводим lampa.mx.<br>— Далее остается только зайти в Лампу и прописать там плагин в расширениях: http://bwa.to/o.<br><br>Поздравляем, вся фильмотека мира теперь доступна вам.<br><br><a href=\"https://t.me/exploitex\" target=\"_blank\" rel=\"noopener\">@exploitex</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 47,
@@ -2110,7 +2242,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%98%B1%20%D0%9F%D0%BE%D0%B4%D0%B2%D0%B5%D0%B7%D0%BB%D0%B8%20%D0%B3%D0%BE%D0%B4%D0%BD%D1%83%D1%8E%20%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D1%83%20%D1%85%D0%BE%D1%80%D1%80%D0%BE%D1%80%D0%BE%D0%B2%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B5%20%D0%BB%D1%83%D1%87%D1%88%D0%B5%20%D0%BD%D0%B5%20%D0%B2%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%D1%82%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 46,
@@ -2130,7 +2264,9 @@ window.SAVED = {
      "html": "<b>战国 Период Сражающихся царств (Чжаньго) (ок. 475–221 гг. до н.э.) (Часть 1)<br>Zhàn guó<br></b><br><a href=\"https://t.me/dnevnik_kitaista/1407\" target=\"_blank\" rel=\"noopener\">(карта по периодам)</a><br><br>- <u>эпоха</u>, <u>которая заложила основу для первого объединения Китая.</u><br><br>вторая половина эпохи <a href=\"https://t.me/dnevnik_kitaista/1550\" target=\"_blank\" rel=\"noopener\">Восточная Чжоу</a> и следует за <a href=\"https://t.me/dnevnik_kitaista/1695\" target=\"_blank\" rel=\"noopener\">Периодом Вёсен и Осеней.</a> В предыдущий период формально существовала власть чжоуского царя и множество мелких государств, а к V веку до н.э. остались лишь несколько крупных царств, которые вели борьбу не на жизнь, а на смерть за господство над всем Китаем.<br><br><b>Основатель периода Сражающихся царств:</b> не был основан кем-то одним<br><br><b>Количество императоров: у каждого царства свои</b><br><br><b>Столицы: у каждого царства своя</b><br><br><b>Основная суть: </b>Борьба за гегемонию и окончательное объединение &quot;Поднебесной&quot;.<br><br><b>Собственно сами </b>💕<b>царства:</b><br><br>💕Цинь 秦 Qín<br>Запад<br>Значение: это царство в конечном итоге завоевало все остальные и объединило Китай в 221 году до н.э., основав первую централизованную империю.<br><br><i>правители:</i><br>    Цинь Сяогун (秦孝公, Qín Xiàogōng) (381—338 до н.э.): Нанял реформатора Шан Яна, чьи легистские реформы заложили основу будущего могущества Цинь.<br>    Цинь Чжаосян-ван (秦昭襄王, Qín Zhāoxiāng Wáng) (325—251 до н.э.): Правил долгое время, значительно ослабил главного соперника — царство Чжао.<br>    Цинь Шихуанди (秦始皇, Qín Shǐhuángdì) (259—210 до н.э.): Ин Чжэн (嬴政, Yíng Zhèng). Именно он завершил объединение Китая в 221 году до н.э. и стал Первым Императором.<br><br><br>💕Чу 楚 Chǔ<br>Юг<br>Значение: Крупнейшее и одно из самых могущественных царств с уникальной культурой, сильно отличавшейся от северных.<br><br><i>правители:</i><br>    Чу Чжуан-ван (楚庄王, Chǔ Zhuāng Wáng) (?—591 до н.э): Один из &quot;Пяти Гегемонов&quot; периода Вёсен и Осеней, поднял могущество Чу.<br>    Чу Хуай-ван (楚怀王, Chǔ Huái Wáng) (?—296 до н.э.): Его вероломный захват в плен царством Цинь стал поворотным пунктом, после которого Чу начало приходить в упадок.<br><br><br>💕Ци 齐 Qí<br>Восток (полуостров Шаньдун)<br>Значение: Очень богатое и развитое государство благодаря доступу к морю, торговле и производству соли.<br><br><i>правители:</i><br>    Ци Хуань-гун (齐桓公, Qí Huán Gōng) (?—643 до н.э.): Первый из &quot;Пяти Гегемонов&quot; периода Вёсен и Осеней.<br>    Ци Вэй Ван(齐威王, Qí Wēi Wáng) (?—320 до н.э.): Провел реформы, при нем царство Ци переживало расцвет. Основал &quot;Академия Цзися&quot; — интеллектуальный центр эпохи.<br><br>💕Янь 燕 Yān<br>Северо-восток<br>Значение: Находилось на периферии, но играло важную роль в отношениях с племенами северных кочевников.<br><br><i>правители:</i><br>    Янь Чжао-ван (燕昭王, Yān Zhāo Wáng) (?—279 до н.э.): привлек талантливых советников, построив &quot;Золотую террасу&quot;. При нем Юэ И нанес сильное поражение царству Ци.<br><br>💕Чжао 赵 Zhào<br>Север<br>Значение: Прославилось своей мощной кавалерией, перенявшей тактику у кочевых народов.<br><br><i>правители:</i><br>    Чжао Вэнь-ван (赵文王, Zhào Wén Wáng) (?—?) / Чжао Су-хоу (赵肃侯): Заложили основы государства.<br>    Чжао Улин-ван (赵武灵王, Zhào Wǔlíng Wáng) (约340—295 до н.э.): Самый знаменитый правитель Чжао. Провел военную реформу «надевание хуской одежды» (胡服骑射, Húfú Qíshè), создав мощную кавалерию по образцу кочевников.<br><br>💕Вэй 魏 Wèi<br>Центр<br>Значение: Одно из первых государств, провело масштабные реформы (легистские реформы Ли Куя), но страдало из-за уязвимого центрального положения.<br><br><i>правители:</i><br>    Вэй Вэнь-хоу (魏文侯, Wèi Wén Hóu) (472—396 до н.э.): Первый правитель Вэй. Привлек талантливых министров (Ли Куя, У Ци), сделав Вэй самым сильным государством в начале периода.<br><br><br>💕Хань 韩 Hán<br>Центр<br>Значение: Самое маленькое и слабое из семи царств, но известно производством отличного оружия.<br><br><i>правители:</i><br>    Хань Чжао-хоу (韩昭侯, Hán Zhāo Hóu) (?—333 до н.э.): Провел легистские реформы с помощью Шэнь Бухая, укрепив центральную власть. При нем Хань переживало кратковременный расцвет.<br><br><br>❗️<b>Про Три царства и начало Периода Сражающихся царств<br></b>Вэй (魏), Чжао (赵) и Хань (韩) возникли в результате раздела более раннего крупного государства Цзинь 晋 Jìn. Этот распад (403 г. до н.э.) традиционно считается началом Периода Сражающихся царств.<br><br>❗️<b>Титулы:</b><br>    Ван (王, Wáng) — &quot;царь&quot;, высший титул, который присвоили себе правители крупных царств.<br>    Гун (公, Gōng) и Хоу (侯, Hóu)— &quot;князь&quot;, более старый титул, используемый в начале периода.<br>#династии #сражающиесяцарства",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E6%88%98%E5%9B%BD%20%D0%9F%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%20%D0%A1%D1%80%D0%B0%D0%B6%D0%B0%D1%8E%D1%89%D0%B8%D1%85%D1%81%D1%8F%20%D1%86%D0%B0%D1%80%D1%81%D1%82%D0%B2%20%28%D0%A7%D0%B6%D0%B0%D0%BD%D1%8C%D0%B3%D0%BE%29%20%28%D0%BE%D0%BA.%20475%E2%80%93221%20%D0%B3%D0%B3.%20%D0%B4%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 45,
@@ -2151,7 +2287,9 @@ window.SAVED = {
      "html": "<b>春秋 период Чуньцю (период Вёсен и Осеней) 770-476 гг. до н.э. <br>Chūnqiū</b><br><b>(Часть 1)</b><br><a href=\"https://t.me/dnevnik_kitaista/1407\" target=\"_blank\" rel=\"noopener\">(карта по периодам)</a><br><br>Принято относить к первой половине <a href=\"https://t.me/dnevnik_kitaista/1558\" target=\"_blank\" rel=\"noopener\">династии Восточная Чжоу.</a><br><br><b>Происхождение названия</b>: <br><b>период Вёсен и Осеней</b> (<b>Чуньцю</b>) принято так называть, так как историки царства Лу записывали важнейшие события, произошедшие в разных государствах того времени по годам, сезонам, месяцам и дням, а также описывали четыре сезона года: весну, лето, осень и зиму. Конфуций составил и переработал <b>период Вёсен и Осеней</b>, составленную историками царства Лу, и она стала одним из классических произведений конфуцианства.<br><br><b>Основатель династии</b>:<br>Период Вёсен и Осени (春秋, Чуньцю) <u>не был создан каким-либо одним человеком</u>, а является историческим этапом, который возник в результате политических и социальных изменений в древнем Китае. Исторические записи представляют собой хронику событий, происходивших в государстве Лу (鲁), где родился Конфуций. <br><br><b>Количество императоров: </b>разное в гос-вах<br><br><b>Столицами</b> были: <br>洛邑 luòyì (ныне Лоян 洛阳市 luòyángshì в п.Хэнань)<br><br><u>Главные вассальные государства:</u><br>💕<b>齐 qí</b><br><i>Расположение:</i> Шаньдунский полуостров (восточ.Китай).<br><i>Особенности:</i> Богатое государство с развитой торговлей (соль, рыба, шёлк).<br>Прославилось при правителе Ци Хуань-гуне (685–643 до н.э.), первом из «Пяти гегемонов» (春秋五霸). Центр конфуцианской культуры (школа Цзися).<br>Уничтожено царством Цинь в 221 до н.э.<br><br>💕<b>宋 sòng</b><br><i>Расположение:</i> Хэнань (центральный Китай).<br><i>Особенности:</i> Потомки династии Шан, сохраняли древние ритуалы.<br>Известно благодаря философу Мо-цзы (моизм). Прославилось в 寓言 (баснях) как символ упрямства (如「守株待兔」– «ждать у дерева зайца»).<br>Завоёвано Чу в 286 до н.э.<br><br>💕<b>晋 jìn</b><br><i>Расположение:</i> Шаньси (север).<br><i>Особенности:</i> Сильнейшее государство в VII–V вв. до н.э., делило власть с Чу.<br>Распалось на Три царства (韩, 赵, 魏) в 453 до н.э. – начало эпохи Сражающихся царств.<br>Родина легизма (фацзя): Шан Ян и Хань Фэй.<br><br>💕<b>秦 qín</b><br><i>Расположение: </i>Шэньси (запад).<br><i>Особенности:</i> Изначально периферийное и «варварское» государство.<br>Реформы Шан Яна (356 до н.э.) усилили армию и бюрократию.<br>Объединило Китай в 221 до н.э. при Цинь Шихуане.<br><br>💕<b>楚 chǔ</b><br><i>Расположение:</i> Хубэй/Хунань (юг).<br><i>Особенности:</i> Крупнейшее по территории, смешение китайской и местной культур.<br>Конкурировало с Цзинь и Цинь.<br>Известно поэзией (Чуские строфы – «Чу цы»).<br>Разгромлено Цинь в 223 до н.э.<br><br>💕<b>吴 wú</b> и💕<b>越 yuè</b><br><i>Расположение:</i> Дельта Янцзы (восточное побережье).<br><i>Особенности:</i> У: Прославилось полководцем Сунь-цзы («Искусство войны»). Война с Юэ (V в. до н.э.). Юэ: Легендарный правитель Гоу Цзянь (卧薪尝胆 – «спал на хворосте и пробовал желчь»).<br>Позже вошли в состав Чу.<br><br>💕<b>郑 zhèng</b><br><i>Расположение:</i> Хэнань.<br><i>Особенности:</i> Малое, но стратегически важное государство.<br>Известно дипломатией и хитростью (如「郑人买履» – «человек из Чжэн, покупающий обувь»).<br>Поглощено Хань в 375 до н.э.<br><br>💕<b>巴 bā</b> и💕💕<b>蜀 shǔ</b><br><i>Расположение:</i> Сычуань (юго-запад).<br><i>Особенности:</i> Ба и Шу – некитайские культуры, позже завоёваны Цинь (316 до н.э.).<br>Шу – плодородные земли, основа для царства Шу-Хань в эпоху Троецарствия.<br><br><b>Язык:</b> 雅言 yǎyán нормативный язык — древнейший распространённый язык в Китае, который по тем временам был такой же нормативный как сейчас путунхуа (всё тот же, что и при <a href=\"https://t.me/dnevnik_kitaista/1452\" target=\"_blank\" rel=\"noopener\">династии Ся).</a> <a href=\"https://t.me/dnevnik_kitaista/1453\" target=\"_blank\" rel=\"noopener\">Здесь</a> была книга по 雅言<br><br><b>Религия:</b> <u>НЕ БЫЛО</u> широко распространённой религии, поскольку <u>даосизм</u> <i>появился только в конце правления 东汉 dōnghàn династия Восточная Хань (25 - 220 гг.</i>), а <u>буддизм</u><i> был привнесён в Китай императором 汉明帝 из той же династии 东汉</i>. Однако была <b>первобытная</b> – это религия на ранней стадии развития, отражающая противоречие между человеком и природой, возникающее при достижении первобытным обществом определённой стадии развития. В академических кругах под первобытной религией обычно понимают религию <u>недавнего первобытного общества, и её исследования основаны на изучении и анализе религиозных культов недавних первобытных людей.</u> Основные характеристики включают <b>таинственные представления и молитвы, а также поклонение пище, плодородию, предкам, смерти, всему сущему в природе и социальным группам, и таким образом развивают верования и поклонение сверхъестественным богам</b>.<br>#династии #периодЧуньцю",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E6%98%A5%E7%A7%8B%20%D0%BF%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%20%D0%A7%D1%83%D0%BD%D1%8C%D1%86%D1%8E%20%28%D0%BF%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%20%D0%92%D1%91%D1%81%D0%B5%D0%BD%20%D0%B8%20%D0%9E%D1%81%D0%B5%D0%BD%D0%B5%D0%B9%29%20770-476%20%D0%B3%D0%B3.%22",
+   "srcKind": "search"
   },
   {
    "n": 44,
@@ -2191,7 +2329,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B0%D1%88%20%D0%BE%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%BB%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D1%87%D0%B8%D0%BB%D1%81%D1%8F%2C%20%D0%BD%D0%BE%20%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%20%D0%BE%D1%81%D1%82%D0%B0%D1%8E%D1%82%D1%81%D1%8F%20%D1%81%20%D0%BD%D0%B0%D0%BC%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 43,
@@ -2214,7 +2354,9 @@ window.SAVED = {
      ]
     }
    ],
-   "postUrl": "https://t.me/exploitex/27166"
+   "postUrl": "https://t.me/exploitex/27166",
+   "srcUrl": "https://t.me/exploitex/27166",
+   "srcKind": "post"
   },
   {
    "n": 42,
@@ -2239,7 +2381,9 @@ window.SAVED = {
      ]
     }
    ],
-   "postUrl": "https://t.me/bugfeature/6033"
+   "postUrl": "https://t.me/bugfeature/6033",
+   "srcUrl": "https://t.me/bugfeature/6033",
+   "srcKind": "post"
   },
   {
    "n": 41,
@@ -2257,7 +2401,9 @@ window.SAVED = {
      "html": "Нашла классный <a href=\"https://www.xiaohongshu.com/user/profile/6787e1880000000008018228?xsec_token=YBy7DlMcHulIM7-EZgn1wq8LxwIdM276Va_C_alM7Q5DY=&amp;xsec_source=app_share&amp;xhsshare=CopyLink&amp;appuid=63529fc30000000018028ecb&amp;apptime=1753101760&amp;share_id=a79f8b2c0ed2432cb81685716495289c\" target=\"_blank\" rel=\"noopener\">аккаунт</a> в 小红书 с аудированием для уровня HSK 2-3",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B0%D1%88%D0%BB%D0%B0%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82%20%D0%B2%20%E5%B0%8F%E7%BA%A2%E4%B9%A6%20%D1%81%20%D0%B0%D1%83%D0%B4%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC%20%D0%B4%D0%BB%D1%8F%20%D1%83%D1%80%D0%BE%D0%B2%D0%BD%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 40,
@@ -2289,7 +2435,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 39,
@@ -2314,7 +2462,9 @@ window.SAVED = {
      ]
     }
    ],
-   "postUrl": "https://t.me/bugfeature/5931"
+   "postUrl": "https://t.me/bugfeature/5931",
+   "srcUrl": "https://t.me/bugfeature/5931",
+   "srcKind": "post"
   },
   {
    "n": 38,
@@ -2341,7 +2491,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 37,
@@ -2364,7 +2516,9 @@ window.SAVED = {
      ]
     }
    ],
-   "postUrl": "https://t.me/exploitex/26033"
+   "postUrl": "https://t.me/exploitex/26033",
+   "srcUrl": "https://t.me/exploitex/26033",
+   "srcKind": "post"
   },
   {
    "n": 36,
@@ -2387,7 +2541,9 @@ window.SAVED = {
      ]
     }
    ],
-   "postUrl": "https://t.me/exploitex/25547"
+   "postUrl": "https://t.me/exploitex/25547",
+   "srcUrl": "https://t.me/exploitex/25547",
+   "srcKind": "post"
   },
   {
    "n": 35,
@@ -2416,7 +2572,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/bugfeature",
+   "srcKind": "channel"
   },
   {
    "n": 34,
@@ -2440,7 +2598,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/bugfeature",
+   "srcKind": "channel"
   },
   {
    "n": 33,
@@ -2457,7 +2617,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "postUrl": "https://t.me/exploitex/24844"
+   "postUrl": "https://t.me/exploitex/24844",
+   "srcUrl": "https://t.me/exploitex/24844",
+   "srcKind": "post"
   },
   {
    "n": 32,
@@ -2473,7 +2635,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 31,
@@ -2495,7 +2659,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E3%80%8AListening%20to%20Mandarin%20Themes%E3%80%8B-%20%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B8%D0%BA%20%D0%BF%D0%BE%20%D0%B0%D1%83%D0%B4%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8E.%20%D0%92%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%D0%B5%D1%82%3A%20%F0%9F%94%A513%22",
+   "srcKind": "search"
   },
   {
    "n": 30,
@@ -2511,7 +2677,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 29,
@@ -2538,7 +2706,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22Speak%20Chinese%20I%2C%20Speak%20Chinese%20II%20%D0%93%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE-%D0%BA%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%201%2C%22",
+   "srcKind": "search"
   },
   {
    "n": 28,
@@ -2554,7 +2724,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 27,
@@ -2586,7 +2758,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22Startup%20Business%20Chinese%3A%20An%20Introductory%20Course%20for%20Professionals%2C%20Level%22",
+   "srcKind": "search"
   },
   {
    "n": 320,
@@ -2610,7 +2784,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/aefremoff80",
+   "srcKind": "channel"
   },
   {
    "n": 26,
@@ -2633,7 +2809,9 @@ window.SAVED = {
      ]
     }
    ],
-   "postUrl": "https://t.me/exploitex/24339"
+   "postUrl": "https://t.me/exploitex/24339",
+   "srcUrl": "https://t.me/exploitex/24339",
+   "srcKind": "post"
   },
   {
    "n": 25,
@@ -2649,7 +2827,9 @@ window.SAVED = {
      "html": "Дорогие читатели! <br><br>Я сейчас здесь появляюсь очень редко, но как только появится больше времени, сразу опубликую что-нибудь полезное. Пока же, если вам нужна какая-то конкретная книга - пишите, попробую найти и отправить лично. Не стесняйтесь! 😊<br><br>А если вы давно хотели заказать книгу напрямую из Китая (или что-то ещё), моя подруга занимается закупками и может помочь. Обращайтесь, https://t.me/tanyabaer ❤️",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D0%BE%D1%80%D0%BE%D0%B3%D0%B8%D0%B5%20%D1%87%D0%B8%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D0%B8%21%20%D0%AF%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%B7%D0%B4%D0%B5%D1%81%D1%8C%20%D0%BF%D0%BE%D1%8F%D0%B2%D0%BB%D1%8F%D1%8E%D1%81%D1%8C%20%D0%BE%D1%87%D0%B5%D0%BD%D1%8C%20%D1%80%D0%B5%D0%B4%D0%BA%D0%BE%2C%20%D0%BD%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 319,
@@ -2665,7 +2845,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 24,
@@ -2727,7 +2909,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 23,
@@ -2761,7 +2945,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 318,
@@ -2777,7 +2963,9 @@ window.SAVED = {
      "html": "<b>Чайные яйца 茶叶蛋 cháyèdàn (вкусная</b> <b>закуска/завтрак) по-китайски<br><br></b>Рецепт на видео, вот ингредиенты:<br><br>鸡蛋 jīdàn яйца<br>茶叶 cháyè чайные листы (лучше черный)<br>葱段 cōngduàn кусочки зелёного лука <br>姜片 jiāngpiàn кусочки имбиря<br>桂皮 guìpí палочка корицы<br>香叶 xiāngyè лавровый лист <br>花椒 huājiāo сычуаньский перец<br>干红辣椒 gānhónglàjiāo сушёный острый перец<br>大料 dàliào анис<br>生抽 shēngchōu легкий соевый соус <br>老抽 lǎo chōu темный соевый соус<br><br>慢吃 màn chī приятного аппетита!<br><br>#еда #рецепт",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A7%D0%B0%D0%B9%D0%BD%D1%8B%D0%B5%20%D1%8F%D0%B9%D1%86%D0%B0%20%E8%8C%B6%E5%8F%B6%E8%9B%8B%20ch%C3%A1y%C3%A8d%C3%A0n%20%28%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B0/%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%29%20%D0%BF%D0%BE-%D0%BA%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%20%D0%A0%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D0%BD%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 317,
@@ -2793,7 +2981,9 @@ window.SAVED = {
      "html": "Девочки, записываем, капрезе с хурмой: <br><br>— хурма <br>— молочный сулугуни <br>— мята <br>— бальзамик <br>— оливковое масло <br><br>Нарезать/подавать как обычный капрезе. Это охерительно вкусно.",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B8%2C%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8B%D0%B2%D0%B0%D0%B5%D0%BC%2C%20%D0%BA%D0%B0%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%20%D1%81%20%D1%85%D1%83%D1%80%D0%BC%D0%BE%D0%B9%3A%20%E2%80%94%20%D1%85%D1%83%D1%80%D0%BC%D0%B0%20%E2%80%94%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 22,
@@ -2840,7 +3030,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 21,
@@ -2865,7 +3057,9 @@ window.SAVED = {
      ]
     }
    ],
-   "postUrl": "https://t.me/exploitex/18263"
+   "postUrl": "https://t.me/exploitex/18263",
+   "srcUrl": "https://t.me/exploitex/18263",
+   "srcKind": "post"
   },
   {
    "n": 20,
@@ -2882,7 +3076,9 @@ window.SAVED = {
      "media": []
     }
    ],
-   "postUrl": "https://t.me/exploitex/17979"
+   "postUrl": "https://t.me/exploitex/17979",
+   "srcUrl": "https://t.me/exploitex/17979",
+   "srcKind": "post"
   },
   {
    "n": 19,
@@ -2900,7 +3096,9 @@ window.SAVED = {
      "html": "<a href=\"https://t.me/bugfeature\" target=\"_blank\" rel=\"noopener\">🧹</a> <b>Удаляем пустые строки в Excel за пару кликов!</b> <br><br>В этом видео показан простой и удобный способ удаления пустых строк в Excel. Всего несколько действий, и ваши таблицы будут идеально организованы, без лишних пробелов и пустых строк. <br><br><a href=\"https://t.me/bugfeature\" target=\"_blank\" rel=\"noopener\">💡</a> <b>Совет: </b><i>Сохраните копию файла перед началом, чтобы избежать случайных ошибок!</i><br><br><a href=\"https://t.me/bugfeature\" target=\"_blank\" rel=\"noopener\">@bugfeature</a> <a href=\"https://t.me/bugfeature\" target=\"_blank\" rel=\"noopener\">|</a> #полезно #excel",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/bugfeature",
+   "srcKind": "channel"
   },
   {
    "n": 18,
@@ -2916,7 +3114,9 @@ window.SAVED = {
      "html": "<b>Рецепты чая колд брю</b> 👇🏻<br><br>Для всех рецептов мы использовали Зелёный чай Си Ху Лунцзин «Колодец Дракона» 🐉<br>Ингредиенты: 5 грамм чая, 500 мл воды.<br><br><b>Рецепт 1:</b> Классический холодный чай (24 часа в холодильнике)<br>Процесс:<br>  1. Заварите чай в холодной воде.<br>  2. Поставьте в холодильник на 24 часа.<br>Результат: Легкий, освежающий вкус с нотками смородины, травянистых и цветочных оттенков.<br><br><b>Рецепт 2:</b> Быстрый колд брю (3 часа при 30-40°C)<br>Процесс:<br>  1. Заварите чай в теплой воде (30-40°C).<br>  2. Оставьте при комнатной температуре на 3 часа.<br>Результат: Нежный, травянистый вкус с морскими нотками и легкой свежестью.<br><br><b>Рецепт 3: </b>Комнатная температура (12 часов при 18-20°C)<br>Ингредиенты: 5 грамм чая, 500 мл воды.<br>Процесс:<br>  1. Заварите чай в холодной воде.<br>  2. Оставьте при комнатной температуре на 12 часов.<br>Результат: Плотный, вяжущий вкус с интенсивной экстракцией.<br><br>Важно! Перед подачей слегка перемешайте чай 💚",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D0%B5%D1%86%D0%B5%D0%BF%D1%82%D1%8B%20%D1%87%D0%B0%D1%8F%20%D0%BA%D0%BE%D0%BB%D0%B4%20%D0%B1%D1%80%D1%8E%20%F0%9F%91%87%F0%9F%8F%BB%20%D0%94%D0%BB%D1%8F%20%D0%B2%D1%81%D0%B5%D1%85%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%D0%BE%D0%B2%20%D0%BC%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 316,
@@ -2932,7 +3132,9 @@ window.SAVED = {
      "html": "<b>Домашний сыр - а-ля Адыгейский с нежным молочным вкусом и приятным ароматом</b><br><br>Ингредиенты:<br><br>1 литр молока из магазина жирностью не меньше 3,2%<br>3 яйца<br>300 г. сметаны<br>2 ч.л. соли<br><br>Приготовление:<br><br>Приготовление на видео.<br><br> | #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B9%20%D1%81%D1%8B%D1%80%20-%20%D0%B0-%D0%BB%D1%8F%20%D0%90%D0%B4%D1%8B%D0%B3%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%20%D0%BD%D0%B5%D0%B6%D0%BD%D1%8B%D0%BC%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%BC%20%D0%B2%D0%BA%D1%83%D1%81%D0%BE%D0%BC%22",
+   "srcKind": "search"
   },
   {
    "n": 17,
@@ -2954,7 +3156,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%20%D0%BF%D1%80%D0%BE%20%D0%B7%D0%B0%D1%80%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%D0%BC%D0%BF%D0%B5%D1%80%D0%B8%D0%B8%20%D0%A6%D0%B8%D0%BD%D1%8C%20%D0%A4%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%20%D1%82%D0%B0%D0%BC%20%D0%B2%D0%B7%D1%8F%D1%82%20%D0%BF%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%22",
+   "srcKind": "search"
   },
   {
    "n": 315,
@@ -2970,7 +3174,9 @@ window.SAVED = {
      "html": "<b>Французский картофельный гратен</b><br><br>Ингредиенты:<br><br>Картофель - 6-8 шт.<br>Лук - 1 шт.<br>Чеснок - 2 зубч.<br>Слив. масло - 40 гр.<br>Мука - 3 ст.л.<br>Молоко - 500 мл.<br>Сливки 20%- 200 мл.<br>Тимьян - 2 щеп.<br>Соль, перец - по вкусу<br>Раст масло - для жарки<br><br>Приготовление:<br><br>Картошку нарезаем на тонкие слайсы. Лук на мелкий кубик, чеснок также. Картофель выкладываем на противень вертикально, гармошкой. Убираем в сторону. На раст. масле обжариваем до мягкости лук, закидываем чеснок. Через пару минут добавляем слив. масло. Насыпаем муку. Через 3 мин. постепенно наливаем, постоянно помешивая, молоко. Солим, перчим, добавляем тимьян, сливки. Доводим до загустения. Картофель солим, заливаем соусом. Сверху посыпаем тимьяном и сыром. Отправляем в разогретую до 180 град. духовку на 55 мин.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D1%83%D0%B7%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B3%D1%80%D0%B0%D1%82%D0%B5%D0%BD%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%20-%206-8%20%D1%88%D1%82.%20%D0%9B%D1%83%D0%BA%22",
+   "srcKind": "search"
   },
   {
    "n": 314,
@@ -2986,7 +3192,9 @@ window.SAVED = {
      "html": "<b>Шкмерули или курица по-грузински <br></b><br><u>Ингредиенты:</u><br>▪️курица (окорочка) - 2кг<br>▪️сливки 20% - 500-600 мл<br>▪️чеснок - 2 гол<br>▪️петрушка - 10 г<br>▪️укроп - 10 г<br>▪️острый молотый перец - по вкусу<br>▪️паприка - 1 ч.л.<br>▪️масло растительное/сливочное для жарки<br><br>#курица",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A8%D0%BA%D0%BC%D0%B5%D1%80%D1%83%D0%BB%D0%B8%20%D0%B8%D0%BB%D0%B8%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B0%20%D0%BF%D0%BE-%D0%B3%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B0%20%28%D0%BE%D0%BA%D0%BE%D1%80%D0%BE%D1%87%D0%BA%D0%B0%29%20-%202%D0%BA%D0%B3%22",
+   "srcKind": "search"
   },
   {
    "n": 313,
@@ -3002,7 +3210,9 @@ window.SAVED = {
      "html": "Тест",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A2%D0%B5%D1%81%D1%82%22",
+   "srcKind": "search"
   },
   {
    "n": 312,
@@ -3018,7 +3228,9 @@ window.SAVED = {
      "html": "<b>Дοмашняя картοшка</b><br><br>Ингредиенты:<br><br>Картοфель 8-10 шт. (небοльших)<br>Сливοчнοе маслο - 100 гр.<br>Сыр Гауда (или другοй пοдοбный)<br>Укрοп пучοк<br>Чеснοк 2 зубчика<br>Сοль, кοпчёная паприка, перец (мοжете взять ваши любимые специи)<br><br>Пригοтοвление:<br><br>Картοфель οчистить и οтварить дο гοтοвнοсти. Слить вοду и οбжарить картοфель на сливοчнοм масле на бοльшοм οгне. К румянοму картοфель дοбавить чеснοк, специи, сыр и укрοп. Перемешать, οбжарить минутку и гοтοвο! Пοпрοбуйте, всё гениальнοе прοстο.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%CE%BF%D0%BC%D0%B0%D1%88%D0%BD%D1%8F%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%CE%BF%D1%88%D0%BA%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B0%D1%80%D1%82%CE%BF%D1%84%D0%B5%D0%BB%D1%8C%208-10%20%D1%88%D1%82.%20%28%D0%BD%D0%B5%D0%B1%CE%BF%D0%BB%D1%8C%D1%88%D0%B8%D1%85%29%20%D0%A1%D0%BB%D0%B8%D0%B2%CE%BF%D1%87%D0%BD%CE%BF%D0%B5%20%D0%BC%D0%B0%D1%81%D0%BB%CE%BF%22",
+   "srcKind": "search"
   },
   {
    "n": 311,
@@ -3034,7 +3246,9 @@ window.SAVED = {
      "html": "<b>Рубленные котлеты с пюре</b><br><br>Ингредиенты:<br><br>Куриное филе - 500 гр.<br>Яйцо - 1 шт.<br>Мука - 30 гр.<br>Сметана - 40 гр.<br>Сыр сулугуни - 50 гр. <br>Соль, специи<br>Для пюре:<br>Картофель<br>Слив масло - 60 гр.<br>Сливки 10%/жирное молоко - 200 мл.<br><br>Приготовление:<br><br>Филе нарезаем на мелкие кубики, сыр трем на терке. Соединяем все ингредиенты и хорошо перемешиваем. Жарим на сковороде с маслом с 2-х сторон. Для воздушного пюре картофель отвариваем и сливаем воду, добавляем в горячую картошку слив масло, закрываем крышкой и ждем, чтоб масло растаяло. Затем добавляем соль и разминаем толкушкой, добавляем горячие сливки и взбиваем блендером.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D1%83%D0%B1%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BE%D1%82%D0%BB%D0%B5%D1%82%D1%8B%20%D1%81%20%D0%BF%D1%8E%D1%80%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%D1%84%D0%B8%D0%BB%D0%B5%20-%20500%22",
+   "srcKind": "search"
   },
   {
    "n": 310,
@@ -3050,7 +3264,9 @@ window.SAVED = {
      "html": "<b>Блюдο на всю сeмью</b><br><br>Ингредиенты:<br><br>Мясο<br>Картοфель<br>Бοлгарский перец<br>Мοркοвь<br>Пοмидοры<br>Лук<br>Чеснοк<br>Перец Чили<br>Зелень<br>Кοриандр<br>Паприка<br>Зира<br>Сοль, перец<br><br>Пригοтοвление:<br><br>Мясο нарезаем равными, небοльшими пοрциοнными кусοчками. Οбжариваем в кастрюле дο зοлοтистο румянοгο цвета. Затем дοбавляем нарезанные οвοщи, лук, мοркοвь и пοмидοры. Дοбавляем паприку, кοриандр, зиру, черный мοлοтый перец, сοль и хοрοшο перемешивая οбжариваем 5 минут. Вливаем вοду, дοбавляем нарезанный бοлгарский перец, картοфель, чеснοк, перец чили, накрываем крышкοй и варим 40 минут.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%BB%D1%8E%D0%B4%CE%BF%20%D0%BD%D0%B0%20%D0%B2%D1%81%D1%8E%20%D1%81e%D0%BC%D1%8C%D1%8E%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9C%D1%8F%D1%81%CE%BF%20%D0%9A%D0%B0%D1%80%D1%82%CE%BF%D1%84%D0%B5%D0%BB%D1%8C%20%D0%91%CE%BF%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%86%22",
+   "srcKind": "search"
   },
   {
    "n": 309,
@@ -3112,7 +3328,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%A2%D0%BE%D0%BC%20%D0%AF%D0%BC%22",
+   "srcKind": "search"
   },
   {
    "n": 308,
@@ -3128,7 +3346,9 @@ window.SAVED = {
      "html": "<b>АЗУ ИМЕННО ТАК Я ЕГО ГОТОВЛЮ!!!<br></b><br><u>Ингредиенты:</u><br>▪️Говядина - 700 гр.<br>▪️Соленые огурцы - 5-6 шт.<br>▪️Репчатыи‌ лук - 2 шт.<br>▪️Чеснок - 3-4 зубчика <br>▪️Томатная паста - 1 ч.л.<br>▪️Мука или крахмал - 1 ст.л.<br>▪️Вода - 250 мл.<br>▪️Соль и че‌рныи‌ перец по вкусу ⠀<br><br>#говядина",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%90%D0%97%D0%A3%20%D0%98%D0%9C%D0%95%D0%9D%D0%9D%D0%9E%20%D0%A2%D0%90%D0%9A%20%D0%AF%20%D0%95%D0%93%D0%9E%20%D0%93%D0%9E%D0%A2%D0%9E%D0%92%D0%9B%D0%AE%21%21%21%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 307,
@@ -3144,7 +3364,9 @@ window.SAVED = {
      "html": "<b>Самые вкусные домашние хот-доги</b><br><br>Ингредиенты:<br><br>Булочки<br>Кетчуп/майонез<br>Солёный огурец<br>Корейская морковь<br>Сосиски<br>Сыр<br><br>Приготовление:<br><br>Приготовление на видео.<br><br> | #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%BC%D1%8B%D0%B5%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B5%20%D1%85%D0%BE%D1%82-%D0%B4%D0%BE%D0%B3%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%91%D1%83%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20%D0%9A%D0%B5%D1%82%D1%87%D1%83%D0%BF/%D0%BC%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%D0%B7%20%D0%A1%D0%BE%D0%BB%D1%91%D0%BD%D1%8B%D0%B9%20%D0%BE%D0%B3%D1%83%D1%80%D0%B5%D1%86%22",
+   "srcKind": "search"
   },
   {
    "n": 306,
@@ -3166,7 +3388,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%8D%8A%D0%9E%D0%BA%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%2C%20%D0%B0%D0%BF%D0%B5%D0%BB%D1%8C%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%D0%BE%D0%BA%20%D0%B2%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%20%D1%81%D0%B5%D0%B1%D0%B5%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D1%81%D0%BE%D1%87%D0%B5%D1%82%D0%B0%D1%82%D1%8C%20%D1%81%20%D1%81%D0%BE%D0%B5%D0%B2%D1%8B%D0%BC%22",
+   "srcKind": "search"
   },
   {
    "n": 305,
@@ -3182,7 +3406,9 @@ window.SAVED = {
      "html": "<b>Вкусная и ароматная треска под соусом </b><br><br>Ингредиенты:<br><br>Треска<br>Для соуса (все на глаз):<br>Лук<br>Чеснок<br>Петрушка (побольше)<br><br>Приготовление:<br><br>Для начала приготовим соус: нужно нарезать на полукольца лук, черри пополам. На растительном масле обжарить лук, затем добавить чеснок, минуты через 2 черри. Обжаривать до тех пор, пока помидорки не размягчатся. Добавить мелко нарезанную петрушку и потушить минуты 3, постоянно помешивая. Посолить по вкусу. Треску нарезать на кусочки. Муку смешать с солью и лимонной цедрой. Кусочки трески обвалять с двух сторон в муке и обжарить на хорошо разогретой сковороде. Готовую треску выложить на тарелку и сверху добавить томатный соус.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%B0%D1%8F%20%D0%B8%20%D0%B0%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D1%82%D1%80%D0%B5%D1%81%D0%BA%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D1%81%D0%BE%D1%83%D1%81%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D1%80%D0%B5%D1%81%D0%BA%D0%B0%20%D0%94%D0%BB%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 304,
@@ -3198,7 +3424,9 @@ window.SAVED = {
      "html": "<b>🔥🔥🔥Домашняя буженина в мультиварке.</b><br><br><u>Ингредиенты:</u><br>▪️Свинина (шея).<br>▪️Имбирь-1ч.л.<br>▪️Базилик-1ч.л.<br>▪️Молотый кориандр.<br>▪️Оливковое масло-30мл.<br>▪️Соль.<br>▪️Чеснок.<br><br>#свинина #буженина",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%94%A5%F0%9F%94%A5%F0%9F%94%A5%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D1%8F%D1%8F%20%D0%B1%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0%20%D0%B2%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%B2%D0%B0%D1%80%D0%BA%D0%B5.%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%A1%D0%B2%D0%B8%D0%BD%D0%B8%D0%BD%D0%B0%20%28%D1%88%D0%B5%D1%8F%29.%20%E2%96%AA%EF%B8%8F%D0%98%D0%BC%D0%B1%D0%B8%D1%80%D1%8C-1%D1%87.%D0%BB.%20%E2%96%AA%EF%B8%8F%D0%91%D0%B0%D0%B7%D0%B8%D0%BB%D0%B8%D0%BA-1%D1%87.%D0%BB.%22",
+   "srcKind": "search"
   },
   {
    "n": 303,
@@ -3214,7 +3442,9 @@ window.SAVED = {
      "html": "<b>Сыр «Филадельфия»</b><br><br>Ингредиенты:<br><br>Сметана от 25% 500гр.<br>Кефир (или ряженка) 3,5% 420гр.<br>Соль 1/2 ч л<br><br>Приготовление:<br><br>Смешать сметану и кефир с добавлением соли и и откинуть на х/б ткань или марлю. Сверху не тяжелый грузик и убрать на холод на 16-20 часов. Смотрите, чтобы дно сита не касалось сыворотки в миске. И всё, сыр готов! Можно использовать на чизкейк, крем чиз, роллы и бутерброды.<br><br> | #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%8B%D1%80%20%C2%AB%D0%A4%D0%B8%D0%BB%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C%D1%84%D0%B8%D1%8F%C2%BB%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%BC%D0%B5%D1%82%D0%B0%D0%BD%D0%B0%20%D0%BE%D1%82%2025%25%20500%D0%B3%D1%80.%20%D0%9A%D0%B5%D1%84%D0%B8%D1%80%20%28%D0%B8%D0%BB%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 302,
@@ -3230,7 +3460,9 @@ window.SAVED = {
      "html": "<b>РЫБА В СУХАРЯХ С ЧЕСНОЧНОЙ ЗАПРАВКОЙ</b><br><br><u>Ингредиенты:</u><br>▪️Филе рыбы (треска, минтай, пангасиус и тд.) 700 грамм;<br>▪️Масло растительное 1 ст.л.;<br>▪️Соль по вкусу;<br>▪️Панировочные сухари 150 грамм;<br>▪️Специи (паприка, специи для рыбы по 0,5 ч.л.);<br>▪️Сливочное масло 80 грамм;<br>▪️Чеснок 2 зубчика;<br>▪️Петрушка. <br><br>#рыба",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D0%AB%D0%91%D0%90%20%D0%92%20%D0%A1%D0%A3%D0%A5%D0%90%D0%A0%D0%AF%D0%A5%20%D0%A1%20%D0%A7%D0%95%D0%A1%D0%9D%D0%9E%D0%A7%D0%9D%D0%9E%D0%99%20%D0%97%D0%90%D0%9F%D0%A0%D0%90%D0%92%D0%9A%D0%9E%D0%99%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%A4%D0%B8%D0%BB%D0%B5%20%D1%80%D1%8B%D0%B1%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 16,
@@ -3256,7 +3488,9 @@ window.SAVED = {
      "html": "Культура и язык не поймутся без <b>Династий Китая</b> <br><br>Коротенько периоды<br><br><b>Доимперский Китай</b> <br><u>- Три властителя и пять императоров (三皇五帝) (3200-2070 до н.э.) <br><br></u>- <u>Династия Ся (2070-1600 до н.э.)</u> <br><br><u>- Династия Шан (1600-1046 до н.э.) <br><br></u><u>- Династия Чжоу (1046-256 до н.э.) <br>  •Западная Чжоу<br>  •Восточная Чжоу<br>  •Вëсны и Осени<br>  •Сражающиеся Царства<br><br></u><b>Имперский Китай</b> <br><u>- Династия Цинь (221-207 до н.э.) <br><br></u><u>- Династия Хань (206 до н.э. - 220)<br></u> <br><u>- Эпоха Троецарствия (220-280) <br>  •Вэй<br>  •Шу<br>  •У<br><br></u><u>- Династия Цзинь (265-420) <br>  •Западная Цзинь<br></u><u>  •Шестнадцать варварских государств (304-431) <br></u><u>  •Восточная Цзинь<br><br></u><u>- Северные и Южные Династии (386-585) <br><br></u><u>- Династия Суй (581-618)<br></u> <br><a href=\"https://t.me/dnevnik_kitaista/250\" target=\"_blank\" rel=\"noopener\">- Династия Тан (618-907)<br><br></a><a href=\"https://t.me/dnevnik_kitaista/335\" target=\"_blank\" rel=\"noopener\">- Пять династий и десять царств (907-960) <br><br></a><a href=\"https://t.me/dnevnik_kitaista/342\" target=\"_blank\" rel=\"noopener\">-  Династия Ляо (907-1125) <br><br></a><a href=\"https://t.me/dnevnik_kitaista/385\" target=\"_blank\" rel=\"noopener\">- Династия Сун (960-1279) <br><br></a><a href=\"https://t.me/dnevnik_kitaista/462\" target=\"_blank\" rel=\"noopener\">- Западная Ся (1038-1227)</a> <br><br><a href=\"https://t.me/dnevnik_kitaista/467\" target=\"_blank\" rel=\"noopener\">- Династия Цзинь (1115—1234)<br><br></a><a href=\"https://t.me/dnevnik_kitaista/567\" target=\"_blank\" rel=\"noopener\">- Династия Юань (1206-1387) <br><br></a><a href=\"https://t.me/dnevnik_kitaista/685\" target=\"_blank\" rel=\"noopener\">- Династия Мин (1368-1644) <br><br></a><a href=\"https://t.me/dnevnik_kitaista/757\" target=\"_blank\" rel=\"noopener\">- Династия Цин (1644-1912, 1924) </a><br><br><b>Современный Китай</b> <br>- Китайская Республика (1912-1949) <br><br>- Китайская Народная Республика (1949-н.в.) <br><br>#все_династии",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%B0%20%D0%B8%20%D1%8F%D0%B7%D1%8B%D0%BA%20%D0%BD%D0%B5%20%D0%BF%D0%BE%D0%B9%D0%BC%D1%83%D1%82%D1%81%D1%8F%20%D0%B1%D0%B5%D0%B7%20%D0%94%D0%B8%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D0%B9%20%D0%9A%D0%B8%D1%82%D0%B0%D1%8F%20%D0%9A%D0%BE%D1%80%D0%BE%D1%82%D0%B5%D0%BD%D1%8C%D0%BA%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 301,
@@ -3272,7 +3506,9 @@ window.SAVED = {
      "html": "<b>Салат «Казань»<br></b><br>Ингредиенты:<br><br>Отварная говядина 300г.<br>Яйца 4шт.<br>Сыр 150г.<br>Соленые огурцы 2шт.<br>Красный лук 1шт.<br>Зерна граната<br>Для заправки:<br>Сметана 3 ст.л.<br>Майонез 3 ст.л.<br><br>Приготовление:<br><br>Отварную говядину и огурцы шинкуем соломкой. Яйца и сыр натираем терке. Все смешиваем и добавляем лучок. Для заправки смешиваем майонез и сметану. Заправляем салат, а сверху посыпаем зерна граната.<br><br> | #закуска#перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%BB%D0%B0%D1%82%20%C2%AB%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%C2%BB%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9E%D1%82%D0%B2%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20300%D0%B3.%20%D0%AF%D0%B9%D1%86%D0%B0%204%D1%88%D1%82.%20%D0%A1%D1%8B%D1%80%22",
+   "srcKind": "search"
   },
   {
    "n": 300,
@@ -3288,7 +3524,9 @@ window.SAVED = {
      "html": "<b>Мясо в соусе Цахтон</b><br><br>Ингредиенты:<br><br>﻿﻿Говядина 500 гр.<br>﻿﻿Грецкий орех 100гр.<br>﻿﻿Чеснок 3 шт.<br>﻿﻿Петрушка (средний пучок)<br>﻿﻿Соль 1 ч/л<br>﻿﻿Хмели-сунели 1 ч/л<br>﻿﻿Сметана 200гр.<br>﻿﻿Перец чили или острый чили соус (по вкусу)<br><br>Приготовление:<br><br>﻿﻿﻿Говядину отварите 1,5-2 часа до готовности. ﻿﻿﻿Сделайте соус и смешайте с нарезанной говядиной.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D1%8F%D1%81%D0%BE%20%D0%B2%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D0%A6%D0%B0%D1%85%D1%82%D0%BE%D0%BD%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%EF%BB%BF%EF%BB%BF%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20500%20%D0%B3%D1%80.%20%EF%BB%BF%EF%BB%BF%D0%93%D1%80%D0%B5%D1%86%D0%BA%D0%B8%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 297,
@@ -3310,7 +3548,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 298,
@@ -3332,7 +3572,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 299,
@@ -3354,7 +3596,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 296,
@@ -3388,7 +3632,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A3%20%D0%BD%D0%B0%D1%81%20%D1%80%D0%B5%D0%BF%D0%B5%D1%82%D0%B8%D1%86%D0%B8%D1%8F%20%D0%BA%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%B3%D0%BE%D0%B4%D0%B0%F0%9F%8F%AE%20%D0%9F%D0%BE%20%D0%B2%D0%B0%D1%88%D0%B8%D0%BC%D0%B8%20%D0%BF%D1%80%D0%BE%D1%81%D1%8C%D0%B1%D0%B0%D0%BC%22",
+   "srcKind": "search"
   },
   {
    "n": 295,
@@ -3404,7 +3650,9 @@ window.SAVED = {
      "html": "<b>Говядина томленая при низкой температуре<br><br></b>Ингредиенты:<br><br>шея говяжья - 700 -1000 гр<br>морковь - 1 шт<br>лук - 1 шт<br>розмарин - 2 веточки<br>оливковое масло- 2 ст.л<br>сливочное масло - 1 ст.л<br>соль, перец - по вкусу<br><br>Приготовление:<br><br>️Мясо смазываем оливковым маслом и обжариваем с двух сторон на сильном огне. В жаропрочную форму складываем нарезанный перьями лук, кружочки моркови, веточки розмарина. Сверху укладываем мясо, поливаем оливковым маслом и добавляем кусочки сливочного. Тщательно закрываем форму фольгой, чтобы испарениям было некуда выходить. Отправляем в духовку на 5 -7 часов при температуре 100 -110 градусов. Если в молодости вашей говядины вы не уверены, то томить лучше 7 часов. В процессе приготовления можно пару раз полить мясо соками, не забывая вернуть фольгу в исходное положение. ️Готовим соус. Добавляем 1/2 стакана воды и увариваем соус минут 7 на среднем огне. Солим, перчим. Подаем говядину, например, с картофельным пюре.Поливаем соусом, солим, перчим.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%D1%82%D0%BE%D0%BC%D0%BB%D0%B5%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%B8%20%D0%BD%D0%B8%D0%B7%D0%BA%D0%BE%D0%B9%20%D1%82%D0%B5%D0%BC%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D1%88%D0%B5%D1%8F%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B6%D1%8C%D1%8F%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 294,
@@ -3420,7 +3668,9 @@ window.SAVED = {
      "html": "<b>Эта курочка взорвет твои вкусовые сосочки😍</b><br><br><u>Ингредиенты:</u><br>▪️окорочка 2 шт<br>▪️сладкая паприка 1 ст.л<br>▪️лук 1 шт<br>▪️пиво 300 л<br><br>#курица",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%AD%D1%82%D0%B0%20%D0%BA%D1%83%D1%80%D0%BE%D1%87%D0%BA%D0%B0%20%D0%B2%D0%B7%D0%BE%D1%80%D0%B2%D0%B5%D1%82%20%D1%82%D0%B2%D0%BE%D0%B8%20%D0%B2%D0%BA%D1%83%D1%81%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%81%D0%BE%D1%81%D0%BE%D1%87%D0%BA%D0%B8%F0%9F%98%8D%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%BE%D0%BA%D0%BE%D1%80%D0%BE%D1%87%D0%BA%D0%B0%202%22",
+   "srcKind": "search"
   },
   {
    "n": 293,
@@ -3436,7 +3686,9 @@ window.SAVED = {
      "html": "<b>Запеченная говядина с картофельным пюре </b>🥔<br><br><u>Ингредиенты:</u><br>▪️Говядина - кусочек на кости<br>▪️Соль, перец по вкусу <br>▪️Лук - 2 шт<br>▪️Чеснок - 3 зубчика <br>▪️Сливочное масло - 40 гр<br><i>Выпекаем при 150 гр. 3 часа</i><br><u>Картофельное пюре:</u><br>▪️Картофель <br>▪️Горячее молоко <br>▪️Сливочное масло <br><br>#говядина",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%D1%81%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%20%D0%BF%D1%8E%D1%80%D0%B5%20%F0%9F%A5%94%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 292,
@@ -3452,7 +3704,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 291,
@@ -3468,7 +3722,9 @@ window.SAVED = {
      "html": "<b>Вкуснейший Бухлаваш<br><br></b>Ингредиенты:<br><br>Лаваш 2шт.<br>Фарш 400гр.<br>Лук 1шт.<br>Морковь 1шт.<br>Соль по вкусу<br>Перец по вкусу<br>Чеснок сухой 1/2чл.<br>Масло сливочное 40гр.<br>Сыр Гауда 150гр.<br><br>Приготовление:<br><br>Для начала готовим зажарку из лука и моркови. Добавляем зажарку к фаршу, добавляем специи и все хорошо перемешиваем. Берем 2 листа лаваша, первый слой присыпаем сыром, второй промазываем фаршем и скручиваем в рулет. Рулет промазываем растопленным сливочным маслом, сверху посыпаем сыром и отправляем в духовку на 20-25 минут при 180 градусах.<br><br> | #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%B5%D0%B9%D1%88%D0%B8%D0%B9%20%D0%91%D1%83%D1%85%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9B%D0%B0%D0%B2%D0%B0%D1%88%202%D1%88%D1%82.%20%D0%A4%D0%B0%D1%80%D1%88%20400%D0%B3%D1%80.%20%D0%9B%D1%83%D0%BA%201%D1%88%D1%82.%22",
+   "srcKind": "search"
   },
   {
    "n": 289,
@@ -3492,7 +3748,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%BB%D1%8E%D0%B4%D0%BE%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D0%BE%D0%B5%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D0%B5%D1%82%20%D0%B2%D0%B8%D1%80%D1%83%D1%81%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B5%F0%9F%98%B1%20%D1%8D%D1%82%D0%BE%20%E8%91%A1%E8%90%84%E9%B8%A1%E4%B8%81%D0%BA%D1%83%D1%81%D0%BE%D1%87%D0%BA%D0%B8%28%D0%BA%D1%83%D0%B1%D0%B8%D0%BA%D0%B8%29%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 290,
@@ -3508,7 +3766,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 288,
@@ -3524,7 +3784,9 @@ window.SAVED = {
      "html": "<u>Рулеты из лаваша 🌯 начинки</u><br><br><b>классика на все времена | </b>подборка от<b> </b><b>@kholinacook</b><br><br>▪️<b>С  ветчиной</b><br>•ветчина/колбаса<i> (без жира)</i><br>•сыр полутвердый по типу российский/мраморный/витязь или плавленный<br>•огурец свежий<br>•соус<br> *чеснок, зелень <br><br>▪️<b>С крабовыми палочками</b><br>•яйцо вареное <br>•сыр полутвердый/творожный/плавленный<br>•крабовые палочки<br>•огурец свежий<br>•соус<br>*чеснок<br><br>▪️<b>С тунцом </b><br>•тунец консервированный <i>(сайра/горбуша)</i> <br>•яйцо вареное <br>•лук зеленый/красный<br>•огурцы маринованные/соленые <br>•соус<br><br>▪️<b>С грибами</b> <br>•шампиньоны/вишенки жареные с луком<br>•сыр полутвердый/плавленый <br>•соус<br><br>▪️<b>С соленой рыбой</b><br>•рыба соленая<br>•сыр творожный/сливочный<br>•огурец свежий <br>•лук зеленый<br><br><u>СОУС</u><b> для рулетов из лаваша</b><br><br>▫️Универсальный, доступный и многими любимый - это <b>майонез</b>.<br><br>▫️Более «легкий» вариант - это греческий <b>йогурт</b>, нежирная <b>сметана</b> или их микс. <br><br>▫️Для более интересного вкуса можно использовать: <b>сырный</b>, <b>чесночный</b>, <b>тар-тар</b>, <b>цезарь</b>, <b>тысяча островов.</b><br><br>❗️Начинка НЕ должна быть сильно влажной и сочной (если переборщить, лаваш размокнет и потеряет форму) <br><i>*из огурца и томатов удали семена, используй густой соус. </i><br><br>❗️Бери два! листа тонкого лаваша для одного рулета, так он будет «прочнее». <br><i>*первый слой смажь только! соусом. Накрой вторым листом, выложи начинку и еще немного соуса. </i><br><br>❗️Закручивай рулет плотно, используй пищевую пленку для фиксации. <br><i>*убери в холодильник минимум на час<br><br></i>#полезнаязаметка",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D1%83%D0%BB%D0%B5%D1%82%D1%8B%20%D0%B8%D0%B7%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%D0%B0%20%F0%9F%8C%AF%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%B8%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B2%D1%81%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 287,
@@ -3540,7 +3802,9 @@ window.SAVED = {
      "html": "Китайское учебное видео про борщ.<br><br>Судя по водке - их учили правильные люди.",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B5%20%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%20%D0%BF%D1%80%D0%BE%20%D0%B1%D0%BE%D1%80%D1%89.%20%D0%A1%D1%83%D0%B4%D1%8F%20%D0%BF%D0%BE%20%D0%B2%D0%BE%D0%B4%D0%BA%D0%B5%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 286,
@@ -3556,7 +3820,9 @@ window.SAVED = {
      "html": "<b>Шейка деликатесная🍖</b><br> <br><u>Ингредиенты:</u><br>▪️Свиная шея 1.0кг<br>▪️Соль нитритная 20гр<br>▪️Соль повар. 20гр<br>▪️Сахар 1чл<br> <u>Специи:</u><br>▪️Аджика сухая 1/2чл<br>▪️Паприка 1чл<br>▪️Чеснок сухой 1чл<br>▪️Кориандр зерновой 1чл<br><br>#буженина",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A8%D0%B5%D0%B9%D0%BA%D0%B0%20%D0%B4%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0%D1%82%D0%B5%D1%81%D0%BD%D0%B0%D1%8F%F0%9F%8D%96%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%A1%D0%B2%D0%B8%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B5%D1%8F%201.0%D0%BA%D0%B3%20%E2%96%AA%EF%B8%8F%D0%A1%D0%BE%D0%BB%D1%8C%20%D0%BD%D0%B8%D1%82%D1%80%D0%B8%D1%82%D0%BD%D0%B0%D1%8F%2020%D0%B3%D1%80%22",
+   "srcKind": "search"
   },
   {
    "n": 15,
@@ -3603,7 +3869,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%90%B6%205%20%D0%9A%D0%98%D0%A2%D0%90%D0%99%D0%A1%D0%9A%D0%98%D0%A5%20%D0%A1%D0%95%D0%A0%D0%98%D0%90%D0%9B%D0%9E%D0%92%20%D0%94%D0%9B%D0%AF%20%D0%98%D0%97%D0%A3%D0%A7%D0%95%D0%9D%D0%98%D0%AF%20%D0%AF%D0%97%D0%AB%D0%9A%D0%90%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B5%20%D1%81%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 285,
@@ -3619,7 +3887,9 @@ window.SAVED = {
      "html": "🌯<u>Начинки для завертонов из лаваша</u><b><br><br>Л</b>ичный рейтинг <a href=\"https://t.me/kholinacook\" target=\"_blank\" rel=\"noopener\">@kholinacook</a><br><br>✳️<b>Классика</b><br>Курица жареная<br>Салат <i>(пекинская капуста, томаты, огурец, лук)</i><br>Чесночный соус<br><br>Для идеальной курицы в шаурму замаринуй филе бедра! (Соль, черный перец, красный перец, паприка, чеснок, Зира, хмели сунели, чеснок, жидкий дым)<br>Обжарь с кожей прям сильно до супер корочки. <br><br>✳️<b>Терияки</b><br>Курица жареная в соусе терияки <i>(соевый, мёд, чеснок, имбирь)</i><br>Ананас консервированный <br>Салат <i>(айсберг/романо)</i><br>Огурец свежий<br><br>✳️<b>Чизбургер</b><br>Фарш обжаренный с луком и орегано<br>Барбекю соус<br>Томаты свежие <br>Огурцы маринованные <br>Сыр <i>(плавленный в пластинках) </i><br><br>✳️<b>Цезарь</b><br>Курица обжаренная с тимьяном и чесноком<br>Сыр <i>(полутвердый любой по вкусу)</i><br>Салат <i>(айсберг/романо/пекинская капуста)</i><br>Томаты<br>Соус <i>(майонез, лимон, чеснок)</i><br><br>❤️Любимый<br>Копченая курица <br>Салат <i>(огурец, томат, пекинская капуста)</i><br>Морковь по-корейски<br>Соус чесночный<br><br>✳️Рыбный<br>Тунец/сайра/горбуша <i>(в масле консерва)</i><br>Яйца вареные<br>Лук красный <br>Огурцы маринованные<br>Майонез<br><br>✳️БУРТУЧ<br>Шашлык из свинины <br>Салат <i>(огурец, томат, кинза)</i><br>Лук маринованный <br>Картофель печеный/жареный<br>Барбекю соус<br><br>#полезнаязаметка",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/kholinacook",
+   "srcKind": "channel"
   },
   {
    "n": 284,
@@ -3635,7 +3905,9 @@ window.SAVED = {
      "html": "<b>Яичные блинчики<br><br></b>Ингредиенты:<br><br>Яйца 3шт.<br>Соль, перец<br>Молоко 150мл.<br>Помидор большой<br>Мука 3 ст.л.<br>Зелень по желанию<br>Можете колбасу добавить<br>Сыр 120гр.<br><br>Приготовление:<br><br>Отправляем к яйцам специи: соль, перец, можете добавить сушеный чеснок. Сбиваем венчиком, добавляем зелень, помидор, муку, опять хорошо сбиваем, что бы не было комков и идем жарить. Сковородку смазываем маслом, и обжариваем сначала с одной стороны, переворачиваем на другую, добавляем сыр на одну половинку, второй половинкой накрываем и готово. Завариваем вкусный ароматный чай или кофе и подаем.<br><br> | #завтрак",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%AF%D0%B8%D1%87%D0%BD%D1%8B%D0%B5%20%D0%B1%D0%BB%D0%B8%D0%BD%D1%87%D0%B8%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%AF%D0%B9%D1%86%D0%B0%203%D1%88%D1%82.%20%D0%A1%D0%BE%D0%BB%D1%8C%2C%20%D0%BF%D0%B5%D1%80%D0%B5%D1%86%20%D0%9C%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%20150%D0%BC%D0%BB.%22",
+   "srcKind": "search"
   },
   {
    "n": 283,
@@ -3667,7 +3939,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/ur_vit",
+   "srcKind": "channel"
   },
   {
    "n": 14,
@@ -3696,7 +3970,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%B5%D1%81%D1%8C%20%F0%9F%A7%B9%F0%9F%A7%B9%F0%9F%A7%B9%F0%9F%A7%B9%20%D0%BD%D0%B0%20%F0%9F%87%A8%F0%9F%87%B3%20%F0%9F%8E%A5%20%D0%9F%D0%BE%D0%BA%D0%B0%20%D0%B2%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B5%20%D0%BE%D1%82%D0%BC%D0%B5%D1%87%D0%B0%D1%8E%D1%82%22",
+   "srcKind": "search"
   },
   {
    "n": 282,
@@ -3712,7 +3988,9 @@ window.SAVED = {
      "html": "<b>Пирог с лисичками<br><br></b>Ингредиенты:<br><br>Картофель 8-10шт.<br>Мука 2-3 ст.л<br>Петрушка<br>Соль/перец<br>Растительное масло<br>Сливочное масло<br>Лисички 600гр.<br>Лук репчатый 1шт.<br>Сметана 20% 180гр.<br>Сыр 150гр.<br><br>Приготовление:<br><br>Лисички помой, разорви на волокна и обжарь пару минут на растительном масле. Добавь мелко нарезанный лук и помешивая жарь еще пару минут. Далее добавь сливочное масло, нарезанную петрушку, сметану и туши 3 минуты, после чего убирай с огня. Для основы используй отваренную или запеченную картошку (у меня печеная) и натри на терке. Добавь муку и замеси тесто. Переложи его в форму для запекания и распредели по поверхности с бортами. В слегка остывшие грибы добавь сыр и перемешай, после Переложу начинку и распредели ее аккуратно в форме и запекай при 180 градусах 30 минут. Вытащи, дай остыть минут 40 и готово.<br><br> | #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B8%D1%80%D0%BE%D0%B3%20%D1%81%20%D0%BB%D0%B8%D1%81%D0%B8%D1%87%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%208-10%D1%88%D1%82.%20%D0%9C%D1%83%D0%BA%D0%B0%202-3%20%D1%81%D1%82.%D0%BB%22",
+   "srcKind": "search"
   },
   {
    "n": 281,
@@ -3728,7 +4006,9 @@ window.SAVED = {
      "html": "<b>Простая свинина на сковороде <br><br></b><u>Ингредиенты:</u> <br>▪️Жирно-мраморная свинина (на видео)<br>▪️сливочное масло<br>▪️чеснок<br>▪️чёрный перец молотый<br>▪️соевый соус<br>▪️мед<br><br>#свинина",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%8F%20%D1%81%D0%B2%D0%B8%D0%BD%D0%B8%D0%BD%D0%B0%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%96%D0%B8%D1%80%D0%BD%D0%BE-%D0%BC%D1%80%D0%B0%D0%BC%D0%BE%D1%80%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B2%D0%B8%D0%BD%D0%B8%D0%BD%D0%B0%20%28%D0%BD%D0%B0%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%29%22",
+   "srcKind": "search"
   },
   {
    "n": 280,
@@ -3744,7 +4024,9 @@ window.SAVED = {
      "html": "<b>Куриное филе на сковороде <br><br></b><u>Ингредиенты:</u> <br>▪️2 филе куриное <br>▪️Сливочное масло <br>▪️Черный перец, соль<br>▪️Чеснок<br>▪️Соевый соус <br>▪️Яблочный уксус  <br>▪️Мёд <br><br>#курица",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%D1%84%D0%B8%D0%BB%D0%B5%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F2%20%D1%84%D0%B8%D0%BB%D0%B5%20%D0%BA%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%E2%96%AA%EF%B8%8F%D0%A1%D0%BB%D0%B8%D0%B2%D0%BE%D1%87%D0%BD%D0%BE%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 279,
@@ -3760,7 +4042,9 @@ window.SAVED = {
      "html": "<b>Куриные сердечки (по-корейски)</b>🍗❤️<br><br><u>Ингредиенты:</u> <br>▪️Куриные сердечки 500 гр<br>▪️Лук 1 шт (крупная головка)<br>▪️Соевый соус 1,5 стл<br>▪️Кориандр 1 чл<br>▪️Черный перец по вкусу<br>▪️Острый перец по вкусу<br>▪️Соль по вкусу ( в конце, так как соевый соус соленый)<br>▪️Кинза пучок<br>▪️Масло растительное 50 мл<br><br>#куриныесердечки",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D1%81%D0%B5%D1%80%D0%B4%D0%B5%D1%87%D0%BA%D0%B8%20%28%D0%BF%D0%BE-%D0%BA%D0%BE%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%29%F0%9F%8D%97%E2%9D%A4%EF%B8%8F%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%96%AA%EF%B8%8F%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D1%81%D0%B5%D1%80%D0%B4%D0%B5%D1%87%D0%BA%D0%B8%20500%20%D0%B3%D1%80%20%E2%96%AA%EF%B8%8F%D0%9B%D1%83%D0%BA%22",
+   "srcKind": "search"
   },
   {
    "n": 278,
@@ -3776,7 +4060,9 @@ window.SAVED = {
      "html": "<b>Готовим шкмерули<br><br></b>Ингредиенты:<br><br>Курица 800г<br>Соль 0,5 ч. л.<br>Паприка 1 ч. л.<br>Для соуса:<br>Растительное масло для жарки<br>Чеснок 3 зубчика<br>Сливки 20% 300мл<br>Соль 0,5 ч. л.<br>Хмели-сунели 0,5 ч. л.<br>Черный перец по вкусу<br>Петрушка 2-3 ст. л.<br><br>Приготовление:<br><br>Курицу посыпаем солью, паприкой и маринуем 30 минут. Затем на оливковом масле обжариваем курицу с двух сторон, до красивой корочки. Убираем курицу в сторонку и на этой же сковороде обжариваем чеснок, вливаем сливки, добавляем хмели-сунели, соль, и черный перец. Соединяем все, кладем петрушку, возвращаем курицу, накрываем крышкой и тушим 20-25 минут на слабом огне.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D0%BC%20%D1%88%D0%BA%D0%BC%D0%B5%D1%80%D1%83%D0%BB%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D1%86%D0%B0%20800%D0%B3%20%D0%A1%D0%BE%D0%BB%D1%8C%200%2C5%20%D1%87.%20%D0%BB.%22",
+   "srcKind": "search"
   },
   {
    "n": 277,
@@ -3792,7 +4078,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 276,
@@ -3808,7 +4096,9 @@ window.SAVED = {
      "html": "<b>Запеканка из капусты</b><br><br>Ингредиенты:<br><br>400гр фарша<br>1 лук<br>1 морковь<br>0,5 качана небольшой капусты<br>3 яйца<br>3ст.л. сметаны<br>100гр сыра<br>Соль, перец, сушёный чеснок<br>⠀<br>Приготовление:<br><br>Фарш обжариваем на растительном масле до испарения жидкости. Добавляем нарезанный кубиками лук и натертую на тёрке морковь. Обжариваем до полуготовности. Солим перчим по вкусу. Следом добавляем нашинкованную капусту, солим и обжариваем до полуготовности.Обжаренную капусту перекладываем в форму для запекания. Делаем заливку.Яйца смешиваем со сметаной. Добавляем соль, перец и чеснок. Перемешиваем. Заливаем заливкой капусту, посыпаем сверху натертым сыром и отправляем в духовку на 200 градусов на 20-25 минут.<br><br> | #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D0%BA%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%B8%D0%B7%20%D0%BA%D0%B0%D0%BF%D1%83%D1%81%D1%82%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20400%D0%B3%D1%80%20%D1%84%D0%B0%D1%80%D1%88%D0%B0%201%20%D0%BB%D1%83%D0%BA%201%22",
+   "srcKind": "search"
   },
   {
    "n": 274,
@@ -3824,7 +4114,9 @@ window.SAVED = {
      "html": "Говядина. Попробовать.",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0.%20%D0%9F%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C.%22",
+   "srcKind": "search"
   },
   {
    "n": 275,
@@ -3840,7 +4132,9 @@ window.SAVED = {
      "html": "<b>Готовим мясо<br><br></b>Ингредиенты:<br><br>Соевый соус <br>Чеснок<br>Дижонская горчица<br>Черный перец <br><br>Приготовление:<br><br>Смазываем маринадом (при желании оставить мариноваться), в несколько слоев заворачиваем мясо в пергамент. Запекаем при 180 гр 2,5 часа.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D0%BC%20%D0%BC%D1%8F%D1%81%D0%BE%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B9%20%D1%81%D0%BE%D1%83%D1%81%20%D0%A7%D0%B5%D1%81%D0%BD%D0%BE%D0%BA%20%D0%94%D0%B8%D0%B6%D0%BE%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B3%D0%BE%D1%80%D1%87%D0%B8%D1%86%D0%B0%20%D0%A7%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 273,
@@ -3856,7 +4150,9 @@ window.SAVED = {
      "html": "<b>Греческий салат<br><br></b>Ингредиенты:<br><br>Огурцы 4шт.<br>Помидоры 2шт.<br>Болгарский перец 1шт.<br>Сыр брынза или фета 100г.<br>Красный лук 1/2шт.<br>Маслины без косточки 50г.<br>Для заправки:<br>Оливковое масло 3ст.л<br>Лимонный сок 1ст.л<br>Соль 1/2ч.л<br>Перец 1/2ч.л<br>Орегано 1/2ч.л<br><br>Приготовление:<br><br>Нарезаем огурцы, помидоры, перец достаточно крупно и перемешиваем в миске. Выкладываем часть в тарелку для подачи, украшаем красным луком и нарезанным кубиком сыром. Для заправки хорошо перемешиваем и заправляем наш салат. Добавляем маслины и вкуснейший салат готов.<br><br> | #перекус #закуска",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%80%D0%B5%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9E%D0%B3%D1%83%D1%80%D1%86%D1%8B%204%D1%88%D1%82.%20%D0%9F%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B%202%D1%88%D1%82.%20%D0%91%D0%BE%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%86%22",
+   "srcKind": "search"
   },
   {
    "n": 272,
@@ -3872,7 +4168,9 @@ window.SAVED = {
      "html": "<b>Салат без майонеза<br><br></b>Ингредиенты:<br><br>Мясо 200г.<br>Лук 1шт.<br>Огурцы соленые 2-3шт.<br>Масло 50мл.<br>Чеснок 2 зуб.<br>Перец по вкусу<br>Соль<br>Лавровый лист 1шт.<br><br>Приготовление:<br><br>Для начала мякоть говядины необходимо отварить в подсоленной воде, остудить не вынимая из бульона. Нарежьте говядину соломкой. Так же соломкой нарежьте соленые огурцы и красный лук. Соедините все ингредиенты в глубоком салатнике, чтобы было удобно перемешивать. А теперь приступим к приготовлению заправки. Она мне показалась необычной. В сковороде раскалите растительное масло. Чёрный перец крупно измельчите, не до состояния молотого. Чеснок раздавите или нарежьте крупными кружочками. Добавьте в масло перец, чеснок и лавровый лист. Прокалите масло несколько минут, до золотистости чеснока. А теперь аккуратно, через мелкое железное сито влейте кипящее масло в салат. Посолите по вкусу. Перемешайте, накройте крышкой или пищевой плёнкой и уберите в холодильник настояться на ночь.<br><br> | #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%BB%D0%B0%D1%82%20%D0%B1%D0%B5%D0%B7%20%D0%BC%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%D0%B7%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9C%D1%8F%D1%81%D0%BE%20200%D0%B3.%20%D0%9B%D1%83%D0%BA%201%D1%88%D1%82.%20%D0%9E%D0%B3%D1%83%D1%80%D1%86%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 271,
@@ -3888,7 +4186,9 @@ window.SAVED = {
      "html": "<b>Вкусный ужин<br><br></b>Ингредиенты:<br><br>2 средних кабачка<br>Куриная грудка 500гр.<br>Помидоры черри 8-10шт.<br>Сметана 1 ст л (по желанию)<br>Соль, специи, сушёный чеснок<br>Сыр<br><br>Приготовление:<br><br>Кабачки и куриную грудку нарезаем. Обжариваем грудку, добавляем специи и чеснок. Затем добавляем кабачки нарезанные, накрываем крышкой и оставляем тушиться 8 минут.<br>Затем добавляем соль, помидоры и оставляем под крышкой ещё на 5 минут. Добавляем сметану и вкусный ужин готов. По желанию можно посыпать сыром.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D1%83%D0%B6%D0%B8%D0%BD%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%202%20%D1%81%D1%80%D0%B5%D0%B4%D0%BD%D0%B8%D1%85%20%D0%BA%D0%B0%D0%B1%D0%B0%D1%87%D0%BA%D0%B0%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%B4%D0%BA%D0%B0%20500%D0%B3%D1%80.%22",
+   "srcKind": "search"
   },
   {
    "n": 270,
@@ -3904,7 +4204,9 @@ window.SAVED = {
      "html": "<b>Классический карбонад<br><br></b>Ингредиенты:<br><br>Корейка св 1.5кг.<br>Соль 15гр.<br>Соль нитритная 15гр.<br>Паприка 1.5чл.<br>Чеснок сухой 1чл.<br>Перец ч/м 1чл.<br>Приправа для мяса 1чл<br><br>Приготовление:<br><br>Корейку просыпаем солью со всех сторон и тщательно втираем. Плотно оборачиваем в пищевую пленку 7-8 слоев и убираем на неделю в холодильник. После извлекаем мясо их пленки. Смешиваем специи черный молотый перец, сухой чеснок, приправа для мяса и паприку. Полученной смесью обсыпаем и натираем мясо. Затем убираем мясо в духовку на 3 часа при 90 градусах.<br><br> | #перекус #закуска",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%B0%D1%80%D0%B1%D0%BE%D0%BD%D0%B0%D0%B4%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%BE%D1%80%D0%B5%D0%B9%D0%BA%D0%B0%20%D1%81%D0%B2%201.5%D0%BA%D0%B3.%20%D0%A1%D0%BE%D0%BB%D1%8C%2015%D0%B3%D1%80.%20%D0%A1%D0%BE%D0%BB%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 269,
@@ -3920,7 +4222,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 13,
@@ -3954,7 +4258,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/galina_netsvetaeva",
+   "srcKind": "channel"
   },
   {
    "n": 268,
@@ -3970,7 +4276,9 @@ window.SAVED = {
      "html": "<b>Грибная намазка<br><br></b>Ингредиенты:<br><br>Грибы 300грамм<br>Чеснок 3 зубчика<br>Зелень (укроп и петрушка)<br>Соль по вкусу<br>Перец чёрный по вкусу<br>Сливочное масло 100 грамм<br><br>Приготовление:<br><br>Грибы нарезаем мелко, после обжариваем нас сливочном масле. Добавляем чеснок, соль, перец черный, зелень, все перемешиваем и тушим 2-3 минуты. Грибы остужаем. Затем перекладываем к сливочному маслу, все хорошо перемешиваем и убираем в холодильник на 15 минут. Намазываем на хлеб.<br><br> | #перекус #закуска",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%80%D0%B8%D0%B1%D0%BD%D0%B0%D1%8F%20%D0%BD%D0%B0%D0%BC%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D1%80%D0%B8%D0%B1%D1%8B%20300%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%20%D0%A7%D0%B5%D1%81%D0%BD%D0%BE%D0%BA%203%20%D0%B7%D1%83%D0%B1%D1%87%D0%B8%D0%BA%D0%B0%20%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 267,
@@ -3986,7 +4294,9 @@ window.SAVED = {
      "html": "🌶Недавно научилась готовить вкусный <b>малатан 麻辣烫 málàtàng</b> – это острый китайский суп, в который я влюбилась еще в Харбине. <br><br>В Китае много малатанных – заведений, в которых готовят только малатан. В них стоят открытые витрины с разными ингредиентами, нужно подходить и самим накладывать в миску понравившиеся. Затем всё это заливается горячим бульоном на основе кунжутной пасты. Очень ароматно и очень остро!<br><br>Выкладываю рецепт, как приготовить малатан дома!😍<br><br>#еда #рецепт",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%8C%B6%D0%9D%D0%B5%D0%B4%D0%B0%D0%B2%D0%BD%D0%BE%20%D0%BD%D0%B0%D1%83%D1%87%D0%B8%D0%BB%D0%B0%D1%81%D1%8C%20%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D0%BC%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%D0%BD%20%E9%BA%BB%E8%BE%A3%E7%83%AB%20m%C3%A1l%C3%A0t%C3%A0ng%20%E2%80%93%20%D1%8D%D1%82%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 12,
@@ -4014,7 +4324,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/kitai_school",
+   "srcKind": "channel"
   },
   {
    "n": 266,
@@ -4030,7 +4342,9 @@ window.SAVED = {
      "html": "<b>Готовим мясо <br><br></b>Ингредиенты:<br><br>Стейки (свиная шея) - 1,5 кг.<br>Чеснок - 3 крупных зубчика<br>Лук - 3 шт.<br>Масло сливочное - 80 гр.<br>Соевый соус - 3 ст.л.<br>Яблочный уксус - 1,5 ч.л.<br>Вода - 100 мл.<br>Приправы/ соль/ перец по вкусу<br><br>Приготовление:<br><br>Смазываем кусочки мяса растительным маслом.<br>Нашпиговываем чесноком, обваливаем специях и оставляем мариноваться на 1 час.<br>Репчатый лук нарезаем полукольцами, выкладываем на противень. Сверху выкладываем кусочки мяса.<br>Заливаем соусом (соевый соус + вода + яблочный уксус)<br>Выкладываем кусочки сливочного масла.<br>Плотно закрываем фольгой и ставим в заранее разогретую духовку на 1,5 часа при 180 С.<br>После снимаем фольгу, поливаем мясо своим же соком и еще в духовку на 15 минут до румяной корочки.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D0%BC%20%D0%BC%D1%8F%D1%81%D0%BE%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D1%82%D0%B5%D0%B9%D0%BA%D0%B8%20%28%D1%81%D0%B2%D0%B8%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B5%D1%8F%29%20-%201%2C5%20%D0%BA%D0%B3.%22",
+   "srcKind": "search"
   },
   {
    "n": 11,
@@ -4052,7 +4366,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B%20%D0%B8%20%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D1%8B%2C%20%D0%B3%D0%B4%D0%B5%20%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%3F%F0%9F%98%89%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%20%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%E2%A0%80%20%E2%A0%80%E2%A0%80%201%EF%B8%8F%E2%83%A3%20Viki%22",
+   "srcKind": "search"
   },
   {
    "n": 265,
@@ -4068,7 +4384,9 @@ window.SAVED = {
      "html": "<b>Салат Тбилиси<br><br></b>Ингредиенты:<br><br>Говядина 250гр.<br>Фасоль(консервированная) 1 банка<br>Перец болгарский 1 шт(большая)<br>Чеснок 2 зубчика<br>Лук красный 1шт.<br>Орехи грецкие 50гр.<br>Кинза<br>Соль, перец по вкусу<br>Растительное масло (в идеале оливковое)<br>Уксус 1 ст л<br><br>Приготовление:<br><br>Лук режем полукольцами, маринуем в уксусе и воде.<br>Тем временем режем отварную говядину и Болгарский перец брусочками. Измельчаем ножом орехи. Чеснок натираем на терке. Соединяем все ингредиенты перемешиваем, солим, перчим, заправляем маслом.<br><br> | #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%BB%D0%B0%D1%82%20%D0%A2%D0%B1%D0%B8%D0%BB%D0%B8%D1%81%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20250%D0%B3%D1%80.%20%D0%A4%D0%B0%D1%81%D0%BE%D0%BB%D1%8C%28%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F%29%201%20%D0%B1%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%9F%D0%B5%D1%80%D0%B5%D1%86%22",
+   "srcKind": "search"
   },
   {
    "n": 264,
@@ -4120,7 +4438,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%82%D0%B5%D0%B9%D0%BA%20%D0%B8%D0%B7%20%D0%B3%D0%BE%D1%80%D0%B1%D1%83%D1%88%D0%B8%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%20%D0%9E%D1%82%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D0%B8%D0%B4%D0%B5%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D0%BE%D0%B3%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 263,
@@ -4167,7 +4487,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%B0%D0%B3%D0%B5%D1%82%20%D1%81%20%D1%82%D1%83%D0%BD%D1%86%D0%BE%D0%BC%20%D0%B8%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%BC%20%D0%BC%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%D0%B7%D0%BE%D0%BC%20%D0%98%D0%B7%20%D0%B1%D0%B0%D0%B3%D0%B5%D1%82%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 10,
@@ -4201,7 +4523,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/kitai_school",
+   "srcKind": "channel"
   },
   {
    "n": 262,
@@ -4217,7 +4541,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 261,
@@ -4239,7 +4565,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D1%80%D0%B0%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B5%20%D0%92%D1%8B%D1%85%D0%BE%D0%B4%20%D0%B1%D0%BB%D1%8E%D0%B4%D0%B0%3A%204%20%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B8%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%20600%D0%B3%D1%80%20%D0%BC%D1%83%D0%BA%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 260,
@@ -4263,7 +4591,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%80%D0%B8%D0%B1%D1%8B%20%D1%81%20%D0%B3%D1%80%D0%B5%D1%87%D0%BA%D0%BE%D0%B9%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%20%D0%9F%D1%80%D0%B8%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D1%82%D1%8C%20%D1%8D%D1%82%D1%83%20%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%BB%D0%B5%D0%BF%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B0%D1%80%D1%83%22",
+   "srcKind": "search"
   },
   {
    "n": 259,
@@ -4279,7 +4609,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 258,
@@ -4295,7 +4627,9 @@ window.SAVED = {
      "html": "<b>Гречка по-французски<br><br></b>Ингредиенты:<br><br>Гречка 2 стакана<br>Вода 4 стакана<br>Лук 4 шт.<br>Морковь 2 шт.<br>Сыр 250 гр.<br>Куриное филе 600 гр.<br><br>Приготовление:<br><br>1. Промываем гречку, высыпаем в посуду для приготовления, заливаем водой.<br>2. Мелко нарезаем лук, натираем морковь, сыр, куриное филе кубиками(можно предварительно отбить)<br>3. Гречку подсаливаем, сверху выкладываем курицу, затем слоями лук, морковь, сыр.<br>4. Накрываем фольгой и отправляем в духовку разогретую до 180 градусов на 50 минут, за 10 минут фольгу снять.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%80%D0%B5%D1%87%D0%BA%D0%B0%20%D0%BF%D0%BE-%D1%84%D1%80%D0%B0%D0%BD%D1%86%D1%83%D0%B7%D1%81%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D1%80%D0%B5%D1%87%D0%BA%D0%B0%202%20%D1%81%D1%82%D0%B0%D0%BA%D0%B0%D0%BD%D0%B0%20%D0%92%D0%BE%D0%B4%D0%B0%204%20%D1%81%D1%82%D0%B0%D0%BA%D0%B0%D0%BD%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 257,
@@ -4311,7 +4645,9 @@ window.SAVED = {
      "html": "<b>Куриные котлеты с сыром<br><br></b>Ингредиенты:<br><br>Филе куриной грудки - 400 грамм<br>Помидор красный без сердцевины - 1/2 шт.<br>Зелень свежая- пучок<br>Сыр твердый - 35 грамм<br>Кукурузный крахмал - 1 - 1,5 ст.ложки<br>Сметана - 1 - 1,5 ст.ложки<br>Яйцо куриное- 1 шт.<br>Растительное масло (для жарки)<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BE%D1%82%D0%BB%D0%B5%D1%82%D1%8B%20%D1%81%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A4%D0%B8%D0%BB%D0%B5%20%D0%BA%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%B3%D1%80%D1%83%D0%B4%D0%BA%D0%B8%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 256,
@@ -4327,7 +4663,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 255,
@@ -4343,7 +4681,9 @@ window.SAVED = {
      "html": "<b>Мясо по-азиатски<br><br></b>Ингредиенты:<br><br>Говядина 400 г.<br>Болгарский перец 150 г.<br>Лук 100 г.<br>Соевый соус 3 ст.л<br>Соль, перец<br>Крахмал 1 ст.л<br>Чеснок<br>Сахар<br>Растительное масло<br>Петрушка, кунжут<br><br>Приготовление:<br><br>Слегка замороженную говядину нарезаем тонкими пластами, добавляем соль, перец, крахмал, яичный желток, соевый соус, хорошо все перемешиваем и маринуем 1 час. Далее обжариваем на хорошо разогретой сковородке 10-15 минут. Убираем мясо и на этой же сковородке обжариваем лук, болгарский перец, около 3 минут. Затем возвращаем мясо, добавляем перец чили, чеснок, соевый соус и хорошо обжариваем. Посыпаем зеленью.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D1%8F%D1%81%D0%BE%20%D0%BF%D0%BE-%D0%B0%D0%B7%D0%B8%D0%B0%D1%82%D1%81%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20400%20%D0%B3.%20%D0%91%D0%BE%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%86%20150%22",
+   "srcKind": "search"
   },
   {
    "n": 254,
@@ -4372,7 +4712,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D0%A6%D0%B5%D0%B7%D0%B0%D1%80%D1%8C%20%D1%81%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B5%D0%B9%20%E2%9D%84%EF%B8%8F%F0%9F%8E%84%20%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D0%A6%D0%B5%D0%B7%D0%B0%D1%80%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 253,
@@ -4388,7 +4730,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 9,
@@ -4407,7 +4751,9 @@ window.SAVED = {
      "html": "<a href=\"https://telegra.ph/file/4e3a3a42187bf960a7649.jpg\" target=\"_blank\" rel=\"noopener\">​​</a>Ко мне обратился ученик с &quot;тяжелым случаем&quot;. Он говорит, что, <b>когда слушает на китайском даже выученный текст, то ничего не &quot;слышит&quot;</b> (то есть не воспринимает на слух то, что говорит диктор)<br><br>Давайте сегодня обсудим, что можно сделать в таких случаях.<br><br>▪️Сначала зайдем со стороны физиологии. <br>Возможно вы (если у вас тоже есть такая проблема) ожидаете от себя слишком много и ставите слишком высокую планку. Вам хочется такого же &quot;идеального&quot; восприятия речевой информации, как зрительной. Но проблема в том, что через слуховую систему восприятие идёт только на одном уровне (представления), тогда как <br>через зрительную систему восприятие идет на трех уровнях: ощущение, восприятие и представление. Это значит, что при чтении информация воспринимается человеком лучше, чем на слух.<br>Установлено, что до 20 % информации, поступающей через органы слуха, может утрачиваться, так как мысли человека текут в 8-10 раз быстрее, чем речь. Кроме того, всегда присутствуют отвлекающие факторы (реакция на внешние раздражители), к тому же через каждые 5 – 10 секунд мозг “отключается” на доли секунды от приема информации, именно поэтому требуется повторение одной и той же информации различными способами и лексическими средствами. Вообще же у каждого человека существует своя репрезентативная система, посредством которой он и воспринимает в большей степени получаемую информацию. <br><br><i>Добавим сюда, что у каждого человека ещё есть своя манера говорить, и иногда на родном то языке невозможно сразу понять, что говорит другой человек, какой там иностранный. </i>😅<br><br>▪️И ещё немного психологии. <br>Концентрируясь только на негативном впечатлении &quot;я ничего не услышал&quot;, ругая себя, вы не будете обращать внимание на хотя бы какой либо прогресс вообще. Поэтому просто и тупо не бросайте, продолжайте слушать. <br><br>▪️Теперь рассмотрим проблему с технической стороны, так сказать. <br>Как вы себе представляете сам процесс аудирования? Слышите речь носителя и в голове автоматически происходит перевод на родной язык? <br>На самом деле, это очень тяжело объяснить как на деле воспринимается иностранная речь на слух, скорее всего это<br>автоматический образ, который привязан к слову,который возникает в мыслях, а не сам дословный перевод. <br>❗️И что бы к этому прийти нужно тренировать механизм реального прогнозирования. Потому что в большей степени мы воспринимаем контекст, а не каждое слово отдельно. Это как в телефоне, когда печатаешь, он выдаёт то, что скорее всего вы напишите, опираясь на контекст. И этому надо учиться, как?<br><br>▫️Первое. Когда читаем тексты, не переводим дословно каждое слово, а улавливаем фразу целиком. То есть на чтении можно потренироваться.<br><br>▫️Второе. Проговаривать себе вслух, чтобы себя слышать. Это нужно для  формирования связки слышать и говорить, так как эти две речевые деятельности плотно переплетены между собой.<br><br>▫️Третье. На начальном этапе замедляйте аудио, это удобно делать и на видео в ютубе, например.<br><br>▫️Четвертое. Есть активное и пассивное слушание. И оба очень важны, оба просто нужны. Про певрое я уже писала <a href=\"https://t.me/mychinese/738\" target=\"_blank\" rel=\"noopener\">здесь</a>, а про пассивное просто повторю в двух словах:<br>берите любые аудио текстов/диалогов, которые вы уже прошли и просто включайте их на 5-10 минут каждый день. Это и хорошее повторение, и адаптивность к речи на китайском.<br><br>☝️В заключение скажу, какой бы тяжелый случай не был, всё равно это подвластно абсолютно ВСЕМ, просто кому-то повезло, например, в аспекте аудирования меньше, и будет не так легко &quot;прозреть&quot; (на слух), поэтому -  要坚持到底💪",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%80%8B%E2%80%8B%D0%9A%D0%BE%20%D0%BC%D0%BD%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D0%BB%D1%81%D1%8F%20%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%BA%20%D1%81%20%22%D1%82%D1%8F%D0%B6%D0%B5%D0%BB%D1%8B%D0%BC%20%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B5%D0%BC%22.%20%D0%9E%D0%BD%20%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%2C%22",
+   "srcKind": "search"
   },
   {
    "n": 252,
@@ -4423,7 +4769,9 @@ window.SAVED = {
      "html": "<b>Сырный рамен<br><br></b>Бульон - 250-300 мл<br>Сливки 20% - 200 мл<br>Лапша б/п - 3 шт<br>Яйца - 3 шт<br>Паста Том Ям - 1 с/л<br>Плавленный сыр в ломтиках Чеддер - 1 упаковка<br>Водоросли нории, кунжут, зелёный лук для подачи<br>Соль и перец по вкусу<br>По желанию соус острый соус Шрирача<br><br>Ингредиенты:<br><br>1. Вылить бульон в большую сковороду нагреть, влить сливки комнатной температуры. Распустить в сливках 4 сырных ломтика.<br>2. Параллельно лапшу залить кипятком и довести до готовности, слить воду. Смешать лапшу с соусом.<br>3. Яйца важно отварить с жидким центром. Для этого доводим до кипения воду и опускаем яйца, варим ровно 6-7 минут. Сразу же заливаем холодной водой. Аккуратно очищаем.<br>4. Кунжут поджариваем на сухой сковороде, лук и водоросли нарезаем.<br>5. Сервируем блюдо. Лапша в сырном соусе - яйцо - ломтик сыра - водоросли - кунжут - лук - острый соус (по желанию).<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%8B%D1%80%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%BC%D0%B5%D0%BD%20%D0%91%D1%83%D0%BB%D1%8C%D0%BE%D0%BD%20-%20250-300%20%D0%BC%D0%BB%20%D0%A1%D0%BB%D0%B8%D0%B2%D0%BA%D0%B8%2020%25%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 251,
@@ -4439,7 +4787,9 @@ window.SAVED = {
      "html": "<b>Ужин за 10 минут<br><br></b>Ингредиенты:<br><br>Стейки форели/лосося<br>Картофель<br>Помидоры черри<br>Твёрдый сыр<br>Укроп<br>Чеснок<br>Сливочное масло<br>Розмарин, тимьян<br>Оливковое масло<br><br>Приготовление:<br><br>Выкладываем стейки в блюдо для выпекания, сбрызгиваем оливковым маслом, выкладываем сверху кружочки чеснока, травы и помидоры черри. Хорошо солим и ставим выпекаться минут на 10-15.<br>Отварной картофель выкладываем в блюдо для выпекания, смазываем оливковым маслом и придавливаем дном бокала.<br>В миске смешиваем растопленное сливочное масло, чеснок и с помощью ложки выкладываем на картофель.<br>Посыпаем каждую картофелину тёртым сыром и ставим в духовку до готовности - должна появиться золотистая корочка<br>Готовый картофель посыпаем укропом и подаём к столу вместе с рыбой<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A3%D0%B6%D0%B8%D0%BD%20%D0%B7%D0%B0%2010%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D1%82%D0%B5%D0%B9%D0%BA%D0%B8%20%D1%84%D0%BE%D1%80%D0%B5%D0%BB%D0%B8/%D0%BB%D0%BE%D1%81%D0%BE%D1%81%D1%8F%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%20%D0%9F%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 8,
@@ -4457,7 +4807,9 @@ window.SAVED = {
      "html": "<b>Фонетика китайского</b><br><br>Где брать материалы для практики?<br>Если не читали мой предыдущий пост, вам <a href=\"https://t.me/innxing432/582\" target=\"_blank\" rel=\"noopener\">сюда.</a><br><br>Сегодня отвечу на вопрос, где брать дополнительные <b>аутентичные</b> материалы и что с ними делать.<br><br>1. Новости<br>https://tv.cctv.com/2022/12/13/VIDElW89ka3glysDNXzj8JcL221213.shtml?srcfrom=baidualading&amp;event2=bdtg_pc_hkafjzpq<br><br>2. Художественные тексты с озвучкой и скриптом<br>https://www.langsong.site/102305.html<br><br>3. Анекдоты, шутки, притчи.<br>И.В. Кочергин, Хуан Лилян. Выложу ниже.<br><br><b>Как работать?</b><br><br>1. <b>Метод теневого повторения</b> <b>(шэдоуинг)</b><br><br>Это метод повторения за спикером с сохранением интонации, пауз и темпа речи.<br><br>Находим понравившийся фрагмент, <b>снимаем</b> все <b>лексические сложности</b> и начинанием имитировать звучание носителя. Поначалу будет очень сложно, но к этому можно и нужно привыкнуть.<br><br>2. <b>Дублирование</b>. <br><br>Включаем видео/аудио, досконально изучаем небольшой отрывок и выписываем все незнакомые слова. После чего возвращаемся к началу, <b>отключаем</b> звук и начинаем озвучивать носителя языка, при этом сохраняем интонацию, темп речи и даже мимику.<br><br>3. <b>Синхронный перевод.</b><br><br>Снова разбираем небольшой фрагмент, после чего отматываем назад и переводим с интервалом в 1-2 секунды. Рекомендую, для начала, замедлять скорость видео.<br><br>#innxing_фонетика",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A4%D0%BE%D0%BD%D0%B5%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BA%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%93%D0%B4%D0%B5%20%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B8%3F%20%D0%95%D1%81%D0%BB%D0%B8%20%D0%BD%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 250,
@@ -4473,7 +4825,9 @@ window.SAVED = {
      "html": "<b>Лосось в сливочном соусе с томатами и шпинатом<br><br></b>Ингредиенты:<br><br>Филе лосося - 2 шт<br>Оливковое масло - 2 ст.ложки<br>Сливочное масло - 3 ст.ложки<br>Чеснок - 3 зубчика всего<br>Томаты черри - 200 грамм<br>Свежий шпинат - 60 грамм<br>Свежий базилик - 5 грамм<br>Пармезан - 25 грамм<br>Сливки - 120 мл<br>Соль - по вкусу<br>Долька лимона <br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9B%D0%BE%D1%81%D0%BE%D1%81%D1%8C%20%D0%B2%20%D1%81%D0%BB%D0%B8%D0%B2%D0%BE%D1%87%D0%BD%D0%BE%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D1%81%20%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B0%D0%BC%D0%B8%20%D0%B8%20%D1%88%D0%BF%D0%B8%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%22",
+   "srcKind": "search"
   },
   {
    "n": 7,
@@ -4495,7 +4849,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 6,
@@ -4511,7 +4867,9 @@ window.SAVED = {
      "html": "Небольшой лайфхак на <b>iPhone</b>: если нужно сделать фотографию в общественном месте, можно убрать с заднего фона лишние объёкты и получить крутое фото.<br><br>Для этого включите <b>Live Photo</b> в правом верхнем углу и сделайте фотографию, после чего откройте её в галерее и сделайте свайп вверх, где выберите «<i>Длинная выдержка</i>».<br><br>Если после свайпа такой настройки нет, её можно найти в верхнем левом углу при просмотре фотографии.<br><br><a href=\"https://t.me/exploitex\" target=\"_blank\" rel=\"noopener\">@exploitex</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 5,
@@ -4527,7 +4885,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 249,
@@ -4543,7 +4903,9 @@ window.SAVED = {
      "html": "<b>Вкуснейшая новогодняя закуска <br></b>⠀<br>Ингредиенты:<br><br>отварная куриная грудка 200 г.<br>2 вареных яйца<br>сыр 30 г.<br>соль по вкусу<br>Для заправки:<br>3 ст. л. сметаны 10 %<br>зубчик чеснока<br>соль по вкусу<br>Для обвалки:<br>дроблённый грецкий орех <br><br> | #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%B5%D0%B9%D1%88%D0%B0%D1%8F%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D1%8F%D1%8F%20%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B0%20%E2%A0%80%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%BE%D1%82%D0%B2%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BA%D1%83%D1%80%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%B4%D0%BA%D0%B0%20200%22",
+   "srcKind": "search"
   },
   {
    "n": 248,
@@ -4565,7 +4927,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 247,
@@ -4581,7 +4945,9 @@ window.SAVED = {
      "html": "<b>Лагман</b><br><br>Ингредиенты:<br><br>Для подливы:<br><br>Мясо(без костей)<br>Лук/морковь/репа/паприка-по 1шт.<br>Томат-1ч.л.<br>Помидор-1шт.<br>Чеснок - 2 зубчика<br>Раст.масло-2ст.л.<br>Слив.масло-50г<br>Специи (соль,перец черный,острый и паприка и зелень по вкусу)<br><br> Для лапши:<br><br>1 яйцо<br>100 мл.холодной воды<br>Соль щепотка<br>Мука по надобности<br><br> Приготовление:<br><br>Нарезаем мясо соломкой и жарим. Если оно еще жесткое, долейте после воды и потушите до мягкости. Затем к нему добавляем лук и специи, перемешиваем. Добавляем репу, морковь, паприку, перемешиваем. Добавляем помидор без кожицы, томат и рубленный чеснок. Перемешиваем и жарим 5 мин. Подливаем кипяток, что бы покрывало мясо и овощи, тушим 30минут. Добавляем зелень по вкусу и готово!<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9B%D0%B0%D0%B3%D0%BC%D0%B0%D0%BD%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%94%D0%BB%D1%8F%20%D0%BF%D0%BE%D0%B4%D0%BB%D0%B8%D0%B2%D1%8B%3A%20%D0%9C%D1%8F%D1%81%D0%BE%28%D0%B1%D0%B5%D0%B7%20%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%B9%29%20%D0%9B%D1%83%D0%BA/%D0%BC%D0%BE%D1%80%D0%BA%D0%BE%D0%B2%D1%8C/%D1%80%D0%B5%D0%BF%D0%B0/%D0%BF%D0%B0%D0%BF%D1%80%D0%B8%D0%BA%D0%B0-%D0%BF%D0%BE%201%D1%88%D1%82.%20%D0%A2%D0%BE%D0%BC%D0%B0%D1%82-1%D1%87.%D0%BB.%22",
+   "srcKind": "search"
   },
   {
    "n": 4,
@@ -4603,7 +4969,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BB%D0%B5%D0%BA%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B0%20%D0%BE%D1%82%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%83%D0%B4%D1%8B%20%F0%9F%92%8A%201.%20%E5%BF%AB%E5%85%8B%2C%20999%20%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 3,
@@ -4619,7 +4987,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 246,
@@ -4635,7 +5005,9 @@ window.SAVED = {
      "html": "<b>Скумбрия в духовке с молодой ароматной картошечкой<br><br></b>Ингредиенты:<br><br>Скумбрия 1 штука <br>Молодой картофель 300 грамм<br>Помидоры Черри 6-8 штуки <br>Лук 1/2 шт<br>Соль поваренная <br>Чёрный перец <br>Прованские травы<br>Сметана 2 ст.л<br>Зернистая горчица 1 ч.л<br>Мёд цветочный 1 ч. л.<br>Оливковое - масло 1 ст.л<br>Чили - хлопья щепотка<br><br>Приготовление:<br><br>Разделанную скумбрию можно полить соком лимона, но при этом учитывать кислотность сметаны,<br>В разогретой духовке выпекаем 20 минут при 200°.<br><br> | #ужин #рыба",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D1%8F%20%D0%B2%20%D0%B4%D1%83%D1%85%D0%BE%D0%B2%D0%BA%D0%B5%20%D1%81%20%D0%BC%D0%BE%D0%BB%D0%BE%D0%B4%D0%BE%D0%B9%20%D0%B0%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%88%D0%B5%D1%87%D0%BA%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 245,
@@ -4659,7 +5031,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A2%D0%B5%D1%84%D1%82%D0%B5%D0%BB%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D0%B2%20%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%BC%20%D1%81%D0%B0%D0%B4%D1%83%20%F0%9F%A7%92%20%D0%A2%D0%B5%D1%84%D1%82%D0%B5%D0%BB%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D0%B2%22",
+   "srcKind": "search"
   },
   {
    "n": 244,
@@ -4675,7 +5049,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 243,
@@ -4691,7 +5067,9 @@ window.SAVED = {
      "html": "<b>Домашняя селедка<br><br></b>Ингредиенты:<br><br>Селёдка или скумбрия (средние) 2шт.<br>Репчатый лук (средний) 1шт.<br>Вода 500мл.<br>Растительное масло 1 ч. ложка в каждую банку.<br>Соль 2 ст. ложки.<br>Сахар 1 ст. ложка.<br>Смесь перцев, кориандр по вкусу.<br>Лавровый лист 2шт.<br><br>Приготовление:<br><br>Отрезаем у рыбы голову, потрошим, тщательно промываем, а затем нарезаем на порционные кусочки. Одну среднюю луковицу нарезаем полукольцами. В кастрюлю наливаем 500 мл. воды. Добавляем 2 ст. ложки соли, 1 ст. ложку сахара. Так же добавляем смесь перцев и два лавровых листа. Ставим на огонь и доводим до кипения. С момента закипания провариваем 2 минуты, выключаем огонь и полностью остужаем. Берём чистые банки и послойно укладываем лук, рыбу, лук, рыбу и так доверху банки. Полностью остывшим маринадом заливаем банки доверху. В каждую банку отправляем по 1 ч. ложки растительного масла. Банки закрываем крышками или фольгой. Отправляем в холодильник и на утро рыбу можно будет уже есть. <br><br> | #закуска",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D1%8F%D1%8F%20%D1%81%D0%B5%D0%BB%D0%B5%D0%B4%D0%BA%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%B5%D0%BB%D1%91%D0%B4%D0%BA%D0%B0%20%D0%B8%D0%BB%D0%B8%20%D1%81%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D1%8F%20%28%D1%81%D1%80%D0%B5%D0%B4%D0%BD%D0%B8%D0%B5%29%202%D1%88%D1%82.%20%D0%A0%D0%B5%D0%BF%D1%87%D0%B0%D1%82%D1%8B%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 242,
@@ -4709,7 +5087,9 @@ window.SAVED = {
      "html": "<b>Рецепт вкусных сырников</b><br><br>Ингредиенты:<br><br>творог 9% 500 гр<br>яйцо куриное 2 шт<br>растительное масло<br>манка 2 ст.л<br>мука<br>ванилин 1.5 гр<br>сахар 1 ст.л<br><br>Приготовление:<br><br>1.выжимаем творог с помощью марли (задача сделать его максимально сухим)<br>2.перетираем творог через сито.<br>3.добавляем 2 желтка, щепотку соли, манку, перемешиваем.Оставляем на 15 минут чтобы манка разбухла.<br>4.добавляем ванилин и сахар.<br>5.присыпаем стол мукой, формируем шайбочки с помощью кухонного ножа.<br>6.обжариваем под крышкой на минимальном огне с двух сторон до золотой корочки.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак #сырники",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D1%85%20%D1%81%D1%8B%D1%80%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D1%82%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%209%25%20500%20%D0%B3%D1%80%20%D1%8F%D0%B9%D1%86%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 241,
@@ -4725,7 +5105,9 @@ window.SAVED = {
      "html": "<b>Минтай с лучком и пюре<br></b>⠀<br>Ингредиенты:<br><br>Минтай<br>Лук репчатый - 2 штуки<br>Растительное масло <br>Сливочное масло <br><br>Приготовление:<br><br>1. Ставим вариться картошку на пюре, а пока нарезаем репчатый лук перьями.<br>2. Разогреваем сковороду и обжариваем лук до мягкости на среднем огне. Мешаем, чтобы он не подгорал.<br>3. Важный момент - снимаем репчатый лук с огня и перекладываем в отдельную ёмкость, а на той же сковороде обжариваем размороженный минтай с двух сторон. Можно добавить немножко сливочного масла.⠀<br>4. К картофелю теперь добавляем горячее молоко, соль и сливочное масло. Делаем пюре и подаем.<br><br> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B8%D0%BD%D1%82%D0%B0%D0%B9%20%D1%81%20%D0%BB%D1%83%D1%87%D0%BA%D0%BE%D0%BC%20%D0%B8%20%D0%BF%D1%8E%D1%80%D0%B5%20%E2%A0%80%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9C%D0%B8%D0%BD%D1%82%D0%B0%D0%B9%20%D0%9B%D1%83%D0%BA%22",
+   "srcKind": "search"
   },
   {
    "n": 240,
@@ -4747,7 +5129,9 @@ window.SAVED = {
      "html": "<b>Свиная вырезка, запечённая в духовке.<br><br></b>⏰Время приготовления: маринование 1 час, запекание 35 минут.<br>👩🏻‍🍳Способ приготовления: #запекание.<br><u>🍽Ингредиенты</u>:<br>• Свиная вырезка — 600 гр.<br>• Масло оливковое — 3 ст.л.<br>• Горчица зернистая — 2 ч.л.<br>• Бальзамический уксус — 1 ст.л.<br>• Орегано — 1/2 ч.л.<br>• Соль, перец — по вкусу.<br><br><a href=\"https://t.me/kuhnya_ryba\" target=\"_blank\" rel=\"noopener\">🍽 Рыба<br></a>🍽 <a href=\"https://t.me/kuhnya_ovoshchi\" target=\"_blank\" rel=\"noopener\">Овощи, грибы и фрукты<br></a>🍽 <a href=\"https://t.me/kuhnya_napitki\" target=\"_blank\" rel=\"noopener\">Вкусные напитки<br></a><a href=\"https://t.me/kuhnya_vipechka\" target=\"_blank\" rel=\"noopener\">🍽 Выпечка и десерты<br></a><a href=\"https://t.me/kuhnya_zagotovki\" target=\"_blank\" rel=\"noopener\">🍽 Заготовки<br></a><b>📖 Содержание</b>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B2%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B0%2C%20%D0%B7%D0%B0%D0%BF%D0%B5%D1%87%D1%91%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B2%20%D0%B4%D1%83%D1%85%D0%BE%D0%B2%D0%BA%D0%B5.%20%E2%8F%B0%D0%92%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D1%80%D0%B8%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%3A%20%D0%BC%D0%B0%D1%80%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%201%22",
+   "srcKind": "search"
   },
   {
    "n": 239,
@@ -4763,7 +5147,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 238,
@@ -4779,7 +5165,9 @@ window.SAVED = {
      "html": "<b>Лосось в сливочном соусе с томатами и шпинатом<br><br></b>Ингредиенты (на 2 порции):<br><br>Филе лосося - 2 шт<br>Оливковое масло - 2 ст.л.<br>Сливочное масло - 3 ст.л.<br>Чеснок - 3 зуб.<br>Томаты черри - 200 гр<br>Свежий шпинат - 60 гр<br>Свежий базилик - 5 гр<br>Пармезан - 25 гр<br>Сливки - 120 мл<br>Соль - по вкусу<br>Долька лимона<br><br>Приготовление:<br><br>Разогреть оливковое масло на среднем огне.<br>Посолить лосось и жарить филейной частью вниз 6 минут. Затем перевернуть и жарить кожурой вниз 2 минуты.<br>Выложить лосось, положить в сковороду сливочное масло, растопить, добавить измельченный чеснок и обжаривать в течение 1 минуты.<br>Добавить черри, разрезанные пополам, посолить, затем положить шпинат и базилик и тушить 3 минуты.<br>Добавить сливки и пармезан, тушить еще 3 минуты. Убавить огонь и тушить еще 3 минуты.<br>Выложить в соус лосось, полить соусом и тушить 3 минуты.<br>При подаче сбрызнуть лимоном.<br><br> | #ужин #рыба",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9B%D0%BE%D1%81%D0%BE%D1%81%D1%8C%20%D0%B2%20%D1%81%D0%BB%D0%B8%D0%B2%D0%BE%D1%87%D0%BD%D0%BE%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D1%81%20%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B0%D0%BC%D0%B8%20%D0%B8%20%D1%88%D0%BF%D0%B8%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 237,
@@ -4795,7 +5183,9 @@ window.SAVED = {
      "html": "<b>Паста бефстроганов с курицей <br><br></b>Ингредиенты:<br><br>Куриное филе (бедра) - 500 гр<br>Лук - 1 шт<br>Шампиньоны - 6 шт<br>Чеснок - 1 зубчик<br>Мука - 1 ст л<br>Сметана - 3 ст л<br>Горчица - 1 ст л<br>Петрушка<br>Соль, перец<br>Масло растительное и сливочное<br>Макароны/паста<br><br>Готовим:<br><br>1. Отвариваем пасту сколько у казано на упаковке.<br>2. Обжариваем куриное филе, солим перчим и убираем с огня. Тут же растапливаем кусок сливочного масла.<br>3. Обжариваем до мягкости лук, закидываем грибы (до золотистости). Муку и зубчик чеснока.<br>4. Заливаем водой из-под макарон, добавляем сметану, горчицу, перемешиваем.<br>5. Возвращаем курицу, соединяем с пастой. Посыпаем петрушкой и<br>как же это вкусно, ты обязательно должен попробовать.<br><br> | #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B0%D1%81%D1%82%D0%B0%20%D0%B1%D0%B5%D1%84%D1%81%D1%82%D1%80%D0%BE%D0%B3%D0%B0%D0%BD%D0%BE%D0%B2%20%D1%81%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B5%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%D1%84%D0%B8%D0%BB%D0%B5%20%28%D0%B1%D0%B5%D0%B4%D1%80%D0%B0%29%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 236,
@@ -4813,7 +5203,9 @@ window.SAVED = {
      "html": "<b>Запеченная говядина в соусе барбекю<br><br></b>Ингредиенты:<br><br>Говядина - 700-800 г<br>Соль - 0,5 ч.л.<br>Сушеный чеснок - 1 ч.л.<br>Смесь перцев - 1 ч.л.<br>Тимьян - 1 ч.л.<br>Паприка - 2 ч.л.<br><br>Соус:<br>Кетчуп - 300 г<br>Яблочный уксус - 100 мл<br>Сахар - 60 г<br>Вустерский соус - 1 ч.л.<br>Соль - 0,5 ч.л.<br>Чёрный перец - 0,5 ч.л.<br>Паприка - 1 ч.л.<br>Чеснок - 2 зубчика<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%D0%B2%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D0%BA%D1%8E%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20-%20700-800%22",
+   "srcKind": "search"
   },
   {
    "n": 235,
@@ -4831,7 +5223,9 @@ window.SAVED = {
      "html": "<b>Пирожок с капустой<br><br></b>Ингредиенты:<br><br>Кефир - 350 гр<br>Яйцо - 2 шт<br>Сметана - 2 ст ложки<br>Мука - 210 гр<br>Соль - 1/3 ч ложки в тесто/ 1/3 ч ложки в начинку<br>Сода или разрыхлитель - 1 ч ложка<br><br>Для начинки:<br><br>Капуста - 1/2 качана<br>Растительное масло для жарки<br>Яйцо - 3 шт<br><br>Готовим:<br><br>1)В отдельной миске взбиваем яйца с солью, вливаем кефир, добавляем сметану, просеянную муку, соду или разрыхлитель. Отставляем тесто и занимаемся начинкой<br>2)Моем, снимаем верхние листья и мелко шинкуем капусту. Обжариваем на масле, вливаем воду, и тушим под крышкой до мягкости. Солим.<br>3)Очищаем отварные яйца и нарезаем мелким кубиком, вот так<br>Блюдо для запекания выкладываем бумагой для выпечки, выливаем 2/3 теста, выкладываем начинку, распределяем и заливаем остальным тестом. Поступкам кунжутом и ставим в разогретую до 180 градусов духовку на 30-40 минут.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #выпечка",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B8%D1%80%D0%BE%D0%B6%D0%BE%D0%BA%20%D1%81%20%D0%BA%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B5%D1%84%D0%B8%D1%80%20-%20350%20%D0%B3%D1%80%20%D0%AF%D0%B9%D1%86%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 2,
@@ -4849,7 +5243,9 @@ window.SAVED = {
      "html": "Простые действия, которые нужно сделать <b>прямо сейчас</b> — в будущем они помогут найти потерянный <b>iPhone</b>: заходим в «<i>Настройки</i>» — «<i>Face ID</i>» — и выключаем «<i>USB-аксессуары</i>» и «<i>Пункт управления</i>». Теперь ворам или случайно нашедшему ваш телефон человеку будет сложнее <b>снять блокировку</b>.<br><br>Заходим в настройки «<i>Apple ID</i>» — «<i>Локатор</i>» — «<i>Найти iPhone</i>», где включаем «<i>Сеть Локатора</i>» и «<i>Последняя геопозиция</i>». Так мы сможем увидеть, где последний раз был включен на смартфон, а он сможет передавать своё местоположении в течении <b>двух дней</b>, даже будучи <b>разряженным</b>.<br><br>Теперь заходим на сайт <a href=\"https://www.icloud.com/find\" target=\"_blank\" rel=\"noopener\">Apple</a>, вводим данные своего iCloud, видим, где лежит пропажа и скорее спешим за ней.",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D1%8B%D0%B5%20%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B5%20%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D1%8F%D0%BC%D0%BE%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%E2%80%94%20%D0%B2%22",
+   "srcKind": "search"
   },
   {
    "n": 1,
@@ -4885,7 +5281,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/exploitex",
+   "srcKind": "channel"
   },
   {
    "n": 234,
@@ -4908,7 +5306,9 @@ window.SAVED = {
      "html": "<b>Слабосолёная красная рыба с апельсином.<br><br></b>⏰ Время приготовления 10 минут (+сутки в холодильнике).<br>👩🏻‍🍳Способ приготовления: #засолка.<br>🍽 <u>Ингредиенты</u>:<br>• Красная рыба (на видео — горбуша).<br>• Цедра одного апельсина.<br>• Соль — 4 ст. л.<br>• Сахар — 2 ст. л.<br>• Можжевельник — 15 шт.<br>• Чёрный перец — 15 шт.<br>• Оливковое масло.<br>• Виски/коньяк — 1 ст.л.<br><br>🍽 <a href=\"https://t.me/kuhnya_myaso\" target=\"_blank\" rel=\"noopener\">Мясо<br></a>🍽 <a href=\"https://t.me/kuhnya_ovoshchi\" target=\"_blank\" rel=\"noopener\">Овощи и фрукты<br></a>🍽 <a href=\"https://t.me/kuhnya_napitki\" target=\"_blank\" rel=\"noopener\">Вкусные напитки<br></a><a href=\"https://t.me/kuhnya_vipechka\" target=\"_blank\" rel=\"noopener\">🍽 Выпечка и десерты<br></a><a href=\"https://t.me/kuhnya_zagotovki\" target=\"_blank\" rel=\"noopener\">🍽 Заготовки<br></a><a href=\"https://t.me/kuhnya_ryba/4\" target=\"_blank\" rel=\"noopener\">📖 </a><b>Содержание</b>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%BB%D0%B0%D0%B1%D0%BE%D1%81%D0%BE%D0%BB%D1%91%D0%BD%D0%B0%D1%8F%20%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F%20%D1%80%D1%8B%D0%B1%D0%B0%20%D1%81%20%D0%B0%D0%BF%D0%B5%D0%BB%D1%8C%D1%81%D0%B8%D0%BD%D0%BE%D0%BC.%20%E2%8F%B0%20%D0%92%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D1%80%D0%B8%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%2010%22",
+   "srcKind": "search"
   },
   {
    "n": 233,
@@ -4926,7 +5326,9 @@ window.SAVED = {
      "html": "<b>Бюджетный салат из шпротов, яиц и картофеля.<br><br></b>⏰ Время приготовления 10 минут.<br>👩🏻‍🍳Способ приготовления: #без_обработки.<br>🍽 <u>Ингредиенты</u>:<br>• Отварной картофель — 2-3 шт.<br>• Отварные яйца — 4-5 шт.<br>• Репчатый лук — 1 шт.<br>• Шпроты в масле — 1 баночка. <br>• Сыр — 100-150 гр.<br>• Майонез и соль — по вкусу.<br><br><a href=\"https://t.me/kuhnya_ryba/4\" target=\"_blank\" rel=\"noopener\">➡️ </a><b>Содержание</b>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D0%B8%D0%B7%20%D1%88%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%B2%2C%20%D1%8F%D0%B8%D1%86%20%D0%B8%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8F.%20%E2%8F%B0%20%D0%92%D1%80%D0%B5%D0%BC%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 232,
@@ -4946,7 +5348,9 @@ window.SAVED = {
      "html": "<b>Рыбный пирог с семгой, запечённой на гриле.<br><br></b>⏰ Время приготовления 45 минут.<br><b>👩🏻‍🍳Способ</b> приготовления: #запекание.<br>🍽 <u>Ингредиенты</u>:<br>• Тесто слоеное бездрожжевое — 300 г.<br>• Рыба (на видео — сёмга) — 350 г.<br>• Лук — 2 шт.<br>• Специи, соль.<br><br>➡️ <a href=\"https://t.me/kuhnya_myaso\" target=\"_blank\" rel=\"noopener\">Мясо<br></a>➡️ <a href=\"https://t.me/kuhnya_ovoshchi\" target=\"_blank\" rel=\"noopener\">Овощи и фрукты<br></a>➡️ <a href=\"https://t.me/kuhnya_napitki\" target=\"_blank\" rel=\"noopener\">Вкусные напитки</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D1%8B%D0%B1%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B8%D1%80%D0%BE%D0%B3%20%D1%81%20%D1%81%D0%B5%D0%BC%D0%B3%D0%BE%D0%B9%2C%20%D0%B7%D0%B0%D0%BF%D0%B5%D1%87%D1%91%D0%BD%D0%BD%D0%BE%D0%B9%20%D0%BD%D0%B0%20%D0%B3%D1%80%D0%B8%D0%BB%D0%B5.%20%E2%8F%B0%20%D0%92%D1%80%D0%B5%D0%BC%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 231,
@@ -4970,7 +5374,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%98%D1%89%D0%B5%D1%82%D0%B5%20%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BA%D1%83%D0%BB%D0%B8%D0%BD%D0%B0%D1%80%D0%BD%D1%8B%D0%B5%20%D0%B2%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%3F%20%D0%A2%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D1%83%D0%B9%D1%82%D0%B5%20%D0%BD%D0%B5%D0%BE%D0%B1%D1%8B%D1%87%D0%BD%D1%8B%D0%B9%2C%20%D0%BD%D0%BE%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 228,
@@ -4992,7 +5398,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 229,
@@ -5014,7 +5422,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 230,
@@ -5036,7 +5446,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%F0%9F%98%8B%D0%94%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D1%8C%D0%BA%D0%BE%20%D1%83%20%D0%BD%D0%B0%D1%81%20%D0%BD%D0%B5%20%D0%B1%D1%8B%D0%BB%D0%BE%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%D0%BE%D0%B2.%20%D0%9D%D0%B0%D0%B4%D0%B5%D1%8E%D1%81%D1%8C%2C%20%D0%B2%D1%8B%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BE%D0%BB%D0%BE%D0%B4%D0%B0%D0%BB%D0%B8%D1%81%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 227,
@@ -5054,7 +5466,9 @@ window.SAVED = {
      "html": "<b>Запеканка кабачковая с сыром<br><br></b>Готовиться очень легко, и получается очень вкусной!<br>⠀<br>Ингредиенты (диаметр сковороды 24 см):<br><br>500 грамм натёртого кабачка<br>1 яйцо<br>150 грамм сыра<br>25 грамм муки<br>соль<br>чеснок<br>травы, специи<br><br>Готовим:<br><br>1. Кабачок натереть на крупной тёрке, посолить, оставить на минут 10, затем отжать сок. Сыр натереть на крупной терке.<br>2. К кабачку добавить мелко порубленный или натёртый чеснок, 2/3 сыра, травы, специи. Добавить яйцо, всыпать муку и перемешать до однородности.<br>3. Форму смазать растительным маслом и выложить массу. Разровнять. Сверху присыпать оставшимся сыром. Отправляем в предварительно разогретую духовку на 180 градусов на 35-40 минут до румяной корочки.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак #обед",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D0%BA%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%BA%D0%B0%D0%B1%D0%B0%D1%87%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%81%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BE%D1%87%D0%B5%D0%BD%D1%8C%20%D0%BB%D0%B5%D0%B3%D0%BA%D0%BE%2C%20%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B0%D0%B5%D1%82%D1%81%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 226,
@@ -5072,7 +5486,9 @@ window.SAVED = {
      "html": "<b>Оладушки из мягкого творога<br><br></b>Ингредиенты:<br><br>Мягкий творог - 130 г<br>Яйцо С1 - 1 шт<br>Сахар - 1 ст.л.<br>Разрыхлитель - 1 ч.л.<br>Мука - 4 ст.л. (примерно)<br>Растительное масло - 1 ст л<br><br>Приготовление:<br><br>1. Берем мягкий творог 5% простоквашино, упаковка как раз 130г.<br>2. Смешать все ингредиенты. Муку смотрите по консистенции, у меня получилось 4 ложки.<br>3. Сковороду разогреть. Выкладывать по 1 ст л теста на сухую сковороду. Должны появиться пузырьки.<br>4. Когда пузырьки начали лопаться, оладушки можно переворачивать.<br>5. Выходит около 2 минуток с каждой стороны.<br>6. Оладушки не очень сладкие, поэтому я подаю с сиропом агавы.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9E%D0%BB%D0%B0%D0%B4%D1%83%D1%88%D0%BA%D0%B8%20%D0%B8%D0%B7%20%D0%BC%D1%8F%D0%B3%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%82%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9C%D1%8F%D0%B3%D0%BA%D0%B8%D0%B9%20%D1%82%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%20-%20130%22",
+   "srcKind": "search"
   },
   {
    "n": 225,
@@ -5094,7 +5510,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D0%B0%D1%80%D0%B5%D0%BD%D1%8C%D0%B5%20%D0%B8%D0%B7%20%D0%BA%D1%80%D1%8B%D0%B6%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%9E%D0%B4%D0%B8%D0%BD%20%D0%B8%D0%B7%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B7%D0%BD%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%BE%D0%B3%D0%BE%20%D1%86%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 224,
@@ -5112,7 +5530,9 @@ window.SAVED = {
      "html": "<b>Простое и вкусное блюдо для любителей азиатской кухни<br><br></b>Ингредиенты:<br><br>Филе куриного бедра - 500 г <br>Соевый соус - 100 мл<br>Вода - 200 мл <br>Чеснок и небольшой кусочек имбиря - зубчик <br>Крахмал - 1,5 ст.л.<br>Сахар - 1,5 ст.л.<br>Зелёный лук и кунжут для подачи <br><br>Приготовление:<br><br>Порежьте филе на кусочки и обжарьте на среднем огне до румяной корочки.<br>Тем временем сделайте соус:смешайте воду, соевый соус, измельчённый чеснок и имбирь, сахар, крахмал и перемешайте все венчиком.<br>Влейте соус на сковороду к курице и убавьте огонь .Готовьте помешивая. За минуты 2 соус загустеет и начнёт кипеть ,выключите огонь и подавайте.<br>Идеально подавать к вареному рису, украсив зелёным луком и кунжутом<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B5%20%D0%B8%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%BE%D0%B5%20%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE%20%D0%B4%D0%BB%D1%8F%20%D0%BB%D1%8E%D0%B1%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9%20%D0%B0%D0%B7%D0%B8%D0%B0%D1%82%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D1%83%D1%85%D0%BD%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%22",
+   "srcKind": "search"
   },
   {
    "n": 223,
@@ -5128,7 +5548,9 @@ window.SAVED = {
      "html": "https://telegra.ph/Syrniki-iz-tvorozhnoj-massy-s-izyumom-06-16",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22https%3A//telegra.ph/Syrniki-iz-tvorozhnoj-massy-s-izyumom-06-16%22",
+   "srcKind": "search"
   },
   {
    "n": 222,
@@ -5146,7 +5568,9 @@ window.SAVED = {
      "html": "<b>Пышные ленивые вареники из творога<br><br></b>Ингредиенты:<br><br>Творог – 400 г.<br>Сахар – 2 ст.л<br>Ванильный сахар – 10 г.<br>Соль - ¼ ч.л<br>Яйцо – 1 шт<br>Мука – 3 ст.л<br>Сода – ¼ ч.л<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%8B%D1%88%D0%BD%D1%8B%D0%B5%20%D0%BB%D0%B5%D0%BD%D0%B8%D0%B2%D1%8B%D0%B5%20%D0%B2%D0%B0%D1%80%D0%B5%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%B8%D0%B7%20%D1%82%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%20%E2%80%93%20400%22",
+   "srcKind": "search"
   },
   {
    "n": 221,
@@ -5168,7 +5592,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D0%B6%D0%B5%D0%BC%20%D0%B8%D0%B7%20%D0%BA%D0%BB%D1%83%D0%B1%D0%BD%D0%B8%D0%BA%D0%B8%20%D1%81%20%D0%B1%D0%B0%D0%B7%D0%B8%D0%BB%D0%B8%D0%BA%D0%BE%D0%BC%20%D0%95%D1%81%D0%BB%D0%B8%20%D0%B2%D1%8B%20%D0%BB%D1%8E%D0%B1%D0%B8%D1%82%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 220,
@@ -5186,7 +5612,9 @@ window.SAVED = {
      "html": "<b>Быстрые треугольники из лаваша с сыром и ветчиной<br><br></b>Ингредиенты:<br><br>Лаваш тонкий<br>Ветчина<br>Зелень по вкусу<br>Твёрдый сыр<br>Яйца (сырые)<br>Соль и перец по вкусу<br>Растительное масло для жарки<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак #закуска",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B5%20%D1%82%D1%80%D0%B5%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%B8%D0%B7%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%D0%B0%20%D1%81%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%B8%20%D0%B2%D0%B5%D1%82%D1%87%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%22",
+   "srcKind": "search"
   },
   {
    "n": 219,
@@ -5208,7 +5636,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A2%D1%80%D0%B5%D1%81%D0%BA%D0%B0%20%D1%81%20%D0%BB%D1%83%D0%BA%D0%BE%D0%BC-%D0%BF%D0%BE%D1%80%D0%B5%D0%B5%D0%BC%20%D0%B2%20%D1%81%D0%BB%D0%B8%D0%B2%D0%BE%D1%87%D0%BD%D0%BE%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D0%9A%D0%B0%D0%B6%D0%B5%D1%82%D1%81%D1%8F%2C%20%D0%BD%D0%B5%D1%82%20%D0%BD%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 218,
@@ -5226,7 +5656,9 @@ window.SAVED = {
      "html": "<b>Чкмерули - очень вкусное блюдо грузинской кухни</b><br><br>Ингредиенты :<br><br>Курица целиком или голень<br>Паприка - 1-2 ч.л.<br>Хмели-сунели - 1 ч.л. по желанию<br>Соль, Перец по вкусу<br>Чеснок - 2-3 зубчика<br>Кинза - пучок<br>Сметана или сливки 250 гр<br>Вода на глаз<br>Мука - 1 ст.л<br><br>Приготовление:<br>Курицу помыть, высушить.<br>Далее курицу смазать или обильно полить (растопленным) сливочным маслом.<br>Смешать паприку, соль, перец, по желанию можно добавить хмели-сунели и добавить эту смесь к курице, хорошо перемешать.<br>Отправить в духовку, выпекать при 180 гр примерно 30-40 мин.<br><br>Зелень и чеснок мелко порубить, обжарить в казане с маслом. Добавить муку, перемешать, чтобы не было комочков.<br>Добавить сметану или сливки (20%), перемешать.<br>Добавить воду на глаз, чтобы сделать соус нужной вам густоты.<br>Посолить, приправить перцем.<br><br>Вынуть курицу из духовки, полить сверху соусом и снова отправить в духовку на 10-15 минут.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин #обед #курица",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A7%D0%BA%D0%BC%D0%B5%D1%80%D1%83%D0%BB%D0%B8%20-%20%D0%BE%D1%87%D0%B5%D0%BD%D1%8C%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%BE%D0%B5%20%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE%20%D0%B3%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D1%83%D1%85%D0%BD%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%3A%22",
+   "srcKind": "search"
   },
   {
    "n": 217,
@@ -5244,7 +5676,9 @@ window.SAVED = {
      "html": "<b>Летний салат из помидоров с жареным луком<br><br></b>Ингредиенты:⁣⁣<br><br>Помидоры - 500-600 г.⁣⁣<br>Перец болгарский - 1/2 красного и 1/2 желтого⁣⁣<br>Лук репчатый - 4 шт.⁣⁣<br>Соль - по вкусу⁣⁣<br>Черный молотый перец⁣⁣<br>Сахар - щепотка⁣⁣<br>Уксус 9%- 2 ст.л.⁣⁣<br>Чеснок - 5-6 зубчиков⁣⁣<br>Зелень⁣⁣<br>⠀⁣⁣<br>Готовим:⁣⁣<br><br>1. Для приготовления используйте вкусные, мясистые помидоры. Их необходимо нарезать дольками.⁣⁣<br>2. Затем понадобятся два больших болгарских перца, красный и жёлтый. На 500 г помидоров я взяла по половинке перца.⁣⁣<br>3. Перец моем, удаляем семена и нарезаем крупными кубиками.⁣⁣<br>4. Репчатый лук нарежьте полукольцами и обжарьте на раст. масле с каплей сливочного до мягкости.⁣⁣<br>5. Добавьте щепотку соли, сахара и чёрный молотый перец. Обжаривайте ещё минутку до золотистости.⁣⁣<br>6. Обжаренный лук переложите в салатник с помидорами и перцем.⁣⁣<br>7. Добавьте мелко рубленный чеснок, соль, укус 9%.⁣⁣<br>8. Зелень укроп и петрушку мелко порубите и добавьте к остальным ингредиентам.<br>9. Хорошо перемешайте. Накройте пищевой плёнкой.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #салат",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9B%D0%B5%D1%82%D0%BD%D0%B8%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D0%B8%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%20%D1%81%20%D0%B6%D0%B0%D1%80%D0%B5%D0%BD%D1%8B%D0%BC%20%D0%BB%D1%83%D0%BA%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%E2%81%A3%E2%81%A3%20%D0%9F%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 216,
@@ -5260,7 +5694,9 @@ window.SAVED = {
      "html": "Мини ролл из лаваша с очень вкусной начинкой 🌯🌯🌯<br><br>Ингредиенты:<br><br>Лаваш<br>Куриное филе<br>Соль<br>Паприка<br>Сушеный чеснок<br>Масло<br>Лук<br>Сыр<br>Зеленый лук<br>Майонез/сметана<br>Яйцо<br>Растительное масло — для жарки<br><br>Приготовление:<br><br>1. Куриное филе нарезаем на кубики, приправляем солью, паприкой, сушеным чесноком и наливаем масло. Перемешиваем, отставляем в сторону.<br>2. Нарезаем лук. Смешиваем натертый сыр, зеленый лук и майонез.<br>3. Обжариваем до золотистости лук, закидываем к нему филе. Жарим до готовности.<br>4. Лаваш нарезаем на прямоугольники. Выкладываем сыр с луком, затем куриное филе, подгибаем края и закручиваем.<br>5. Взбиваем яйцо, окунаем ролл и обжариваем со всех сторон до красивой корочки.<br><br>Приятного аппетита!<br><br>#горячее <br>#видео",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%B8%D0%BD%D0%B8%20%D1%80%D0%BE%D0%BB%D0%BB%20%D0%B8%D0%B7%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%D0%B0%20%D1%81%20%D0%BE%D1%87%D0%B5%D0%BD%D1%8C%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%BE%D0%B9%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%BE%D0%B9%20%F0%9F%8C%AF%F0%9F%8C%AF%F0%9F%8C%AF%22",
+   "srcKind": "search"
   },
   {
    "n": 215,
@@ -5278,7 +5714,9 @@ window.SAVED = {
      "html": "<b>Простой и вкусный рецепт скумбрии в духовке<br><br></b>Ингредиенты:<br><br>Скумбрия<br>Кориандр 0,5 ч.л.<br>Паприка 1 ч.л.<br>Соль 0,5 ч.л<br>Оливковое  масло 1 ст.л.<br>Чили хлопья щепотка<br>Чёрный молотый<br><br>В духовке 20 минут при 180°<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин #рыба",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B9%20%D0%B8%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D1%81%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D0%B8%20%D0%B2%20%D0%B4%D1%83%D1%85%D0%BE%D0%B2%D0%BA%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 214,
@@ -5296,7 +5734,9 @@ window.SAVED = {
      "html": "<b>Сливочные бёдрышки<br><br></b>Ингредиенты:<br><br>Куриные бёдра - 800 гр<br>Растительное масло - 5 гр<br>Сливочное масло - 5 гр<br>Сливки от 20% - 80 гр<br>Молоко - 90 гр<br>Творожный сыр - 100 гр<br>Щепотка соли<br>Молотый перец<br>Чесночный порошок - 0,5 ч. л<br>Копчёная паприка - 1 ч. л. <br>Хмели-сунели, приправа для курицы<br>Горчица - 1 ст.л.<br><br>Готовим:<br><br>1. С бедер предварительно снимаем кожу. Удаляем лишний жир, промываем, просушиваем салфетками и нарезаем на половинки.<br>2. В миске смешиваем специи. Соединяем соль, чесночный порошок, сухие специи по вкусу, перец, копченую паприку и горчицу.<br>3. Натираем куриные бедра смесью приправ со всех сторон.<br>4. Ставим сковороду на средний огонь, вливаем в нее растительное масло и сразу за ним добавляем сливочное.<br>5. На хорошо разогретую сковороду выкладываем курицу. Обжариваем кусочки до золотистой корочки с каждой стороны в течение 3-5 минут. <br>6. Затем уменьшаем огонь, выливаем на сковороду молоко, добавляем сливки и сыр. Действуем именно в таком порядке.<br>7. Размешиваем соус до однородности.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%BB%D0%B8%D0%B2%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%B1%D1%91%D0%B4%D1%80%D1%8B%D1%88%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D0%B1%D1%91%D0%B4%D1%80%D0%B0%20-%20800%20%D0%B3%D1%80%20%D0%A0%D0%B0%D1%81%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 213,
@@ -5318,7 +5758,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 212,
@@ -5334,7 +5776,9 @@ window.SAVED = {
      "html": "<b>Сэндвич с тунцом<br></b>(4 порции)<br>  8 больших кусков хлеба для сэндвичей<br>  1 банка тунца в собственном соку (250 г)<br>  2 средних яйца С1<br>  1 средний огурчик (100 г)<br>  4 больших листа салата<br>  100 г майонеза<br>  острый соус, по желанию<br>  соль, свежемолотый черный перец<br><br>Огурцы нарезать тонкими кружками. <br>Вареные яйца размять вилкой. Добавить размятый вилкой же тунец, половину майонеза и острый соус. Посолить и поперчить. <br>Подсушить хлеб в тостере. <br>Смазать каждый кусок с одной стороны тонким слоем майонеза, на неё салат из тунца, огурцы и листья салата. <br>Накрыть оставшимися кусками хлеба смазанной стороной вниз. Аккуратно положить на сэндвичи тяжелую доску. Оставить на 5–10 мин.<br>Разрезать каждый на 2 треугольника. Скрепить шпажками.<br><br>Традиционно сэндвичи с тунцом делают на белом хлебе, но на самом деле они гораздо вкуснее на ржаном хлебе с семечками.",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%8D%D0%BD%D0%B4%D0%B2%D0%B8%D1%87%20%D1%81%20%D1%82%D1%83%D0%BD%D1%86%D0%BE%D0%BC%20%284%20%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B8%29%208%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D1%85%20%D0%BA%D1%83%D1%81%D0%BA%D0%BE%D0%B2%20%D1%85%D0%BB%D0%B5%D0%B1%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 211,
@@ -5352,7 +5796,9 @@ window.SAVED = {
      "html": "<b>Тортик как в детстве из 4 ингредиентов<br></b>⠀<br>Ингредиенты:<br><br>варёная сгущёнка - 300г<br>сметана (15-20%) - 700г<br>печенье - 250г<br>банан - 2шт<br>⠀<br>Готовим:<br><br>Сгущенку со сметаной смешиваем в 2 этапа до получения однородного крема. Укладываем торт слоями и в середину кладём нарезанный банан. Также можно положить другие фрукты, ягоды или маршмеллоу, например.<br>На 2 часа в холодильник и торт отов!<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #десерт",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A2%D0%BE%D1%80%D1%82%D0%B8%D0%BA%20%D0%BA%D0%B0%D0%BA%20%D0%B2%20%D0%B4%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%20%D0%B8%D0%B7%204%20%D0%B8%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%E2%A0%80%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%22",
+   "srcKind": "search"
   },
   {
    "n": 210,
@@ -5370,7 +5816,9 @@ window.SAVED = {
      "html": "<b>Греча с тушенкой<br><br>Ингредиенты</b>:<br><br>Гречка-1 стакан<br>Тушенка-1 банка<br>Лук-1 шт<br>Морковь-1 шт<br>Томат паста-1 ст/л (разбавить)<br>Соль, Перец<br>Сливочное масло<br>Лавровый лист<br>Зелень<br>Вода-1,5 стакана<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%80%D0%B5%D1%87%D0%B0%20%D1%81%20%D1%82%D1%83%D1%88%D0%B5%D0%BD%D0%BA%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D1%80%D0%B5%D1%87%D0%BA%D0%B0-1%20%D1%81%D1%82%D0%B0%D0%BA%D0%B0%D0%BD%20%D0%A2%D1%83%D1%88%D0%B5%D0%BD%D0%BA%D0%B0-1%20%D0%B1%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%9B%D1%83%D0%BA-1%22",
+   "srcKind": "search"
   },
   {
    "n": 209,
@@ -5388,7 +5836,9 @@ window.SAVED = {
      "html": "<b>Вкуснейший салат из овощей<br><br></b>Ингредиенты:<br><br>Баклажан-1 шт (большой)⠀⠀<br>Помидоры-2 шт (средние)⠀<br>огурец-1 шт (свежий)<br>Чеснок-2-3 зубчика⠀<br>сметана-1 ст.ложка⠀⠀<br>майонез-1 ст.ложка⠀<br>соль по вкусу ⠀<br>укроп⠀<br>растительное масло для жарки ⠀<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #салат",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%B5%D0%B9%D1%88%D0%B8%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D0%B8%D0%B7%20%D0%BE%D0%B2%D0%BE%D1%89%D0%B5%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%91%D0%B0%D0%BA%D0%BB%D0%B0%D0%B6%D0%B0%D0%BD-1%20%D1%88%D1%82%20%28%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9%29%E2%A0%80%E2%A0%80%20%D0%9F%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B-2%22",
+   "srcKind": "search"
   },
   {
    "n": 208,
@@ -5406,7 +5856,9 @@ window.SAVED = {
      "html": "<b>Холодный свекольник<br><br></b>Ингредиенты:<br><br>Айран 850 мл<br>Свекла 1 большая<br>Яйца 2 шт<br>Огурец 1 шт<br>Зелень<br><br>Приготовление:<br><br>Варёную свеклу и огурец натереть на тёрке. <br>Яйца нарезать крупными полукольцами.<br>Зелень мелко порубить. <br>Смешать все ингредиенты и залить айраном, айран уже соленоватый, поэтому по желанию можно добавить только молотый перец.<br>Дать настояться пару часов.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A5%D0%BE%D0%BB%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B2%D0%B5%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%90%D0%B9%D1%80%D0%B0%D0%BD%20850%20%D0%BC%D0%BB%20%D0%A1%D0%B2%D0%B5%D0%BA%D0%BB%D0%B0%201%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 207,
@@ -5424,7 +5876,9 @@ window.SAVED = {
      "html": "<b>Гуляш и говядины с овощами</b><br><br>Ингредиенты:<br><br>Подсолнечное масло для жарки<br>Говядина - 900 г<br>Щепотка соли, черный перец по вкусу<br>Лук - 200 г<br>Морковь - 200 г<br>Сливочное масло - 30 г<br>Чеснок - 2 зубчика<br>Мука - 2 ст.л.<br>Соль - 1 ч.л.<br>Смесь перцев - 1 ч.л.<br>Тимьян - 1 ч.л.<br>Говяжий бульон или вода - 1 л<br>Томатная паста - 1 ст.л.<br>Картофель - 600 г<br>Сладкий перец - 200 г<br>Горох - 200 г<br>Зелень по желанию<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%83%D0%BB%D1%8F%D1%88%20%D0%B8%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D1%8B%20%D1%81%20%D0%BE%D0%B2%D0%BE%D1%89%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B0%D1%81%D0%BB%D0%BE%20%D0%B4%D0%BB%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 206,
@@ -5440,7 +5894,9 @@ window.SAVED = {
      "html": "Нежная говядина на сковороде 🍗<br><br>Ингредиенты:<br><br>Говядина — 1 кг<br>Репчатый лук — 500 г<br>Сливочное масло — 100 г<br>Вода — 150 мл<br>Сахар — 1 ч. л.<br>Соль — 1,5 ч. л.<br>Яблочный уксус — 1 ст. л.<br>Чеснок — 4 зубчика<br>Зелень — по вкусу<br>Чёрный перец — по вкусу<br><br>Приготовление:<br><br>1. Нарезаем мясо небольшими кусочками. Лук полукольцами.<br>2. В сковороду выкладываем сначала слой мяса, затем лука. Наливаем 150 мл воды и сверху выкладываем кусочки масла. Накрываем крышкой и тушим на среднем огне 1 час.<br>3. Для соуса смешиваем сахар, соль, чёрный перец, уксус и чеснок. Через 1 час добавляем соус к мясу, перемешиваем, накрываем крышкой и тушим на маленьком огне ещё 1 час.<br>4. Мясо перед подачей посыпаем зеленью, и подаём к столу с любым гарниром.<br><br>Приятного аппетита!<br><br>#горячее <br>#видео",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%20%F0%9F%8D%97%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%E2%80%94%201%22",
+   "srcKind": "search"
   },
   {
    "n": 205,
@@ -5462,7 +5918,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%96%D0%B0%D1%80%D0%B5%D0%BD%D0%B0%D1%8F%20%D0%B8%D0%BD%D0%B4%D0%B5%D0%B9%D0%BA%D0%B0%20%D1%81%20%D0%BA%D1%83%D0%BA%D1%83%D1%80%D1%83%D0%B7%D0%BD%D1%8B%D0%BC%20%D0%BA%D1%80%D0%B5%D0%BC%D0%BE%D0%BC%20%D0%9A%D1%80%D0%B5%D0%BC%20%D0%B8%D0%B7%20%D0%BA%D1%83%D0%BA%D1%83%D1%80%D1%83%D0%B7%D1%8B%20%E2%80%93%22",
+   "srcKind": "search"
   },
   {
    "n": 204,
@@ -5484,7 +5942,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%BC%D0%BE%D1%80%D0%BA%D0%BE%D0%B2%D1%8C%20%D1%81%20%D1%87%D0%B5%D1%81%D0%BD%D0%BE%D0%BA%D0%BE%D0%BC%20%D0%B8%20%D0%BA%D0%BE%D1%80%D0%B8%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%9D%D0%B5%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BD%D0%B0%20%D1%81%D0%B2%D0%B5%D1%82%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 198,
@@ -5502,7 +5962,9 @@ window.SAVED = {
      "html": "<b>Идеальный рецепт картошки с мясом<br><br></b>Ингредиенты: <br><br>Свиная шея - 1 кг. <br>Картофель - 800 гр. <br>Лук - 250 гр. <br>Морковь - 250 гр. <br>Помидоры - 250 гр. <br>Болгарский перец - 2 шт. <br>Чеснок - 1 головка<br>Чили - 1 шт. <br>Вода - 500 мл. <br>Кориандр - 0,5 ч.л.<br>Паприка - 1 ч.л.<br>Зира - 0,5 ч.л.<br>Соль - 1 ст. л.<br>Черный перец - 0,5 ч.л.<br>Лавровый лист - 2 шт.<br>Раст. масло - для жарки <br>Зелень <br><br>Готовим: <br><br>1.Нарезаем лук, морковь, перец, помидоры. Чеснок раздавливаем. И мясо на крупные куски. <br>2. Раскаляем масло, обжариваем мясо на сильном огне, со всех сторон до золотистости 15-20 мин. Закидываем к нему лук, через минуты 3, морковь. Специи. Еще через минут 5, добавляем помидоры, перец, чеснок. <br>3. Выкладываем сверху картошку, заливаем водой, добавляем соль, перец, Чили и лавровый лист. Накрываем крышкой и тушим 1 час на слабом огне. <br>4. Посыпаем зеленью и это очень вкусно, вы обязательно должны попробовать!<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%98%D0%B4%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%88%D0%BA%D0%B8%20%D1%81%20%D0%BC%D1%8F%D1%81%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%B2%D0%B8%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B5%D1%8F%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 199,
@@ -5524,7 +5986,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%BA%D1%83%D0%BC%D0%B1%D1%80%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%BE%D0%BC%20%D0%BE%D0%B3%D0%BD%D0%B5%20%D1%81%20%D1%86%D0%B8%D1%82%D1%80%D1%83%D1%81%D0%BE%D0%B2%D1%8B%D0%BC%20%D0%BC%D0%B0%D1%81%D0%BB%D0%BE%D0%BC%20%D0%9E%D0%A2%D0%9A%D0%A0%D0%AB%D0%A2%D0%AC%20%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%22",
+   "srcKind": "search"
   },
   {
    "n": 200,
@@ -5546,7 +6010,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B0%20%D0%B8%D0%B7%20%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%20%D1%82%D1%80%D0%B5%D1%81%D0%BA%D0%B8%20%D1%81%20%D0%BC%D0%B0%D1%80%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%BC%20%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%BC%20%D0%BB%D1%83%D0%BA%D0%BE%D0%BC%20%D0%94%D0%BB%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 201,
@@ -5568,7 +6034,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%BB%D0%BE%D0%B2%20%D1%81%20%D0%BA%D1%80%D0%B5%D0%B2%D0%B5%D1%82%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%B8%20%D0%BA%D0%B0%D0%BB%D1%8C%D0%BC%D0%B0%D1%80%D0%B0%D0%BC%D0%B8%20%D0%AD%D1%82%D0%BE%2C%20%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D0%BE%2C%20%D0%BD%D0%B5%20%D0%BD%D0%B0%D1%81%D1%82%D0%BE%D1%8F%D1%89%D0%B8%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 202,
@@ -5586,7 +6054,9 @@ window.SAVED = {
      "html": "<b>Ролл с курицей<br><br></b>Ингредиенты:<br><br>Лаваш 1 шт<br>Куриная грудка 100 гр<br>Сыр 50 гр<br>Огурец 1 шт<br>Помидор 1 шт<br>Греческий йогурт 50 гр<br>Чеснок 1 зубчик<br>Зелень<br>Соль, специи по вкусу<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D0%BE%D0%BB%D0%BB%20%D1%81%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B5%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9B%D0%B0%D0%B2%D0%B0%D1%88%201%20%D1%88%D1%82%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%B4%D0%BA%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 203,
@@ -5604,7 +6074,9 @@ window.SAVED = {
      "html": "<b>«Весенний салат»<br><br></b>Ингредиенты:<br><br>капуста - 1/2 кочана<br>яйца - 4 шт.<br>огурец - 1 шт.<br>зелень<br>соль<br>черный молотый перец<br>горчица - 1 ч.л.<br>сметана - 3 ст.л.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #салат",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%C2%AB%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%C2%BB%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%BA%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B0%20-%201/2%20%D0%BA%D0%BE%D1%87%D0%B0%D0%BD%D0%B0%20%D1%8F%D0%B9%D1%86%D0%B0%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 197,
@@ -5622,7 +6094,9 @@ window.SAVED = {
      "html": "<b>Ленивые вареники, отличный вариант когда хочешь быстро покушать<br><br>КБЖУ</b> на 100г:<br>163kkal 13/4.8/16.8<br><br>Ингредиенты:<br><br>Творог брикет 3-5% 180г<br>Яйцо 1шт<br>Мука 55г<br>Подсластитель или сахар по желанию<br><br>Готовим:<br><br>Хорошо замешиваем творог, яйцо и муку в ёмкости. Слегка посыпаем стол мукой и формируем колбаску из получившегося теста, нарезаем произвольные квадратики (не делайте слишком большие, а то кушать не удобно). Ещё один вариант, можно просто из теста сразу катать шарики влажными руками. Опускаем в кипящую воду, варить около 5 минут. Приятного аппетита<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9B%D0%B5%D0%BD%D0%B8%D0%B2%D1%8B%D0%B5%20%D0%B2%D0%B0%D1%80%D0%B5%D0%BD%D0%B8%D0%BA%D0%B8%2C%20%D0%BE%D1%82%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D1%85%D0%BE%D1%87%D0%B5%D1%88%D1%8C%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D0%BE%20%D0%BF%D0%BE%D0%BA%D1%83%D1%88%D0%B0%D1%82%D1%8C%20%D0%9A%D0%91%D0%96%D0%A3%22",
+   "srcKind": "search"
   },
   {
    "n": 192,
@@ -5640,7 +6114,9 @@ window.SAVED = {
      "html": "<b>Мороженное дома<br><br></b>Ингредиенты:<br><br>Сливки 33% 500мл<br>Сгущенка 1 банка<br>Вафельные коржи 2шт (они продаются во всех магазинах)<br>⠀<br>В морозилку отправь часов на 5<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #десерт",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9C%D0%BE%D1%80%D0%BE%D0%B6%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%B4%D0%BE%D0%BC%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%BB%D0%B8%D0%B2%D0%BA%D0%B8%2033%25%20500%D0%BC%D0%BB%20%D0%A1%D0%B3%D1%83%D1%89%D0%B5%D0%BD%D0%BA%D0%B0%201%20%D0%B1%D0%B0%D0%BD%D0%BA%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 193,
@@ -5656,7 +6132,9 @@ window.SAVED = {
      "html": "Шакшука <br><br>⏱ Время приготовления: 40 мин.<br>🍽 Порций: 4<br>⠀<br>📖 Что нужно:<br>8 яиц<br>500 г консервированных рубленых помидоров в с/с<br>1 сладкий красный перец<br>1 острый красный перец чили<br>1 луковица<br>2 зубчика чеснока<br>6–8 веточек петрушки<br>1 ст. л. томатного пюре<br>2 ч. л. копченой паприки<br>1 ч. л. хлопьев чили<br>2 ст. л. оливкового масла<br>соль, свежемолотый черный перец<br>Для соуса тахини:<br>100 г тахини (кунжутной пасты)<br>100 мл ледяной воды<br>лимонный сок<br>соль<br><br>🔪 Что делать:<br>1. Подготовьте ингредиенты шакшуки. Очистите лук и чеснок, мелко нарежьте. У сладкого и острого перца удалите семена и перегородки. Сладкий перец нарежьте средними кубиками, острый перец измельчите.<br><br>2. Разогрейте сковороду с оливковым маслом и обжарьте лук с чесноком до мягкости, 5 мин. Добавьте сладкий перец и чили, готовьте 5–7 мин. Положите в сковороду копченую паприку, хлопья чили и томатное пюре, жарьте, помешивая, 2 мин.<br><br>3. Затем добавьте консервированные помидоры, доведите до кипения и готовьте при слабом кипении 20–25 мин. Соус для шакшуки должен загустеть. Посолите и поперчите по вкусу.<br><br>4. Пока готовится основа шакшуки, сделайте соус тахини. Положите в миску кунжутную пасту и постепенно влейте воду, хорошо перемешивая венчиком. Добавьте лимонный сок и соль по вкусу.<br><br>5. Кулинарной лопаткой или ложкой сделайте углубления в томатной массе на сковороде. Аккуратно разбейте в них все яйца. Готовьте на слабом огне, пока белок не схватится.<br><br>6. Нарежьте петрушку и посыпьте ею шакшуку. Можно сбрызнуть яичницу оливковым маслом. Подавайте с соусом тахини, маслинами, а также теплой питой или халой.<br>Приятного аппетита! ☀️<br><br>❗️КСТАТИ<br>Предложенный здесь рецепт яичницы-шакшуки базовый, классический, но, конечно же, не единственный. Иногда в блюдо, например, добавляют обжаренные баклажаны, что придает ему очень яркий, насыщенный вкус.<br> #рецептгастроном",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A8%D0%B0%D0%BA%D1%88%D1%83%D0%BA%D0%B0%20%E2%8F%B1%20%D0%92%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D1%80%D0%B8%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%3A%2040%20%D0%BC%D0%B8%D0%BD.%20%F0%9F%8D%BD%20%D0%9F%D0%BE%D1%80%D1%86%D0%B8%D0%B9%3A%204%22",
+   "srcKind": "search"
   },
   {
    "n": 194,
@@ -5674,7 +6152,9 @@ window.SAVED = {
      "html": "<b>Рубленные куриные котлетки с грибами <br><br></b>Ингредиенты:<br><br>Куриное филе - 600 гр <br>Шампиньоны - 400 гр<br>Соль<br>Сушеный чеснок<br>Итальянские травы<br>Перец<br>Яйцо - 1 шт<br>Кукурузный крахмал - 2 ст.л.<br><br>Приготовление:<br><br>1. Грибы мелко нарезать и пожарить до готовности.<br>2. Куриное филе нарезать на кубики, добавить грибы и остальные ингредиенты.<br>3. Жарить на растительном масле на огне 6-7. Выложить столовую ложку, накрыть крышкой и обжарить до румяного цвета с двух сторон.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D1%83%D0%B1%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BE%D1%82%D0%BB%D0%B5%D1%82%D0%BA%D0%B8%20%D1%81%20%D0%B3%D1%80%D0%B8%D0%B1%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%D1%84%D0%B8%D0%BB%D0%B5%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 195,
@@ -5690,7 +6170,9 @@ window.SAVED = {
      "html": "Быстрые щи из капусты с курицей-гриль<br><br>⏱ Время приготовления: 30 мин.<br>🍽 Порций: 4<br>⠀<br>📖 Что нужно:<br>половина готовой курицы-гриль<br>1 небольшой кочан молодой капусты<br>2 большие луковицы<br>1 головка молодого чеснока<br>1 небольшой пучок зеленого лука<br>4–5 веточек петрушки<br>3 ст. л. топленого масла<br>соль<br>вежемолотый черный перец<br><br>🔪 Что делать:<br>1. Разберите курицу-гриль на удобные для еды кусочки, снимая филе с кости и кожи. Кости и кожу сложите в кастрюлю, залейте 1,2 л холодной питьевой воды, на сильном огне доведите до кипения, варите без крышки, убавив огонь, 20 мин. Посолите.<br><br>2. Очистите лук и чеснок. Лук нарежьте очень тонкими четвертинками колец, чеснок – тонкими кружочками. Тонко нашинкуйте капусту, удалив кочерыжку. Мелко нарежьте зеленый лук и петрушку.<br><br>3. В большой кастрюле с толстым дном разогрейте топленое масло, положите лук и чеснок, обжаривайте на небольшом огне, помешивая, 10 мин. Добавьте капусту и зеленый лук, обжаривайте 2 мин.<br><br>4. Влейте через сито бульон, доведите до кипения, добавьте курицу, варите 10 мин.<br><br>5. Всыпьте петрушку, снова доведите до кипения, выключите огонь, настаивайте под крышкой 10 мин. Поперчите и подавайте.<br>Приятного аппетита! ☀️",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B5%20%D1%89%D0%B8%20%D0%B8%D0%B7%20%D0%BA%D0%B0%D0%BF%D1%83%D1%81%D1%82%D1%8B%20%D1%81%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B5%D0%B9-%D0%B3%D1%80%D0%B8%D0%BB%D1%8C%20%E2%8F%B1%20%D0%92%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D1%80%D0%B8%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%3A%22",
+   "srcKind": "search"
   },
   {
    "n": 196,
@@ -5708,7 +6190,9 @@ window.SAVED = {
      "html": "<b>Салат «Шахтерский»<br><br></b>Ингредиенты<br><br>Говядина отварная - 300 г<br>Лук красный - 1 шт<br>Соленые огурцы - 3-4 шт<br>Растительное масло - 80 мл<br>Чеснок 3-4 зубчика<br>Лавровый лист<br>Перец черный<br><br>Готовим:<br><br>Отвариваем мясо (мясо можно использовать любое) в подсоленной воде. Остужаем в бульоне и нарезаем на тонкие брусочки или разбираем на волокна.<br>Красный лук нарезаем тонкими полукольцами.<br>Маринованные или солёные огурцы нарезаем тонкими брусочками.<br>Разогреваем сковороду с растительным маслом. Добавляем: лавровый лист, перец и раздавленный слегка ножом - чеснок. Прокаливаем на большом огне 2-3 минуты до слегка золотистого цвета чеснока.<br>Через сито, выливаем масло в салат. Тщательно перемешиваем все ингредиенты.<br>Накрываем пищевой пленкой и убираем в холодильник на 8 часов<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #салат",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%BB%D0%B0%D1%82%20%C2%AB%D0%A8%D0%B0%D1%85%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9%C2%BB%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0%20%D0%BE%D1%82%D0%B2%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20-%20300%20%D0%B3%20%D0%9B%D1%83%D0%BA%22",
+   "srcKind": "search"
   },
   {
    "n": 186,
@@ -5726,7 +6210,9 @@ window.SAVED = {
      "html": "<b>Вкусный рецепт рыбы</b><br><br>Ингредиенты:<br><br>филе рыбы (здесь минтай)<br>луковица 1 шт<br>маринованные огурцы<br>сметана 100 гр<br>мука 1 ст.л<br>чёрный молотый перец 1 ч.л<br><br>Приготовление:<br><br>1.обжариваем лук на среднем огне<br>2.добавляем маринованные огурцы, обжариваем 5 минут<br>3.вливаем 1 стакан кипятка, посыпаем перцем, накрываем крышкой на 10 минут<br>4.добавляем муку и сметану, перемешиваем, кладём филе рыбы.<br>5.оставляем под крышкой на 10-15 минут. Если много влаги, то крышку снимите после 10 минут и выпарите влагу.<br>6.подавать с рисом или пюре.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин #рыбка",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D1%80%D1%8B%D0%B1%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D1%84%D0%B8%D0%BB%D0%B5%20%D1%80%D1%8B%D0%B1%D1%8B%20%28%D0%B7%D0%B4%D0%B5%D1%81%D1%8C%20%D0%BC%D0%B8%D0%BD%D1%82%D0%B0%D0%B9%29%20%D0%BB%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D1%86%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 187,
@@ -5748,7 +6234,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%B0%D0%BA%20%D1%82%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%B2%D1%8B%20%D0%BF%D1%80%D0%B8%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D1%82%D0%B5%20%D0%BF%D1%80%D1%8F%D0%BD%D1%8B%D0%B9%20%D0%B3%D1%80%D1%83%D1%88%D0%B5%D0%B2%D1%8B%D0%B9%20%D0%BC%D0%B0%D1%80%D0%BC%D0%B5%D0%BB%D0%B0%D0%B4%20%D0%B8%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D1%83%D0%B5%D1%82%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 188,
@@ -5766,7 +6254,9 @@ window.SAVED = {
      "html": "<b>Вкусный домашний сыр</b><br><br>Ингредиенты:<br><br>Творог зерновой 600г<br>Молоко 500мл<br>Масло слив. 20г<br>Соль 1-2 ч.л.<br>Сода ½ч.л.<br>Зелень, орехи по желанию<br><br>Готовим:<br><br>Выкладываем в кастрюльку творог (хорошего качества не ниже 5%) и молоко (не ниже 3% жирности), нагреваем на среднем огне 5-7мин. до отделения сыворотки (жёлтая жидкость). Процеживаем творог (сито, марля) и из кострюли сливаем сыровотку.  Далее на малом огне нагреваем массу из творога и сразу добавляем соль, соду и все перемешиваем. Масса начнём слегка увеличиваться, далее добавляем масло и активно перемешиваем до загустения. Если кастрюля не а/п, то будет прилипать (это нормально). В итоге будет похожа на единую липкую смесь. Выкладываем в любую форму, остужаем и убираем в холодильник на пару часов.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак #перекус #закуска #домашнийсыр",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B9%20%D1%81%D1%8B%D1%80%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%20%D0%B7%D0%B5%D1%80%D0%BD%D0%BE%D0%B2%D0%BE%D0%B9%20600%D0%B3%20%D0%9C%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%20500%D0%BC%D0%BB%22",
+   "srcKind": "search"
   },
   {
    "n": 189,
@@ -5784,7 +6274,9 @@ window.SAVED = {
      "html": "<b>Садж из курицы на сковородке</b><br><br>Ингредиенты:<br><br>Куриное филе - 700гр<br>Кабачок - 400гр<br>Баклажан - 300гр<br>Болгарский перец - 300гр<br>Розовые томаты - 300гр<br>Чеснок - 50гр<br>Зелень - 50гр<br>Соль - по вкусу<br>Перец чёрные - по вкусу<br>Хмели сунели - по вкусу<br><br>Готовим:<br><br>1. Посоли сковородку и обжаривай курицу до золотистой корочки!<br>2. Достань курицу и на этой же сковородке обжарь овощи. Добавь специи и доведи до полуготовности , что бы овощи были чуть сырые, твёрдые.<br>3. Добавь курицу и томаты и обжаривай 3-5 минут.<br>4. Добавляешь зелень , накрой крышкой на 2 минуты и все , садж из курицы и овощами готов.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B0%D0%B4%D0%B6%20%D0%B8%D0%B7%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D1%8B%20%D0%BD%D0%B0%20%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%BA%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BE%D0%B5%20%D1%84%D0%B8%D0%BB%D0%B5%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 190,
@@ -5802,7 +6294,9 @@ window.SAVED = {
      "html": "<b>Капустная солянка с сосисками<br><br></b>Ингредиенты:<br><br>Капуста - 1 шт. 1 кг.<br>Лук -1 шт.<br>Морковь - 1/2 шт.<br>Картошка - 3 шт.<br>Сосиски - 7-8 шт.<br>Петрушка - 3-4 стебля<br>Томатная паста - 2 ст.л.<br>Сахар - 1/2 ст.л.<br>Соль, перец - по вкусу<br>Вода - 200 мл.<br><br>Готовим:<br><br>1. Нарезаем: лук на полукольца, морковь брусочками, капусту, картошку на кубики, сосиски на колечки, зелень мелко.<br>2. На растительном масле обжариваем лук с морковкой, добавляем сахар. Через минуты 3 томатную пасту,<br>3. Еще через минуты 3 сосиски, капусту. Перемешиваем, солим. Солим, добавляем картошку. Через минут 5 заливаем водой, накрываем крышкой и тушим на слабом огне минут 20 (пока картошка не приготовится).<br>4. В конце добавляем зелень, перемешиваем и можно подавать.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D0%BE%D0%BB%D1%8F%D0%BD%D0%BA%D0%B0%20%D1%81%20%D1%81%D0%BE%D1%81%D0%B8%D1%81%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B0%20-%201%20%D1%88%D1%82.%22",
+   "srcKind": "search"
   },
   {
    "n": 191,
@@ -5818,7 +6312,9 @@ window.SAVED = {
      "html": "Пирожки с ливером индейки<br><br>⏱ Время приготовления: 1 ч. 10 мин.<br>🍽 Порций: 8-10<br>⠀<br>📖 Что нужно:<br><br>• 800 г дрожжевого (можно слоеного дрожжевого) теста<br>• 500 г сердечек индейки<br>• 500 г печенки индейки<br>• 4 яйца<br>• 2 большие луковицы<br>• 50 г топленого масла<br>• соль, свежемолотый черный перец<br>• мука<br>• 1 яйцо для смазывания<br><br>🔪 Что делать:<br>1. Разделите тесто на кусочки весом пример но 35 г.  Подкатайте каждый в шарик, выложите на рабочую поверхность на расстоянии 1,5–2 см друг от друга, накройте полотенцем – пусть подходят, пока готовится начинка.<br><br>2. Залейте потрошки в кастрюле примерно 2 л горячей воды, доведите до  кипения на слабом огне и варите до готовности. Печенка сварится за 15 мин., сердечки – за 40 мин. Готовые субпродукты при помощи шумовки выньте из отвара (он не понадобится) и немного остудите. Проверните через мясорубку или мелко порубите тесаком.<br><br>3. Сварите яйца вкрутую, остудите, очистите и нарежьте небольшими кубиками. Очистите и измельчите лук. Обжарьте лук в топленом масле на среднем огне, помешивая, примерно 10 мин. Добавьте яйца и потрошки, посолите, поперчите, перемешайте и снимите с огня.<br><br>4. Разогрейте духовку до 180 °С. На подпыленной мукой поверхности раскатайте один шарик теста в лепешку толщиной примерно 3 мм (по краям тесто должно быть толще, 4–5 мм).<br><br>5. В центр лепешки выложите ложку начинки, соедините края и тщательно защипните, пройдясь пару раз слева направо и наоборот.<br>Выложите пирожки на застеленный пергаментом противень в 2 см друг от друга. Дайте расстояться 20 мин.<br><br>6 Смажьте пирожки взбитым яйцом и выпекайте до румяной корочки, примерно 12 мин. Подавайте горячими или остывшими.<br>Приятного аппетита! ☀️",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B8%D1%80%D0%BE%D0%B6%D0%BA%D0%B8%20%D1%81%20%D0%BB%D0%B8%D0%B2%D0%B5%D1%80%D0%BE%D0%BC%20%D0%B8%D0%BD%D0%B4%D0%B5%D0%B9%D0%BA%D0%B8%20%E2%8F%B1%20%D0%92%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D1%80%D0%B8%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%3A%201%20%D1%87.%22",
+   "srcKind": "search"
   },
   {
    "n": 178,
@@ -5836,7 +6332,9 @@ window.SAVED = {
      "html": "<b>Картофельный киш с грибами</b><br><br>Ингредиенты:<br><br>Картофель - 800 г<br>Грибы - 300 г<br>Сыр - 150 г<br>Лук - 1-2 шт.<br>Мука - 2 ст.л.<br>Соль, перец - по вкусу<br>Сливки (у меня 20%) - 200 мл<br>Яйца - 3 шт.<br>Растительное масло<br><br>Приготовление:<br><br>1. Обжарить на растительном масле лук, затем добавить грибы, и тушить до золотистого цвета, посолить и поперчить.<br>2. Отваренный предварительно картофель растолочь, добавив яйцо, муку и соль. Распределить по форме, смазав ее маслом. Внутри сделать небольшое углубление для начинки.<br>3. Взбить яйца и сливки, распределить в центре начинку, и залить ее полученной смесью. Сверху посыпать тёртым сыром.<br>4. Выпекать в разогретой духовке около 25 мин при 190°.<br><br>Приятного аппетита и хорошего настроения!<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B8%D1%88%20%D1%81%20%D0%B3%D1%80%D0%B8%D0%B1%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%20-%20800%20%D0%B3%22",
+   "srcKind": "search"
   },
   {
    "n": 179,
@@ -5854,7 +6352,9 @@ window.SAVED = {
      "html": "<b>Треска с дижонской горчицей и <br>сезонными овощами</b><br><br>Ингредиенты:<br><br>Треска - 600гр<br>Красный и жёлтый перец - по 1шт<br>Лук красный - 1шт<br>Помидоры Черри - 12шт<br>Розмарин, тимьян по 1 веточке<br><br>(Ингредиенты на 4 порции)<br>Для заправки:<br><br>Оливковое масло - 3ст.л<br>Сок лимона - 2ст.л<br>Горчица с зёрнами - 1ст.л.<br>Соль, чёрный перец<br><br>Готовим:<br><br>Рыбу моём, нарезаем порционными кусочками. Перцы и лук режем крупными кусочками, Черри разрезаем пополам.<br>Готовим маринад. В миске смешиваем горчицу, оливковое масло, сок лимона, соль и чёрный перец. Заливаем рыбу с овощами, аккуратно перемешиваем и даём постоять минут 10.<br>В это время готовим лодочки из пергамента: Вырезаем пергамент по размеру листа А4. Широкие края загибаем во внутрь, получатся бортики. Узкие края скрутить, как фантик у конфеты.<br>На дно лодочки выкладываем по веточке тимьяна и розмарина, далее рыбу с овощами. Сверху поливаем остатками маринада.<br>В разогретую духовку на 180градусов ставим наши лодочки с овощами на 25-30 минут.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин #рыба",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A2%D1%80%D0%B5%D1%81%D0%BA%D0%B0%20%D1%81%20%D0%B4%D0%B8%D0%B6%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%20%D0%B3%D0%BE%D1%80%D1%87%D0%B8%D1%86%D0%B5%D0%B9%20%D0%B8%20%D1%81%D0%B5%D0%B7%D0%BE%D0%BD%D0%BD%D1%8B%D0%BC%D0%B8%20%D0%BE%D0%B2%D0%BE%D1%89%D0%B0%D0%BC%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D1%80%D0%B5%D1%81%D0%BA%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 180,
@@ -5872,7 +6372,9 @@ window.SAVED = {
      "html": "<b>Жареха из свинины</b><br><br>Ингредиенты:<br><br>Свинина 500 гр.<br>Картофель 7-8 шт.<br>Лук 1 шт.<br>Лук зелёный 3-4 шт.<br>Петрушка 3-4 шт.<br>Соль и перец по вкусу<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин #мясное",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%96%D0%B0%D1%80%D0%B5%D1%85%D0%B0%20%D0%B8%D0%B7%20%D1%81%D0%B2%D0%B8%D0%BD%D0%B8%D0%BD%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A1%D0%B2%D0%B8%D0%BD%D0%B8%D0%BD%D0%B0%20500%20%D0%B3%D1%80.%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%207-8%22",
+   "srcKind": "search"
   },
   {
    "n": 181,
@@ -5896,7 +6398,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/receptOK",
+   "srcKind": "channel"
   },
   {
    "n": 182,
@@ -5914,7 +6418,9 @@ window.SAVED = {
      "html": "<b>Завтрак за 5 минут из лаваша</b><br><br>КБЖУ на всю порцию 192/17/7/11<br><br>Ингредиенты:<br><br>Тонкий лаваш или тортилья,<br>1 яйцо<br>40 гр сыра <br><br>Готовим:<br><br>Из лаваша вырезать два круга диаметром , как ваша сковорода.<br>Сыр натереть на терке.<br>Яйцо взбить вилкой , добавить сыр.<br>Листок лаваша выложить на разогретую сковороду , потом начинку и второй лист . Готовить на медленном или среднем огне по 2 мин, под крышкой.<br>Приятного аппетита!<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%20%D0%B7%D0%B0%205%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%20%D0%B8%D0%B7%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%D0%B0%20%D0%9A%D0%91%D0%96%D0%A3%20%D0%BD%D0%B0%20%D0%B2%D1%81%D1%8E%22",
+   "srcKind": "search"
   },
   {
    "n": 183,
@@ -5932,7 +6438,9 @@ window.SAVED = {
      "html": "<b>Вкусная закуска с рыбкой</b><br><br>Ингредиенты:<br><br>Дрожжевое слоеное тесто<br>Тунец( можно любую по вкусу)<br>Творожный сыр<br>Укроп<br>Помидорку или солененький огурчик.<br><br>Тесто выпекаем при 180 градусах до красивой золотистой корочки.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак #закуска #перекус",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B0%20%D1%81%20%D1%80%D1%8B%D0%B1%D0%BA%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%94%D1%80%D0%BE%D0%B6%D0%B6%D0%B5%D0%B2%D0%BE%D0%B5%20%D1%81%D0%BB%D0%BE%D0%B5%D0%BD%D0%BE%D0%B5%20%D1%82%D0%B5%D1%81%D1%82%D0%BE%20%D0%A2%D1%83%D0%BD%D0%B5%D1%86%28%22",
+   "srcKind": "search"
   },
   {
    "n": 184,
@@ -5954,7 +6462,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%8B%D1%80%D0%BD%D0%B0%D1%8F%20%D1%82%D0%B0%D1%80%D0%B5%D0%BB%D0%BA%D0%B0%2C%20%D0%BA%D0%B0%D0%BA%20%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%2C%20%D1%87%D1%82%D0%BE%D0%B1%D1%8B%20%D0%BD%D0%B5%20%D0%BF%D0%BE%D1%82%D1%80%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BD%D1%8C%D0%B3%D0%B8%20%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 185,
@@ -5976,7 +6486,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B8%D1%80%D0%BE%D0%B3%20%D1%81%20%D0%BA%D0%BE%D0%B7%D1%8C%D0%B8%D0%BC%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%BE%D1%82%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%B0%20%D0%A1%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%B5%D0%B2%D0%B0%20%D0%9A%D0%BE%D0%B7%D1%8C%D0%B5%20%D0%BC%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 161,
@@ -5994,7 +6506,9 @@ window.SAVED = {
      "html": "<b>Треска под овощной шапкой</b><br><br>Ингредиенты:<br><br>Филе трески 500г<br>Шампиньоны 4шт<br>Лук (порей) 100г<br>Кабачки 150г<br>Сливки 130-150г 20% (можно кокосовые)<br>Сыр 45г<br>Специи<br><br>Готовим:<br><br>Обжариваем лук, на небольшом количестве масла, вводим грибы и следом кабачки (кстати можно любые овощи).<br><br>Затем вводим специи и сливки и доводим до загущения.<br><br>Выкладываем филе рыбы в форму , сверху специи, затем овощи.. в духовку на 10 минут 180 градусов, посыпаем натертым сыром и ещё на 15минут в духовку.<br><br>Подаём к столу с салатом или гарниром.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин #рыба",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A2%D1%80%D0%B5%D1%81%D0%BA%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D0%BE%D0%B2%D0%BE%D1%89%D0%BD%D0%BE%D0%B9%20%D1%88%D0%B0%D0%BF%D0%BA%D0%BE%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A4%D0%B8%D0%BB%D0%B5%20%D1%82%D1%80%D0%B5%D1%81%D0%BA%D0%B8%20500%D0%B3%20%D0%A8%D0%B0%D0%BC%D0%BF%D0%B8%D0%BD%D1%8C%D0%BE%D0%BD%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 162,
@@ -6012,7 +6526,9 @@ window.SAVED = {
      "html": "<b>Заливной пирог с луком и яйцом</b><br><br>Ингредиенты:<br><br>Для начинки:<br><br>Лук - 150г<br>Яйцо - 4 шт<br>Сыр - 100г<br>Соль<br>Сметана - 1 ст.л. (По желанию)<br><br>Для теста:<br><br>Яйцо - 3 шт<br>Сметана 20% - 250г<br>Разрыхлитель - 1/2 ч.л.<br>Мука - 100г<br>Соль<br><br>Выпекать 35 – 45 минут при 180°. Время очень приблизительное ориентируйтесь по своей духовке.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BB%D0%B8%D0%B2%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B8%D1%80%D0%BE%D0%B3%20%D1%81%20%D0%BB%D1%83%D0%BA%D0%BE%D0%BC%20%D0%B8%20%D1%8F%D0%B9%D1%86%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%94%D0%BB%D1%8F%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%B8%3A%22",
+   "srcKind": "search"
   },
   {
    "n": 163,
@@ -6030,7 +6546,9 @@ window.SAVED = {
      "html": "<b>Вяленые томаты</b><br><br>Ингредиенты: <br><br>помидоры Черри - 1 кг <br>чеснок - 6 зубчиков <br>итальянские травы <br>соль - по вкусу <br>оливковое масло<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #закуска",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D1%8F%D0%BB%D0%B5%D0%BD%D1%8B%D0%B5%20%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D1%8B%20%D0%A7%D0%B5%D1%80%D1%80%D0%B8%20-%201%20%D0%BA%D0%B3%20%D1%87%D0%B5%D1%81%D0%BD%D0%BE%D0%BA%22",
+   "srcKind": "search"
   },
   {
    "n": 164,
@@ -6048,7 +6566,9 @@ window.SAVED = {
      "html": "<b>Веганский грибной ролл за 5 минут</b><br><a href=\"https://telegra.ph/Postnyj-gribnoj-roll-za-5-minut-08-19\" target=\"_blank\" rel=\"noopener\">Открыть ингредиенты</a><br><br><a href=\"https://t.me/receptOK\" target=\"_blank\" rel=\"noopener\">@receptOK</a> | #закуски",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/receptOK",
+   "srcKind": "channel"
   },
   {
    "n": 165,
@@ -6066,7 +6586,9 @@ window.SAVED = {
      "html": "Белая рыбка с лучком и пюре.<br><br><a href=\"https://t.me/idealhoz\" target=\"_blank\" rel=\"noopener\">Не забудьте подписаться на канал!</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%B5%D0%BB%D0%B0%D1%8F%20%D1%80%D1%8B%D0%B1%D0%BA%D0%B0%20%D1%81%20%D0%BB%D1%83%D1%87%D0%BA%D0%BE%D0%BC%20%D0%B8%20%D0%BF%D1%8E%D1%80%D0%B5.%20%D0%9D%D0%B5%20%D0%B7%D0%B0%D0%B1%D1%83%D0%B4%D1%8C%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 166,
@@ -6084,7 +6606,9 @@ window.SAVED = {
      "html": "<b>Домашний лимонад</b><br><a href=\"https://telegra.ph/Domashnij-limonad-08-23\" target=\"_blank\" rel=\"noopener\">Открыть ингредиенты</a><br><br><a href=\"https://t.me/receptOK\" target=\"_blank\" rel=\"noopener\">@receptOK</a> | #напитки",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/receptOK",
+   "srcKind": "channel"
   },
   {
    "n": 167,
@@ -6102,7 +6626,9 @@ window.SAVED = {
      "html": "<b>Мороженое &quot;Макфлури&quot;</b><br><a href=\"https://telegra.ph/Morozhenoe-Makfluri-08-26\" target=\"_blank\" rel=\"noopener\">Открыть ингредиенты</a><br><br><a href=\"https://t.me/receptOK\" target=\"_blank\" rel=\"noopener\">@receptOK</a> | #десерты",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://t.me/receptOK",
+   "srcKind": "channel"
   },
   {
    "n": 168,
@@ -6120,7 +6646,9 @@ window.SAVED = {
      "html": "<b>Конвертики к завтраку</b><br><br>Ингредиенты:<br>⠀<br>лаваш<br>сметана<br>зелёный лук<br>помидоры ⠀<br>копченый колбасный сыр ⠀<br>2 яйца<br>сливки или молоко 50мл(на видео домашние сливки по этому густые)<br>⠀<br> ⠀<br>Каждый конвертик обмакнуть в яичной смеси и жарим на масле ⠀<br>можно просто обжарить на сухой сковороде не обмакивая в яичной смеси. ⠀<br>Приятного аппетита!<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%82%D0%B8%D0%BA%D0%B8%20%D0%BA%20%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%D1%83%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%A0%80%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%20%D1%81%D0%BC%D0%B5%D1%82%D0%B0%D0%BD%D0%B0%20%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%B9%20%D0%BB%D1%83%D0%BA%22",
+   "srcKind": "search"
   },
   {
    "n": 169,
@@ -6138,7 +6666,9 @@ window.SAVED = {
      "html": "<b>Паста с ветчиной и грибами</b><br><br>КБЖУ на 100 грамм 197/6/10/20<br><br>Ингредиенты:<br><br>220 грамм спагетти <br>150 грамм шампиньонов <br>150 грамм ветчины <br>5 грамм сливочного масла <br>150 грамм сливок 10% <br>120 грамм воды <br>соль, специи по вкусу.<br><br>Готовим:<br><br>Отвариваем спагетти, как указано у вас в инструкции.<br>Шампиньоны режем тонкими дольками.<br>Смазываем сковородку сливочным маслом, и дарим грибы минут 10.<br>Ветчину нарезаем небольшими кусочками, добавляем к грибам, жарим ещё 2-3 минуты. Добавляем специи.<br>Добавляем сливки, воду, тушим 5 минут на медленном огне.<br>Перекладываем спагетти в сковородку, перемешиваем, все готово.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B0%D1%81%D1%82%D0%B0%20%D1%81%20%D0%B2%D0%B5%D1%82%D1%87%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%B8%20%D0%B3%D1%80%D0%B8%D0%B1%D0%B0%D0%BC%D0%B8%20%D0%9A%D0%91%D0%96%D0%A3%20%D0%BD%D0%B0%20100%20%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%22",
+   "srcKind": "search"
   },
   {
    "n": 170,
@@ -6156,7 +6686,9 @@ window.SAVED = {
      "html": "<b>Куриные стрипсы в духовке с сырным соусом</b><br><br>Ингредиенты:<br><br>500 г куриного филе<br>специи (здесь соль, перец и копчёная паприка)<br>100 г муки<br>2 яйца<br>100 г панировочных сухарей <br>⠀<br>Готовим:<br><br>Куриное филе нарезаем на тонкие полоски. Добавляем специи и перемешиваем.<br>Каждый кусочек курочки обваливаем вначале в муке, затем во взбитых яйцах, затем в панировочных сухарях и выкладываем на противень, застеленный пергаментной бумагой.<br>Запекаем в разогретой до 180 градусов духовке 20-25 минут.<br>Рекомендую подавать с сырным соусом <br>Приятного аппетита!<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин #закуска",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D1%81%D1%82%D1%80%D0%B8%D0%BF%D1%81%D1%8B%20%D0%B2%20%D0%B4%D1%83%D1%85%D0%BE%D0%B2%D0%BA%D0%B5%20%D1%81%20%D1%81%D1%8B%D1%80%D0%BD%D1%8B%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20500%22",
+   "srcKind": "search"
   },
   {
    "n": 171,
@@ -6172,7 +6704,9 @@ window.SAVED = {
      "html": "Облепиховая настойка",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9E%D0%B1%D0%BB%D0%B5%D0%BF%D0%B8%D1%85%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BD%D0%B0%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 172,
@@ -6188,7 +6722,9 @@ window.SAVED = {
      "html": "Готовим хреновуху<br><br>Водка или самогон - 3л,<br>хрен - 0,7-1кг, мёд-250гр.,<br>перец чёрный - 50гр.,<br>кориандр - 1 ст.ложка,<br>чили перец - 1 шт.",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D0%BC%20%D1%85%D1%80%D0%B5%D0%BD%D0%BE%D0%B2%D1%83%D1%85%D1%83%20%D0%92%D0%BE%D0%B4%D0%BA%D0%B0%20%D0%B8%D0%BB%D0%B8%20%D1%81%D0%B0%D0%BC%D0%BE%D0%B3%D0%BE%D0%BD%20-%203%D0%BB%2C%20%D1%85%D1%80%D0%B5%D0%BD%20-%22",
+   "srcKind": "search"
   },
   {
    "n": 173,
@@ -6204,7 +6740,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 174,
@@ -6222,7 +6760,9 @@ window.SAVED = {
      "html": "<b>Рубленные котлетки сыром</b><br><br>Ингредиенты на 10-12 штук:<br><br>400-500 грамм куриной грудки<br>1 головка лука <br>1 яйцо <br>2 столовые ложки сметаны<br>2 столовые ложки муки<br>2 столовые ложки натертого сыра <br>2 столовые ложки масла оливкового/растительного для жарки <br>соль, перец, чеснок, специи по вкусу.<br><br>Готовим:<br><br>Грудку режем мелкими кубиками.<br>Добавляем мелко нарезанный лук, яйцо, муку, натёртый сыр, сметану, соль и перец.<br>Хорошенько разогреваем сковородку, смазываем маслом, выкладываем 1-2 столовые ложки, формируем котлеты.<br>Жарим с каждой стороны по 3-5 минут, затем накрываем крышкой и тушим ещё 2-3 минуты.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D1%83%D0%B1%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BE%D1%82%D0%BB%D0%B5%D1%82%D0%BA%D0%B8%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D0%BD%D0%B0%2010-12%20%D1%88%D1%82%D1%83%D0%BA%3A%20400-500%20%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%22",
+   "srcKind": "search"
   },
   {
    "n": 175,
@@ -6240,7 +6780,9 @@ window.SAVED = {
      "html": "<b>Идеальный вариант легкого ужина - салат с тунцом.</b><br><br>Ингредиенты:<br><br>пекинская капуста<br>томаты<br>огурцы<br>болгарский перец<br>красный лук<br>оливки<br>Фета<br>тунец<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #салат",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%98%D0%B4%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%20%D0%BB%D0%B5%D0%B3%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%83%D0%B6%D0%B8%D0%BD%D0%B0%20-%20%D1%81%D0%B0%D0%BB%D0%B0%D1%82%20%D1%81%20%D1%82%D1%83%D0%BD%D1%86%D0%BE%D0%BC.%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%22",
+   "srcKind": "search"
   },
   {
    "n": 176,
@@ -6258,7 +6800,9 @@ window.SAVED = {
      "html": "<b>Бризоль</b><br><br>Ингредиенты (4 шт):<br><br>Говяжий фарш - 400 г<br>Лук - 1 шт<br>Соль - 0,5 ч.л.<br>Черный перец по вкусу<br>Яйца - 4 шт<br>Подсолнечное масло для жарки<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак #обед  #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D1%80%D0%B8%D0%B7%D0%BE%D0%BB%D1%8C%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%284%20%D1%88%D1%82%29%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B6%D0%B8%D0%B9%20%D1%84%D0%B0%D1%80%D1%88%20-%20400%20%D0%B3%22",
+   "srcKind": "search"
   },
   {
    "n": 177,
@@ -6276,7 +6820,9 @@ window.SAVED = {
      "html": "<b>Нежнейшая рыбка</b><br><br>Ингредиенты:<br><br>Творожный сыр - 2 ст.л<br>Форель - 2 стейка<br>Соус Терияки - для обмазки<br>Лимон - для подачи<br><br>Приготовление:<br><br>Снимаем с рыбки чешую, косточки, режем каждый стейк на две части и каждую часть еще пополам.<br>Творожный сыр смешиваем с водой 1:2.<br>На каждый кусочек рыбы выкладываем творожный сыр и закрываем вторым кусочком. Смазываем соусом терияки.<br>Отправляем в разогретую до 180• духовку на 15 мин. Готово!<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин #рыба",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B5%D0%B6%D0%BD%D0%B5%D0%B9%D1%88%D0%B0%D1%8F%20%D1%80%D1%8B%D0%B1%D0%BA%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D0%B2%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B9%20%D1%81%D1%8B%D1%80%20-%202%20%D1%81%D1%82.%D0%BB%20%D0%A4%D0%BE%D1%80%D0%B5%D0%BB%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 160,
@@ -6294,7 +6840,9 @@ window.SAVED = {
      "html": "<b>Сочный, вкусный завтрак за 10 минут</b><br><br>Ингредиенты:<br><br>лаваш или лепёшка тортилья<br>куриные яйца<br>твёрдый сыр<br>мясные копчености ( можно заменить на с/с сёмгу, грибы и тд на ваш вкус)<br>соль и специи<br><br>Готовим:<br><br>В разогретую сковороду вливаем заранее перемешанные яйца и кладём в них лаваш, вырезанный по форме сковороды (здесь тортилья).<br><br>Затем накрываем сковороду крышкой, ждём, когда яйца поджарятся и схватятся, резким, но аккуратным движением необходимо перевернуть содержимое сковороды и выложить начинку. У вас она может быть какой угодно.<br><br>Как выложили начинку, сворачиваем наше блюдо пополам и поджариваем до румяных корочек с обеих сторон и полного расплавления сыра внутри.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%2C%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%20%D0%B7%D0%B0%2010%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%BB%D0%B0%D0%B2%D0%B0%D1%88%20%D0%B8%D0%BB%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 158,
@@ -6310,7 +6858,9 @@ window.SAVED = {
      "html": "На войне едва ли не основной пищей солдат была каша с тушенкой, а иногда и без. Также для каши использовали любую имеющуюся под рукой крупу. Специально к наступающему Дню Победы предлагаем вспомнить один из рецептов солдатской каши. Гречку можно успешно заменить на рис или пшенку. Количество воды и время приготовления при этом будут варьироваться.<br><br>#Рецепты_РАСПАК<br>https://telegra.ph/Soldatskaya-kasha-05-06",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B0%20%D0%B2%D0%BE%D0%B9%D0%BD%D0%B5%20%D0%B5%D0%B4%D0%B2%D0%B0%20%D0%BB%D0%B8%20%D0%BD%D0%B5%20%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B8%D1%89%D0%B5%D0%B9%20%D1%81%D0%BE%D0%BB%D0%B4%D0%B0%D1%82%20%D0%B1%D1%8B%D0%BB%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 159,
@@ -6326,7 +6876,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 141,
@@ -6344,7 +6896,9 @@ window.SAVED = {
      "html": "<b>Завтрак за 2 минуты</b><br><br>Ингредиенты:<br><br>Лаваш тонкий<br>Сыр<br>Колбаса<br>Яйца.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%20%D0%B7%D0%B0%202%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9B%D0%B0%D0%B2%D0%B0%D1%88%20%D1%82%D0%BE%D0%BD%D0%BA%D0%B8%D0%B8%CC%86%20%D0%A1%D1%8B%D1%80%20%D0%9A%D0%BE%D0%BB%D0%B1%D0%B0%D1%81%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 142,
@@ -6362,7 +6916,9 @@ window.SAVED = {
      "html": "<b>Запеченная тилапия<br><br>Ингредиенты:<br></b>455г филе тилапии<br>1 ст.л. приправы чили<br>1 ч.л. тмина<br>1 ч.л. кайенского перца<br>1 ч.л. соли<br>1 ч.л. перца<br>2 ст.л. сока лайма<br>1 ст.л. оливкового масла<br>1 авокадо<br>20г кинзы<br>60г йогурта<br><br><b>Готовим:<br></b>1) Нагреть духовку до 200˚С<br>2) В маленькой миске смешать приправу чили, тмин, кайенский перец, 0.5 ч.л. соли и перца, оливковое масло и 1 ст.л. сока лайма<br>3) Кисточкой хорошо смазать каждую сторону филе маринадом<br>4) Выпекать 12 минут или когда края начнут становится хрустящими<br>5) Пока рыба выпекается, нужно сделать соус<br>6) В блендере смешать авокадо, кинзу, 0.5 ч.л. соли и перца, 1 ст.л. сока лайма и йогурт. Смешивать, пока жидкость не станет густоватой<br>7) Подавать рыбу вместе с этим соусом<br><br><a href=\"https://t.me/joinchat/AAAAAEyUYC1iy1zExAFQBw\" target=\"_blank\" rel=\"noopener\">Tasty</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D1%82%D0%B8%D0%BB%D0%B0%D0%BF%D0%B8%D1%8F%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20455%D0%B3%20%D1%84%D0%B8%D0%BB%D0%B5%20%D1%82%D0%B8%D0%BB%D0%B0%D0%BF%D0%B8%D0%B8%201%20%D1%81%D1%82.%D0%BB.%20%D0%BF%D1%80%D0%B8%D0%BF%D1%80%D0%B0%D0%B2%D1%8B%22",
+   "srcKind": "search"
   },
   {
    "n": 143,
@@ -6381,7 +6937,9 @@ window.SAVED = {
      "html": "<b>ЧОУ-МЕЙН с курицей</b><br><br>Ингредиенты👉🏻<a href=\"https://telegra.ph/CHOU-MEJN-s-kuricej-03-07\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a>👈🏻<br>        <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#основноеблюдо 📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A7%D0%9E%D0%A3-%D0%9C%D0%95%D0%99%D0%9D%20%D1%81%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B5%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%F0%9F%91%88%F0%9F%8F%BB%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE%20%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 144,
@@ -6399,7 +6957,9 @@ window.SAVED = {
      "html": "<b>Пиката из курицы<br><br>Ингредиенты</b>:<br>1 куриная грудка<br>соль и перец, по вкусу<br>мука<br>3 ст.л. сливочного масла<br>120мл куриного бульона<br>сок из 1 лимона<br>2 ст.л. каперсов<br><br><b>Готовим</b>:<br>1) Порезать куриное филе пополам и отбить на тонкие кусочки. Посолить и поперчить по вкусу<br>2) Обвалить каждый кусочек в муку<br>3) Смазать сковороду сливочным маслом и выложить филе грудки. Поджарить курицу по 3-5 минут с каждой стороны<br>4) Отложить курицу в сторону. В ту же сковороду добавите куриный бульон, лимон и каперсы<br>5) Варить, пока соус не уменшиться примерно на треть. Вернуть курицу обратно на сковороду<br>6) Подавайте с рисом или другим любимым гарниром<br><br><a href=\"https://t.me/joinchat/AAAAAEyUYC2veBRqtgz1Eg\" target=\"_blank\" rel=\"noopener\">Tasty</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B8%D0%BA%D0%B0%D1%82%D0%B0%20%D0%B8%D0%B7%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%201%20%D0%BA%D1%83%D1%80%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%B3%D1%80%D1%83%D0%B4%D0%BA%D0%B0%20%D1%81%D0%BE%D0%BB%D1%8C%20%D0%B8%22",
+   "srcKind": "search"
   },
   {
    "n": 145,
@@ -6417,7 +6977,9 @@ window.SAVED = {
      "html": "<b>Йоркширский пудинг</b><br><br>Можно подать со сладкой начинкой: сгущенка, шоколадная паста, ягоды, творожная начинка, можно с несладкой: рыба, курица, мясо, сыры, овощи, зелень и т.д.<br><br>Ингредиенты на 9 шт:<br><br>Мука - 150 г<br>Соль - 1 ч.л.<br>Яйца - 4 шт<br>Молоко - 200 мл<br>Подсолнечное масло - 9 ст.л.<br><br>Для подачи по желанию:<br>Творожный сыр, семга, яйца и овощи/зелень.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин #перекус #закуска",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%99%D0%BE%D1%80%D0%BA%D1%88%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%83%D0%B4%D0%B8%D0%BD%D0%B3%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%82%D1%8C%20%D1%81%D0%BE%20%D1%81%D0%BB%D0%B0%D0%B4%D0%BA%D0%BE%D0%B9%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%BE%D0%B9%3A%20%D1%81%D0%B3%D1%83%D1%89%D0%B5%D0%BD%D0%BA%D0%B0%2C%20%D1%88%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 146,
@@ -6435,7 +6997,9 @@ window.SAVED = {
      "html": "<b>Черничный лимонад<br><br>Ингредиенты</b>:<br>125г черники<br>лимонный сок из 2 лимонов<br>3 ст.л. меда<br>120мл воды<br>355мл газированной воды<br>кубик льда<br><br><b>Готовим</b>:<br>1) Поместить чернику, лимонный сок и холодную воду в блендер и смешать до однородной массы<br>2) Процедить черничную смесь через сито, используя ложку, чтобы выдавить остатки жидкости<br>3) Добавить газированную воду и мед и перемешать, пока мед не растворится<br>4) Подавать со льдом и с ягодами черники<br><br><a href=\"https://t.me/joinchat/AAAAAEyUYC2veBRqtgz1Eg\" target=\"_blank\" rel=\"noopener\">Tasty</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A7%D0%B5%D1%80%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BB%D0%B8%D0%BC%D0%BE%D0%BD%D0%B0%D0%B4%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20125%D0%B3%20%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%BB%D0%B8%D0%BC%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BE%D0%BA%20%D0%B8%D0%B7%202%22",
+   "srcKind": "search"
   },
   {
    "n": 147,
@@ -6454,7 +7018,9 @@ window.SAVED = {
      "html": "<b>Плов с курицей</b><br><br>Ингредиенты👉🏻<a href=\"https://telegra.ph/Plov-s-kuricej-i-risom-03-29\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a>👈🏻<br>        <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#крупа #основноеблюдо 📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%BB%D0%BE%D0%B2%20%D1%81%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B5%D0%B9%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%F0%9F%91%88%F0%9F%8F%BB%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D0%BA%D1%80%D1%83%D0%BF%D0%B0%20%23%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE%20%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 148,
@@ -6472,7 +7038,9 @@ window.SAVED = {
      "html": "<b>Заливной пирог с зелёным луком и яйцом</b><br><br>Ингредиенты:<br><br>кефир 200мл<br>яйца 2 шт<br>растительное масло 1ст.л<br>соль по вкусу<br>мука 160г<br>разрыхлитель 1ч.л<br><br>Начинка:<br><br>зелёный лук<br>яйца 3 шт<br>⠀<br>Приготовление:<br><br>Кефир смешать с яйцами, растительным маслом, солью, мукой, разрыхлителем и все хорошо перемешать.<br>⠀<br>Яйца отварить.<br>Мелко нарезаем лук и яйца.<br>⠀<br>Форму застелить пергаментом, распределить половину теста, выложить начинку и сверху выкладываем оставшееся тесто.<br>Выпекать при 180с, 30-40 минут готовность проверить шпажкой.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин #пирог",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BB%D0%B8%D0%B2%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B8%D1%80%D0%BE%D0%B3%20%D1%81%20%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%BC%20%D0%BB%D1%83%D0%BA%D0%BE%D0%BC%20%D0%B8%20%D1%8F%D0%B9%D1%86%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%BA%D0%B5%D1%84%D0%B8%D1%80%22",
+   "srcKind": "search"
   },
   {
    "n": 149,
@@ -6490,7 +7058,9 @@ window.SAVED = {
      "html": "<b>Цыпленок табака</b><br><br>Очень мягкое, нежное мясо с хрустящей ароматной корочкой, обязательно попробуйте<br><br>Ингредиенты:<br><br>Цыпленок - 350 г<br>Приправа для курицы <br><br>Соус на 2 цыпленка:<br><br>Сливочное масло - 30 г<br>Чеснок от - 0,5 ч.Л.<br>Черный перец - 0,5 ч.Л.<br>Оливковое масло для жарки<br>Отварной картофель по желанию<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин #мясное",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A6%D1%8B%D0%BF%D0%BB%D0%B5%D0%BD%D0%BE%D0%BA%20%D1%82%D0%B0%D0%B1%D0%B0%D0%BA%D0%B0%20%D0%9E%D1%87%D0%B5%D0%BD%D1%8C%20%D0%BC%D1%8F%D0%B3%D0%BA%D0%BE%D0%B5%2C%20%D0%BD%D0%B5%D0%B6%D0%BD%D0%BE%D0%B5%20%D0%BC%D1%8F%D1%81%D0%BE%20%D1%81%20%D1%85%D1%80%D1%83%D1%81%D1%82%D1%8F%D1%89%D0%B5%D0%B9%20%D0%B0%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%BD%D0%BE%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 150,
@@ -6508,7 +7078,9 @@ window.SAVED = {
      "html": "<b>Гороховый суп</b><br><br>Ингредиенты<br><br>Куриные ножки – 2 шт.<br>Копченые куриные ножки – 2 шт.<br>Горох – 200 гр.<br>Соль – 1 ст.л.<br>Картофель – 250 гр.<br>Морковь – 50 мл.<br>Лук – 50 гр.<br>Зелень<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #первоеблюдо #суп",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D0%BE%D1%80%D0%BE%D1%85%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%81%D1%83%D0%BF%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%BE%D0%B6%D0%BA%D0%B8%20%E2%80%93%202%20%D1%88%D1%82.%20%D0%9A%D0%BE%D0%BF%D1%87%D0%B5%D0%BD%D1%8B%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 151,
@@ -6524,7 +7096,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 152,
@@ -6543,7 +7117,9 @@ window.SAVED = {
      "html": "<b>Жареные креветки в соевом соусе</b><br><br>Ингредиенты👉🏻<a href=\"https://telegra.ph/ZHarenye-krevetki-v-soevom-souse-04-03\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a>👈🏻<br>        <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#морепродукты #закуска📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%96%D0%B0%D1%80%D0%B5%D0%BD%D1%8B%D0%B5%20%D0%BA%D1%80%D0%B5%D0%B2%D0%B5%D1%82%D0%BA%D0%B8%20%D0%B2%20%D1%81%D0%BE%D0%B5%D0%B2%D0%BE%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%F0%9F%91%88%F0%9F%8F%BB%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D0%BC%D0%BE%D1%80%D0%B5%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D1%8B%20%23%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B0%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 153,
@@ -6559,7 +7135,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 154,
@@ -6578,7 +7156,9 @@ window.SAVED = {
      "html": "<b>Три закуски из рыбы</b><br><br>Ингредиенты👉🏻<a href=\"https://telegra.ph/Tri-zakuski-iz-ryby-04-24\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a>👈🏻<br>    <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#закуска #рыба📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A2%D1%80%D0%B8%20%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B8%20%D0%B8%D0%B7%20%D1%80%D1%8B%D0%B1%D1%8B%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%F0%9F%91%88%F0%9F%8F%BB%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B0%20%23%D1%80%D1%8B%D0%B1%D0%B0%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 155,
@@ -6597,7 +7177,9 @@ window.SAVED = {
      "html": "<b>КАЗАН-КЕБАБ</b><br><br>Ингредиенты👉🏻<a href=\"https://telegra.ph/KAZAN-KEBAB-04-25\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a>👈🏻<br>    <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#основноеблюдо #мясо📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%90%D0%97%D0%90%D0%9D-%D0%9A%D0%95%D0%91%D0%90%D0%91%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%F0%9F%91%88%F0%9F%8F%BB%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE%20%23%D0%BC%D1%8F%D1%81%D0%BE%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 156,
@@ -6613,7 +7195,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 157,
@@ -6629,7 +7213,9 @@ window.SAVED = {
      "html": "https://telegra.ph/Belorusskie-pyzy-04-26",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22https%3A//telegra.ph/Belorusskie-pyzy-04-26%22",
+   "srcKind": "search"
   },
   {
    "n": 139,
@@ -6647,7 +7233,9 @@ window.SAVED = {
      "html": "<b>Сэндвич с яйцом и начинкой для вкусного и сытного завтрака</b><br><br>Ингредиенты:<br> <br>Хлеб 2 ломтика<br>Сыр 2 ломтика<br>Мясо готовое<br>Яйцо 2 шт.<br>Соль, специи (смесь перцев и трав).<br><br>Готовим:<br>Взбиваем вилкой  яйца с солью, специями и выливаем на разогретую сковороду(у кого не ап то на жарим на масле), сверху выкладываем 2 кусочка хлеба. Как схватятся яйца, переворачиваем, загибаем края, выкладываем начинку(здесь сыр и куриная ветчина) на одну половинку (в начинку можно добавить овощи) и складываем пополам. Обжариваем с двух сторон, можно под крышкой.  Приятного аппетита!<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #завтрак",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%8D%D0%BD%D0%B4%D0%B2%D0%B8%D1%87%20%D1%81%20%D1%8F%D0%B9%D1%86%D0%BE%D0%BC%20%D0%B8%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%BE%D0%B9%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%20%D1%81%D1%8B%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%22",
+   "srcKind": "search"
   },
   {
    "n": 140,
@@ -6665,7 +7253,9 @@ window.SAVED = {
      "html": "<b>Запеченная брюссельская капуста в медовом соусе<br><br>Ингредиенты:<br></b>680г брюссельской капусты<br>2 ст.л. масла<br>2 ст.л. бальзамического уксуса<br>2 ст.л. меда<br>1 ч.л. соли<br>1 ч.л. перца<br><br><b>Готовим:<br></b>1) Нагреть духовку до 220ºC<br>2) Отрезать стебли и разрезать капусту пополам<br>3) На противне смешать брюссельскую капусту, масло, бальзамический уксус, мед, соль и перец<br>4) Выпекать 15-20 минут<br>5) Перед подачей дать остыть 5 минут<br><br><a href=\"https://t.me/joinchat/AAAAAEyUYC2veBRqtgz1Eg\" target=\"_blank\" rel=\"noopener\">Tasty</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B1%D1%80%D1%8E%D1%81%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BA%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B0%20%D0%B2%20%D0%BC%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20680%D0%B3%20%D0%B1%D1%80%D1%8E%D1%81%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 130,
@@ -6683,7 +7273,9 @@ window.SAVED = {
      "html": "<b>Пастуший пирог</b><br><br>Ингредиенты:<br><br>Говяжий фарш - 450 гр<br>Картофель - 5 шт<br>Лук репчатый - 1 шт<br>Лук-порей - 1/2 шт<br>Морковь - 1 шт<br>Стебель сельдерея - 1-2 шт<br>Протертые томаты - 2 ст ложки<br>Сливки - 1 ст ложка<br>Соль- 1/2 ч ложки<br>Ароматные травы: тимьян/розмарин или другие по желанию<br>Сыр - 150 гр<br>Сливочное масло<br>Молоко<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B0%D1%81%D1%82%D1%83%D1%88%D0%B8%D0%B9%20%D0%BF%D0%B8%D1%80%D0%BE%D0%B3%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%93%D0%BE%D0%B2%D1%8F%D0%B6%D0%B8%D0%B8%CC%86%20%D1%84%D0%B0%D1%80%D1%88%20-%20450%20%D0%B3%D1%80%20%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 131,
@@ -6701,7 +7293,9 @@ window.SAVED = {
      "html": "<b>Простой и вкусный рулет с ветчиной и сыром</b><br><br>Запекать 30 минут при 180 градусах<br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\"> <br>Real Food</a> | #завтрак #перекус #закуска",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B9%20%D0%B8%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B9%20%D1%80%D1%83%D0%BB%D0%B5%D1%82%20%D1%81%20%D0%B2%D0%B5%D1%82%D1%87%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%B8%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%97%D0%B0%D0%BF%D0%B5%D0%BA%D0%B0%D1%82%D1%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 132,
@@ -6719,7 +7313,9 @@ window.SAVED = {
      "html": "<b>Белая рыба с пюре</b><br><br>Ингредиенты:<br><br>Минтай/треска/палтус или другая белая рыба;<br>Картофель<br>Лук - 1-2 шт.<br>Растительное масло<br>Сливочное масло.<br><br>Способ приготовления:<br><br>1.Ставим вариться картошечку на пюре, а пока нарезаем лук перышками.<br><br>2.Разогреваем сковороду и обжариваем лучок до мягкости на среднем огне. Мешаем чтобы он не подгорал.<br><br>3.Важный момент - снимаем лук с огня и перекладываем в отдельную ёмкость, а на той же сковороде обжариваем размороженный минтай с двух сторон. Можно добавить масла, но я этого не делаю - просто аккуратно переворачиваю, чтобы кусочки остались целыми.<br><br>Когда перевернули на другую сторону, солим и выкладываем лук. Накрываем рыбку крышкой - огонь ставим на самый минимум (осталось довести все до готовности). Можно добавить немножко сливочного масла.<br><br>4.К картофелю добавляем горячее молоко, соль и сливочное масло. Делаем пюре и подаем.<br><br>когда все слегка остынет - будет ещё вкуснее.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #ужин",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%B5%D0%BB%D0%B0%D1%8F%20%D1%80%D1%8B%D0%B1%D0%B0%20%D1%81%20%D0%BF%D1%8E%D1%80%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9C%D0%B8%D0%BD%D1%82%D0%B0%D0%B8%CC%86/%D1%82%D1%80%D0%B5%D1%81%D0%BA%D0%B0/%D0%BF%D0%B0%D0%BB%D1%82%D1%83%D1%81%20%D0%B8%D0%BB%D0%B8%20%D0%B4%D1%80%D1%83%D0%B3%D0%B0%D1%8F%20%D0%B1%D0%B5%D0%BB%D0%B0%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 133,
@@ -6737,7 +7333,9 @@ window.SAVED = {
      "html": "<b>Простой Mac &amp; Cheese<br><br>Ингредиенты</b>:<br>1.25л молока<br>500г макарон<br>200г чеддера<br><br><b>Готовим</b>:<br>1) В кастрюле довести молоко до кипения<br>2) Добавить макароны и постоянно помешивать, пока макароны не сварятся (где-то 10 минут)<br>3) Выключить огонь и добавить тертый чеддер. Перемешивать макароны пока сыр не расплавится<br><br><a href=\"https://t.me/joinchat/AAAAAEyUYC2veBRqtgz1Eg\" target=\"_blank\" rel=\"noopener\">Tasty</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B9%20Mac%20%26%20Cheese%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%201.25%D0%BB%20%D0%BC%D0%BE%D0%BB%D0%BE%D0%BA%D0%B0%20500%D0%B3%20%D0%BC%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%BD%22",
+   "srcKind": "search"
   },
   {
    "n": 134,
@@ -6755,7 +7353,9 @@ window.SAVED = {
      "html": "<b>Нежнейшая творожная запеканка</b><br><br>Ингредиенты:<br><br>Творог - 750г. (от 5% жирность)<br>Яиц - 5 шт.<br>Сахар - 4 ст.л. ( я добавила чуть больше)<br>Молоко - 100г.<br>Манка - 80г.<br>Мандарины  - 2шт. +2 ст.л.сахара.<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #десерт #запеканка",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B5%D0%B6%D0%BD%D0%B5%D0%B9%D1%88%D0%B0%D1%8F%20%D1%82%D0%B2%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%B0%D0%BF%D0%B5%D0%BA%D0%B0%D0%BD%D0%BA%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%A2%D0%B2%D0%BE%D1%80%D0%BE%D0%B3%20-%20750%D0%B3.%20%28%D0%BE%D1%82%205%25%22",
+   "srcKind": "search"
   },
   {
    "n": 135,
@@ -6773,7 +7373,9 @@ window.SAVED = {
      "html": "<b>Сырные капкейки с яйцом и беконом<br><br>Ингредиенты:<br></b>•3 кусочка хлеба<br>3 ст.л. тертого сыра<br>6 кусочков бекона, готовых<br>6 яиц<br>соль, перец, зеленый лук, по вкусу<br><br><b>Готовим:<br></b>1) С помощью банки вырезать 2 кружочка в каждом кусочке хлеба. Положить кружочки в формы для выпекания<br>2) Свернуть кусочек бекона вдоль краев формы для выпекания.<br>3) Посыпать каждую формочку 0.5 ст.л. тертого сыра<br>4) Разбить сверху яйцо. Приправить солью и перцем. Выпекать 15 минут при температуре 205°C<br>5) Присыпать зеленым луком<br><br><a href=\"https://t.me/joinchat/AAAAAEyUYC1iy1zExAFQBw\" target=\"_blank\" rel=\"noopener\">Tasty</a>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%8B%D1%80%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B0%D0%BF%D0%BA%D0%B5%D0%B9%D0%BA%D0%B8%20%D1%81%20%D1%8F%D0%B9%D1%86%D0%BE%D0%BC%20%D0%B8%20%D0%B1%D0%B5%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%E2%80%A23%20%D0%BA%D1%83%D1%81%D0%BE%D1%87%D0%BA%D0%B0%22",
+   "srcKind": "search"
   },
   {
    "n": 136,
@@ -6792,7 +7394,9 @@ window.SAVED = {
      "html": "<b>Запеканка &quot;Пастуший пирог&quot;</b><br><br>Одно из самых знаменитых блюд британской кухни «Пастуший пирог» - слоеная запеканка из бараньего фарша или мелко нарубленной баранины, покрытая картофельным пюре. Сейчас допускается использование и говяжьего фарша. Но особый вкус, принесший популярность Пастушьему пирогу, придают специи и соусы, об этом в нашем рецепте.<br><br>Ингредиенты🇬🇧<a href=\"https://telegra.ph/Zapekanka-Pastushij-pirog-02-18\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a><br>        <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#основноеблюдо 📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BF%D0%B5%D0%BA%D0%B0%D0%BD%D0%BA%D0%B0%20%22%D0%9F%D0%B0%D1%81%D1%82%D1%83%D1%88%D0%B8%D0%B9%20%D0%BF%D0%B8%D1%80%D0%BE%D0%B3%22%20%D0%9E%D0%B4%D0%BD%D0%BE%20%D0%B8%D0%B7%20%D1%81%D0%B0%D0%BC%D1%8B%D1%85%20%D0%B7%D0%BD%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D1%8B%D1%85%20%D0%B1%D0%BB%D1%8E%D0%B4%20%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%22",
+   "srcKind": "search"
   },
   {
    "n": 137,
@@ -6811,7 +7415,9 @@ window.SAVED = {
      "html": "<b>Кубинский сэндвич<br><br></b>Ингредиенты🇨🇺<a href=\"https://telegra.ph/Kubinskie-buterbrody-02-19\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ<br></a>        <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#сэндвич📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D1%83%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D1%8D%D0%BD%D0%B4%D0%B2%D0%B8%D1%87%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%87%A8%F0%9F%87%BA%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D1%81%D1%8D%D0%BD%D0%B4%D0%B2%D0%B8%D1%87%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 138,
@@ -6836,7 +7442,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%BE%D1%83%D1%81%20%D0%A0%D0%B0%D0%BD%D1%87%20%28Ranch%20dressing%29%20%D0%9D%D0%B0%20%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B5%20%D0%B2%20%D0%90%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B5%20%D1%8D%D1%82%D0%BE%D1%82%22",
+   "srcKind": "search"
   },
   {
    "n": 122,
@@ -6855,7 +7463,9 @@ window.SAVED = {
      "html": "Суп из моллюсков<br><br>Ингредиенты👉🏻<a href=\"https://telegra.ph/Sup-iz-mollyuskov-12-03\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a><br><br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#суп📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%83%D0%BF%20%D0%B8%D0%B7%20%D0%BC%D0%BE%D0%BB%D0%BB%D1%8E%D1%81%D0%BA%D0%BE%D0%B2%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D1%81%D1%83%D0%BF%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 123,
@@ -6874,7 +7484,9 @@ window.SAVED = {
      "html": "Белая рыба в сливочном соусе<br><br>Ингредиенты👉🏻<a href=\"https://telegra.ph/Belaya-ryba-v-slivochnom-souse-12-04\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a><br><br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#рыба #основноеблюдо📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%B5%D0%BB%D0%B0%D1%8F%20%D1%80%D1%8B%D0%B1%D0%B0%20%D0%B2%20%D1%81%D0%BB%D0%B8%D0%B2%D0%BE%D1%87%D0%BD%D0%BE%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D1%80%D1%8B%D0%B1%D0%B0%20%23%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 124,
@@ -6893,7 +7505,9 @@ window.SAVED = {
      "html": "Вьетнамский суп Фо Бо<br><br>Ингредиенты👉🏻<a href=\"https://telegra.ph/Vetnamskij-sup-Fo-Bo-12-06\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a><br>        <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#суп #мясо📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%92%D1%8C%D0%B5%D1%82%D0%BD%D0%B0%D0%BC%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D1%83%D0%BF%20%D0%A4%D0%BE%20%D0%91%D0%BE%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D1%81%D1%83%D0%BF%20%23%D0%BC%D1%8F%D1%81%D0%BE%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 125,
@@ -6912,7 +7526,9 @@ window.SAVED = {
      "html": "Жаркое Из Миссисипи<br><br>Ингредиенты🇺🇸<a href=\"https://telegra.ph/ZHarkoe-Iz-Missisipi-12-17\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a><br>        <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#основноеблюдо 📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%96%D0%B0%D1%80%D0%BA%D0%BE%D0%B5%20%D0%98%D0%B7%20%D0%9C%D0%B8%D1%81%D1%81%D0%B8%D1%81%D0%B8%D0%BF%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%87%BA%F0%9F%87%B8%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE%20%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 126,
@@ -6928,7 +7544,9 @@ window.SAVED = {
      "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 127,
@@ -6944,7 +7562,9 @@ window.SAVED = {
      "html": "https://telegra.ph/CHehovskie-karasi-v-smetane-12-29",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22https%3A//telegra.ph/CHehovskie-karasi-v-smetane-12-29%22",
+   "srcKind": "search"
   },
   {
    "n": 128,
@@ -6963,7 +7583,9 @@ window.SAVED = {
      "html": "Стейк рибай с голубым сыром<br><br>Ингредиенты👉🏻<a href=\"https://telegra.ph/Stejk-ribaj-s-golubym-syrom-12-13\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a><br>        <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#основноеблюдо #мясо📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D1%82%D0%B5%D0%B9%D0%BA%20%D1%80%D0%B8%D0%B1%D0%B0%D0%B9%20%D1%81%20%D0%B3%D0%BE%D0%BB%D1%83%D0%B1%D1%8B%D0%BC%20%D1%81%D1%8B%D1%80%D0%BE%D0%BC%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%23%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE%20%23%D0%BC%D1%8F%D1%81%D0%BE%F0%9F%93%8C%22",
+   "srcKind": "search"
   },
   {
    "n": 129,
@@ -6982,7 +7604,9 @@ window.SAVED = {
      "html": "<b>Бигос</b><br><br>Бигос или, как его ещё называют, бигус, кушанье с очень старой историей. По данным известных источников его готовили ещё в 16 веке. Это традиционное польское яство на основе мяса и капусты. Но чем-то оно напоминает нашу обычную тушенную капусту, только с добавлением мяса, сухофруктов, специй и алкоголя. Интересно? Тогда давайте сегодня приготовить такую вкуснятину.<br><br>Интересный факт-раньше это блюдо считалось обязательным в дальних походах и на охоте. В старопольских закусочных целые котлы, наполненные бигосом, вообще никогда не снимались с огня. В них только подкладывали капусту, грибы или мясо, по мере необходимости.<br><br>Ингредиенты🇮🇩<a href=\"https://telegra.ph/Bigos-12-23\" target=\"_blank\" rel=\"noopener\">РЕЦЕПТ</a><br>        <br><a href=\"https://t.me/saItpepper\" target=\"_blank\" rel=\"noopener\">Соль&amp;Перец</a>🍴#основноеблюдо 📌",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%B8%D0%B3%D0%BE%D1%81%20%D0%91%D0%B8%D0%B3%D0%BE%D1%81%20%D0%B8%D0%BB%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B5%D0%B3%D0%BE%20%D0%B5%D1%89%D1%91%20%D0%BD%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D1%8E%D1%82%2C%20%D0%B1%D0%B8%D0%B3%D1%83%D1%81%2C%20%D0%BA%D1%83%D1%88%D0%B0%D0%BD%D1%8C%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 117,
@@ -7019,7 +7643,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%97%D0%B0%D0%BB%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5%20%D0%BF%D0%B8%D1%80%D0%BE%D0%B3%D0%B8%3A%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%8B%D0%B5%20%D0%B8%20%D0%B2%D0%BA%D1%83%D1%81%D0%BD%D1%8B%D0%B5%20%D0%BF%D0%B8%D1%80%D0%BE%D0%B3%D0%B8%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BB%D1%87%D0%B0%D1%81%D0%B0%20%D0%97%D0%B0%D0%BB%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5%22",
+   "srcKind": "search"
   },
   {
    "n": 118,
@@ -7041,7 +7667,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9F%D0%B8%D1%80%D0%BE%D0%B6%D0%BA%D0%B8%20%D0%B8%D0%B7%20%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%B4%D1%80%D0%BE%D0%B6%D0%B6%D0%B5%D0%B2%D0%BE%D0%B3%D0%BE%20%D1%82%D0%B5%D1%81%D1%82%D0%B0%20%D1%81%20%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D0%BC%D0%B8%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%B4%D0%BB%D1%8F%22",
+   "srcKind": "search"
   },
   {
    "n": 119,
@@ -7063,7 +7691,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B0%D1%87%D0%BD%D1%8B%D1%85%20%D1%89%D0%B5%D0%B9%20%D0%B8%D0%B7%20%D0%BA%D0%B2%D0%B0%D1%88%D0%B5%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%B0%D0%BF%D1%83%D1%81%D1%82%D1%8B%2C%20%D0%BE%D1%82%20%D1%89%D0%B5%D0%B9%20XIX%22",
+   "srcKind": "search"
   },
   {
    "n": 120,
@@ -7085,7 +7715,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%93%D1%83%D1%81%D1%8C%2C%20%D0%B7%D0%B0%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B2%20%D0%B4%D1%83%D1%85%D0%BE%D0%B2%D0%BA%D0%B5%20%D0%90%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%D0%B8%D1%8F%20%D0%B3%D1%83%D1%81%D1%8F%20%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D1%8F%D0%B5%D1%82%20%D1%81%D0%BE%D0%B1%D0%BE%D0%B9%20%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%BD%D1%83%D1%8E%22",
+   "srcKind": "search"
   },
   {
    "n": 121,
@@ -7103,7 +7735,9 @@ window.SAVED = {
      "html": "<a href=\"https://telegra.ph/file/d1de07f8ea15d30461aee.jpg\" target=\"_blank\" rel=\"noopener\">​​</a><b>Гратен дофинуа<br><br>Ингредиенты<br></b>Очищенный картофель........1 кг<br>Луковица.............................1-2 шт<br>Сливки.................................600мл<br>Соль&amp;Перец...................по вкусу<br><br>1. Разогрейте духовку до 200. Порежьте картофель и лук тонкими кружками.<br>2. В большом блюде для гратена разложите кружки картофеля и лук.<br>3. Смешайте сливки с солью, перцем и бульонными кубиками и залейте картофель и лук.<br>4. Поставьте гратен в духовку на 50-60 минут: картофель должен стать мягким, а верх - подрумяниться.<br><br>#картофель",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%E2%80%8B%E2%80%8B%D0%93%D1%80%D0%B0%D1%82%D0%B5%D0%BD%20%D0%B4%D0%BE%D1%84%D0%B8%D0%BD%D1%83%D0%B0%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20%D0%9E%D1%87%D0%B8%D1%89%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%84%D0%B5%D0%BB%D1%8C........1%20%D0%BA%D0%B3%20%D0%9B%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D1%86%D0%B0.............................1-2%20%D1%88%D1%82%20%D0%A1%D0%BB%D0%B8%D0%B2%D0%BA%D0%B8.................................600%D0%BC%D0%BB%22",
+   "srcKind": "search"
   },
   {
    "n": 116,
@@ -7125,7 +7759,9 @@ window.SAVED = {
       }
      ]
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A0%D0%B0%D1%81%D1%81%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%20%D0%BB%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8%D0%B9%2C%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%D1%8B%20%D0%B8%20%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%8B%2012%20%D0%BE%D0%BF%D1%8B%D1%82%D0%BD%D1%8B%D1%85%20%D0%BA%D1%83%D0%BB%D0%B8%D0%BD%D0%B0%D1%80%D0%BE%D0%B2%20%D0%92%D1%81%D1%91%22",
+   "srcKind": "search"
   },
   {
    "n": 115,
@@ -7143,7 +7779,9 @@ window.SAVED = {
      "html": "<b>Котлеты без жарки</b><br><br>Ингредиенты:<br><br>Куринный фарш – 1,5 кг.<br>Батон – 200 гр.<br>Лук – 200 гр.<br>Чеснок – 4-5 зубчиков<br>Соль – 1 ст.л.<br>Перец черный – 1 ч.л.<br>Паприка – 1 ст.л.<br>Сухари панировочные<br><br><a href=\"https://t.me/joinchat/AAAAAFWFuebX6rmWdmIffQ\" target=\"_blank\" rel=\"noopener\">Real Food</a> | #обед #ужин #котлеты",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%BE%D1%82%D0%BB%D0%B5%D1%82%D1%8B%20%D0%B1%D0%B5%D0%B7%20%D0%B6%D0%B0%D1%80%D0%BA%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%3A%20%D0%9A%D1%83%D1%80%D0%B8%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%84%D0%B0%D1%80%D1%88%20%E2%80%93%201%2C5%20%D0%BA%D0%B3.%22",
+   "srcKind": "search"
   },
   {
    "n": 0,
@@ -7159,7 +7797,9 @@ window.SAVED = {
      "html": "<b>Что значит «Вхождение в разговорную практику»? <br></b>#методика <br><br><b>➡️Первое</b>. Это значит, и это самое главное, по-настоящему прочувствовать себя говорящим на изучаемом языке. Чувство это непередаваемое, но в тоже время оно настолько яркое, что не остается никаких сомнений - <i>«у меня получается на этом языке говорить и я сумею разговориться со временем на любом желаемом для себя уровне»</i>. <br><br>Мы может изучать язык годами и так и не поймать этого чувства. А,  наоборот,  не редко мы испытываем другое чувство - <i>«язык мне все не дается, говорить я еще не умею, и наверное не скоро смогу»</i>. Такое состояние укрепляется и вызывает со временем формирование пресловутого языкового барьера. <br><br>☝️ Поэтому, считаю, методически крайне важным так выстраивать организацию изучения языка, чтобы вхождение в разговорную практику состоялось в ближайшие месяцы, а не годы. <br><br>По моим наблюдениям, если в течение 6 месяцев с момента начала изучения языка человек входит в разговорную практику, то резко увеличиваются шансы доучивание языка до желаемого уровня. <br><br>При вхождении в разговорную практику, наша психика, как мне представляется сейчас, испытывает нечто похожее  на фазовый переход, качественный прорыв, который выражается в ощущении - <b>«говорение на языке стало возможным, язык поддался, игра (изучения языка) стоит свеч». <br><br></b>Мозг, как будто, а может быть и на самом деле, сложил новый языковой патерн, возникли устойчивые нейронные связи,  и человек готов к уверенным коммуникациям на этом языке. Дальнейшее улучшение и расширение этого навыка - уже дело техники и времени. <br><br>2️⃣ <b>Второе</b>. Вхождение в разговорную практику это не только ощущение/чувство. Это еще и факт. Ты себя фактически видишь и слышишь говорящим с носителями, не одним, и не с известным тебе преподавателем. <br><br>Ты видишь, как в серии встреч с незнакомыми носителями тебе удается общаться, используя достаточно небольшой объем лексики и грамматических конструкций. Но этого хватает для нормального разговора, потому что нет препятствия в психике. <b>Это и есть вхождение в разговорную практику. <br><br></b>Объективным критерием вхождения в разговорную практику является способность провести <b>30-минутный разговор с незнакомым носителем</b> без предварительных договоренностей. <br><br>Чувство и факт вхождения в разговорную практику мне уже хорошо известно, так как в ходе тысячедневного проекта уже не раз его испытывал и наблюдал. Мало того, наблюдения и опыт дают и количественные ориентиры. Я уже знаю примерно сколько часов мне нужно позаниматься и как, чтобы состоялось вхождение в разговорную практику. <br><br><br>〰️〰️〰️〰️〰️<br>другую полезную информацию на канале можно найти по этим тэгам:<br>#вопрос_ответ <br>#полезность <br>#методика <br>#дневник_суперинтенсива <br>#вопрос_из_прямого_эфира<br>#вопрос_из_чата<br>#испанский и так далее любой язык<br>〰️〰️〰️〰️〰️",
      "media": []
     }
-   ]
+   ],
+   "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A7%D1%82%D0%BE%20%D0%B7%D0%BD%D0%B0%D1%87%D0%B8%D1%82%20%C2%AB%D0%92%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D1%80%D0%B0%D0%B7%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%BD%D1%83%D1%8E%20%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%C2%BB%3F%20%23%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BA%D0%B0%20%E2%9E%A1%EF%B8%8F%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%B5.%20%D0%AD%D1%82%D0%BE%22",
+   "srcKind": "search"
   }
  ]
 };
