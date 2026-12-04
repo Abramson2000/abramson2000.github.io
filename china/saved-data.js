@@ -745,12 +745,18 @@ window.SAVED = {
    "parts": [
     {
      "html": "<b>Юньнаньский La-la-land</b><br><br>Такие романтичные кадры можно отснять в Дали после заката. Вид на озеро Эрхай и огни ночного города открываются с горы Чжэмошань (者摩山).<br><br><a href=\"https://t.me/travelchina_ru\" target=\"_blank\" rel=\"noopener\">Нефритовый гид по Китаю 🐉</a>",
-     "media": []
+     "media": [
+      {
+       "src": "media/saved/videos/p095-v1.mp4",
+       "type": "video"
+      }
+     ]
     }
    ],
    "postUrl": "https://t.me/travelchina_ru/1623",
    "srcUrl": "https://t.me/travelchina_ru/1623",
-   "srcKind": "post"
+   "srcKind": "post",
+   "hasVideo": true
   },
   {
    "n": 94,
