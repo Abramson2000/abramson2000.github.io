@@ -15,12 +15,9 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>Сохранённое из Telegram</h1>
-    <p>Посты из «Избранного» и канала «Кулинарные заметки»: фото сначала, потом текст. Реклама вырезана, «продолжение» склеено в один пост.</p>
-    <div class="stats" id="stats"></div>
+    <h1 id="heroTitle">Сохранённое из Telegram</h1>
+    <p id="heroNote">Посты из «Избранного» и канала «Кулинарные заметки». Реклама вырезана, «продолжение» склеено в один пост.</p>
   </section>
-
-  <nav class="chips" id="chips"></nav>
 
   <div class="searchbox">
     <input id="q" type="search" placeholder="Поиск по тексту и источнику" autocomplete="off">
@@ -49,14 +46,16 @@
   order.forEach(s => bySection[s] = []);
   DATA.posts.forEach(p => (bySection[p.section] || bySection.other).push(p));
 
-  document.getElementById('stats').innerHTML = order.map(s =>
-    `<span class="stat"><b>${bySection[s].length}</b> ${DATA.sections[s][0]}</span>`).join('');
+  const params = new URLSearchParams(location.search);
+  const sec = DATA.order.includes(params.get('sec')) ? params.get('sec') : DATA.order[0];
+  const list = bySection[sec] || [];
+  document.getElementById('heroTitle').textContent = DATA.sections[sec][0];
+  document.getElementById('heroNote').textContent = DATA.sections[sec][2] + ' — ' + list.length + ' постов.';
+  document.title = DATA.sections[sec][0] + ' — Мой Китай';
+  document.querySelector('.bar-title').textContent = DATA.sections[sec][0];
+  document.querySelector('.back').href = 'index.html?section=references';
 
-  document.getElementById('chips').innerHTML = order.map(s =>
-    `<a class="chip" href="#${s}">${DATA.sections[s][1]} · ${DATA.sections[s][0]} <span>${bySection[s].length}</span></a>`).join('');
-
-  const allPhotos = [];      // плоский список для просмотра
-  const photoIndex = new Map();
+  const allPhotos = [];
 
   function mediaGrid(part, postId){
     const m = part.media;
@@ -82,39 +81,29 @@
     return items.length ? `<div class="links">${items.join('')}</div>` : '';
   }
 
-  document.getElementById('content').innerHTML = order.map(s => {
-    const list = bySection[s];
-    if(!list.length) return '';
-    const cards = list.map(p => {
-      const parts = p.parts.map(part => `
-        <div class="part">
-          ${mediaGrid(part, p.n)}
-          ${part.html ? `<div class="body">${part.html}</div>` : ''}
-        </div>`).join('');
-      return `
+  document.getElementById('content').innerHTML = list.map(p => {
+    const parts = p.parts.map(part => `
+      <div class="part">
+        ${mediaGrid(part, p.n)}
+        ${part.html ? `<div class="body">${part.html}</div>` : ''}
+      </div>`).join('');
+    return `
       <article class="post" id="p${p.n}" data-text="${(p.text + ' ' + p.source).toLowerCase().replace(/"/g,'&quot;')}">
-        <div class="post-head">
+        ${p.title ? `<h2 class="post-title">${p.title.replace(/</g,'&lt;')}</h2>` : ''}
+        ${parts}
+        <div class="post-foot">
           <time>${p.date}</time>
-          ${p.srcUrl && p.srcKind === 'post'
-            ? `<a class="src src-link" href="${p.srcUrl}" target="_blank" rel="noopener" title="Открыть оригинальный пост">${p.source || 'пост'} ↗</a>`
+          ${p.source ? (p.srcUrl && p.srcKind === 'post'
+            ? `<a class="src src-link" href="${p.srcUrl}" target="_blank" rel="noopener" title="Открыть оригинальный пост">${p.source} ↗</a>`
             : p.srcUrl && p.srcKind === 'channel'
-              ? `<a class="src src-link" href="${p.srcUrl}" target="_blank" rel="noopener" title="Пост не найден — открыть канал">${p.source || 'канал'} ↗</a>`
+              ? `<a class="src src-link" href="${p.srcUrl}" target="_blank" rel="noopener" title="Открыть канал">${p.source} ↗</a>`
               : p.srcUrl && p.srcKind === 'search'
-                ? `<a class="src src-link src-search" href="${p.srcUrl}" target="_blank" rel="noopener" title="Искать оригинал в Telegram">${p.source || 'источник'} · искать</a>`
-                : `<span class="src">${p.source || 'личное'}</span>`}
+                ? `<a class="src src-link src-search" href="${p.srcUrl}" target="_blank" rel="noopener" title="Искать оригинал в Telegram">${p.source} · искать</a>`
+                : `<span class="src">${p.source}</span>`) : ''}
           ${p.merged ? '<span class="merged-tag">склеено</span>' : ''}
         </div>
-        ${parts}
         ${linkRow(p)}
       </article>`;
-    }).join('');
-    return `<section class="sec" id="${s}">
-      <div class="sec-head">
-        <h2><span class="cn">${DATA.sections[s][1]}</span>${DATA.sections[s][0]} <span class="num">${list.length}</span></h2>
-        <p>${DATA.sections[s][2]}</p>
-      </div>
-      ${cards}
-    </section>`;
   }).join('');
 
   /* ── поиск ── */
@@ -122,15 +111,10 @@
   q.addEventListener('input', () => {
     const v = q.value.trim().toLowerCase();
     let shown = 0;
-    document.querySelectorAll('.sec').forEach(sec => {
-      let n = 0;
-      sec.querySelectorAll('.post').forEach(card => {
-        const hit = !v || card.dataset.text.indexOf(v) !== -1;
-        card.hidden = !hit;
-        if(hit) n++;
-      });
-      sec.hidden = n === 0;
-      shown += n;
+    document.querySelectorAll('.post').forEach(card => {
+      const hit = !v || card.dataset.text.indexOf(v) !== -1;
+      card.hidden = !hit;
+      if(hit) shown++;
     });
     empty.hidden = shown !== 0;
   });

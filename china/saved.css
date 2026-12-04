@@ -5,15 +5,18 @@
   --shadow:0 8px 22px rgba(18,71,56,.10);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;color:var(--text);min-height:100%;
-  background:linear-gradient(180deg,#fbfdfb 0%,#eef5ef 100%);}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:
-  radial-gradient(1200px 600px at 60% 10%,rgba(179,214,189,.28),transparent 60%),
-  radial-gradient(900px 500px at 20% 100%,rgba(140,191,154,.18),transparent 55%),
-  linear-gradient(180deg,rgba(255,255,255,.85),rgba(241,247,242,.92));}
-body::after{content:"";position:fixed;inset:0;z-index:-3;
-  background:url('assets/guide/china-relief-map.webp') center/1000px no-repeat;
-  opacity:.05;filter:blur(6px) saturate(.8);pointer-events:none}
+html{background:#eef4ee;min-height:100%}
+body{margin:0;padding:0;color:var(--text);min-height:100%;-webkit-text-size-adjust:100%;
+  font-family:Georgia,"Times New Roman",serif;
+  background-image:
+    url('assets/guide/china-relief-map.webp'),
+    radial-gradient(1100px 600px at 75% 0%,rgba(202,237,114,.20),transparent 62%),
+    radial-gradient(900px 520px at 5% 35%,rgba(140,191,154,.22),transparent 60%),
+    linear-gradient(180deg,#f8fcf7 0%,#eaf2e8 55%,#e2ece1 100%);
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat;
+  background-position:center 60px,0 0,0 0,0 0;
+  background-size:1000px auto,auto,auto,auto;
+  background-attachment:fixed,fixed,fixed,fixed;}
 img{display:block;max-width:100%}
 a{color:var(--green)}
 
@@ -64,9 +67,10 @@ a{color:var(--green)}
 .post{background:var(--card);border:1px solid var(--line);border-left:4px solid #7fb08f;
   border-radius:16px;padding:18px 18px 20px;margin:0 0 22px;
   box-shadow:var(--shadow)}
-.post-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  padding-bottom:12px;margin-bottom:14px;border-bottom:1px dashed rgba(18,71,56,.18)}
-.post-head time{font-size:13px;font-weight:700;color:var(--green2);letter-spacing:.02em}
+.post-title{margin:0 0 14px;font-size:23px;line-height:1.25;color:#0f3a2c;letter-spacing:-.01em}
+.post-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;
+  padding-top:12px;border-top:1px dashed rgba(18,71,56,.18)}
+.post-foot time{font-size:13px;font-weight:700;color:var(--green2);letter-spacing:.02em}
 .src{font-size:12px;color:#31584a;background:var(--soft);border:1px solid rgba(18,71,56,.10);
   border-radius:999px;padding:3px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .merged-tag{font-size:11px;color:#7a5a1e;background:#fdf3e0;border:1px solid #f0dfc0;
@@ -145,3 +149,5 @@ a{color:var(--green)}
 
 .vwrap{grid-column:1 / -1;background:#0d2018;border-radius:12px;overflow:hidden;line-height:0}
 .vwrap video{width:100%;max-height:70vh;background:#0d2018;border-radius:12px;display:block}
+
+@media (max-width:420px){.post-title{font-size:20px}}

@@ -16,12 +16,11 @@
 <main class="wrap">
   <section class="hero">
     <h1>Города Китая</h1>
-    <p>39 городов из книги «Города Китая» (Talk About China in English — Famous Cities, 2008). По каждому: обзор, история и развитие, сегодняшнее положение, местные особенности.</p>
-    <p class="warn">Текст книги 2008 года, распознан с бумажного скана. Цифры и «сегодняшнее» — на момент издания, не сейчас.</p>
+    <p>39 городов: где находятся, чем известны, что смотреть и что попробовать.</p>
   </section>
 
   <div class="searchbox">
-    <input id="q" type="search" placeholder="Поиск: город, район, особенности…" autocomplete="off">
+    <input id="q" type="search" placeholder="Поиск по названию" autocomplete="off">
   </div>
 
   <div class="grid" id="grid"></div>
@@ -34,32 +33,14 @@
 <script>
 (function(){
   const C = window.CITIES || [];
-  const labels = {survey:'Обзор', history:'История и развитие', current:'Сегодняшнее положение', special:'Местные особенности'};
   const grid = document.getElementById('grid');
-
-  function show(s){
-    if(!s) return '<p class="none">В распознанном тексте этот раздел отсутствует.</p>';
-    return '<p>' + s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'</p><p>') + '</p>';
-  }
-
-  grid.innerHTML = C.map((c,i) => `
-    <article class="city" data-text="${(c.ru+' '+c.zh+' '+c.en+' '+c.survey+' '+c.special).toLowerCase().replace(/"/g,'&quot;')}">
+  grid.innerHTML = C.map(c => `
+    <article class="city" data-text="${(c.ru + ' ' + c.zh + ' ' + c.en).toLowerCase()}">
       <div class="city-head">
         <div class="names"><b>${c.ru}</b><small>${c.zh} · ${c.en}</small></div>
-        <div class="chars">${c.chars}</div>
       </div>
-      ${Object.keys(labels).map(k => `
-        <details>
-          <summary>${labels[k]}<span>${(c[k]||'').length || 0}</span></summary>
-          <div class="txt">${show(c[k])}</div>
-        </details>`).join('')}
+      <p class="city-text">${c.summary || ''}</p>
     </article>`).join('');
-
-  const totop = document.getElementById('totop');
-  window.addEventListener('scroll', () => {
-    totop.classList.toggle('show', window.scrollY > 500);
-  }, {passive:true});
-  totop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
   const q = document.getElementById('q');
   const empty = document.getElementById('empty');
@@ -73,6 +54,12 @@
     });
     empty.hidden = shown !== 0;
   });
+
+  const totop = document.getElementById('totop');
+  window.addEventListener('scroll', () => {
+    totop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  totop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 })();
 </script>
 </body>
