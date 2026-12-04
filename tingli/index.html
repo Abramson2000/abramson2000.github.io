@@ -1155,6 +1155,11 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
 .ord-word.fix{color:#1f7a45;background:var(--done-soft);font-weight:700}
 .ord-hint{margin:-2px 0 10px;font-size:15px;line-height:1.7;color:var(--ink-2)}
 .ord-hint-lbl{font-weight:700;color:var(--ink);margin-right:4px}
+
+.rik-q-hint{margin-top:6px;font-size:14px;line-height:1.45;color:#5f6b64;background:#F4F2EC;
+  border-radius:8px;padding:7px 10px}
+.rik-q-why{margin-top:8px;font-size:14.5px;line-height:1.5;color:#1f5a45;background:#EAF4EE;
+  border-left:3px solid #7fb08f;border-radius:8px;padding:8px 10px}
 </style>
 <style id="hw-centering-5953">
 /* ДЗ: вертикальная центровка текста и иконок внутри плашек и кнопок.
@@ -42024,7 +42029,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.88.7';
+const APP_VER = '6.89.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -45663,9 +45668,9 @@ let RIK_QUEUE = false;
         { zh: '你看人家多努力。', py: 'Nǐ kàn rénjia duō nǔlì.', ru: 'Смотри, как он старается.' }
       ],
       quiz: [
-        { q: '你迟到这么久，___都等急了。', opts: ['人家', '别人', '大家'], a: 0 },
-        { q: '___不知道嘛，你别生气。', opts: ['人家', '人们', '别人'], a: 0 },
-        { q: '老师说___做得对。', opts: ['人家', '人', '谁'], a: 0 }
+        { q: '你小点儿声，___刚睡着。', opts: ['人家', '人类', '人们'], a: 0 },
+        { q: '你看___多能干，再看看你。', opts: ['人家', '人类', '人群'], a: 0 },
+        { q: '___等了你一上午，你连电话都不接。', opts: ['人家', '人类', '人群'], a: 0 }
       ]
     },
     {
@@ -46960,6 +46965,33 @@ function rikBackToList(animated) {
   }, 165);
 }
 let RIK_REVIEW = false, RIK_ORDER = null, RIK_QUIZ = null, RIK_EX = null, RIK_VIEW = null, RIK_EX_BOOK = false;
+
+/* 6.89.0: подсказки к вопросам, где два варианта звучат допустимо */
+const RIK_HINTS = {
+  '这个办法比那个好___多。': 'Сравнение с «насколько»: нужен 得, а не 很.',
+  '他___从上海回来。': 'Речь о только что законченном действии — наречие перед глаголом, не «刚才».',
+  '春节的时候，火车票___很难买。': 'Обычное, повторяющееся положение вещей, без «снова и снова».',
+  '他___迟到，老板都生气了。': 'Повторялось снова и снова, с недовольством.',
+  '明天你___来吗？': 'Обязанность: «тебе нужно прийти».',
+  '这里___吸烟。': 'Запрет: «курить нельзя».',
+  '我喝了___杯水。': 'Половина целого: 半 + счётное слово, без 个.',
+  '他等了一个___小时。': '«Полтора часа».',
+  '这儿的菜___样都好吃。': '«Любое блюдо» — 哪样.',
+  '这个问题___都不知道答案。': '«Никто не знает».',
+  '这个菜___好吃了，我吃不下。': 'Слишком: 太…了.',
+  '北京冬天___冷，不过我不怕。': 'Просто «очень», без восклицания.',
+  '请你继续念___。': 'Продолжение действия — 下去.',
+  '这件事我想不___来。': 'Не могу вспомнить — 想不出来.',
+  '他慢慢站___了。': 'Начало движения вверх — 起来.',
+  '天阴了，下___雨来了。': 'Начало действия — 起来.',
+  '我一眼就认___了他。': 'Узнал по проявлению — 出来.',
+  '故事还没完，你讲___吧。': 'Продолжай — 下去.',
+  '你迟到这么久，___都等急了。': 'С оттенком упрёка: «мы/я тут ждём».',
+  '你小点儿声，___刚睡着。': 'О человеке, с мягким упрёком: 人家.',
+  '你看___多能干，再看看你。': '«Вон он/она как может» — с укором.'
+};
+function rikHint(q) { return RIK_HINTS[String(q).trim()] || ''; }
+
 function rikViewQuiz(quiz) {                       // верные ответы раскладываем по разным позициям
   const off = Math.floor(Math.random() * 3);
   return quiz.map(function (q, i) {
@@ -47051,6 +47083,7 @@ function openRik(n, review) {
       <div class="rik-q-num">${pos + 1}</div>
       <div class="rik-q-body">
         <div class="rik-q-text">${q.q}</div>
+        ${rikHint(q.q) ? `<div class="rik-q-hint">${rikHint(q.q)}</div>` : ''}
         ${q.order ? `<div class="rik-ord-built" id="ordB_${qi}"></div>
         <div class="rik-ord-bank">${q.order.map((w, wi) =>
           `<button class="rik-ord-chip" data-ord="${qi}:${wi}" onclick="rikOrdPick(${qi},${wi})">${w}</button>`).join('')}</div>
@@ -47096,6 +47129,7 @@ function openRikExam(to) {
       <div class="rik-q-num">${i + 1}</div>
       <div class="rik-q-body">
         <div class="rik-q-text">${q.q}</div>
+        ${rikHint(q.q) ? `<div class="rik-q-hint">${rikHint(q.q)}</div>` : ''}
         <div class="rik-q-opts">${q.opts.map((o, oi) =>
           `<button class="rik-opt" data-expick="${i}:${oi}" onclick="rikExamPick(${i},${oi})">${o}</button>`).join('')}</div>
       </div>
@@ -47227,6 +47261,16 @@ function rikCheck(n) {
     }
     const ok = RIK_ANS[qi] === q.a;
     if (ok) right++;
+    else if (RIK_ANS[qi] != null) {
+      const box = document.querySelector('.rik-q[data-q="' + qi + '"] .rik-q-body');
+      if (box && !box.querySelector('.rik-q-why')) {
+        const full = String(q.q).replace('___', (q.opts || [])[q.a] || '');
+        const why = document.createElement('div');
+        why.className = 'rik-q-why';
+        why.innerHTML = 'Правильно: <b>' + (q.opts || [])[q.a] + '</b> — ' + full.replace(/</g, '&lt;');
+        box.appendChild(why);
+      }
+    }
     const good = document.querySelector('[data-pick="' + qi + ':' + q.a + '"]');
     if (good) good.classList.add('right');
     if (!ok && RIK_ANS[qi] != null) {
@@ -47236,7 +47280,7 @@ function rikCheck(n) {
       try { rikMisAdd(n, u.zh, q.q, (q.opts || [])[RIK_ANS[qi]], (q.opts || [])[q.a]); } catch (_) {}
     }
   });
-  const need = Math.ceil(quiz.length * 0.8);        // 4 из 5
+  const need = Math.max(1, Math.floor(quiz.length * 0.8));   // 6.89.0: 3 из 4, 4 из 5
   const pass = right >= need;
   rikSave(n, pass, RIK_REVIEW);
   const res = document.getElementById('rikRes');
@@ -64424,7 +64468,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.88.7';
+  const SW_BUILD = 'offline-6.89.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
