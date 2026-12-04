@@ -16,7 +16,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>Сохранённое из Telegram</h1>
-    <p>Всё, что лежит в «Избранном», плюс канал «Кулинарные заметки»: посты, фото и ссылки. Ничего не выброшено — разложено по разделам.</p>
+    <p>Посты из «Избранного» и канала «Кулинарные заметки»: фото сначала, потом текст. Реклама вырезана, «продолжение» склеено в один пост.</p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -24,12 +24,21 @@
 
   <div class="searchbox">
     <input id="q" type="search" placeholder="Поиск по тексту и источнику" autocomplete="off">
-    <button id="clear" hidden>×</button>
   </div>
 
   <div id="content"></div>
   <p class="empty" id="empty" hidden>Ничего не нашлось.</p>
 </main>
+
+<button class="totop" id="totop" aria-label="Наверх">↑</button>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Предыдущее">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-next" id="lbNext" aria-label="Следующее">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
 <script src="saved-data.js"></script>
 <script>
@@ -40,25 +49,28 @@
   order.forEach(s => bySection[s] = []);
   DATA.posts.forEach(p => (bySection[p.section] || bySection.other).push(p));
 
-  const stats = document.getElementById('stats');
-  stats.innerHTML = order.map(s =>
+  document.getElementById('stats').innerHTML = order.map(s =>
     `<span class="stat"><b>${bySection[s].length}</b> ${DATA.sections[s][0]}</span>`).join('');
 
-  const chips = document.getElementById('chips');
-  chips.innerHTML = order.map(s =>
+  document.getElementById('chips').innerHTML = order.map(s =>
     `<a class="chip" href="#${s}">${DATA.sections[s][1]} · ${DATA.sections[s][0]} <span>${bySection[s].length}</span></a>`).join('');
 
-  function mediaGrid(p){
-    const m = p.media;
+  const allPhotos = [];      // плоский список для просмотра
+  const photoIndex = new Map();
+
+  function mediaGrid(part, postId){
+    const m = part.media;
     if(!m.length) return '';
     const cls = m.length === 1 ? 'media one' : (m.length === 2 ? 'media two' : 'media many');
-    return `<div class="${cls}">` + m.map(x =>
-      `<a href="${x.src}" target="_blank" rel="noopener"><img loading="lazy" src="${x.src}" alt=""></a>`).join('') + `</div>`;
+    return `<div class="${cls}">` + m.map(x => {
+      const idx = allPhotos.length;
+      allPhotos.push({src:x.src, alt:postId});
+      return `<button type="button" data-lb="${idx}"><img loading="lazy" src="${x.src}" alt=""></button>`;
+    }).join('') + `</div>`;
   }
 
   function linkRow(p){
     const items = [];
-    if(p.channel) items.push(`<a href="https://t.me/${encodeURIComponent(p.channel)}" target="_blank" rel="noopener">канал @${p.channel}</a>`);
     p.links.forEach(u => {
       let label = u.replace(/^https?:\/\//,'').replace(/\/$/,'');
       if(label.length > 46) label = label.slice(0,44) + '…';
@@ -67,35 +79,41 @@
     return items.length ? `<div class="links">${items.join('')}</div>` : '';
   }
 
-  const content = document.getElementById('content');
-  content.innerHTML = order.map(s => {
+  document.getElementById('content').innerHTML = order.map(s => {
     const list = bySection[s];
     if(!list.length) return '';
-    const cards = list.map(p => `
+    const cards = list.map(p => {
+      const parts = p.parts.map(part => `
+        <div class="part">
+          ${mediaGrid(part, p.n)}
+          ${part.html ? `<div class="body">${part.html}</div>` : ''}
+        </div>`).join('');
+      return `
       <article class="post" id="p${p.n}" data-text="${(p.text + ' ' + p.source).toLowerCase().replace(/"/g,'&quot;')}">
         <div class="post-head">
           <time>${p.date}</time>
-          <span class="src">${p.source || 'личное'}</span>
+          ${p.postUrl
+            ? `<a class="src src-link" href="${p.postUrl}" target="_blank" rel="noopener">${p.source || 'пост'} ↗</a>`
+            : `<span class="src">${p.source || 'личное'}</span>`}
+          ${p.merged ? '<span class="merged-tag">склеено</span>' : ''}
         </div>
-        ${p.html ? `<div class="body">${p.html}</div>` : ''}
-        ${mediaGrid(p)}
+        ${parts}
         ${linkRow(p)}
-      </article>`).join('');
+      </article>`;
+    }).join('');
     return `<section class="sec" id="${s}">
       <div class="sec-head">
-        <h2><span class="cn">${DATA.sections[s][1]}</span>${DATA.sections[s][0]}</h2>
-        <p>${DATA.sections[s][2]} — ${list.length}</p>
+        <h2><span class="cn">${DATA.sections[s][1]}</span>${DATA.sections[s][0]} <span class="num">${list.length}</span></h2>
+        <p>${DATA.sections[s][2]}</p>
       </div>
       ${cards}
     </section>`;
   }).join('');
 
-  const q = document.getElementById('q');
-  const clear = document.getElementById('clear');
-  const empty = document.getElementById('empty');
-  function filter(){
+  /* ── поиск ── */
+  const q = document.getElementById('q'), empty = document.getElementById('empty');
+  q.addEventListener('input', () => {
     const v = q.value.trim().toLowerCase();
-    clear.hidden = !v;
     let shown = 0;
     document.querySelectorAll('.sec').forEach(sec => {
       let n = 0;
@@ -108,9 +126,64 @@
       shown += n;
     });
     empty.hidden = shown !== 0;
+  });
+
+  /* ── просмотр фото ── */
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
+        lbCount = document.getElementById('lbCount');
+  let cur = 0;
+  function openLb(i){
+    cur = i;
+    lbImg.src = allPhotos[i].src;
+    lbCount.textContent = (i+1) + ' / ' + allPhotos.length;
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
   }
-  q.addEventListener('input', filter);
-  clear.addEventListener('click', () => { q.value=''; filter(); q.focus(); });
+  function closeLb(){
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    lbImg.removeAttribute('src');
+  }
+  function step(d){
+    const n = allPhotos.length;
+    cur = (cur + d + n) % n;
+    lbImg.src = allPhotos[cur].src;
+    lbCount.textContent = (cur+1) + ' / ' + n;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-lb]');
+    if(b){ openLb(Number(b.dataset.lb)); }
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', () => step(-1));
+  document.getElementById('lbNext').addEventListener('click', () => step(1));
+  lb.addEventListener('click', e => { if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    if(e.key === 'ArrowLeft') step(-1);
+    if(e.key === 'ArrowRight') step(1);
+  });
+  let tx = 0, ty = 0;
+  lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+  lb.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    else if(dy > 80 && Math.abs(dx) < 60) closeLb();
+  }, {passive:true});
+
+  /* ── наверх ── */
+  const totop = document.getElementById('totop');
+  function onScroll(){
+    if(window.scrollY > 500) totop.classList.add('show');
+    else totop.classList.remove('show');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  totop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  onScroll();
 })();
 </script>
 </body>

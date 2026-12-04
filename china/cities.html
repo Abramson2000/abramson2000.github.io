@@ -28,6 +28,8 @@
   <p class="empty" id="empty" hidden>Ничего не нашлось.</p>
 </main>
 
+<button class="totop" id="totop" aria-label="Наверх">↑</button>
+
 <script src="cities-data.js"></script>
 <script>
 (function(){
@@ -53,6 +55,12 @@
           <div class="txt">${show(c[k])}</div>
         </details>`).join('')}
     </article>`).join('');
+
+  const totop = document.getElementById('totop');
+  window.addEventListener('scroll', () => {
+    totop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  totop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
   const q = document.getElementById('q');
   const empty = document.getElementById('empty');
