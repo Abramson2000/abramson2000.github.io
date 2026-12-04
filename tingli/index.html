@@ -42029,7 +42029,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.89.0';
+const APP_VER = '6.89.1';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -46680,6 +46680,30 @@ const RIK_ORDER_6820 = ["Порядок фразы: кто, когда, где",
       }
     });
     localStorage.setItem(FLAG, '1');
+  } catch (e) {}
+})();
+
+/* 6.89.1: убираем ложные отметки, переехавшие по старой нумерации.
+   «С тех пор…» и «Всё-таки…» Саша не проходил — отметки пришли из старых 45 и 30. */
+(function rikDropGhostMarks(){
+  try {
+    const BAD = ['С тех пор · от/кем · в сторону · согласно', 'Всё-таки, ведь, оказывается, наоборот'];
+    const LIMIT = Date.parse('2026-11-28T00:00:00+03:00');
+    const pairs = [];
+    RIK_UNITS.forEach(function(u){ if (BAD.indexOf(u.ru) !== -1) pairs.push({n: u.n, ru: u.ru}); });
+    if (!pairs.length) return;
+    [RIK_SKEY, 'rik_progress_beta'].forEach(function(K){
+      const raw = JSON.parse(localStorage.getItem(K) || 'null');
+      if (!raw || typeof raw !== 'object') return;
+      let changed = false;
+      pairs.forEach(function(pair){
+        const rec = raw[pair.n];
+        if (!rec) return;
+        const t = Math.max(+rec.at || 0, +rec.last || 0, +rec.tried || 0);
+        if (t && t < LIMIT) { delete raw[pair.n]; changed = true; }
+      });
+      if (changed) { try { localStorage.setItem(K, JSON.stringify(raw)); } catch (e) {} }
+    });
   } catch (e) {}
 })();
 
@@ -64468,7 +64492,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.89.0';
+  const SW_BUILD = 'offline-6.89.1';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
