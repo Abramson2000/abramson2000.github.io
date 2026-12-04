@@ -1167,6 +1167,7 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
 
 .rik-q-hint{margin-top:6px;font-size:14px;line-height:1.45;color:#5f6b64;background:#F4F2EC;
   border-radius:8px;padding:7px 10px}
+.rik-q-why-hint{margin-top:6px;font-size:13.5px;color:#4d6a5c}
 .rik-q-why{margin-top:8px;font-size:14.5px;line-height:1.5;color:#1f5a45;background:#EAF4EE;
   border-left:3px solid #7fb08f;border-radius:8px;padding:8px 10px}
 </style>
@@ -42038,7 +42039,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.89.6';
+const APP_VER = '6.89.7';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -47126,7 +47127,6 @@ function openRik(n, review) {
       <div class="rik-q-num">${pos + 1}</div>
       <div class="rik-q-body">
         <div class="rik-q-text">${q.q}</div>
-        ${rikHint(q.q) ? `<div class="rik-q-hint">${rikHint(q.q)}</div>` : ''}
         ${q.order ? `<div class="rik-ord-built" id="ordB_${qi}"></div>
         <div class="rik-ord-bank">${q.order.map((w, wi) =>
           `<button class="rik-ord-chip" data-ord="${qi}:${wi}" onclick="rikOrdPick(${qi},${wi})">${w}</button>`).join('')}</div>
@@ -47173,7 +47173,6 @@ function openRikExam(to) {
       <div class="rik-q-num">${i + 1}</div>
       <div class="rik-q-body">
         <div class="rik-q-text">${q.q}</div>
-        ${rikHint(q.q) ? `<div class="rik-q-hint">${rikHint(q.q)}</div>` : ''}
         <div class="rik-q-opts">${q.opts.map((o, oi) =>
           `<button class="rik-opt" data-expick="${i}:${oi}" onclick="rikExamPick(${i},${oi})">${o}</button>`).join('')}</div>
       </div>
@@ -47311,7 +47310,9 @@ function rikCheck(n) {
         const full = String(q.q).replace('___', (q.opts || [])[q.a] || '');
         const why = document.createElement('div');
         why.className = 'rik-q-why';
-        why.innerHTML = 'Правильно: <b>' + (q.opts || [])[q.a] + '</b> — ' + full.replace(/</g, '&lt;');
+        const hint = (typeof rikHint === 'function') ? rikHint(q.q) : '';
+        why.innerHTML = 'Правильно: <b>' + (q.opts || [])[q.a] + '</b> — ' + full.replace(/</g, '&lt;')
+          + (hint ? '<div class="rik-q-why-hint">Почему: ' + hint.replace(/</g, '&lt;') + '</div>' : '');
         box.appendChild(why);
       }
     }
@@ -64512,7 +64513,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.89.6';
+  const SW_BUILD = 'offline-6.89.7';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
