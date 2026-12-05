@@ -2963,6 +2963,25 @@ window.SAVED = {
    "srcKind": "post"
   },
   {
+   "n": 319,
+   "date": "2024-12-05",
+   "ts": 1733372833,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
+  },
+  {
    "n": 24,
    "date": "2024-11-23",
    "ts": 1732350998,
@@ -3841,6 +3860,25 @@ window.SAVED = {
    "srcKind": "channel"
   },
   {
+   "n": 292,
+   "date": "2024-01-25",
+   "ts": 1706157833,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
+  },
+  {
    "n": 291,
    "date": "2024-01-04",
    "ts": 1704316806,
@@ -3885,6 +3923,25 @@ window.SAVED = {
    ],
    "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%91%D0%BB%D1%8E%D0%B4%D0%BE%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D0%BE%D0%B5%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D0%B5%D1%82%20%D0%B2%D0%B8%D1%80%D1%83%D1%81%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B5%F0%9F%98%B1%20%D1%8D%D1%82%D0%BE%20%E8%91%A1%E8%90%84%E9%B8%A1%E4%B8%81%D0%BA%D1%83%D1%81%D0%BE%D1%87%D0%BA%D0%B8%28%D0%BA%D1%83%D0%B1%D0%B8%D0%BA%D0%B8%29%20%D0%BA%D1%83%D1%80%D0%B8%D1%86%D1%8B%22",
    "srcKind": "search"
+  },
+  {
+   "n": 290,
+   "date": "2023-12-22",
+   "ts": 1703268852,
+   "section": "food",
+   "source": "Chinese with Daria 💖 Китайский язык высокий уровень",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 288,
@@ -4195,6 +4252,25 @@ window.SAVED = {
    "srcKind": "channel"
   },
   {
+   "n": 277,
+   "date": "2023-08-09",
+   "ts": 1691556266,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
+  },
+  {
    "n": 276,
    "date": "2023-08-07",
    "ts": 1691386072,
@@ -4326,6 +4402,25 @@ window.SAVED = {
    ],
    "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
    "srcKind": "channel"
+  },
+  {
+   "n": 269,
+   "date": "2023-07-17",
+   "ts": 1689625524,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 13,
@@ -4639,6 +4734,25 @@ window.SAVED = {
    "srcKind": "channel"
   },
   {
+   "n": 262,
+   "date": "2023-03-09",
+   "ts": 1678312023,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
+  },
+  {
    "n": 261,
    "date": "2023-02-12",
    "ts": 1676235531,
@@ -4691,6 +4805,25 @@ window.SAVED = {
    "srcKind": "channel"
   },
   {
+   "n": 259,
+   "date": "2023-01-24",
+   "ts": 1674590957,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
+  },
+  {
    "n": 258,
    "date": "2023-01-13",
    "ts": 1673560347,
@@ -4727,6 +4860,25 @@ window.SAVED = {
    ],
    "srcUrl": "https://t.me/+QGAcnefwwpUzZDZi",
    "srcKind": "channel"
+  },
+  {
+   "n": 256,
+   "date": "2023-01-09",
+   "ts": 1673215752,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 255,
@@ -4779,6 +4931,25 @@ window.SAVED = {
    "postUrl": "https://t.me/gastronom_super/3721",
    "srcUrl": "https://t.me/gastronom_super/3721",
    "srcKind": "post"
+  },
+  {
+   "n": 253,
+   "date": "2022-12-21",
+   "ts": 1671653406,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 9,
@@ -4925,6 +5096,25 @@ window.SAVED = {
    "srcKind": "channel"
   },
   {
+   "n": 5,
+   "date": "2022-11-25",
+   "ts": 1669392652,
+   "section": "other",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
+  },
+  {
    "n": 249,
    "date": "2022-11-22",
    "ts": 1669069744,
@@ -5013,6 +5203,25 @@ window.SAVED = {
    "srcKind": "search"
   },
   {
+   "n": 3,
+   "date": "2022-11-03",
+   "ts": 1667477644,
+   "section": "other",
+   "source": "Ирина Быковских || иероглифика 🇨🇳",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
+  },
+  {
    "n": 246,
    "date": "2022-10-31",
    "ts": 1667245942,
@@ -5057,6 +5266,25 @@ window.SAVED = {
    ],
    "srcUrl": "https://t.me/gastronom_super",
    "srcKind": "channel"
+  },
+  {
+   "n": 244,
+   "date": "2022-10-23",
+   "ts": 1666505912,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 243,
@@ -5141,6 +5369,25 @@ window.SAVED = {
    ],
    "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%A1%D0%B2%D0%B8%D0%BD%D0%B0%D1%8F%20%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BA%D0%B0%2C%20%D0%B7%D0%B0%D0%BF%D0%B5%D1%87%D1%91%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B2%20%D0%B4%D1%83%D1%85%D0%BE%D0%B2%D0%BA%D0%B5.%20%E2%8F%B0%D0%92%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D1%80%D0%B8%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%3A%20%D0%BC%D0%B0%D1%80%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%201%22",
    "srcKind": "search"
+  },
+  {
+   "n": 239,
+   "date": "2022-10-16",
+   "ts": 1665953653,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 238,
@@ -6812,6 +7059,25 @@ window.SAVED = {
    "srcKind": "search"
   },
   {
+   "n": 173,
+   "date": "2022-05-08",
+   "ts": 1652016818,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
+  },
+  {
    "n": 174,
    "date": "2022-05-08",
    "ts": 1652016818,
@@ -6934,6 +7200,25 @@ window.SAVED = {
    ],
    "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9D%D0%B0%20%D0%B2%D0%BE%D0%B9%D0%BD%D0%B5%20%D0%B5%D0%B4%D0%B2%D0%B0%20%D0%BB%D0%B8%20%D0%BD%D0%B5%20%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B8%D1%89%D0%B5%D0%B9%20%D1%81%D0%BE%D0%BB%D0%B4%D0%B0%D1%82%20%D0%B1%D1%8B%D0%BB%D0%B0%22",
    "srcKind": "search"
+  },
+  {
+   "n": 159,
+   "date": "2022-05-08",
+   "ts": 1652016690,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 141,
@@ -7148,6 +7433,25 @@ window.SAVED = {
    "srcKind": "channel"
   },
   {
+   "n": 151,
+   "date": "2022-05-08",
+   "ts": 1652016538,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
+  },
+  {
    "n": 152,
    "date": "2022-05-08",
    "ts": 1652016538,
@@ -7168,6 +7472,25 @@ window.SAVED = {
    ],
    "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%96%D0%B0%D1%80%D0%B5%D0%BD%D1%8B%D0%B5%20%D0%BA%D1%80%D0%B5%D0%B2%D0%B5%D1%82%D0%BA%D0%B8%20%D0%B2%20%D1%81%D0%BE%D0%B5%D0%B2%D0%BE%D0%BC%20%D1%81%D0%BE%D1%83%D1%81%D0%B5%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%F0%9F%91%88%F0%9F%8F%BB%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%20%F0%9F%93%8C%22",
    "srcKind": "search"
+  },
+  {
+   "n": 153,
+   "date": "2022-05-08",
+   "ts": 1652016538,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 154,
@@ -7212,6 +7535,25 @@ window.SAVED = {
    ],
    "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%9A%D0%90%D0%97%D0%90%D0%9D-%D0%9A%D0%95%D0%91%D0%90%D0%91%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%91%89%F0%9F%8F%BB%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%F0%9F%91%88%F0%9F%8F%BB%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%20%F0%9F%93%8C%22",
    "srcKind": "search"
+  },
+  {
+   "n": 156,
+   "date": "2022-05-08",
+   "ts": 1652016538,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 157,
@@ -7559,6 +7901,25 @@ window.SAVED = {
    ],
    "srcUrl": "https://www.google.com/search?q=site%3At.me%20%22%D0%96%D0%B0%D1%80%D0%BA%D0%BE%D0%B5%20%D0%98%D0%B7%20%D0%9C%D0%B8%D1%81%D1%81%D0%B8%D1%81%D0%B8%D0%BF%D0%B8%20%D0%98%D0%BD%D0%B3%D1%80%D0%B5%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%F0%9F%87%BA%F0%9F%87%B8%D0%A0%D0%95%D0%A6%D0%95%D0%9F%D0%A2%20%D0%A1%D0%BE%D0%BB%D1%8C%26%D0%9F%D0%B5%D1%80%D0%B5%D1%86%F0%9F%8D%B4%20%F0%9F%93%8C%22",
    "srcKind": "search"
+  },
+  {
+   "n": 126,
+   "date": "2022-05-08",
+   "ts": 1651999238,
+   "section": "food",
+   "source": "",
+   "channel": "",
+   "links": [],
+   "text": "",
+   "title": "",
+   "parts": [
+    {
+     "html": "<span class=\"void\">В экспорте у этого сообщения нет ни текста, ни вложений: похоже, видео или файл, которые клиент не выгрузил.</span>",
+     "media": []
+    }
+   ],
+   "srcUrl": "",
+   "srcKind": ""
   },
   {
    "n": 127,
