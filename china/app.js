@@ -454,11 +454,12 @@
     const savedEntry = (href, cn, title, note) => `<a class="myth-entry" href="${href}"><span class="myth-entry-cn">${cn}</span><span class="myth-entry-copy"><b>${title}</b><small>${note}</small></span><span class="myth-entry-go">→</span></a>`;
     const savedBlock = '<h2>Сохранённое из Telegram</h2>'
       + savedEntry('saved.html?sec=travel','旅','Поездки и маршруты','Города, маршруты, достопримечательности, практика поездок — 29 постов с фото')
-      + savedEntry('saved.html?sec=lang','语','Китайский язык и учёба','Методика, фонетика, аудирование, учебники, каналы и сериалы — 17 постов')
-      + savedEntry('saved.html?sec=culture','文','Культура, история и быт','Династии, эпохи, памятники, лекарства, повседневность — 7 постов')
+      + savedEntry('saved.html?sec=lang','语','Китайский язык и учёба','Методика, фонетика, аудирование, учебники, каналы и сериалы — 12 постов')
+      + savedEntry('saved.html?sec=culture','文','Культура, история и быт','Династии, эпохи, памятники, повседневность — 6 постов')
       + savedEntry('saved.html?sec=tea','茶','Чай','Рецепты и заметки о чае — 1 пост')
-      + savedEntry('saved.html?sec=food','食','Кулинария','Рецепты из канала «Кулинарные заметки» — 206 постов с фото')
-      + savedEntry('saved.html?sec=other','杂','Не по теме','Нейросети, промпты, техника, кино и прочее — 61 пост');
+      + savedEntry('saved.html?sec=food','食','Кулинария','Рецепты из канала «Кулинарные заметки» — 189 постов с фото')
+      + savedEntry('saved.html?sec=meds','药','Лекарства','Китайская аптека: простуда, кашель, горло, нос — 1 пост')
+      + savedEntry('saved.html?sec=other','杂','Не по теме','Нейросети, промпты, техника, кино и прочее — 59 постов');
     const cityBlock = '<h2>Путешествия</h2>' + savedEntry('cities.html','城','Города Китая','39 городов: обзор, история, современность, местные особенности. По книге «Города Китая», 2008 год');
     const basics = '<h2>Справочный портал</h2>' + mythBlock + cityBlock + savedBlock + '';
     return pageChrome('Справочники','Люди, учения и сохранённые материалы', basics+'<h2>Моё избранное</h2>'+content);
