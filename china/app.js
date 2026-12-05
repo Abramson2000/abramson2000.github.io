@@ -417,13 +417,10 @@
       '</div></div>'+
             '</section>';
 
-    const cards = data.tea.map(t => '<article class="content-card tea-card" id="'+esc(t.id)+'">'+
-      '<a class="row-link" href="tea.html#'+esc(t.id)+'"><h3>'+esc(t.title)+'</h3><small>'+esc(t.subtitle)+' · '+esc(t.rating)+'</small><p class="excerpt">'+esc(t.note)+'</p></a>'+
-      makeFavoriteButton({id:'tea:'+t.id, type:'чай', title:t.title, raw:t.subtitle+'. '+t.note+'. '+t.favoriteHint, source:'Дао чая'})+'</article>').join('');
-    return pageChrome('Дао чая','Китайский чай: виды, технология и личные дегустации',
-      intro+'<div class="tea-personal-header"><h2>Мои чаи и дегустации</h2><a class="back-btn" href="tea.html">Подробный чайный путеводитель →</a></div><div class="cards-grid">'+cards+'</div>');
+    return pageChrome('Дао чая','Справочник китайского чая', '<div class="tea-personal-header"><a class="back-btn" href="tea.html#best">Мои дегустации →</a></div>'+intro);
   }
 
+  
   function renderTrips(){
     const groups = [['plan','Планы'],['past','Прошедшие поездки']].map(([status,title]) => {
       const rows = data.trips.filter(t => t.status === status).map(t => `<article id="${t.id}" class="content-card trip-card"><div>
