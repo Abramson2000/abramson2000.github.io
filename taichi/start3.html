@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайчи · занятие 3</title>
+<style>
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f4f1ea;color:#285444;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.box{max-width:360px;text-align:center}
+h1{font-size:20px;margin:0 0 12px}
+p{margin:0 0 16px;opacity:.85}
+a.btn{display:inline-block;background:#285444;color:#f4f1ea;text-decoration:none;padding:14px 22px;border-radius:12px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Открываю занятие 3</h1>
+  <p id="msg">Записываю две тренировки и запускаю «Грудь + спина».</p>
+  <a class="btn" href="./?go=3">Открыть вручную</a>
+</div>
+<script>
+(function(){
+  var KEY='taichi-v2.0.0';
+  var d1=new Date('2026-11-04T10:00:00').getTime();
+  var d2=new Date('2026-11-06T10:00:00').getTime();
+  var prev={};
+  try{prev=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){prev={}}
+  var settings=prev.settings||{frequency:3,wake:true,vibrate:true};
+  var history=[
+    {n:1,title:'Грудь + трицепс',cycle:1,at:d1,min:27},
+    {n:2,title:'Спина + бицепс',cycle:1,at:d2,min:35}
+  ];
+  var st={cycle:1,step:2,history:history,feedback:prev.feedback||{},feedbackAt:prev.feedbackAt||{},running:null,settings:settings,resetAt:0};
+  try{
+    localStorage.setItem(KEY,JSON.stringify(st));
+    localStorage.setItem('taichi-keep-history','1');
+    document.getElementById('msg').textContent='Готово. Запускаю «Грудь + спина»…';
+    setTimeout(function(){location.replace('./?go=3');},500);
+  }catch(e){
+    document.getElementById('msg').textContent='Не удалось записать: '+e.message;
+  }
+})();
+</script>
+</body>
+</html>
