@@ -403,6 +403,7 @@
       '<div class="tea6-kick">六大茶类 · КЛАССИФИКАЦИЯ</div>'+
       '<h2>Классификация китайского чая</h2>'+
       '<p class="tea6-lead">Шесть основных классов <span class="tea6-cn">六大茶类</span> различаются прежде всего технологией обработки листа.</p>'+
+      '<a class="tea6-mini" href="tea/classification.html" style="margin:12px 0;display:flex"><img src="assets/tea/leaf-oolong.webp" alt="Чайный лист" loading="lazy"><span class="tea6-mini-txt"><span class="tea6-mini-cn">茶叶分类 · 六大茶类</span><span class="tea6-mini-ru">Подробная классификация и технологии</span><span class="tea6-mini-desc">Химия окисления, стадии обработки, 25 подгрупп, GB/T 30766 и ISO 20715 →</span></span></a>'+
       groupBlock('fix','группа фиксации')+
       groupBlock('wither','группа завяливания')+
       '<div class="tea6-group">'+
