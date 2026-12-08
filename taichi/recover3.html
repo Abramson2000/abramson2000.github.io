@@ -45,9 +45,9 @@ p.small{font-size:13px;opacity:.7;margin:12px 0 0}
       {n:3,title:'Грудь + спина',cycle:1,at:new Date('2026-12-07T10:00:00').getTime(),min:m('m3',prev3?Number(prev3.min)||0:0)}
     ];
     var st={cycle:1,step:3,history:hist,feedback:prev.feedback||{},feedbackAt:prev.feedbackAt||{},
-      running:null,settings:prev.settings||{frequency:3,wake:true,vibrate:true},resetAt:0};
+      running:null,settings:prev.settings||{frequency:3,wake:true,vibrate:true},resetAt:new Date('2026-12-01T00:00:00').getTime()};
     localStorage.setItem(KEY,JSON.stringify(st));
-    localStorage.setItem('taichi-keep-history','1');
+    localStorage.removeItem('taichi-keep-history');
     btn.textContent='Записано';
     location.replace('./');
   });
