@@ -19,24 +19,30 @@ p.small{font-size:13px;opacity:.7;margin:12px 0 0}
 <body>
 <div class="box">
   <h1>Три занятия</h1>
-  <div class="row"><b>№1 Грудь + трицепс</b><span>4 ноября</span><input id="m1" type="number" min="0" max="180" value="27"></div>
-  <div class="row"><b>№2 Спина + бицепс</b><span>6 ноября</span><input id="m2" type="number" min="0" max="180" value="35"></div>
+  <div class="row"><b>№1 Грудь + трицепс</b><span>4 декабря</span><input id="m1" type="number" min="0" max="180" value="27"></div>
+  <div class="row"><b>№2 Спина + бицепс</b><span>6 декабря</span><input id="m2" type="number" min="0" max="180" value="35"></div>
   <div class="row"><b>№3 Грудь + спина</b><span>7 декабря</span><input id="m3" type="number" min="0" max="180" value="0"></div>
   <button id="go">Записать и открыть</button>
   <p class="small">Впиши минуты для вчерашнего занятия — остальные уже известны.</p>
 </div>
 <script>
 (function(){
+  try{
+    var cur=JSON.parse(localStorage.getItem('taichi-v2.0.0')||'{}')||{};
+    var t=(cur.history||[]).filter(function(x){return Number(x.n)===3}).pop();
+    if(t){document.getElementById('m3').value=String(Number(t.min)||0)}
+  }catch(e){}
   var btn=document.getElementById('go');
   btn.addEventListener('click',function(){
     var KEY='taichi-v2.0.0';
     var prev={};
     try{prev=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){prev={}}
     function m(id,def){var v=parseInt(document.getElementById(id).value,10);return isNaN(v)?def:Math.max(0,v)}
+    var prev3=(prev.history||[]).filter(function(x){return Number(x.n)===3&&Number(x.cycle)===1}).pop();
     var hist=[
-      {n:1,title:'Грудь + трицепс',cycle:1,at:new Date('2026-11-04T10:00:00').getTime(),min:m('m1',27)},
-      {n:2,title:'Спина + бицепс',cycle:1,at:new Date('2026-11-06T10:00:00').getTime(),min:m('m2',35)},
-      {n:3,title:'Грудь + спина',cycle:1,at:new Date('2026-12-07T10:00:00').getTime(),min:m('m3',0)}
+      {n:1,title:'Грудь + трицепс',cycle:1,at:new Date('2026-12-04T10:00:00').getTime(),min:m('m1',27)},
+      {n:2,title:'Спина + бицепс',cycle:1,at:new Date('2026-12-06T10:00:00').getTime(),min:m('m2',35)},
+      {n:3,title:'Грудь + спина',cycle:1,at:new Date('2026-12-07T10:00:00').getTime(),min:m('m3',prev3?Number(prev3.min)||0:0)}
     ];
     var st={cycle:1,step:3,history:hist,feedback:prev.feedback||{},feedbackAt:prev.feedbackAt||{},
       running:null,settings:prev.settings||{frequency:3,wake:true,vibrate:true},resetAt:0};
