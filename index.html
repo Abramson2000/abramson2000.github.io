@@ -1457,7 +1457,7 @@ textarea.priv-note { width: 100%; min-height: 70px; border: 1px solid var(--line
     <div class="topbar-inner">
       <div class="topbar-row">
         <span class="brand" id="brandTap" role="button" tabindex="0" aria-label="Меню"><img src="logo.jpg" class="brand-logo" alt="" /><span class="brand-name">Атлас</span></span>
-        <span id="brandVersion" class="brand-version">© Abramson</span>
+        <span id="brandVersion" class="brand-version">© Abramson</span><button id="btnUpdate" title="Обновить приложение" aria-label="Обновить" style="margin-left:8px;background:none;border:1px solid var(--line);border-radius:8px;width:30px;height:30px;line-height:1;font-size:15px;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center">⟳</button>
       </div>
       <div id="diag" style="display:none;font-size:10px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%"></div>
     </div>
@@ -10596,6 +10596,29 @@ if ('serviceWorker' in navigator) {
 }
 const offSyncBtn = document.getElementById('offSync');
 if (offSyncBtn) offSyncBtn.addEventListener('click', () => { OFF.blocked = false; offFlush(); });
+
+/* 6.20.0: постоянная кнопка «Обновить» — снимает кэш и тянет свежий код */
+(function(){
+  const btn=document.getElementById('btnUpdate');
+  if(!btn) return;
+  let busy=false;
+  btn.addEventListener('click', async () => {
+    if(busy) return;
+    busy=true; btn.style.opacity='.5';
+    try{
+      if('serviceWorker' in navigator){
+        const reg=await navigator.serviceWorker.getRegistration();
+        if(reg&&reg.update){ try{ await reg.update(); }catch(e){} }
+      }
+      try{
+        const keys=await caches.keys();
+        await Promise.all(keys.filter(k=>k.startsWith('crm-app-')||k.startsWith('crm-data-')).map(k=>caches.delete(k)));
+      }catch(e){}
+    }catch(e){}
+    const u=new URL(location.href); u.searchParams.set('r',String(Date.now()));
+    location.replace(u.toString());
+  });
+})();
 
 /* 6.7.0: проверяем обновление при возврате и показываем плашку */
 (function(){
