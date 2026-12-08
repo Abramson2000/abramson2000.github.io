@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайчи · диагностика</title>
+<style>
+body{margin:0;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#F4F1EA;color:#18302a;padding:16px}
+h1{font-size:18px;margin:0 0 12px;color:#285444}
+h2{font-size:14px;margin:18px 0 6px;color:#285444;text-transform:uppercase;letter-spacing:.04em}
+pre{background:#fff;border:1px solid #dfe6e0;border-radius:10px;padding:10px;white-space:pre-wrap;word-break:break-word;font-size:12px;margin:0}
+textarea{width:100%;height:150px;margin-top:10px;border:1px solid #dfe6e0;border-radius:10px;padding:10px;font-size:12px}
+button{margin-top:10px;padding:10px 14px;border:0;border-radius:10px;background:#285444;color:#F4F1EA;font:600 14px inherit}
+</style>
+</head>
+<body>
+<h1>Диагностика Тайчи</h1>
+<div id="out"><pre>читаю…</pre></div>
+<textarea id="copy" readonly placeholder="здесь появится текст для отправки"></textarea>
+<button id="sel">Выделить всё</button>
+<script src="../supabase.v139.min.js?v=139"></script>
+<script>
+const SB_URL='https://mkehzkobjxnjobkqeiwt.supabase.co';
+const SB_KEY='sb_publishable_4RVlpOkywKmEjsnKsHpRiA_q_Af-f0v';
+const KEY='taichi-v2.0.0';
+function fmt(t){try{return new Date(t).toLocaleString('ru-RU')}catch(e){return String(t)}}
+(async function(){
+  const lines=[];
+  lines.push('дата проверки: '+new Date().toLocaleString('ru-RU'));
+  let st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){lines.push('ЛОКАЛЬНО: не читается ('+e.message+')')}
+  lines.push('');
+  lines.push('=== ЛОКАЛЬНО (на этом устройстве)');
+  lines.push('цикл: '+st.cycle+' | шаг: '+st.step+' | resetAt: '+(st.resetAt||0));
+  lines.push('флаг keep-history: '+(localStorage.getItem('taichi-keep-history')||'нет'));
+  lines.push('незавершённая: '+(st.running?('№'+st.running.n):'нет'));
+  const h=st.history||[];
+  lines.push('тренировок в истории: '+h.length);
+  h.slice().sort((a,b)=>a.at-b.at).forEach(function(x){
+    lines.push('  №'+x.n+' · '+fmt(x.at)+' · '+(x.min||0)+' мин · '+x.title);
+  });
+  lines.push('');
+  lines.push('=== СЕРВЕР');
+  try{
+    const sb=window.supabase.createClient(SB_URL,SB_KEY);
+    const s=await sb.auth.getSession();
+    const sess=s&&s.data&&s.data.session;
+    if(!sess||!sess.user){lines.push('не выполнен вход — сервер не проверить');}
+    else{
+      lines.push('пользователь: '+sess.user.email+' (id '+sess.user.id.slice(0,8)+'…)');
+      const r=await sb.from('taichi_events').select('event_key,kind,client_ms,payload').eq('user_id',sess.user.id).order('client_ms',{ascending:false}).limit(400);
+      if(r.error){lines.push('ошибка чтения: '+r.error.message)}
+      else{
+        const rows=r.data||[];
+        const byKind={};
+        rows.forEach(function(x){byKind[x.kind]=(byKind[x.kind]||0)+1});
+        lines.push('строк: '+rows.length+' | по видам: '+JSON.stringify(byKind));
+        const snaps=rows.filter(function(x){return x.kind==='snapshot'});
+        if(snaps.length){
+          const p=snaps[0].payload||{};
+          lines.push('последний снимок: '+fmt(Number(snaps[0].client_ms)));
+          lines.push('  в нём: цикл '+p.cycle+', шаг '+p.step+', тренировок '+((p.history||[]).length)+', resetAt '+(p.resetAt||0));
+          (p.history||[]).slice().sort((a,b)=>a.at-b.at).forEach(function(x){
+            lines.push('   • №'+x.n+' · '+fmt(x.at)+' · '+(x.min||0)+' мин');
+          });
+        }else{
+          const w=rows.filter(function(x){return x.kind==='workout'});
+          lines.push('снимков нет; старых событий workout: '+w.length);
+          w.sort((a,b)=>a.client_ms-b.client_ms).forEach(function(x){
+            const p=x.payload||{};
+            lines.push('   • №'+p.n+' · '+fmt(Number(p.at))+' · '+(p.min||0)+' мин');
+          });
+        }
+        const rst=rows.filter(function(x){return x.kind==='reset'});
+        if(rst.length)lines.push('метки сброса: '+rst.map(function(x){return fmt(Number(x.client_ms))}).join(', '));
+      }
+    }
+  }catch(e){lines.push('сбой запроса: '+(e.message||e))}
+  const text=lines.join('\n');
+  document.getElementById('out').innerHTML='<pre>'+text.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})+'</pre>';
+  document.getElementById('copy').value=text;
+})();
+document.getElementById('sel').addEventListener('click',function(){
+  const t=document.getElementById('copy');t.focus();t.select();
+});
+</script>
+</body>
+</html>
