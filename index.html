@@ -1433,6 +1433,17 @@ textarea.priv-note { width: 100%; min-height: 70px; border: 1px solid var(--line
 .update-bar span{flex:1;min-width:0}
 .update-bar button{border:0;border-radius:12px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;background:#fff;color:#1d2b25;cursor:pointer}
 .update-bar .upd-close{background:transparent;color:rgba(255,255,255,.75);font-size:20px;padding:4px 8px;font-weight:400}
+
+/* 6.19.23: кнопка обновления в нижней панели + скрытие плашки версии на телефоне */
+.btn-upd { flex: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); color: var(--muted); font-size: 16px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: .7; }
+.btn-upd:active { opacity: 1; background: var(--bg); }
+@media (max-width: 899px) {
+  .brand-version { display: none !important; }
+  .topbar-inner { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+}
+@media (max-width: 360px) { .btn-upd { width: 30px; height: 30px; font-size: 14px; } }
 </style>
   <script>window.__d={t:Date.now(),m:[]};setInterval(function(){var e=document.getElementById('diag');if(e&&!e.__on)e.__on=1;if(e&&window.__shDiag)e.textContent='diag: '+(Date.now()-window.__d.t)+'ms'+(window.__d.m.length?' | '+window.__d.m.join(' | '):'');},1000);window.__shDiag=(location.search.indexOf('diag=1')>=0);if(window.__shDiag){var e=document.getElementById('diag');if(e)e.style.display='block';}</script>
 
@@ -2704,7 +2715,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.19.22';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.19.23';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
