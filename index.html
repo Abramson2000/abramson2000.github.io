@@ -6422,7 +6422,7 @@ function renderWorklistDetail(key, c, people) {
         <div class="nastya-next">
           <span>Когда связаться:</span>
           <input type="date" id="wl-next-date" value="${esc(c.next_contact || '')}" ${readOnly ? 'disabled' : ''} />
-          <button id="wl-add-person" title="Добавить контакт" style="margin-left:auto;width:34px;height:34px;border:none;border-radius:50%;background:var(--brand);color:#fff;font-size:22px;line-height:1;cursor:pointer;flex:none" ${canManage ? '' : 'disabled'}>+</button>
+          <button id="wl-add-person" title="Добавить контакт" style="margin-left:auto;width:34px;height:34px;border:none;border-radius:50%;background:var(--brand);color:#fff;font-size:22px;line-height:1;cursor:pointer;flex:none" ${canManage ? '' : 'disabled'}>+</button><button id="wl-import-vcf" title="Импорт из визитки" style="margin-left:8px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--brand);font-size:17px;line-height:1;cursor:pointer;flex:none" ${canManage ? '' : 'disabled'}>📇</button>
         </div>
         <div style="font-size:12px;color:#999;margin:12px 0 4px">Ситуация</div>
         <textarea class="nastya-notes" data-id="${c.id}" ${readOnly ? 'readonly' : ''} placeholder="Ситуация, договорённости, следующие шаги…">${esc(c.situation || '')}</textarea>
@@ -6565,6 +6565,8 @@ function renderWorklistDetail(key, c, people) {
     if (e.target.closest('.np-name')) openPersonEdit(row.dataset.person, people);
   });
   const addBtn = document.getElementById('wl-add-person');
+  const vcfBtn = document.getElementById('wl-import-vcf');
+  if (vcfBtn) vcfBtn.addEventListener('click', () => { if (!canManage) return; openVcfImport(c.id); });
   if (addBtn) addBtn.addEventListener('click', () => {
     if (!canManage) return;
     const listEl = view.querySelector('.list');
@@ -8598,6 +8600,135 @@ async function saveClinic(id) {
   await syncPairTags(id, tags);   // v3.37.0: классификация парной записи той же клиники
 
   closeModal(); toast('Сохранено'); render(); updateFiltersUI(); refreshCounts();
+}
+
+// ---------- импорт из визитки (vCard) ----------
+function vcfDecode(v) {
+  let s = String(v || '');
+  if (/=[0-9A-F]{2}/i.test(s)) {
+    try {
+      const bytes = [];
+      for (let i = 0; i < s.length; i++) {
+        if (s[i] === '=' && /[0-9A-F]{2}/i.test(s.substr(i + 1, 2))) { bytes.push(parseInt(s.substr(i + 1, 2), 16)); i += 2; }
+        else if (s[i] === '\\') { i++; bytes.push(s.charCodeAt(i)); }
+        else bytes.push(s.charCodeAt(i));
+      }
+      s = new TextDecoder('utf-8').decode(new Uint8Array(bytes));
+    } catch (_) {}
+  }
+  return s.replace(/\\n/gi, '\n').replace(/\\,/g, ',').replace(/\\;/g, ';').trim();
+}
+function parseVcards(text) {
+  const out = [];
+  const src = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  // разворачиваем перенесённые строки (начинаются с пробела или табуляции)
+  const lines = [];
+  src.split('\n').forEach(ln => {
+    if ((ln.startsWith(' ') || ln.startsWith('\t')) && lines.length) lines[lines.length - 1] += ln.slice(1);
+    else lines.push(ln);
+  });
+  let cur = null;
+  lines.forEach(ln => {
+    const up = ln.toUpperCase();
+    if (up.startsWith('BEGIN:VCARD')) { cur = { fn: '', n: '', tels: [], emails: [], title: '', org: '' }; return; }
+    if (up.startsWith('END:VCARD')) {
+      if (cur) {
+        const nParts = String(cur.n || '').split(';');
+        const fromN = [nParts[1], nParts[0], nParts[2]].map(x => (x || '').trim()).filter(Boolean).join(' ');
+        const name = (cur.fn || fromN || '').trim();
+        if (name) out.push({
+          name,
+          position: [cur.title, cur.org].map(x => (x || '').trim()).filter(Boolean).join(', '),
+          phones: cur.tels.slice(0, 3),
+          email: cur.emails[0] || ''
+        });
+      }
+      cur = null; return;
+    }
+    if (!cur) return;
+    const ci = ln.indexOf(':');
+    if (ci < 0) return;
+    const head = ln.slice(0, ci), val = ln.slice(ci + 1);
+    const key = head.split(';')[0].toUpperCase();
+    if (key === 'FN') cur.fn = vcfDecode(val);
+    else if (key === 'N') cur.n = vcfDecode(val);
+    else if (key === 'TEL') {
+      const v = vcfDecode(val).replace(/^tel:/i, '').trim();
+      if (v) cur.tels.push(v);
+    } else if (key === 'EMAIL') {
+      const v = vcfDecode(val).trim();
+      if (v) cur.emails.push(v);
+    } else if (key === 'TITLE') cur.title = vcfDecode(val);
+    else if (key === 'ORG') cur.org = vcfDecode(val).split(';')[0];
+  });
+  return out;
+}
+async function openVcfImport(presetClinicId) {
+  const clinics = (await listAllClinics()).filter(c => !c.markedDel);
+  openModal('Импорт из визитки', `
+    <div class="field"><label>Учреждение (клиника) *</label>${clinicPickerHtml(clinics, presetClinicId || '')}</div>
+    <div class="field"><label>Файл визитки (.vcf)</label>
+      <input type="file" id="vcf_file" accept=".vcf,text/vcard,text/x-vcard,text/plain" />
+      <div class="small" style="margin-top:6px;color:#777">iPhone: Контакты → человек → Поделиться → «Сохранить в Файлы», потом выбери файл здесь. Можно выбрать сразу несколько человек, если выгрузить всю книжку.</div>
+    </div>
+    <div id="vcf_list"></div>
+    <button class="btn" id="vcf_save">Добавить</button>
+  `);
+  let parsed = [];
+  const renderList = () => {
+    const box = document.getElementById('vcf_list');
+    if (!box) return;
+    if (!parsed.length) { box.innerHTML = '<div class="small" style="color:#777">Файл ещё не выбран.</div>'; return; }
+    box.innerHTML = '<div class="small" style="margin:8px 0;color:#777">Найдено контактов: ' + parsed.length + '</div>' + parsed.map((p, i) => `
+      <div class="vcf-item" data-i="${i}" style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px">
+        <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" class="vcf-on" checked /> ${esc(p.name)}</label>
+        <input class="vcf-name" style="margin-top:8px" value="${esc(p.name)}" placeholder="ФИО" />
+        <input class="vcf-pos" style="margin-top:6px" value="${esc(p.position || '')}" placeholder="Должность" />
+        <input class="vcf-phone" style="margin-top:6px" value="${esc(fmtPhone(p.phones[0] || ''))}" placeholder="Телефон" inputmode="tel" />
+        <input class="vcf-email" style="margin-top:6px" value="${esc(p.email || '')}" placeholder="Email" />
+      </div>`).join('');
+  };
+  renderList();
+  const fileEl = document.getElementById('vcf_file');
+  fileEl.addEventListener('change', async () => {
+    const f = fileEl.files && fileEl.files[0];
+    if (!f) return;
+    try {
+      parsed = parseVcards(await f.text());
+      renderList();
+      if (!parsed.length) toast('В файле не нашлось контактов');
+    } catch (e) { toast('Не удалось прочитать файл: ' + (e.message || e)); }
+  });
+  document.getElementById('vcf_save').addEventListener('click', async () => {
+    const sel = document.getElementById('f_clinic');
+    const clinicId = sel && sel.value ? Number(sel.value) : null;
+    if (!clinicId) { toast('Выберите клинику'); return; }
+    const items = [...document.querySelectorAll('#vcf_list .vcf-item')].filter(el => el.querySelector('.vcf-on').checked);
+    if (!items.length) { toast('Нет выбранных контактов'); return; }
+    const clinic = await getClinic(clinicId);
+    let ok = 0, fail = 0;
+    for (const el of items) {
+      const fullName = el.querySelector('.vcf-name').value.trim();
+      if (!fullName) { fail++; continue; }
+      try {
+        await addPerson({
+          fullName,
+          position: el.querySelector('.vcf-pos').value.trim(),
+          region: clinic ? (clinic.region || '') : '',
+          city: clinic ? (clinic.city || '') : '',
+          clinicId,
+          phone: el.querySelector('.vcf-phone').value.trim(),
+          email: el.querySelector('.vcf-email').value.trim(),
+          situation: '',
+          tags: []
+        });
+        ok++;
+      } catch (e) { fail++; }
+    }
+    closeModal();
+    toast('Добавлено: ' + ok + (fail ? ' · не удалось: ' + fail : ''));
+    render(); updateFiltersUI(); refreshCounts();
+  });
 }
 
 async function openPersonForm(id, presetClinicId, opts) {
