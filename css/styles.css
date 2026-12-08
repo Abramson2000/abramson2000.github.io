@@ -370,6 +370,12 @@ body.logged-out .toast { display: none !important; }
 }
 .sidebar-nav .tab .cnt:empty { display: none; }
 
+/* 6.19.22: на телефоне плашка версии в правом верхнем углу перекрывала элементы — убираем */
+@media (max-width: 899px) {
+  .brand-version { display: none !important; }
+  .topbar-inner { padding-right: calc(16px + env(safe-area-inset-right)); padding-left: calc(16px + env(safe-area-inset-left)); }
+}
+
 @media (min-width: 900px) {
   .sidebar { display: flex; }
   .topbar { display: none; }
