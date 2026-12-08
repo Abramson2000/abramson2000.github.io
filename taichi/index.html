@@ -68,6 +68,9 @@ h3{font-size:16px;margin:0 0 6px}
 .cal-day{min-height:58px;border-radius:11px;background:#F7F9F7;padding:6px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .cal-day.blank{background:transparent}
 .cal-day.today{box-shadow:inset 0 0 0 1px var(--line)}
+.cal-nav{display:flex;align-items:center;gap:10px}
+.cal-arrow{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;color:inherit;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cal-arrow:active{background:#E9EEE9}
 .cal-day.trained{background:var(--sel);box-shadow:inset 0 0 0 1px var(--line)}
 .cal-day b{font-size:14px;line-height:1}
 .cal-day span{font-size:10px;color:var(--primary);font-weight:700;white-space:nowrap}
@@ -431,8 +434,11 @@ function render(){
   else if(VIEW==='workout')renderWorkout(v);
   else if(VIEW==='done')renderDone(v);
 }
+let CAL_SHIFT=0;
 function monthCalendarHtml(){
-  const hist=state().history||[], now=new Date(), y=now.getFullYear(), m=now.getMonth();
+  const hist=state().history||[], now=new Date();
+  const base=new Date(now.getFullYear(),now.getMonth()+CAL_SHIFT,1);
+  const y=base.getFullYear(), m=base.getMonth();
   const first=new Date(y,m,1), days=new Date(y,m+1,0).getDate();
   const offset=(first.getDay()+6)%7;
   const byDay={};
@@ -444,15 +450,19 @@ function monthCalendarHtml(){
       byDay[k].min+=(Number(h.min)||0);byDay[k].count++;
     }
   });
+  const total=Object.keys(byDay).reduce(function(a,k){return a+byDay[k].count},0);
   const wd=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
   let cells=wd.map(function(x){return '<div class="cal-head">'+x+'</div>'}).join('');
   for(let i=0;i<offset;i++)cells+='<div class="cal-day blank"></div>';
   for(let d=1;d<=days;d++){
-    const x=byDay[d],isToday=d===now.getDate();
+    const x=byDay[d],isToday=(CAL_SHIFT===0&&d===now.getDate());
     cells+='<div class="cal-day '+(x?'trained ':'')+(isToday?'today':'')+'"><b>'+d+'</b>'+(x?'<span>'+x.min+' мин</span>':'')+'</div>';
   }
-  const month=now.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
-  return '<div class="month-title"><h2>Календарь тренировок</h2><span class="small">'+month+'</span></div><div class="calendar">'+cells+'</div>';
+  const month=base.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+  const nav='<div class="cal-nav"><button class="cal-arrow" data-cal="-1" aria-label="Предыдущий месяц">‹</button>'+
+    '<span class="small">'+month+(total?' · '+total+' тренировк'+(total===1?'а':(total<5?'и':'')  ):'')+'</span>'+
+    '<button class="cal-arrow" data-cal="1" aria-label="Следующий месяц">›</button></div>';
+  return '<div class="month-title"><h2>Календарь тренировок</h2>'+nav+'</div><div class="calendar">'+cells+'</div>';
 }
 function renderHome(v){
   const s=state(),n=currentN(),w=workout(n),pct=Math.round((s.step/15)*100),hist=s.history.slice(-8).reverse();
@@ -572,6 +582,8 @@ function renderSettings(v){
   '<div class="set-group"><h2>Режим</h2><div class="set-row"><div><b>Тренировок в неделю</b><div class="small">Оптимально 3; четвёртая — только если восстановился и нет боли.</div></div><select id="freq"><option value="3" '+(st.frequency===3?'selected':'')+'>3 раза</option><option value="4" '+(st.frequency===4?'selected':'')+'>4 раза</option></select></div></div><div class="set-group"><h2>Во время тренировки</h2><div class="set-row"><div><b>Не гасить экран</b><div class="small">Если браузер поддерживает Wake Lock, экран останется включён. Если нет — таймер всё равно восстановится по реальному времени.</div></div><label class="toggle"><input type="checkbox" id="wake" '+(st.wake?'checked':'')+'> Включено</label></div><div class="set-row"><div><b>Вибрация после отдыха</b></div><label class="toggle"><input type="checkbox" id="vib" '+(st.vibrate?'checked':'')+'> Включено</label></div></div><div class="set-group"><h2>Прогресс</h2><p class="small">Сброс удалит историю, оценки нагрузки и вернёт программу на круг 1, занятие 1.</p><button class="btn danger" id="reset">Сбросить программу</button></div><div class="set-group"><h2>Резервная копия истории</h2><p class="small">Резервная копия на случай потери доступа к устройству. Импорт объединяет занятия и не удаляет имеющиеся записи.</p><div class="controls"><button class="btn soft" id="exportHistory">Сохранить историю в файл</button><label class="btn ghost" style="cursor:pointer">Загрузить историю из файла<input id="importHistory" type="file" accept=".json,application/json" style="display:none"></label></div></div><div class="controls"><button class="btn" id="saveSettings">Сохранить</button></div></div></div>';
 }
 document.addEventListener('click',function(ev){
+  const ca=ev.target.closest('[data-cal]');
+  if(ca){CAL_SHIFT+=Number(ca.dataset.cal)||0;render();return}
   const t=ev.target.closest('[data-go],[data-tab],[data-open],[data-start],[data-exit]');
   if(!t)return;
   if(t.dataset.exit){releaseWake();VIEW='home';render();return}
