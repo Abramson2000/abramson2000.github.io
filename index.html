@@ -2704,7 +2704,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.19.20';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.19.21';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -10587,6 +10587,21 @@ async function offFlush() {
 }
 window.addEventListener('online', () => { offRender(); offFlush(); });
 window.addEventListener('offline', () => { offRender(); toast('Нет сети — правки сохранятся на устройстве и уйдут, когда появится связь'); });
+/* 6.19.21: принудительный сброс кэша по ссылке /?reset=1 */
+(async function forceReset(){
+  try{
+    const q = new URLSearchParams(location.search);
+    if(!q.get('reset')) return;
+    if('serviceWorker' in navigator){
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister().catch(()=>{})));
+    }
+    try{ const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }catch(e){}
+    try{ sessionStorage.clear(); }catch(e){}
+    const u = new URL(location.href); u.search = ''; u.searchParams.set('fresh', String(Date.now()));
+    location.replace(u.toString());
+  }catch(e){}
+})();
 if ('serviceWorker' in navigator) {
   const SW_BUILD = 'offline-safe-24';
   navigator.serviceWorker.register('sw.js?v=' + SW_BUILD, { updateViaCache: 'none' }).catch(() => {});
