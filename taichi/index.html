@@ -4,11 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#FBFCF9" />
-<meta name="app-version" content="2.1.6" />
+<meta name="app-version" content="3.0.0" />
 <title>Тайчи · программа тренировок</title>
-<link rel="icon" type="image/png" href="assets/brand/app-mark.png?v=2.1.6" />
-<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/app-mark.png?v=2.1.6" />
-<link rel="manifest" href="manifest.webmanifest?v=2.1.6" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/app/favicon-32.png?v=3.0.0" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/app/favicon-16.png?v=3.0.0" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/app/apple-touch-icon.png?v=3.0.0" />
+<link rel="manifest" href="manifest.webmanifest?v=3.0.0" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Тайчи" />
@@ -22,7 +23,7 @@ html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.48;background:url("assets/backgrounds/route-relief-desktop.png?v=2.1.6") center/cover no-repeat}
+.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.48;background:url("assets/backgrounds/route-relief-desktop.png?v=3.0.0") center/cover no-repeat}
 .bg::after{content:"";position:absolute;inset:0;background:rgba(251,252,249,.35)}
 .topbar{position:sticky;top:0;z-index:30;background:rgba(251,252,249,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--div)}
 .topbar .inner{max-width:1280px;margin:auto;padding:12px 28px;display:flex;align-items:center;gap:24px}
@@ -74,7 +75,7 @@ h3{font-size:16px;margin:0 0 6px}
 .month-title h2{margin:0}
 .route-card{overflow:hidden;position:relative}
 .route-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
-.route-wrap{position:relative;max-width:940px;height:460px;margin:auto;border-radius:16px;overflow:hidden;background:linear-gradient(rgba(251,252,249,.45),rgba(251,252,249,.72)),url("assets/backgrounds/route-relief-desktop.png?v=2.1.6") center/cover no-repeat}
+.route-wrap{position:relative;max-width:940px;height:460px;margin:auto;border-radius:16px;overflow:hidden;background:linear-gradient(rgba(251,252,249,.45),rgba(251,252,249,.72)),url("assets/backgrounds/route-relief-desktop.png?v=3.0.0") center/cover no-repeat}
 .route-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .route-svg polyline{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:2 1.8;stroke-linecap:round;stroke-linejoin:round}
 .node{position:absolute;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 2px 6px rgba(23,40,32,.08);z-index:2}
@@ -134,7 +135,7 @@ select,input{width:100%;min-height:44px;border:1px solid var(--div);border-radiu
   .detail-side{position:static}
 }
 @media(max-width:720px){
-  .bg{background-image:url("assets/backgrounds/route-relief-mobile.png?v=2.1.6")}
+  .bg{background-image:url("assets/backgrounds/route-relief-mobile.png?v=3.0.0")}
   .topbar{display:none}
   .shell{padding:0 14px calc(78px + env(safe-area-inset-bottom))}
   .m-head{display:flex;padding:13px 0 7px}
@@ -146,7 +147,7 @@ select,input{width:100%;min-height:44px;border:1px solid var(--div);border-radiu
   .calendar{gap:4px}
   .cal-day{min-height:49px;padding:4px 2px}
   .cal-day span{font-size:9px}
-  .route-wrap{height:930px;background-image:linear-gradient(rgba(251,252,249,.38),rgba(251,252,249,.72)),url("assets/backgrounds/route-relief-mobile.png?v=2.1.6")}
+  .route-wrap{height:930px;background-image:linear-gradient(rgba(251,252,249,.38),rgba(251,252,249,.72)),url("assets/backgrounds/route-relief-mobile.png?v=3.0.0")}
   .node{width:48px;height:48px}
   .node-label{width:100px}
   .ex-row{grid-template-columns:58px minmax(0,1fr)}
@@ -174,23 +175,23 @@ select,input{width:100%;min-height:44px;border:1px solid var(--div);border-radiu
 <div class="bg"></div>
 <header class="topbar">
   <div class="inner">
-    <a class="brand" href="#" data-go="home"><img src="assets/brand/wordmark-horizontal.png?v=2.1.6" alt="Тайчи"></a>
+    <a class="brand" href="#" data-go="home"><img src="assets/brand/wordmark-horizontal.png?v=3.0.0" alt="Тайчи"></a>
     <nav class="nav" id="nav"></nav>
   </div>
 </header>
 <div class="shell">
-  <div class="m-head"><img src="assets/brand/wordmark-horizontal.png?v=2.1.6" alt="Тайчи"><span class="version-label">v2.1.6</span></div>
+  <div class="m-head"><img src="assets/brand/wordmark-horizontal.png?v=3.0.0" alt="Тайчи"><span class="version-label">v3.0.0</span></div>
   <main id="view"></main>
-  <div class="footer">v2.1.6 · Тайчи</div>
+  <div class="footer">v3.0.0 · Тайчи</div>
 </div>
 <nav class="tabs" id="tabs">
-  <button class="tab" data-tab="home"><img src="assets/icons/nav-home.png?v=2.1.6" alt=""><span>Главная</span></button>
-  <button class="tab" data-tab="program"><img src="assets/icons/nav-program.png?v=2.1.6" alt=""><span>Программа</span></button>
-  <button class="tab" data-tab="settings"><img src="assets/icons/nav-settings.png?v=2.1.6" alt=""><span>Настройки</span></button>
+  <button class="tab" data-tab="home"><img src="assets/icons/nav-home.png?v=3.0.0" alt=""><span>Главная</span></button>
+  <button class="tab" data-tab="program"><img src="assets/icons/nav-program.png?v=3.0.0" alt=""><span>Программа</span></button>
+  <button class="tab" data-tab="settings"><img src="assets/icons/nav-settings.png?v=3.0.0" alt=""><span>Настройки</span></button>
 </nav>
 <script src="../supabase.v139.min.js?v=139"></script>
 <script>
-const VERSION='2.1.6';
+const VERSION='3.0.0';
 const STORE='taichi-v2.0.0'; // НЕ МЕНЯТЬ: локальная история v2.0.0
 const TAICHI_SB_URL='https://mkehzkobjxnjobkqeiwt.supabase.co';
 const TAICHI_SB_KEY='sb_publishable_4RVlpOkywKmEjsnKsHpRiA_q_Af-f0v';
@@ -275,6 +276,30 @@ function showCloudStatus(message){
   if(el)el.textContent=message;
 }
 function cloudTable(){return cloud.from('taichi_events')}
+function snapPayload(s){
+  return {cycle:Number(s.cycle)||1,step:Number(s.step)||0,history:s.history||[],
+    feedback:s.feedback||{},feedbackAt:s.feedbackAt||{},settings:s.settings||{frequency:3,wake:true,vibrate:true},
+    resetAt:Number(s.resetAt)||0};
+}
+function snapSig(p){
+  return JSON.stringify({c:p.cycle,s:p.step,h:(p.history||[]).map(function(x){return [x.at,x.cycle,x.n,x.min||0]}),
+    f:p.feedback,a:p.feedbackAt,st:p.settings,r:p.resetAt});
+}
+async function pullSnapshot(user){
+  const r=await cloudTable().select('event_key,kind,client_ms,payload')
+    .eq('user_id',user.id).eq('kind','snapshot')
+    .order('client_ms',{ascending:false}).limit(1);
+  if(r.error)throw r.error;
+  const row=(r.data||[])[0];
+  return row?{ms:Number(row.client_ms),data:row.payload}:null;
+}
+async function pushSnapshot(user,payload){
+  const ms=Date.now();
+  const key='snap-'+ms+'-'+Math.random().toString(36).slice(2,8);
+  const r=await cloudTable().insert({user_id:user.id,event_key:key,kind:'snapshot',client_ms:ms,payload:payload});
+  if(r.error)throw r.error;
+  return ms;
+}
 async function syncCloud(){
   if(!cloud||!cloudUser||!navigator.onLine)return false;
   if(cloudBusy)return cloudBusy;
@@ -283,66 +308,28 @@ async function syncCloud(){
     try{
       const user=await signedIn();
       if(!user||user.id!==cloudUser.id){cloudUser=null;showCloudStatus('Нужен вход');return false}
-      const local=state();
       const owner=localStorage.getItem('taichi-cloud-owner-v1');
-      if(owner&&owner!==user.id){showCloudStatus('Данные относятся к другому аккаунту — экспортируй историю');return false}
-      // Load remote events BEFORE attempting writes, then upload only local-only events.
-      let rows=[],page=0;
-      while(true){
-        const {data,error}=await cloudTable().select('event_key,kind,client_ms,payload').eq('user_id',user.id).order('client_ms',{ascending:true}).range(page*500,page*500+499);
-        if(error)throw error;
-        rows.push(...(data||[]));
-        if(!data||data.length<500)break;
-        page++;if(page>40)throw Error('История превышает лимит синхронизации');
+      if(owner&&owner!==user.id){showCloudStatus('Данные другого аккаунта — сделай резервную копию');return false}
+      const local=state();
+      const remote=await pullSnapshot(user);
+      if(remote&&remote.data&&remote.data.history){
+        const r=remote.data;
+        const rReset=Number(r.resetAt)||0, lReset=Number(local.resetAt)||0;
+        if(rReset>lReset){
+          save({history:r.history||[],cycle:Number(r.cycle)||1,step:Number(r.step)||0,
+            resetAt:rReset,feedback:r.feedback||{},feedbackAt:r.feedbackAt||{},settings:r.settings||local.settings});
+        }else{
+          const merged=mergeWorkoutHistory(local.history,r.history,lReset);
+          const pr=routeProgress(merged);
+          save({history:merged,cycle:pr.cycle,step:pr.step,resetAt:lReset,
+            feedback:Object.assign({},r.feedback||{},local.feedback||{}),
+            feedbackAt:Object.assign({},r.feedbackAt||{},local.feedbackAt||{}),
+            settings:local.settings||r.settings});
+        }
       }
-      if(window.SEED_CLEAR_RESET){
-        window.SEED_CLEAR_RESET=false;
-        try{ await cloudTable().delete().eq('user_id',user.id).eq('kind','reset'); }catch(e){}
-        rows=rows.filter(x=>x.kind!=='reset');
-        local.resetAt=0;
-      }
-      const keepHistory=localStorage.getItem('taichi-keep-history')==='1';
-      const remoteReset=Math.max(0,...rows.filter(x=>x.kind==='reset').map(x=>Number(x.client_ms)||0));
-      const resetAt=keepHistory?0:Math.max(Number(local.resetAt)||0,remoteReset);
-      const keys=new Set(rows.map(x=>x.event_key));
-      const outgoing=[];
-      if(Number(local.resetAt)>remoteReset){
-        const key='reset-'+local.resetAt;
-        if(!keys.has(key))outgoing.push({user_id:user.id,event_key:key,kind:'reset',client_ms:local.resetAt,payload:{}});
-      }
-      (local.history||[]).forEach(h=>{
-        if(!validateWorkout(h)||Number(h.at)<=resetAt)return;
-        const key=historyId(h);
-        if(!keys.has(key))outgoing.push({user_id:user.id,event_key:key,kind:'workout',client_ms:Number(h.at),payload:{n:h.n,title:h.title||'',cycle:h.cycle,at:h.at,min:h.min||0}});
-      });
-      Object.entries(local.feedback||{}).forEach(([id,value])=>{
-        if(!EX[id]||!['easy','ok','hard'].includes(value))return;
-        const at=nextFeedbackStamp(local,id);
-        if(at<=resetAt)return;
-        const key='feedback-'+id+'-'+at;
-        if(!keys.has(key))outgoing.push({user_id:user.id,event_key:key,kind:'feedback',client_ms:at,payload:{id,value}});
-      });
-      for(let i=0;i<outgoing.length;i+=100){
-        const batch=outgoing.slice(i,i+100);
-        const {error}=await cloudTable().upsert(batch,{onConflict:'user_id,event_key',ignoreDuplicates:true});
-        if(error)throw error;
-        rows.push(...batch);
-      }
-      // Merge, never replace local data with an older remote snapshot.
-      const remoteHistory=rows.filter(x=>x.kind==='workout').map(x=>x.payload);
-      const history=mergeWorkoutHistory(local.history,remoteHistory,resetAt);
-      const progress=routeProgress(history);
-      const feedback={},feedbackAt={};
-      rows.filter(x=>x.kind==='feedback'&&Number(x.client_ms)>resetAt)
-        .sort((a,b)=>Number(a.client_ms)-Number(b.client_ms)).forEach(row=>{
-          const id=row.payload&&row.payload.id, value=row.payload&&row.payload.value;
-          if(EX[id]&&['easy','ok','hard'].includes(value)){feedback[id]=value;feedbackAt[id]=Number(row.client_ms)}
-        });
-      const prior=state(),merged=mergeWorkoutHistory(prior.history,history,resetAt);
-      const latest=routeProgress(merged);
-      // The browser keeps its own active workout; never cancel it during sync.
-      save({history:merged,cycle:latest.cycle,step:latest.step,
-        resetAt:resetAt,feedback:feedback,feedbackAt:feedbackAt});
+      const now=snapPayload(state());
+      const needPush=!remote||snapSig(now)!==snapSig(remote.data);
+      if(needPush)await pushSnapshot(user,now);
       localStorage.setItem('taichi-cloud-owner-v1',user.id);
       cloudLast=Date.now();
       showCloudStatus('Облако ✓ · '+new Date(cloudLast).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
