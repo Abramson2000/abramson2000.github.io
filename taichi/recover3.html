@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайчи · восстановление трёх занятий</title>
+<style>
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#F4F1EA;color:#285444;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.box{max-width:380px;width:100%}
+h1{font-size:20px;margin:0 0 16px}
+.row{display:flex;align-items:center;gap:10px;margin:0 0 10px;background:#fff;border-radius:12px;padding:12px 14px}
+.row b{flex:1;font-weight:600}
+.row span{opacity:.7;font-size:14px}
+input{width:74px;padding:8px;border:1px solid #cfd8d3;border-radius:8px;font:inherit;text-align:right}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:#285444;color:#F4F1EA;font:600 16px/1 inherit}
+p.small{font-size:13px;opacity:.7;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Три занятия</h1>
+  <div class="row"><b>№1 Грудь + трицепс</b><span>4 ноября</span><input id="m1" type="number" min="0" max="180" value="27"></div>
+  <div class="row"><b>№2 Спина + бицепс</b><span>6 ноября</span><input id="m2" type="number" min="0" max="180" value="35"></div>
+  <div class="row"><b>№3 Грудь + спина</b><span>7 декабря</span><input id="m3" type="number" min="0" max="180" value="0"></div>
+  <button id="go">Записать и открыть</button>
+  <p class="small">Впиши минуты для вчерашнего занятия — остальные уже известны.</p>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('go');
+  btn.addEventListener('click',function(){
+    var KEY='taichi-v2.0.0';
+    var prev={};
+    try{prev=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){prev={}}
+    function m(id,def){var v=parseInt(document.getElementById(id).value,10);return isNaN(v)?def:Math.max(0,v)}
+    var hist=[
+      {n:1,title:'Грудь + трицепс',cycle:1,at:new Date('2026-11-04T10:00:00').getTime(),min:m('m1',27)},
+      {n:2,title:'Спина + бицепс',cycle:1,at:new Date('2026-11-06T10:00:00').getTime(),min:m('m2',35)},
+      {n:3,title:'Грудь + спина',cycle:1,at:new Date('2026-12-07T10:00:00').getTime(),min:m('m3',0)}
+    ];
+    var st={cycle:1,step:3,history:hist,feedback:prev.feedback||{},feedbackAt:prev.feedbackAt||{},
+      running:null,settings:prev.settings||{frequency:3,wake:true,vibrate:true},resetAt:0};
+    localStorage.setItem(KEY,JSON.stringify(st));
+    localStorage.setItem('taichi-keep-history','1');
+    btn.textContent='Записано';
+    location.replace('./');
+  });
+})();
+</script>
+</body>
+</html>
