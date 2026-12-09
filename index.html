@@ -2715,7 +2715,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.19.23';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.19.24';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -6434,7 +6434,7 @@ function renderWorklistDetail(key, c, people) {
         <div class="nastya-next">
           <span>Когда связаться:</span>
           <input type="date" id="wl-next-date" value="${esc(c.next_contact || '')}" ${readOnly ? 'disabled' : ''} />
-          <button id="wl-add-person" title="Добавить контакт" style="margin-left:auto;width:34px;height:34px;border:none;border-radius:50%;background:var(--brand);color:#fff;font-size:22px;line-height:1;cursor:pointer;flex:none" ${canManage ? '' : 'disabled'}>+</button><button id="wl-import-vcf" title="Импорт из визитки" style="margin-left:8px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--brand);font-size:17px;line-height:1;cursor:pointer;flex:none" ${canManage ? '' : 'disabled'}>📇</button>
+          <button id="wl-add-person" title="Добавить контакт" style="margin-left:auto;width:34px;height:34px;border:none;border-radius:50%;background:var(--brand);color:#fff;font-size:22px;line-height:1;cursor:pointer;flex:none" ${canManage ? '' : 'disabled'}>+</button>
         </div>
         <div style="font-size:12px;color:#999;margin:12px 0 4px">Ситуация</div>
         <textarea class="nastya-notes" data-id="${c.id}" ${readOnly ? 'readonly' : ''} placeholder="Ситуация, договорённости, следующие шаги…">${esc(c.situation || '')}</textarea>
@@ -6577,8 +6577,6 @@ function renderWorklistDetail(key, c, people) {
     if (e.target.closest('.np-name')) openPersonEdit(row.dataset.person, people);
   });
   const addBtn = document.getElementById('wl-add-person');
-  const vcfBtn = document.getElementById('wl-import-vcf');
-  if (vcfBtn) vcfBtn.addEventListener('click', () => { if (!canManage) return; openVcfImport(c.id); });
   if (addBtn) addBtn.addEventListener('click', () => {
     if (!canManage) return;
     const listEl = view.querySelector('.list');
