@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#FBFCF9" />
-<meta name="app-version" content="3.2.0" />
+<meta name="app-version" content="3.3.0" />
 <title>Тайчи · программа тренировок</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/app/favicon-32.png?v=3.2.0" />
-<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/app/favicon-16.png?v=3.2.0" />
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/app/apple-touch-icon.png?v=3.2.0" />
-<link rel="manifest" href="manifest.webmanifest?v=3.2.0" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/app/favicon-32.png?v=3.3.0" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/app/favicon-16.png?v=3.3.0" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/app/apple-touch-icon.png?v=3.3.0" />
+<link rel="manifest" href="manifest.webmanifest?v=3.3.0" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Тайчи" />
@@ -23,7 +23,7 @@ html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.48;background:url("assets/backgrounds/route-relief-desktop.png?v=3.2.0") center/cover no-repeat}
+.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.48;background:url("assets/backgrounds/route-relief-desktop.png?v=3.3.0") center/cover no-repeat}
 .bg::after{content:"";position:absolute;inset:0;background:rgba(251,252,249,.35)}
 .pg-bars{display:flex;gap:6px;align-items:flex-end;height:96px;margin-top:14px}
 .pg-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
@@ -93,7 +93,7 @@ h3{font-size:16px;margin:0 0 6px}
 .month-title h2{margin:0}
 .route-card{overflow:hidden;position:relative}
 .route-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
-.route-wrap{position:relative;max-width:940px;height:460px;margin:auto;border-radius:16px;overflow:hidden;background:linear-gradient(rgba(251,252,249,.45),rgba(251,252,249,.72)),url("assets/backgrounds/route-relief-desktop.png?v=3.2.0") center/cover no-repeat}
+.route-wrap{position:relative;max-width:940px;height:460px;margin:auto;border-radius:16px;overflow:hidden;background:linear-gradient(rgba(251,252,249,.45),rgba(251,252,249,.72)),url("assets/backgrounds/route-relief-desktop.png?v=3.3.0") center/cover no-repeat}
 .route-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .route-svg polyline{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:2 1.8;stroke-linecap:round;stroke-linejoin:round}
 .node{position:absolute;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 2px 6px rgba(23,40,32,.08);z-index:2}
@@ -153,7 +153,7 @@ select,input{width:100%;min-height:44px;border:1px solid var(--div);border-radiu
   .detail-side{position:static}
 }
 @media(max-width:720px){
-  .bg{background-image:url("assets/backgrounds/route-relief-mobile.png?v=3.2.0")}
+  .bg{background-image:url("assets/backgrounds/route-relief-mobile.png?v=3.3.0")}
   .topbar{display:none}
   .shell{padding:0 14px calc(78px + env(safe-area-inset-bottom))}
   .m-head{display:flex;padding:13px 0 7px}
@@ -165,7 +165,7 @@ select,input{width:100%;min-height:44px;border:1px solid var(--div);border-radiu
   .calendar{gap:4px}
   .cal-day{min-height:49px;padding:4px 2px}
   .cal-day span{font-size:9px}
-  .route-wrap{height:930px;background-image:linear-gradient(rgba(251,252,249,.38),rgba(251,252,249,.72)),url("assets/backgrounds/route-relief-mobile.png?v=3.2.0")}
+  .route-wrap{height:930px;background-image:linear-gradient(rgba(251,252,249,.38),rgba(251,252,249,.72)),url("assets/backgrounds/route-relief-mobile.png?v=3.3.0")}
   .node{width:48px;height:48px}
   .node-label{width:100px}
   .ex-row{grid-template-columns:58px minmax(0,1fr)}
@@ -193,23 +193,23 @@ select,input{width:100%;min-height:44px;border:1px solid var(--div);border-radiu
 <div class="bg"></div>
 <header class="topbar">
   <div class="inner">
-    <a class="brand" href="#" data-go="home"><img class="brand-mark" src="assets/icons/app/app-120.png?v=3.2.0" alt=""><span class="brand-name">Тайчи</span></a>
+    <a class="brand" href="#" data-go="home"><img class="brand-mark" src="assets/icons/app/app-120.png?v=3.3.0" alt=""><span class="brand-name">Тайчи</span></a>
     <nav class="nav" id="nav"></nav>
   </div>
 </header>
 <div class="shell">
-  <div class="m-head"><img class="brand-mark" src="assets/icons/app/app-120.png?v=3.2.0" alt=""><span class="brand-name">Тайчи</span><span class="version-label">v3.2.0</span></div>
+  <div class="m-head"><img class="brand-mark" src="assets/icons/app/app-120.png?v=3.3.0" alt=""><span class="brand-name">Тайчи</span><span class="version-label">v3.3.0</span></div>
   <main id="view"></main>
-  <div class="footer">v3.2.0 · Тайчи</div>
+  <div class="footer">v3.3.0 · Тайчи</div>
 </div>
 <nav class="tabs" id="tabs">
-  <button class="tab" data-tab="home"><img src="assets/icons/nav-home.png?v=3.2.0" alt=""><span>Главная</span></button>
-  <button class="tab" data-tab="program"><img src="assets/icons/nav-program.png?v=3.2.0" alt=""><span>Программа</span></button>
-  <button class="tab" data-tab="settings"><img src="assets/icons/nav-settings.png?v=3.2.0" alt=""><span>Настройки</span></button>
+  <button class="tab" data-tab="home"><img src="assets/icons/nav-home.png?v=3.3.0" alt=""><span>Главная</span></button>
+  <button class="tab" data-tab="program"><img src="assets/icons/nav-program.png?v=3.3.0" alt=""><span>Программа</span></button>
+  <button class="tab" data-tab="settings"><img src="assets/icons/nav-settings.png?v=3.3.0" alt=""><span>Настройки</span></button>
 </nav>
 <script src="../supabase.v139.min.js?v=139"></script>
 <script>
-const VERSION='3.2.0';
+const VERSION='3.3.0';
 const STORE='taichi-v2.0.0'; // НЕ МЕНЯТЬ: локальная история v2.0.0
 const TAICHI_SB_URL='https://mkehzkobjxnjobkqeiwt.supabase.co';
 const TAICHI_SB_KEY='sb_publishable_4RVlpOkywKmEjsnKsHpRiA_q_Af-f0v';
@@ -255,7 +255,23 @@ const W=[
  {n:15,title:'Контрольная',focus:'весь верх тела',ids:['warmup','floorpress','pushup','bentrow','onearmrow','bandshoulder','curl','overheadext','cooldown']}
 ];
 const defaultState={cycle:1,step:0,history:[],feedback:{},feedbackLog:[],running:null,settings:{frequency:3,wake:true,vibrate:true}};
-function state(){try{return Object.assign({},defaultState,JSON.parse(localStorage.getItem(STORE)||'{}'))}catch(e){return JSON.parse(JSON.stringify(defaultState))}}
+// Разовые правки длительности по времени начала тренировки (мс → минуты).
+// Нужны потому, что облачная таблица не разрешает UPDATE строк.
+const MIN_FIX={'1796811997461':33};
+function applyMinFix(list){
+  return (list||[]).map(function(x){
+    const v=MIN_FIX[String(x&&x.at)];
+    if(v==null)return x;
+    return Object.assign({},x,{min:v,fixed:true});
+  });
+}
+function state(){
+  try{
+    const s=Object.assign({},defaultState,JSON.parse(localStorage.getItem(STORE)||'{}'));
+    s.history=applyMinFix(s.history);
+    return s;
+  }catch(e){return JSON.parse(JSON.stringify(defaultState))}
+}
 function save(p){const s=Object.assign({},state(),p);localStorage.setItem(STORE,JSON.stringify(s));return s}
 function settings(){return state().settings||defaultState.settings}
 
@@ -565,7 +581,14 @@ function updateLive(){
   if(r.phaseUntil){
     const left=Math.ceil((r.phaseUntil-Date.now())/1000),el=document.getElementById('phaseTime');
     if(el)el.textContent=fmt(left);
-    if(left<=0){setRunning({phaseUntil:null,phaseDone:true});if(settings().vibrate&&navigator.vibrate)navigator.vibrate(120);render()}
+    if(left<=0){
+      const c=currentExercise();
+      const isLast=!!(c&&c.idx===c.w.ids.length-1);
+      setRunning({phaseUntil:null,phaseDone:true});
+      if(settings().vibrate&&navigator.vibrate)navigator.vibrate([120,80,120]);
+      if(isLast){finishWorkout(c.w);return}
+      render();
+    }
   }
 }
 function startWorkout(n){
