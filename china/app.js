@@ -208,9 +208,7 @@
   function renderGuide(){
     const selected = provinceById(state.selectedProvince) || provinceById('YN');
     const map = `
-      <section class="library-map" aria-labelledby="visitedMapTitle">
-        <h1 id="visitedMapTitle">Карта посещённых регионов</h1>
-        <p>Нажмите на регион, чтобы отметить посещение. Повторное нажатие снимает отметку.</p>
+      <section class="library-map" aria-label="Карта посещённых регионов">
         <div class="map-inline" id="libMap"></div>
         <p id="visitedTotal" aria-live="polite">Посещено регионов: ${state.visited.length}</p>
       </section>
