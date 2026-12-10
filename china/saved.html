@@ -10,7 +10,6 @@
 <body>
 <header class="bar">
   <a class="back" href="index.html?section=references">← Справочник</a>
-  <div class="bar-title">Сохранённое из Telegram</div>
 </header>
 
 <main class="wrap">
@@ -52,22 +51,22 @@
   document.getElementById('heroTitle').textContent = DATA.sections[sec][0];
   document.getElementById('heroNote').textContent = DATA.sections[sec][2] + ' — ' + list.length + ' постов.';
   document.title = DATA.sections[sec][0] + ' — Мой Китай';
-  document.querySelector('.bar-title').textContent = DATA.sections[sec][0];
   document.querySelector('.back').href = 'index.html?section=references';
 
   const allPhotos = [];
 
-  function mediaGrid(part, postId){
+  function mediaGrid(part, postId, postTitle){
     const m = part.media;
     if(!m.length) return '';
     const cls = m.length === 1 ? 'media one' : (m.length === 2 ? 'media two' : 'media many');
     return `<div class="${cls}">` + m.map(x => {
       if(x.type === 'video'){
-        return `<div class="vwrap"><video controls playsinline preload="metadata" src="${x.src}"></video></div>`;
+        const poster = x.src.replace("/videos/","/videos/posters/").replace(/\.mp4$/,".jpg");
+        return `<div class="vwrap"><video controls playsinline preload="none" poster="${poster}" src="${x.src}"></video></div>`;
       }
       const idx = allPhotos.length;
       allPhotos.push({src:x.src, alt:postId});
-      return `<button type="button" data-lb="${idx}"><img loading="lazy" src="${x.src}" alt=""></button>`;
+      return `<button type="button" data-lb="${idx}"><img loading="lazy" src="${x.src}" alt="${(postTitle||"Иллюстрация").replace(/"/g,"&quot;")}"></button>`;
     }).join('') + `</div>`;
   }
 
@@ -84,7 +83,7 @@
   document.getElementById('content').innerHTML = list.map(p => {
     const parts = p.parts.map(part => `
       <div class="part">
-        ${mediaGrid(part, p.n)}
+        ${mediaGrid(part, p.n, p.title)}
         ${part.html ? `<div class="body">${part.html}</div>` : ''}
       </div>`).join('');
     return `
