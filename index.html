@@ -1108,7 +1108,7 @@ input[type=search]::-webkit-search-cancel-button { display: none; }
 body.swipe-drag #salesPage, body.card-sliding #salesPage { will-change: transform; }
 @media (min-width: 900px) { #salesPage { left: 260px; padding: 18px 22px; } #salesPage h3 { font-size: 19px; } }
 .priv-row.compact { display: flex; align-items: center; gap: 8px; margin: 0; }
-.priv-row.compact .lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; min-width: 0; }
+.priv-row.compact .lbl { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .3px; min-width: 0; }
 .priv-row.compact input[type=date] { flex: 0 0 auto; width: 148px; height: 30px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); font: inherit; font-size: 13px; }
 .priv-row.compact .btn-primary-sm { padding: 0 12px; font-size: 13px; }
 /* v3.19.0: кнопки в одну линию с полями — одинаковая высота 30px */
@@ -1446,8 +1446,8 @@ textarea.priv-note { width: 100%; min-height: 70px; border: 1px solid var(--line
 @media (max-width: 360px) { .btn-upd { width: 30px; height: 30px; font-size: 14px; } }
 .chan-block{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .chan-left{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.chan-label{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#6b7d73}
-.chan-val{font-size:15px;color:#15211c}
+.chan-label{font-size:12px;letter-spacing:.3px;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.chan-val{font-size:14px;font-weight:700;color:var(--ink)}
 .chan-empty{color:#8a9a92;font-weight:400}
 </style>
   <script>window.__d={t:Date.now(),m:[]};setInterval(function(){var e=document.getElementById('diag');if(e&&!e.__on)e.__on=1;if(e&&window.__shDiag)e.textContent='diag: '+(Date.now()-window.__d.t)+'ms'+(window.__d.m.length?' | '+window.__d.m.join(' | '):'');},1000);window.__shDiag=(location.search.indexOf('diag=1')>=0);if(window.__shDiag){var e=document.getElementById('diag');if(e)e.style.display='block';}</script>
@@ -2720,7 +2720,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.19.28';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.20.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -9435,7 +9435,7 @@ function channelLineHtml(c, canEdit){
   return `<div class="detail-block chan-block">
       <div class="chan-left"><span class="chan-label">Канал продаж</span>
         <b class="chan-val${v ? '' : ' chan-empty'}">${v ? esc(v) : 'не задан'}</b></div>
-      ${canEdit ? `<button class="pane-btn" onclick="openChannelEditor(${Number(c.id)})">Изменить</button>` : ''}
+      ${canEdit ? `<button class="pane-btn" onclick="openChannelEditor(${Number(c.id)})" style="font-size:12.5px;padding:5px 10px">Изменить</button>` : ''}
     </div>`;
 }
 async function openChannelEditor(id){
