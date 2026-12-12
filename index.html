@@ -1846,7 +1846,7 @@ function fromClinic(r) {
   return {
     id: r.id, name: r.name, type: r.type, region: r.region, city: r.city,
     manager: r.manager, linkedClinicId: r.linked_clinic_id, kind: r.kind || 'hospital',
-    situation: r.situation, tags: r.tags || [], salesChannel: r.sales_channel || '', updatedAt: r.updated_at, createdAt: r.created_at,
+    situation: r.situation, tags: r.tags || [], salesChannel: r.sales_channel || '', inn: r.inn || '', updatedAt: r.updated_at, createdAt: r.created_at,
     markedDel: r.marked_del || false
   };
 }
@@ -1854,7 +1854,8 @@ function toClinic(row) {
   const r = {
     name: row.name, type: row.type, region: row.region, city: row.city,
     manager: row.manager, linked_clinic_id: row.linkedClinicId,
-    situation: row.situation, tags: row.tags || [], sales_channel: row.salesChannel || null
+    situation: row.situation, tags: row.tags || [], sales_channel: row.salesChannel || null,
+    inn: row.inn || null
   };
   if (row.kind === 'distributor') r.kind = 'distributor';
   return r;
@@ -2137,7 +2138,7 @@ async function deleteDictValue(type, value) {
 const PAGE_SIZE = 1000;
 // v3.16.2: список клиник тянет только нужные колонки (без денежных — они приходят из clinic_private),
 // это ~590 КБ → ~490 КБ на первой загрузке
-const CLINIC_COLS = 'id,name,type,region,city,manager,linked_clinic_id,situation,tags,sales_channel,kind,marked_del,created_at,updated_at';
+const CLINIC_COLS = 'id,name,type,region,city,manager,linked_clinic_id,situation,tags,sales_channel,inn,kind,marked_del,created_at,updated_at';
 async function fetchAllRows(table, orderCol, tieCol) {
   const key = 't:' + table;
   const cols = table === 'clinics' ? CLINIC_COLS : '*';
@@ -2724,7 +2725,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.21.1';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.21.2';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -9450,6 +9451,36 @@ function channelLineHtml(c, canEdit){
       ${canEdit ? `<button class="pane-btn" onclick="openChannelEditor(${Number(c.id)})" style="font-size:12.5px;padding:5px 10px">Изменить</button>` : ''}
     </div>`;
 }
+function innLineHtml(c, canEdit){
+  const v = (c.inn || '').trim();
+  return `<div class="detail-block chan-block">
+      <div class="chan-left"><span class="chan-label">ИНН</span>
+        <b class="chan-val${v ? '' : ' chan-empty'}">${v ? esc(v) : 'не задан'}</b></div>
+      ${canEdit ? `<button class="pane-btn" onclick="openInnEditor(${Number(c.id)})" style="font-size:12.5px;padding:5px 10px">Изменить</button>` : ''}
+    </div>`;
+}
+async function openInnEditor(id){
+  const c = await getClinic(id);
+  if (!c) { toast('Клиника не найдена'); return; }
+  openModal('ИНН', `
+    <div class="field"><label>ИНН организации</label>
+      <input id="innInp" inputmode="numeric" value="${esc(c.inn || '')}" placeholder="10 или 12 цифр"></div>
+    <div class="small" style="margin-top:8px">По ИНН сверяем клинику с ЕГРЮЛ и не заводим дубли.</div>
+    <div class="btn-row"><button class="btn" id="innSave">Сохранить</button><button class="btn ghost" id="innCancel">Отмена</button></div>`);
+  document.getElementById('innCancel').addEventListener('click', closeModal);
+  onSaveClick('innSave', async () => {
+    const val = document.getElementById('innInp').value.replace(/\D/g, '');
+    const { error } = await sb.from('clinics').update({ inn: val || null }).eq('id', Number(id));
+    if (error) throw error;
+    try {
+      const arr = RC.data['t:clinics'];
+      if (Array.isArray(arr)) { const row = arr.find(r => Number(r.id) === Number(id)); if (row) row.inn = val || null; }
+    } catch (_) {}
+    closeModal();
+    toast('✓ ИНН сохранён');
+    openClinicCardModal(Number(id));
+  });
+}
 async function openChannelEditor(id){
   const c = await getClinic(id);
   if (!c) { toast('Клиника не найдена'); return; }
@@ -9495,6 +9526,7 @@ function clinicDetailBody(c, linked, contacts, canEditCard, related, monthly, pa
     <div id="salesWrap">${salesBlock}</div>
     <div id="privWrap">${privBlock(mc, canEditNow)}</div>
     ${channelBlock}
+    ${innLineHtml(c, canEditNow)}
     ${workBlockHtml(c, canEditNow)}
     ${notesBlock(c, canEditNow)}
     <div id="pplWrap">${peopleBlock}</div>
