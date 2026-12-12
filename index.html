@@ -1679,6 +1679,10 @@ textarea.priv-note { width: 100%; min-height: 70px; border: 1px solid var(--line
           <summary id="f_prodSummary">Продукты</summary>
           <div id="f_prodMenu" class="tagpick-menu"></div>
         </details>
+        <details id="f_chanWrap" class="tagpick hidden">
+          <summary id="f_chanSummary">Канал продаж</summary>
+          <div id="f_chanMenu" class="tagpick-menu"></div>
+        </details>
         <details id="f_srcWrap" class="tagpick hidden">
           <summary id="f_srcSummary">Источники</summary>
           <div id="f_srcMenu" class="tagpick-menu"></div>
@@ -2720,7 +2724,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.20.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.21.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -2834,6 +2838,8 @@ function ownershipLabel(o) { return o === 'private' ? 'Частная' : (o === 
 // v3.29.0: единая короткая метка клиники для всех списков — «ЛПУ» / «ЧК»
 // ===== v3.30.0: МЕТКИ ПО ГРУППАМ — тип (ЛПУ/ЧК) · продукты · источники · служебные =====
 const TYPE_VALS = ['ЛПУ', 'ЧК'];
+// 6.21.0: каналы продаж — объявлены до фильтров, иначе TDZ
+const SALES_CHANNELS = ['ЭМ','Модуль','Сафайр','Сафайр → Модуль','Сафайр → Реалтима','Смирнова','Реалтима'];
 const PRODUCT_VALS = ['ЦНС', 'BS', 'ХМ', 'АиР', 'Эндо', 'EMS', 'Клей'];
 const SOURCE_VALS = ['База', 'MDPro', 'Сафайр', 'РОУ26', 'OLD'];
 const SERVICE_VALS = ['ТЕСТ'];
@@ -3808,17 +3814,19 @@ let filterCtx = '';
 // v6.9.0: в «Продуктах» фильтр только по этим менеджерам (решение Саши)
 const PROD_MGRS = ['Абрамов', 'Осечкина', 'Скокова'];
 const FILTER_CFG = {
-  clinics:      { sel: 1, type: 1, prods: 1, srcs: 1, tags: 1, year: 0 },   // все группы
-  distributors: { sel: 1, type: 0, prods: 1, srcs: 1, tags: 1, year: 0 },   // продукты и источники, тип не нужен
-  money:        { sel: 1, type: 1, prods: 1, srcs: 1, tags: 1, year: 1 },
-  refgos:       { sel: 1, type: 0, prods: 1, srcs: 1, tags: 1, year: 0 },   // тип задан разделом
-  refpriv:      { sel: 1, type: 0, prods: 1, srcs: 1, tags: 1, year: 0 },   // тип задан разделом
+  clinics:      { sel: 1, type: 1, prods: 1, srcs: 1, tags: 1, chans: 1, year: 0 },   // все группы
+  distributors: { sel: 1, type: 0, prods: 1, srcs: 1, tags: 1, chans: 1, year: 0 },
+  money:        { sel: 1, type: 1, prods: 1, srcs: 1, tags: 1, chans: 1, year: 1 },
+  refgos:       { sel: 1, type: 0, prods: 1, srcs: 1, tags: 1, chans: 1, year: 0 },
+  refpriv:      { sel: 1, type: 0, prods: 1, srcs: 1, tags: 1, chans: 1, year: 0 },
   people:       { sel: 0, type: 0, prods: 0, srcs: 0, tags: 1, ownTags: 1, year: 0 },   // v4.3.0: бывшие «Врачи»+«Контакты»
   nastya:       { sel: 0, type: 0, prods: 1, srcs: 1, tags: 1, year: 0 },
   galya:        { sel: 0, type: 0, prods: 1, srcs: 1, tags: 1, year: 0 },
   sasha:        { sel: 0, type: 0, prods: 1, srcs: 1, tags: 1, year: 0 },
   myday:        { sel: 0, type: 0, prods: 1, srcs: 1, tags: 1, year: 0 },
   calls:        { sel: 0, type: 0, prods: 1, srcs: 1, tags: 1, year: 0 },
+  cns:          { sel: 0, type: 0, prods: 0, srcs: 0, tags: 1, chans: 1, year: 0 },
+  litho:        { sel: 0, type: 0, prods: 0, srcs: 0, tags: 1, chans: 1, year: 0 },
   // visits — свой фильтр по менеджерам внутри раздела, общая полоса фильтров не нужна
 };
 // v3.34.0: значения групп — КАНОН, а не «что нашлось на листе»
@@ -3838,7 +3846,7 @@ Object.keys(FILTER_CFG).forEach(v => {
 
 // v3.28.0: виды, где кнопка «＋» не показывается (кнопку синхронизируем и в render())
 const FAB_HIDDEN_VIEWS = ['analysis', 'plan', 'calls', 'visits', 'nastya', 'galya', 'sasha', 'managers', 'cns', 'litho', 'klei', 'refgos', 'refpriv', 'refdoc', 'reffirm', 'refcontact', 'myday', 'air', 'endo'];
-const EMPTY_FILTERS = { region: '', city: '', manager: '', type: '', tag: '', tags: [], prods: [], srcs: [] };
+const EMPTY_FILTERS = { region: '', city: '', manager: '', type: '', tag: '', tags: [], prods: [], srcs: [], chans: [] };
 const viewFilters = {};
 const viewSearch = {};
 async function updateFiltersUI() {
@@ -3869,7 +3877,7 @@ async function updateFiltersUI() {
   } else {
     bar.classList.add('hidden');
   }
-  syncGroupMenu(PROD_MENU_CFG); syncGroupMenu(SRC_MENU_CFG); updateFilterChips();
+  syncGroupMenu(PROD_MENU_CFG); syncGroupMenu(SRC_MENU_CFG); syncGroupMenu(CHAN_MENU_CFG); updateFilterChips();
 }
 
 // v3.15.0: состояние раздела (фильтры + поиск + прокрутка) восстанавливается при возврате
@@ -3983,6 +3991,7 @@ function matchFilters(f, c, opts) {
   if (!opts.noType && f.type && cardType(c) !== f.type) return false;
   if (!opts.noProd && !prodHit(f, c)) return false;
   if (!srcHit(f, c)) return false;
+  if (Array.isArray(f.chans) && f.chans.length && !f.chans.includes((c.salesChannel || '').trim())) return false;
   if (!tagHit(f, c.tags)) return false;
   return true;
 }
@@ -3996,7 +4005,7 @@ function syncGroupMenu(cfg) {
   const wrap = document.getElementById(cfg.wrap);
   if (!wrap) return;
   // v3.34.0: продукты и источники — всегда полный канон раздела (мультивыбор), метки — свои метки листа
-  const vals = (cfg.key === 'prods') ? prodMenuVals() : (cfg.key === 'srcs' ? srcMenuVals() : tagAllTags);
+  const vals = (cfg.key === 'prods') ? prodMenuVals() : (cfg.key === 'srcs' ? srcMenuVals() : (cfg.key === 'chans' ? CHANNEL_VALS : tagAllTags));
   const chosen = state.filters[cfg.key] || [];
   const sum = document.getElementById(cfg.sum);
   if (sum) sum.textContent = chosen.length ? (chosen.length === 1 ? chosen[0] : cfg.label + ': ' + chosen.length + ' — ' + chosen.join(', ')) : cfg.label;
@@ -4014,6 +4023,8 @@ function syncGroupMenu(cfg) {
     state.filters[cfg.key] = []; syncGroupMenu(cfg); updateFilterChips(); render();
   });
 }
+const CHANNEL_VALS = SALES_CHANNELS;
+const CHAN_MENU_CFG = { wrap: 'f_chanWrap', menu: 'f_chanMenu', sum: 'f_chanSummary', key: 'chans', vals: CHANNEL_VALS, label: 'Канал продаж' };
 const PROD_MENU_CFG = { wrap: 'f_prodWrap', menu: 'f_prodMenu', sum: 'f_prodSummary', key: 'prods', vals: PRODUCT_VALS, label: 'Продукты' };
 const SRC_MENU_CFG = { wrap: 'f_srcWrap', menu: 'f_srcMenu', sum: 'f_srcSummary', key: 'srcs', vals: SOURCE_VALS, label: 'Источники' };
 
@@ -4104,6 +4115,8 @@ function syncFilterGroupVisibility() {
   // v3.34.0: группы продуктов/источников — по конфигурации раздела (канон), а не по наличию на листе
   const pw = document.getElementById('f_prodWrap');
   if (pw) { const on = !!cfg.prods; pw.classList.toggle('hidden', !on); if (!on) pw.open = false; }
+  const cw = document.getElementById('f_chanWrap');
+  if (cw) { const on = !!cfg.chans; cw.classList.toggle('hidden', !on); if (!on) cw.open = false; }
   const sw = document.getElementById('f_srcWrap');
   if (sw) { const on = !!cfg.srcs; sw.classList.toggle('hidden', !on); if (!on) sw.open = false; }
   // «Метки» — только там, где группа разрешена разделом и есть хоть одна метка листа
@@ -9429,7 +9442,6 @@ async function saveNextContact(cid, iso, mgr) {
 }
 
 // 6.19.28: КАНАЛ ПРОДАЖ — кто продаёт в это ЛПУ (ЭМ, Модуль, Сафайр, Смирнова, Реалтима)
-const SALES_CHANNELS = ['ЭМ','Модуль','Сафайр','Смирнова','Реалтима','Сафайр → Реалтима','Сами'];
 function channelLineHtml(c, canEdit){
   const v = (c.salesChannel || '').trim();
   return `<div class="detail-block chan-block">
