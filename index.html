@@ -1444,6 +1444,11 @@ textarea.priv-note { width: 100%; min-height: 70px; border: 1px solid var(--line
   .topbar-inner { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
 }
 @media (max-width: 360px) { .btn-upd { width: 30px; height: 30px; font-size: 14px; } }
+.chan-block{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chan-left{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.chan-label{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#6b7d73}
+.chan-val{font-size:15px;color:#15211c}
+.chan-empty{color:#8a9a92;font-weight:400}
 </style>
   <script>window.__d={t:Date.now(),m:[]};setInterval(function(){var e=document.getElementById('diag');if(e&&!e.__on)e.__on=1;if(e&&window.__shDiag)e.textContent='diag: '+(Date.now()-window.__d.t)+'ms'+(window.__d.m.length?' | '+window.__d.m.join(' | '):'');},1000);window.__shDiag=(location.search.indexOf('diag=1')>=0);if(window.__shDiag){var e=document.getElementById('diag');if(e)e.style.display='block';}</script>
 
@@ -1837,7 +1842,7 @@ function fromClinic(r) {
   return {
     id: r.id, name: r.name, type: r.type, region: r.region, city: r.city,
     manager: r.manager, linkedClinicId: r.linked_clinic_id, kind: r.kind || 'hospital',
-    situation: r.situation, tags: r.tags || [], updatedAt: r.updated_at, createdAt: r.created_at,
+    situation: r.situation, tags: r.tags || [], salesChannel: r.sales_channel || '', updatedAt: r.updated_at, createdAt: r.created_at,
     markedDel: r.marked_del || false
   };
 }
@@ -1845,7 +1850,7 @@ function toClinic(row) {
   const r = {
     name: row.name, type: row.type, region: row.region, city: row.city,
     manager: row.manager, linked_clinic_id: row.linkedClinicId,
-    situation: row.situation, tags: row.tags || []
+    situation: row.situation, tags: row.tags || [], sales_channel: row.salesChannel || null
   };
   if (row.kind === 'distributor') r.kind = 'distributor';
   return r;
@@ -2128,7 +2133,7 @@ async function deleteDictValue(type, value) {
 const PAGE_SIZE = 1000;
 // v3.16.2: список клиник тянет только нужные колонки (без денежных — они приходят из clinic_private),
 // это ~590 КБ → ~490 КБ на первой загрузке
-const CLINIC_COLS = 'id,name,type,region,city,manager,linked_clinic_id,situation,tags,kind,marked_del,created_at,updated_at';
+const CLINIC_COLS = 'id,name,type,region,city,manager,linked_clinic_id,situation,tags,sales_channel,kind,marked_del,created_at,updated_at';
 async function fetchAllRows(table, orderCol, tieCol) {
   const key = 't:' + table;
   const cols = table === 'clinics' ? CLINIC_COLS : '*';
@@ -2715,7 +2720,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.19.27';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.19.28';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -9423,6 +9428,41 @@ async function saveNextContact(cid, iso, mgr) {
   }
 }
 
+// 6.19.28: КАНАЛ ПРОДАЖ — кто продаёт в это ЛПУ (ЭМ, Модуль, Сафайр, Смирнова, Реалтима)
+const SALES_CHANNELS = ['ЭМ','Модуль','Сафайр','Смирнова','Реалтима','Сафайр → Реалтима','Сами'];
+function channelLineHtml(c, canEdit){
+  const v = (c.salesChannel || '').trim();
+  return `<div class="detail-block chan-block">
+      <div class="chan-left"><span class="chan-label">Канал продаж</span>
+        <b class="chan-val${v ? '' : ' chan-empty'}">${v ? esc(v) : 'не задан'}</b></div>
+      ${canEdit ? `<button class="pane-btn" onclick="openChannelEditor(${Number(c.id)})">Изменить</button>` : ''}
+    </div>`;
+}
+async function openChannelEditor(id){
+  const c = await getClinic(id);
+  if (!c) { toast('Клиника не найдена'); return; }
+  const cur = (c.salesChannel || '').trim();
+  const opts = ['', ...SALES_CHANNELS].map(v =>
+    `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${v ? esc(v) : '— не задан —'}</option>`).join('');
+  openModal('Канал продаж', `
+    <div class="field"><label>Кто продаёт в это ЛПУ</label>
+      <select id="chanSel">${opts}</select></div>
+    <div class="small" style="margin-top:8px">Это и есть признак согласования: через кого идёт поставка в клинику.</div>
+    <div class="btn-row"><button class="btn" id="chanSave">Сохранить</button><button class="btn ghost" id="chanCancel">Отмена</button></div>`);
+  document.getElementById('chanCancel').addEventListener('click', closeModal);
+  onSaveClick('chanSave', async () => {
+    const val = document.getElementById('chanSel').value;
+    const { error } = await sb.from('clinics').update({ sales_channel: val || null }).eq('id', Number(id));
+    if (error) throw error;
+    try {
+      const arr = RC.data['t:clinics'];
+      if (Array.isArray(arr)) { const row = arr.find(r => Number(r.id) === Number(id)); if (row) row.sales_channel = val || null; }
+    } catch (_) {}
+    closeModal();
+    toast('✓ Канал сохранён');
+    openClinicCardModal(Number(id));
+  });
+}
 function clinicDetailBody(c, linked, contacts, canEditCard, related, monthly, pair) {
   // v3.36.0: продажи и «связаться» показываем из записи пары, у которой есть закрытая часть (mc)
   const mc = (pair && pair.moneyCard) || c;
@@ -9432,6 +9472,7 @@ function clinicDetailBody(c, linked, contacts, canEditCard, related, monthly, pa
   // v3.25.0: ПРОДАЖИ в карточке — ОДНОЙ строкой (последнее сравнение). Все данные — на отдельной странице
   const planBlock = canPriv ? planLineHtml(mc) : '';
   const salesBlock = canPriv ? salesLineHtml(mc) : '';
+  const channelBlock = channelLineHtml(c, canEditNow);
   const peopleBlock = peopleBlockHtml(c, contacts, canEditNow);
   const relBlock = relBlockHtml(c, linked, related);
   // v3.22.1: блок «Подробнее» убран из карточки клиники (город/тип/ответственный дублируют шапку);
@@ -9441,6 +9482,7 @@ function clinicDetailBody(c, linked, contacts, canEditCard, related, monthly, pa
     ${c.markedDel ? `<div class="detail-block mark-banner">⛔ Помечена на удаление</div>` : ''}
     <div id="salesWrap">${salesBlock}</div>
     <div id="privWrap">${privBlock(mc, canEditNow)}</div>
+    ${channelBlock}
     ${workBlockHtml(c, canEditNow)}
     ${notesBlock(c, canEditNow)}
     <div id="pplWrap">${peopleBlock}</div>
