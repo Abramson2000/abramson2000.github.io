@@ -42177,7 +42177,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.91.0';
+const APP_VER = '6.92.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -44169,6 +44169,7 @@ function sbOpen() {
 // клик по полупрозрачной правой части закрывает меню
 document.addEventListener('click', function (e) {
   if (document.body.classList.contains('sb-off')) return;
+  if (window.__sbDragBlock && Date.now() - window.__sbDragBlock < 450) return;  // это не клик, а хвост свайпа
   const tb = document.getElementById('tabbar');
   if (!tb || getComputedStyle(tb).display === 'none') return;
   if (e.target && e.target.closest && e.target.closest('#tabbar')) return;
@@ -44177,11 +44178,30 @@ document.addEventListener('click', function (e) {
 
 /* Свайпы: колонка уезжает влево / возвращается от левого края */
 (function () {
-  let sbTouch = null;
+  let sbTouch = null, justDragged = 0;
   const sbEl = () => document.getElementById('tabbar');
   const isNarrow = () => window.innerWidth < 900;
+  function dropDrag(commit) {
+    const sb = sbEl();
+    if (sb) {
+      sb.classList.remove('sb-drag');
+      sb.style.transform = '';
+    }
+    if (sbTouch && sbTouch.armed) {
+      const dx = sbTouch.dx || 0;
+      const w = sb ? sb.offsetWidth : 300;
+      if (commit) {
+        if (sbTouch.mode === 'close' && dx < -55) sbClose();
+        else if (sbTouch.mode === 'open' && dx > Math.min(55, w * 0.22)) sbOpen();
+      }
+      justDragged = Date.now();
+      window.__sbDragBlock = justDragged;
+    }
+    sbTouch = null;
+  }
   document.addEventListener('touchstart', function (e) {
-    if (window.TingliWritingFocus && window.TingliWritingFocus.isOpen()) { sbTouch = null; return; }
+    sbTouch = null;                                   // новый палец — старый жест больше не живёт
+    if (window.TingliWritingFocus && window.TingliWritingFocus.isOpen()) return;
     if (!isNarrow()) return;
     if (window.RIK_OPEN) return;      // в уроке 日课 свайп — это «назад к списку», а не панель
     const sb = sbEl();
@@ -44190,39 +44210,38 @@ document.addEventListener('click', function (e) {
     const off = document.body.classList.contains('sb-off');
     const onSb = e.target && e.target.closest && e.target.closest('#tabbar');
     /* тащим колонку только если палец лёг на неё саму (закрыть) или у самого левого края (открыть) */
-    if (!off && onSb) sbTouch = { x: t.clientX, y: t.clientY, mode: 'close', armed: false };
-    else if (off && t.clientX < 24) sbTouch = { x: t.clientX, y: t.clientY, mode: 'open', armed: false };
-    if (sbTouch && sbTouch.armed) sb.classList.add('sb-drag');
+    if (!off && onSb) sbTouch = { x: t.clientX, y: t.clientY, mode: 'close', armed: false, dx: 0 };
+    else if (off && t.clientX < 24) sbTouch = { x: t.clientX, y: t.clientY, mode: 'open', armed: false, dx: 0 };
   }, { passive: true });
   document.addEventListener('touchmove', function (e) {
     if (!sbTouch) return;
     const t = e.touches[0];
     const dx = t.clientX - sbTouch.x;
     const dy = Math.abs(t.clientY - sbTouch.y);
-    const sb = sbEl();
+    const sb = sbEl(); if (!sb) { sbTouch = null; return; }
     const w = sb.offsetWidth;
     if (!sbTouch.armed) {
-      /* пока палец не пошёл явно вбок — колонку не трогаем (иначе она дрожит при прокрутке) */
+      /* сначала вниз/вверх — значит человек листает меню, а не тянет панель: жест бросаем совсем,
+         иначе на диагонали колонка срывается с места посреди прокрутки */
+      if (Math.abs(dy) > Math.abs(dx) && dy > 8) { sbTouch = null; return; }
       if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (sbTouch.mode === 'open' && dx < 0) { sbTouch = null; return; }   // в закрытом состоянии тянем только вправо
+      if (sbTouch.mode === 'close' && dx > 0) return;                      // открытую панель — только влево
       sbTouch.armed = true;
       sb.classList.add('sb-drag');
     }
-    if (Math.abs(dx) < dy) return;
-    if (sbTouch.mode === 'close') sb.style.transform = 'translateX(' + Math.min(0, dx) + 'px)';
-    else sb.style.transform = 'translateX(' + Math.max(-w, dx - w) + 'px)';
+    sbTouch.dx = dx;
+    if (sbTouch.mode === 'close') sb.style.transform = 'translateX(' + Math.max(-w, Math.min(0, dx)) + 'px)';
+    else sb.style.transform = 'translateX(' + Math.min(0, Math.max(-w, dx - w)) + 'px)';   // дальше открытого положения панель не уезжает
   }, { passive: true });
   document.addEventListener('touchend', function (e) {
     if (!sbTouch) return;
-    const sb = sbEl();
-    const dx = e.changedTouches[0].clientX - sbTouch.x;
-    const armed = sbTouch.armed;
-    sb.classList.remove('sb-drag');
-    sb.style.transform = '';
-    if (armed) {
-      if (sbTouch.mode === 'close' && dx < -55) sbClose();
-      else if (sbTouch.mode === 'open' && dx > 55) sbOpen();
-    }
-    sbTouch = null;
+    sbTouch.dx = e.changedTouches[0].clientX - sbTouch.x;
+    dropDrag(true);
+  }, { passive: true });
+  document.addEventListener('touchcancel', function () {
+    if (!sbTouch) return;
+    dropDrag(false);
   }, { passive: true });
 })();
 
@@ -46345,7 +46364,7 @@ let RIK_QUEUE = false;
         { zh: '你帮我一下。', py: 'Nǐ bāng wǒ yíxiàr.', ru: 'Помоги мне, пожалуйста.' }
       ],
       quiz: [
-        { q: '请等___。', opts: ['一下', '一会儿上', '一下'], a: 0 },
+        { q: '请等___。', opts: ['一下', '一下上', '一下子上'], a: 0 },
         { q: '这个字我不认识，___。', opts: ['你看一下', '一下你看', '看一下子你'], a: 0 },
         { q: '你帮我___吧。', opts: ['一下', '一会儿', '一点'], a: 0 }
       ]
