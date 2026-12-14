@@ -440,7 +440,12 @@ body:has(.tea-classification) .content-main{width:100%}
 @media (max-width:680px){.book-toc ol{columns:1}}
 /* Библиотека как полка в Apple Books: обложки вперёд, подпись под обложкой */
 .shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 20px;margin:18px 0 30px;align-items:start}
-.shelf-book{position:relative;display:flex}
+.shelf-book{position:relative;display:flex;flex-direction:column}
+.read-btn{margin-top:8px;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(18,71,56,.22);background:#fff;color:#124738;border-radius:999px;padding:5px 10px;font:600 11.5px/1 system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.read-btn.active{background:#124738;border-color:#124738;color:#f2f8f3}
+.shelf-book.is-read .shelf-cover{opacity:.72}
+.shelf-book.is-read .shelf-title{color:var(--muted)}
+.book-read-btn{vertical-align:middle;margin:0 0 0 12px;padding:8px 14px;font-size:13.5px}
 .shelf-link{display:flex;flex-direction:column;gap:8px;width:100%;text-decoration:none;color:inherit}
 .shelf-cover-wrap{display:block;position:relative;width:100%;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:#e9ecef;box-shadow:0 6px 14px rgba(20,40,30,.16),0 1px 2px rgba(20,40,30,.12);transition:transform .16s ease,box-shadow .16s ease}
 .shelf-cover{width:100%;height:100%;object-fit:cover;display:block}
@@ -450,7 +455,7 @@ body:has(.tea-classification) .content-main{width:100%}
 .shelf-heading{margin:30px 0 0;color:var(--green);font-size:26px;font-weight:600;letter-spacing:-.2px}
 .shelf-book .fav-btn{position:absolute;right:6px;top:6px;background:rgba(255,255,255,.86);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(20,40,30,.18);opacity:0;transition:opacity .16s ease}
 .shelf-book:hover .fav-btn,.shelf-book:focus-within .fav-btn{opacity:1}
-@media (max-width:520px){.shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.shelf-title{font-size:12px}.shelf-cn{display:none}.shelf-book .fav-btn{opacity:1;width:26px;height:26px;font-size:13px}}
+@media (max-width:520px){.shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.shelf-title{font-size:12px}.shelf-cn{display:none}.shelf-book .fav-btn{opacity:1;width:26px;height:26px;font-size:13px}.read-btn{font-size:10px;padding:4px 8px;margin-top:6px}}
 
 /* Классификация чая — светлый «чайный» стиль: фото листа, крупный иероглиф, группы по операции */
 .tea6{margin:5px 0 34px;padding:22px clamp(12px,2vw,28px) 22px;border:1px solid #eae1cb;border-radius:20px;

@@ -276,13 +276,15 @@
     const bookCard = book => {
       const page = {'book-tea-culture':'books/chinese-tea-culture.html','book-tea-history':'books/tea-history.html','book-culture':'books/culture.html','book-history':'books/history.html','book-geo':'books/geography.html','book-culture-outline':'books/culture-outline.html','book-culture-course':'books/culture-course.html','book-china-and-chinese':'books/china-and-chinese.html','book-tan-picture':'books/tan-picture.html','book-chinese-food':'books/chinese-food.html','book-chinese-gardens':'books/chinese-gardens.html','book-chinese-culture':'books/chinese-culture.html','book-chinese-mythology':'books/chinese-mythology.html'}[book.id];
       const href = page || `?section=library&amp;book=${book.id}`;
+      const read = window.BookRead ? window.BookRead.is(book.id) : false;
       return `
-      <article class="shelf-book">
+      <article class="shelf-book ${read ? 'is-read' : ''}">
         <a class="shelf-link" href="${href}" data-book-open="${book.id}">
           <span class="shelf-cover-wrap"><img class="shelf-cover" src="${book.cover}" alt=""></span>
           <span class="shelf-title">${esc(book.title)}</span>
           <span class="shelf-cn" lang="zh">${esc(book.cn)}</span>
         </a>
+        <button class="read-btn ${read ? 'active' : ''}" type="button" data-read-book="${esc(book.id)}" aria-pressed="${read}">${read ? '✓ Прочитано' : '○ Прочитано'}</button>
         ${makeFavoriteButton({id:`book:${book.id}`, type:'книга', title:book.title, raw:book.note, source:'Библиотека'})}
       </article>`;
     };
@@ -340,6 +342,7 @@
       </div>`;
     const content = `
       <a class="back-btn" href="?section=library">← В Библиотеку</a>
+      <button class="read-btn book-read-btn ${window.BookRead && window.BookRead.is(book.id) ? 'active' : ''}" type="button" data-read-book="${esc(book.id)}" aria-pressed="${window.BookRead ? window.BookRead.is(book.id) : false}">${window.BookRead && window.BookRead.is(book.id) ? '✓ Прочитано' : '○ Прочитано'}</button>
       <div class="book-layout">
         ${book.id === 'book-tea-culture' ? '<a class="back-btn" href="books/chinese-tea-culture.html">Читать подробный справочник · 6 глав, 10 знаменитых чаёв →</a>' : ''}
         ${book.id === 'book-tea-history' ? '<a class="back-btn" href="books/tea-history.html">Читать конспект «Истории чая» · по главам →</a>' : ''}
@@ -433,6 +436,7 @@
 
   function sourceUrl(item){
     const [type,id,part] = item.id.split(':');
+    if(type === 'book-frag') return 'books/' + id + '.html';
     if(type.startsWith('province') && provinceById(id)) return '?section=guide&province='+id;
     if(type === 'tea') return 'tea.html#'+encodeURIComponent(id);
     if(type === 'trip') return '?section=trips#'+encodeURIComponent(id);
@@ -464,15 +468,26 @@
   }
 
   function render(){
-    renderNav();
-    let html = '';
-    if(state.section === 'guide') html = renderGuide();
-    if(state.section === 'library') html = state.currentBook ? renderBook(state.currentBook) : renderLibrary();
-    if(state.section === 'tea') html = renderTea();
-    if(state.section === 'trips') html = renderTrips();
-    if(state.section === 'references') html = renderReferences();
-    document.getElementById('main').innerHTML = html;
-    bindPageEvents();
+    try {
+      renderNav();
+      let html = '';
+      if(state.section === 'guide') html = renderGuide();
+      if(state.section === 'library') html = state.currentBook ? renderBook(state.currentBook) : renderLibrary();
+      if(state.section === 'tea') html = renderTea();
+      if(state.section === 'trips') html = renderTrips();
+      if(state.section === 'references') html = renderReferences();
+      document.getElementById('main').innerHTML = html;
+      bindPageEvents();
+    } catch (err) {
+      // Пустой белый экран хуже понятной ошибки (бывает в самолёте, когда часть кэша не догрузилась)
+      const main = document.getElementById('main');
+      if (main) {
+        main.innerHTML = '<div class="empty-state" style="padding:40px 20px;text-align:center">' +
+          '<p>Не удалось открыть раздел.</p>' +
+          '<button type="button" onclick="location.reload()" style="margin-top:12px;padding:10px 18px;border-radius:999px;border:0;background:#124738;color:#f2f8f3;font:600 15px system-ui,sans-serif;cursor:pointer">Обновить</button>' +
+          '</div>';
+      }
+    }
   }
 
 
@@ -532,6 +547,25 @@
         if (!list.includes(id)) { list.push(id); localStorage.setItem('my-china-read-books', JSON.stringify(list)); }
       } catch(e){}
     }));
+    document.querySelectorAll('[data-read-book]').forEach(btn => btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!window.BookRead) return;
+      const on = window.BookRead.toggle(btn.dataset.readBook);
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? '✓ Прочитано' : '○ Прочитано';
+      const art = btn.closest('.shelf-book');
+      if (art) art.classList.toggle('is-read', on);
+    }));
+    if (window.FavPicker) {
+      if (state.section === 'library' && state.currentBook) {
+        const BOOK_SLUG = {'book-geo':'geography','book-tea-culture':'chinese-tea-culture','book-culture-outline':'culture-outline','book-culture-course':'culture-course','book-china-and-chinese':'china-and-chinese','book-tan-picture':'tan-picture'};
+        const bk = data.books.find(b => b.id === state.currentBook);
+        window.FavPicker.mount(document.getElementById('main'), { slug: BOOK_SLUG[state.currentBook] || state.currentBook.replace(/^book-/, ''), title: bk ? bk.title : 'Книга' });
+      } else {
+        window.FavPicker.mount(document.getElementById('main'), null);
+      }
+    }
     document.querySelectorAll('[data-group-info]').forEach(btn => btn.addEventListener('click', () => {
       const box = document.getElementById('tea-group-info-'+btn.dataset.groupInfo);
       if(!box) return;

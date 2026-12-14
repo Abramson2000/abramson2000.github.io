@@ -35,8 +35,20 @@
   }
 
   function core() {
+    const books = [
+      'books/chinese-tea-culture.html','books/culture-outline.html','books/culture-course.html',
+      'books/china-and-chinese.html','books/tan-picture.html','books/chinese-mythology.html',
+      'books/chinese-culture.html','books/chinese-gardens.html','books/hanzi.html','books/houses.html',
+      'books/tibet.html','books/yangtze.html','books/huanghe.html','books/great-wall.html',
+      'books/chinese-food.html','books/tea-history.html','books/geography.html','books/history.html',
+      'books/culture.html','books/caps.html','books/charms.html','books/cities.html','books/clay.html',
+      'books/cloth.html','books/fest.html','books/med.html','books/paint.html','books/poet.html',
+      'books/thea.html','books/wine.html'
+    ];
     return [
       'index.html', 'styles.css', 'data.js', 'favorites.js', 'app.js',
+      'books/reader.js', 'books/reader-theme.css',
+      ...books,
       'cities.html', 'cities.css', 'cities-data.js',
       'saved.html', 'saved.css', 'saved-data.js',
       'myth.html', 'myth-data.js',
@@ -105,9 +117,23 @@
     const btn = document.getElementById('offlineBtn');
     const note = document.getElementById('offlineNote');
     if (!btn || !note) return;
-    const paint = () => {
+    const paint = async () => {
       const m = meta();
       if (!m) return;
+      // Кэш могли очистить обновлением — не показываем «скачано», если файлов нет
+      if ('caches' in window) {
+        try {
+          const c = await caches.open(CACHE);
+          const n = (await c.keys()).length;
+          if (!n) {
+            localStorage.removeItem(META);
+            note.textContent = 'Чтение без интернета: посты, картинки, мифология';
+            note.classList.remove('done');
+            btn.textContent = '⤓ Скачать для офлайна';
+            return;
+          }
+        } catch (e) {}
+      }
       note.textContent = 'Офлайн: ' + m.count + ' файлов, ' + new Date(m.at).toLocaleDateString('ru-RU');
       note.classList.add('done');
       btn.textContent = '⤓ Обновить офлайн-копию';
