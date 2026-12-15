@@ -1,13 +1,13 @@
-const CACHE='my-china-v2.80.0';
-const SHELL = './index.html?v=2.80.0';
+const CACHE='my-china-v2.81.0';
+const SHELL = './index.html?v=2.81.0';
 const ASSETS=[
   './tea/classification.html',
-  './tea/cards.css?v=2.80.0','./tea/cards.js?v=2.80.0',
-  './tea/reader.css?v=2.80.0','./tea/green.html','./tea/yellow.html','./tea/white.html','./tea/black.html','./tea/oolong.html','./tea/red.html','./tea/gaba.html','./tea/scented.html',
-  './travel/catalog.js?v=2.80.0','./travel/index.html','./travel/reader.css','./travel/reader.js',
+  './tea/cards.css?v=2.81.0','./tea/cards.js?v=2.81.0',
+  './tea/reader.css?v=2.81.0','./tea/green.html','./tea/yellow.html','./tea/white.html','./tea/black.html','./tea/oolong.html','./tea/red.html','./tea/gaba.html','./tea/scented.html',
+  './travel/catalog.js?v=2.81.0','./travel/index.html','./travel/reader.css','./travel/reader.js',
   './books/chinese-tea-culture.html','./books/culture-outline.html','./books/culture-course.html','./books/china-and-chinese.html','./books/tan-picture.html','./books/chinese-mythology.html','./books/chinese-mythology-cover.webp','./books/chinese-culture.html','./books/chinese-culture-cover.webp','./books/chinese-gardens.html','./books/chinese-gardens-cover.webp','./books/hanzi.html','./books/hanzi-cover.webp','./books/houses.html','./books/houses-cover.webp','./books/tibet.html','./books/tibet-cover.webp','./books/yangtze.html','./books/yangtze-cover.webp','./books/huanghe.html','./books/huanghe-cover.webp','./books/great-wall.html','./books/great-wall-cover.webp','./books/chinese-food.html','./books/chinese-food-cover.webp','./books/chinese-tea-culture-cover.webp','./books/tea-history.html','./books/tea-history-cover.svg','./books/geography.html','./tea.html','./books/history.html','./books/culture.html',
   './books/caps.html','./books/charms.html','./books/cities.html','./books/clay.html','./books/cloth.html','./books/fest.html','./books/med.html','./books/paint.html','./books/poet.html','./books/thea.html','./books/wine.html',
-  './cities.html','./cities.css','./cities-data.js','./saved.html','./saved.css','./saved-data.js','./myth.html','./myth-data.js','./offline.js?v=2.80.0','./books/culture-cover.webp','./books/history-cover.webp','./books/reader-theme.css','./books/reader.js?v=2.80.0',SHELL,'./styles.css?v=2.80.0','./data.js?v=2.80.0','./favorites.js?v=2.80.0','./app.js?v=2.80.0','./manifest.json?v=2.80.0',
+  './cities.html','./cities.css','./cities-data.js','./saved.html','./saved.css','./saved-data.js','./myth.html','./myth-data.js','./offline.js?v=2.81.0','./books/culture-cover.webp','./books/history-cover.webp','./books/reader-theme.css','./books/reader.js?v=2.81.0',SHELL,'./styles.css?v=2.81.0','./data.js?v=2.81.0','./favorites.js?v=2.81.0','./app.js?v=2.81.0','./manifest.json?v=2.81.0',
   './assets/tea/classification-landscape.svg','./assets/tea/class-green.svg','./assets/tea/leaf-green.webp','./assets/tea/extra-puer.webp','./assets/tea/extra-jasmine.webp','./assets/tea/extra-chrys.webp','./assets/tea/extra-gaba.webp','./assets/tea/leaf-yellow.webp','./assets/tea/leaf-black.webp','./assets/tea/leaf-white.webp','./assets/tea/leaf-oolong.webp','./assets/tea/leaf-red.webp','./assets/tea/class-yellow.svg','./assets/tea/class-black.svg','./assets/tea/class-white.svg','./assets/tea/class-oolong.svg','./assets/tea/class-red.svg','./assets/brand/logo-main.webp','./assets/brand/logo-main.png','./assets/brand/app-icon-192.png','./assets/brand/app-icon-512.png','./assets/guide/china-relief-map.webp','./assets/maps/china-guide.svg','./assets/maps/china-library.svg','./assets/maps/relief-guide.webp','./assets/maps/relief-color.webp','./assets/maps/relief-gray.webp','./assets/guide/mobile-bg.jpg','./assets/guide/desktop-bg.jpg','./assets/library/china-geography-cover.webp','./assets/library/china-geography-territory-page.webp','./assets/library/china-geography-relief-page.webp','./assets/sections/library.svg','./assets/sections/tea.svg','./assets/sections/trips.svg','./assets/icons/menu/guide.svg','./assets/icons/menu/library.svg','./assets/icons/menu/tea.svg','./assets/icons/menu/trips.svg','./assets/icons/menu/reference.svg','./assets/icons/brand/sidebar-mark.svg','./assets/icons/browser/favicon.svg','./assets/icons/browser/favicon-32.png','./assets/icons/browser/favicon.ico','./assets/fonts/noto-serif-sc-reg.woff2','./assets/fonts/noto-serif-sc-bold.woff2'
 ];
 const PREFIX='my-china-';
@@ -71,19 +71,47 @@ async function matchInCaches(request, loose){
   return null;
 }
 
-async function handle(request, path, isNav, shellNavigation){
+async function withTimeoutFetch(req, opts, ms){
+  const ctrl=new AbortController();
+  const t=setTimeout(()=>ctrl.abort(), ms);
+  try { return await fetch(req, Object.assign({}, opts||{}, {signal:ctrl.signal})); }
+  finally { clearTimeout(t); }
+}
+
+async function handle(request, path, isNav, shellNavigation, event){
   const cache=await caches.open(CACHE);
-  const netFirst=shellNavigation || path==='tea.html' || /^tea\/[^/]+\.html$/.test(path);
+  /* Главная оболочка: сначала отдаём сохранённую (мгновенно, в том числе в самолёте),
+     а свежую версию докачиваем в фоне. Раньше network-first на iOS мог «повиснуть»
+     в офлайне до белого экрана. */
+  if (shellNavigation){
+    const target=new Request(new URL(SHELL,self.registration.scope));
+    const hit=(await cache.match(target)) || (await matchInCaches(target,true));
+    if (hit){
+      const upd=(async()=>{
+        try{
+          const live=await withTimeoutFetch(request,{cache:'no-store'},2500);
+          if (live && live.ok) { try { await cache.put(SHELL, live.clone()); } catch(e){} }
+        }catch(e){}
+      })();
+      if (event && event.waitUntil) event.waitUntil(upd);
+      return hit;
+    }
+    try{
+      const live=await withTimeoutFetch(request,{cache:'no-store'},4000);
+      if (live && live.ok){ try{ await cache.put(SHELL, live.clone()); }catch(e){} return live; }
+    }catch(e){}
+    return isNav ? offlinePage() : Response.error();
+  }
+  const netFirst=path==='tea.html' || /^tea\/[^/]+\.html$/.test(path);
   if (netFirst){
     try {
-      const live=await fetch(request,{cache:'no-store'});
+      const live=await withTimeoutFetch(request,{cache:'no-store'},2500);
       if (live && live.ok){
-        try { await cache.put(shellNavigation ? SHELL : request, live.clone()); } catch(e){}
+        try { await cache.put(request, live.clone()); } catch(e){}
         return live;
       }
     } catch(e){}
-    const target=shellNavigation ? new Request(new URL(SHELL,self.registration.scope)) : request;
-    const hit=(await cache.match(target)) || (await matchInCaches(target,true));
+    const hit=(await cache.match(request)) || (await matchInCaches(request,true));
     if (hit) return hit;
     return isNav ? offlinePage() : Response.error();
   }
@@ -112,5 +140,5 @@ self.addEventListener('fetch', event => {
   const path=url.pathname.slice(scope.pathname.length);
   const isNav=request.mode==='navigate' || request.destination==='document';
   const shellNavigation=isNav && (path==='' || path==='index.html');
-  event.respondWith(handle(request,path,isNav,shellNavigation).catch(()=> isNav ? offlinePage() : Response.error()));
+  event.respondWith(handle(request,path,isNav,shellNavigation,event).catch(()=> isNav ? offlinePage() : Response.error()));
 });
