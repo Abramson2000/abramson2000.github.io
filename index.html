@@ -2725,7 +2725,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.21.2';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.22.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -5940,20 +5940,21 @@ async function renderVisits() {
     });
     // 5.11.0: в календаре идеи тоже подчиняются фильтру по менеджеру
     // v6.16.0: дубли «идея + визит» на одни и те же даты не рисуем (идея остаётся в базе)
-    const visitSpans = {};
-    visitRows.forEach(p => {
-      const a = String(p.date).slice(0, 10), b = visitEnd(p);
-      (visitSpans[p.clinic_id] = visitSpans[p.clinic_id] || []).push([a, b]);
+    // 6.22.0: берём ВСЕ идеи (и status:idea, и status:planned) — раньше запланированные
+    // идеи в календарь не попадали вовсе, поэтому показывалась максимум одна.
+    const ideasCal = (visitIdeasAllCache && visitIdeasAllCache.length) ? visitIdeasAllCache : (ideas || []);
+    const ideaCoveredByVisit = (idea, a, b) => visitRows.some(p => {
+      const x = String(p.date || '').slice(0, 10), y = visitEnd(p);
+      if (!x || !y || b < x || y < a) return false;
+      const sameClinic = idea.clinic_id && Number(idea.clinic_id) === Number(p.clinic_id);
+      const c1 = String(idea.city || '').trim().toLowerCase(), c2 = String(p.city || '').trim().toLowerCase();
+      const sameCity = !!(c1 && c2 && c1 === c2);
+      return sameClinic || sameCity;
     });
-    const coveredByVisit = (cid, a, b) => {
-      const list = visitSpans[cid];
-      if (!list) return false;
-      return list.some(([x, y]) => !(b < x || y < a));
-    };
-    (ideas || []).filter(i => visible(i) && passMgr(i)).forEach(i => {
+    ideasCal.filter(i => visible(i) && passMgr(i)).forEach(i => {
       if (!i.from) return;
       const a0 = String(i.from).slice(0, 10), b0 = String(i.to || i.from).slice(0, 10);
-      if (i.clinic_id && coveredByVisit(i.clinic_id, a0, b0)) return;
+      if (ideaCoveredByVisit(i, a0, b0)) return;
       const a = a0 < monthStart ? monthStart : a0;
       const b = b0 > monthEnd ? monthEnd : b0;
       if (a > b) return;
@@ -5967,7 +5968,7 @@ async function renderVisits() {
 
     // 6.19.9: идеи с месяцем без точных дат — показываем полосой над сеткой месяца,
     // чтобы они были видны в календаре, а не только в списке идей
-    const monthOnly = (ideas || []).filter(i => visible(i) && passMgr(i) &&
+    const monthOnly = ideasCal.filter(i => visible(i) && passMgr(i) &&
       !String(i.from || '').trim() && String(i.month || '').slice(0, 7) === curMonth)
       .map(i => {
         const city = String(i.city || cityById[i.clinic_id] || '').trim();
@@ -6052,14 +6053,17 @@ async function renderVisits() {
   const hiddenHtml = hiddenByFilter
     ? `<div class="empty" style="margin-bottom:12px">По фильтру «${esc(MGR_FILTER)}» визитов нет. <button class="btn ghost mini" id="visitsShowAll" style="width:auto;margin-left:6px">Показать все</button></div>`
     : '';
+  // 6.22.0: порядок списка — текущие визиты, потом жёлтые идеи, и только потом прошедшие
   const listHtml = (VISITS_UI.mode === 'cal') ? '' :
     hiddenHtml + `<div class="md-gap">
       <div class="md-sec">Планы · предстоящие поездки · <b>${future.length}</b></div>
       ${futureG.length ? `<div class="list visits-list">${futureG.map(g => rowHtml(g, false)).join('')}</div>` : '<div class="empty">Предстоящих поездок нет.</div>'}
-      ${past.length ? `<div class="visits-sep"><span>сегодня · ${fmtDate(today)}</span></div>
-        <div class="md-sec" style="margin-top:6px">Прошедшие · <b>${pastG.length}</b></div>
-        <div class="list visits-list">${pastG.slice().reverse().map(g => rowHtml(g, true)).join('')}</div>` : ''}
     </div>`;
+  const pastHtml = (VISITS_UI.mode === 'cal') ? '' : (past.length ? `<div class="md-gap">
+      <div class="visits-sep"><span>сегодня · ${fmtDate(today)}</span></div>
+      <div class="md-sec" style="margin-top:6px">Прошедшие · <b>${pastG.length}</b></div>
+      <div class="list visits-list">${pastG.slice().reverse().map(g => rowHtml(g, true)).join('')}</div>
+    </div>` : '');
 
   // идеи визитов — одна сущность: месяц, точные даты не обязательны
   const ideasHtml = ideaRows.length ? `<div class="md-sec">Идеи визита · <b>${ideaRows.length}</b></div>
@@ -6092,8 +6096,9 @@ async function renderVisits() {
     </div>
     ${calHtml}
     ${VISITS_UI.mode === 'cal' ? '' : listHtml}
-    ${VISITS_UI.mode === 'cal' ? '' : ideasHtml}
-    ${VISITS_UI.mode === 'cal' ? statsHtml : ''}`;
+    ${ideasHtml}
+    ${VISITS_UI.mode === 'cal' ? statsHtml : ''}
+    ${pastHtml}`;
 
   // 5.30.0: идея визита открывается на редактирование по клику
   view.querySelectorAll('[data-idea-month]').forEach(el => el.addEventListener('click', (e) => {
@@ -6227,7 +6232,10 @@ async function renderActionList(type, title) {
   state.defaultAction = type;
   let rows = [];
   try {
-    rows = (await listAllClinics()).filter(c => !c.markedDel && c.nextContact && c.kind !== 'distributor' && c.actionType === type);
+    // 6.22.0: старое «Связаться» без типа (actionType = null) — это тоже звонок, как в «Моём дне».
+    // Раньше «Звонки» показывали только записи с actionType === 'call', а таких не было — список пустовал.
+    rows = (await listAllClinics()).filter(c => !c.markedDel && c.nextContact && c.kind !== 'distributor'
+      && (c.actionType === type || (type === 'call' && !c.actionType)));
     // v3.26.2: поиск работает и в «Звонках»/«Визитах»
     const sAL = state.search;
     if (sAL) rows = rows.filter(c =>
@@ -6245,18 +6253,23 @@ async function renderActionList(type, title) {
     return (a.name || '').localeCompare(b.name || '', 'ru');
   });
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const cards = rows.map(c => {
+  const card = c => {
     const nd = new Date(String(c.nextContact).slice(0, 10) + 'T00:00:00');
     const cls = nd < today ? 'nd-over' : (nd.getTime() === today.getTime() ? 'nd-today' : 'nd-future');
     return `<div class="card list-row${state.selId === c.id ? ' selected' : ''}" data-id="${c.id}" data-kind="clinic">
       <div class="list-row-top"><span class="rn-wrap"><span class="list-row-name">${esc(c.name)}</span></span><span class="nd ${cls}">${fmtDate(c.nextContact)}</span></div>
       ${subMarks(c, esc([c.city].filter(Boolean).join(', ') || '—') + (c.manager ? ' · ' + esc(c.manager) : ''))}
     </div>`;
-  }).join('');
+  };
+  const isPastRow = c => new Date(String(c.nextContact).slice(0, 10) + 'T00:00:00') < today;
+  const pastRows = rows.filter(isPastRow), nextRows = rows.filter(c => !isPastRow(c));
+  const cardsPast = pastRows.map(card).join('');
+  const cardsNext = nextRows.map(card).join('');
   // 5.6.0: та же панель и тот же размер кнопки, что «＋ Идея» в «Визитах»
   view.innerHTML = `<div class="plan-bar"><button class="btn primary mini" id="newActionBtn">＋ ${type === 'visit' ? 'Визит' : 'Звонок'}</button></div>` +
     `<div class="cns-head"><span>${esc(title)} \u00b7 <b>${rows.length}</b></span></div>` +
-    (rows.length ? '<div class="list">' + cards + '</div>'
+    (rows.length ? ((pastRows.length ? `<div class="md-sec">Пропущенные · <b>${pastRows.length}</b></div><div class="list">${cardsPast}</div>` : '')
+      + (nextRows.length ? (pastRows.length ? `<div class="md-sec">Предстоящие · <b>${nextRows.length}</b></div>` : '') + `<div class="list">${cardsNext}</div>` : ''))
       : `<div class="empty">${type === 'visit' ? 'Запланированных визитов нет' : 'Запланированных звонков нет'} \u2014 нажми «＋» сверху</div>`);
   const nba = document.getElementById('newActionBtn');
   if (nba) nba.addEventListener('click', () => { if (type === 'visit') openVisitModal({}); else openCallModal(); });
@@ -6654,14 +6667,14 @@ const VISIT_MANAGERS = [
 const VISIT_MANAGER_ALIAS = { 'Саша': 'Абрамов', 'Настя': 'Осечкина', 'Галя': 'Скокова' };
 const VISIT_KINDS = ['Встреча', 'Апробация', 'Мастер-класс', 'Конференция'];
 function canonManager(name) { const v = String(name || '').trim(); return VISIT_MANAGER_ALIAS[v] || v; }
-let visitPlansMap = null, visitPlansList = null, visitIdeasCache = null;
+let visitPlansMap = null, visitPlansList = null, visitIdeasCache = null, visitIdeasAllCache = null;
 
 function parseVisitText(t, mark) {
   const s = String(t || '');
   if (s.indexOf(mark) !== 0) return null;
   try { return JSON.parse(s.slice(mark.length)); } catch (_) { return null; }
 }
-function invalidateVisitCache() { visitPlansMap = null; visitPlansList = null; visitIdeasCache = null; visitNotesFailed = false; }
+function invalidateVisitCache() { visitPlansMap = null; visitPlansList = null; visitIdeasCache = null; visitIdeasAllCache = null; visitNotesFailed = false; }
 function todayISO() {
   const d = new Date(); d.setHours(0, 0, 0, 0);
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -6693,7 +6706,7 @@ async function loadVisitNotes() {
   visitNotesFailed = false;
   try {
     const [vRows, iRows] = await Promise.all([fetchNotesByMark(VISIT_MARK), fetchNotesByMark(IDEA_MARK)]);
-    const plans = {}, list = [], ideas = [];
+    const plans = {}, list = [], ideas = [], ideasAll = [];
     (vRows || []).forEach(n => {
       const v = parseVisitText(n.text, VISIT_MARK);
       if (!v) return;
@@ -6704,15 +6717,18 @@ async function loadVisitNotes() {
     });
     (iRows || []).forEach(n => {
       const i = parseVisitText(n.text, IDEA_MARK);
-      if (i && (i.status || 'idea') === 'idea') ideas.push(Object.assign({ noteId: n.id, clinic_id: Number(n.clinic_id) }, i));
+      if (!i) return;
+      const rec = Object.assign({ noteId: n.id, clinic_id: Number(n.clinic_id) }, i);
+      ideasAll.push(rec);
+      if ((i.status || 'idea') === 'idea') ideas.push(rec);
     });
     loadOk('visits');
-    visitPlansMap = plans; visitPlansList = list; visitIdeasCache = ideas;
+    visitPlansMap = plans; visitPlansList = list; visitIdeasCache = ideas; visitIdeasAllCache = ideasAll;
   } catch (e) {
     // пустоту не кэшируем: следующее открытие повторит попытку, а на экране будет предупреждение
     visitNotesFailed = true;
     loadFail('visits', e, !!(visitPlansList && visitPlansList.length));
-    if (!visitPlansMap) { visitPlansMap = {}; visitPlansList = []; visitIdeasCache = []; }
+    if (!visitPlansMap) { visitPlansMap = {}; visitPlansList = []; visitIdeasCache = []; visitIdeasAllCache = []; }
   }
 }
 async function loadVisitMeta() { await loadVisitNotes(); return visitPlansMap; }
