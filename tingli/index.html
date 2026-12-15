@@ -1340,7 +1340,7 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
   <button class="tab" id="tab-dict" onclick="goTab('dict')" title="词典"><span class="ic"><img class="ic-img ic-img-on" src="tab-ci.png?v=5.59.0" alt=""><img class="ic-img ic-img-off" src="tab-ci-off.png?v=5.59.0" alt=""></span><span class="tab-label">词典<span class="tab-ru">Словарь</span></span></button>
   <div class="sb-offline" id="sbOffline">
     <button class="sb-offline-btn" id="sbOfflineBtn" onclick="offlineDownload()">⬇️ Скачать для полёта</button>
-    <button class="sb-offline-btn" onclick="offlineVerify()" style="margin-top:6px">Проверить перед полётом</button>
+    <button class="sb-offline-btn" id="offlineVerifyBtn" onclick="offlineVerify()" style="margin-top:6px">Проверить перед полётом</button>
     <div class="sb-offline-st" id="sbOfflineSt" role="status" aria-live="polite"></div>
   </div>
   <div class="sb-ver" id="sbVerLine"></div>
@@ -42965,7 +42965,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.92.2';
+const APP_VER = '6.92.3';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -44726,10 +44726,12 @@ async function getAudioUrl(name) {
       if (net.ok) resp = net;
     }
   } catch (e) {
-    // офлайн: пробуем кэш без метки версии
+    // 6.92.3: офлайн — ищем сохранённое аудио без учёта ?v=APP_VER.
+    // Раньше после обновления версии все ключи в кэше были со старым ?v=,
+    // и в самолёте не открывалось НИ ОДНО аудио.
     try {
       const c = await caches.open(AUDIO_CACHE);
-      resp = await c.match(url) || await c.match(AUDIO_BASE + encodeURIComponent(name));
+      resp = await c.match(url) || await c.match(url, { ignoreSearch: true }) || await c.match(AUDIO_BASE + encodeURIComponent(name));
     } catch (_) {}
   }
   if (!resp || !resp.ok) return AUDIO_BASE + encodeURIComponent(name);
@@ -48144,7 +48146,12 @@ const RIK_HINTS = {
   '故事还没完，你讲___吧。': 'Продолжай — 下去.',
   '你迟到这么久，___都等急了。': 'С оттенком упрёка: «мы/я тут ждём».',
   '你小点儿声，___刚睡着。': 'О человеке, с мягким упрёком: 人家.',
-  '你看___多能干，再看看你。': '«Вон он/она как может» — с укором.'
+  '你看___多能干，再看看你。': '«Вон он/она как может» — с укором.',
+  '我们___喜欢这个电影。': '«Мы все любим этот фильм»: 都 ставится после подлежащего 我们, перед глаголом 喜欢.',
+  '___学生都到了。': 'Перед существительным «все студенты» нужно 所有的; 都 уже стоит после 学生.',
+  '谁去___行。': 'Конструкция «кто угодно»: 谁…都… + глагол/прилагательное. 行 — «годится, ладно». Смысл: «Кто бы ни пошёл — всё равно».',
+  'Куда поставить «都»?\n我们昨天去看电影了。': '都 ставится после подлежащего (и обстоятельства времени 昨天), перед глаголом: 我们昨天都去看电影了。',
+  'Куда поставить «也»?\n他昨天没来。': '也 ставится перед отрицанием 没: 他昨天也没来。'
 };
 function rikHint(q) { return RIK_HINTS[String(q).trim()] || ''; }
 
@@ -48419,11 +48426,12 @@ function rikCheck(n) {
     else if (RIK_ANS[qi] != null) {
       const box = document.querySelector('.rik-q[data-q="' + qi + '"] .rik-q-body');
       if (box && !box.querySelector('.rik-q-why')) {
-        const full = String(q.q).replace('___', (q.opts || [])[q.a] || '');
+        const posTask = /^Куда поставить/.test(String(q.q || ''));
+        const full = posTask ? '' : String(q.q).replace('___', (q.opts || [])[q.a] || '');
         const why = document.createElement('div');
         why.className = 'rik-q-why';
         const hint = (typeof rikHint === 'function') ? rikHint(q.q) : '';
-        why.innerHTML = 'Правильно: <b>' + (q.opts || [])[q.a] + '</b> — ' + full.replace(/</g, '&lt;')
+        why.innerHTML = 'Правильно: <b>' + (q.opts || [])[q.a] + '</b>' + (full ? ' — ' + full.replace(/</g, '&lt;') : '')
           + (hint ? '<div class="rik-q-why-hint">Почему: ' + hint.replace(/</g, '&lt;') + '</div>' : '');
         box.appendChild(why);
       }
@@ -63490,7 +63498,30 @@ function refreshUnitBadges() { return TingliOffline.refreshUnits(unitAudioNames)
 function offlineUnit(n, event) { return TingliOffline.downloadUnit(n, event, unitAudioNames(n), unitAudioNames); }
 function swPost(data, progress) { return TingliOffline.message(data, progress); }
 function offlineRefreshStatus() { return TingliOffline.refresh(false); }
-function offlineDownload() { return TingliOffline.downloadAll(); }
+async function offlineDownload() {
+  const r = await TingliOffline.downloadAll();
+  // 6.92.3: вместе с оболочкой докачиваем аудио всех уроков.
+  // Иначе «Скачать для полёта» сохраняло только оболочку и картинки, а плеер в самолёте молчал.
+  try {
+    if (navigator.onLine === false) return r;
+    const st = document.getElementById('sbOfflineSt'), btn = document.getElementById('sbOfflineBtn');
+    if (btn) btn.disabled = true;
+    const res = await prefetchAllAudio(function (i, n) {
+      if (st) st.textContent = 'Скачиваю аудио: ' + i + ' из ' + n;
+    });
+    await TingliOffline.refresh(false);
+    if (st && res && res.total) {
+      st.textContent += ' · аудио ' + res.ok + ' из ' + res.total;
+    } else if (st && res && !res.total) {
+      st.textContent += ' · аудио: не найдено';
+    }
+    if (btn) btn.disabled = false;
+  } catch (e) {
+    const btn = document.getElementById('sbOfflineBtn');
+    if (btn) btn.disabled = false;
+  }
+  return r;
+}
 async function offlineVerify() {
   const r = await TingliOffline.refresh(true);
   try {
