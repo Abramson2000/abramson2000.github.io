@@ -42965,7 +42965,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.92.4';
+const APP_VER = '6.92.5';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -46052,7 +46052,9 @@ function rikExamReady(to, pr) {
 function rikExamBuild(to) {                     // 10 заданий: по два из каждого урока, вперемешку
   const byUnit = {};
   rikExamUnits(to).forEach(function (u) {
-    const add = [].concat(u.quiz || [], RIK_EXTRA_QUIZ[u.n] || [], u.rvQuiz || []);
+    /* только задания с вариантами: «собери предложение» в экране зачёта не рендерится */
+    const add = [].concat(u.quiz || [], RIK_EXTRA_QUIZ[u.n] || [], u.rvQuiz || [])
+      .filter(q => q && Array.isArray(q.opts) && q.opts.length && typeof q.a === 'number');
     byUnit[u.n] = add.slice().sort(() => Math.random() - 0.5).slice(0, 2);
   });
   let picked = [];
