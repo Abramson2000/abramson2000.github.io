@@ -2725,7 +2725,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.23.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.24.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -2783,7 +2783,7 @@ async function refreshCounts() {
         (c.kind || 'hospital') === 'hospital' &&
         MONEY_YEARS.some(y => yearTotal(c, y) != null)
       ).length,
-      cns: clinics.filter(c => (c.kind || 'hospital') === 'hospital' && cardProducts(c).includes('ЦНС')).length,
+      cns: clinics.filter(c => ['hospital', 'ref_gos', 'ref_priv'].includes(c.kind || 'hospital') && cardProducts(c).includes('ЦНС') && !isRefLinkedToWorking(c)).length,
       litho: clinics.filter(c => ['hospital', 'ref_gos', 'ref_priv'].includes(c.kind || 'hospital') && cardProducts(c).includes('EMS') && !isRefLinkedToWorking(c)).length,
       // v6.13.0: у «Клея» (и АиР/Эндо) тоже показываем количество клиник
       klei: clinics.filter(c => ['hospital', 'ref_gos', 'ref_priv'].includes(c.kind || 'hospital') && cardProducts(c).includes('Клей') && !isRefLinkedToWorking(c)).length,
@@ -4748,7 +4748,7 @@ async function renderProductList(product, title) {
   const view = document.getElementById('view');
   const s = state.search;
   const kinds = ['hospital', 'ref_gos', 'ref_priv'];
-  let clinics = (await listClinics()).filter(c => kinds.includes(c.kind || 'hospital') && cardProducts(c).includes(product));
+  let clinics = (await listClinics()).filter(c => kinds.includes(c.kind || 'hospital') && cardProducts(c).includes(product) && !isRefLinkedToWorking(c));
   if (s) clinics = clinics.filter(c =>
     (c.name || '').toLowerCase().replace(/ё/g,'е').includes(s) || (c.city || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
     (c.region || '').toLowerCase().replace(/ё/g,'е').includes(s) || (c.manager || '').toLowerCase().replace(/ё/g,'е').includes(s));
@@ -4773,8 +4773,9 @@ async function renderCns(prod) {
   const view = document.getElementById('view');
   const s = state.search;
   let clinics = await listClinics();
-  // 5.67.0: у EMS часть клиник живёт справочными записями (ref_gos/ref_priv) и в отбор не попадала
-  const kinds = (prod === 'EMS' || prod === 'Клей') ? ['hospital', 'ref_gos', 'ref_priv'] : ['hospital'];
+  // 6.24.0: в отбор продукта идут ВСЕ записи с меткой — и рабочие карточки, и справочные
+  // (кроме справочных, связанных с рабочей карточкой, иначе клиника задвоится)
+  const kinds = ['hospital', 'ref_gos', 'ref_priv'];
   clinics = clinics.filter(c => kinds.includes(c.kind || 'hospital') && cardProducts(c).includes(prod)
     && !isRefLinkedToWorking(c) && matchFilters(Object.assign({}, state.filters, { manager: '' }), c)
     && prodMgrHit(c, state.filters.manager || '', prod));
