@@ -1449,6 +1449,31 @@ textarea.priv-note { width: 100%; min-height: 70px; border: 1px solid var(--line
 .chan-label{font-size:12px;letter-spacing:.3px;text-transform:uppercase;font-weight:600;color:var(--muted)}
 .chan-val{font-size:14px;font-weight:700;color:var(--ink)}
 .chan-empty{color:#8a9a92;font-weight:400}
+
+/* 6.26.0: живые переходы — список, шторка, счётчики, нажатия */
+@keyframes bzFadeUp { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+@keyframes bzSheet { from { opacity: .35; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes bzFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bzPop { 0% { transform: scale(.86); opacity: .5; } 60% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+.list > .list-row { animation: bzFadeUp .22s cubic-bezier(.2,.8,.3,1) both; }
+.list > .list-row:nth-child(2) { animation-delay: .025s; }
+.list > .list-row:nth-child(3) { animation-delay: .05s; }
+.list > .list-row:nth-child(4) { animation-delay: .075s; }
+.list > .list-row:nth-child(5) { animation-delay: .1s; }
+.list > .list-row:nth-child(6) { animation-delay: .125s; }
+.list > .list-row:nth-child(7) { animation-delay: .15s; }
+.list > .list-row:nth-child(8) { animation-delay: .175s; }
+.list > .list-row:nth-child(9) { animation-delay: .2s; }
+.list > .list-row:nth-child(n+10) { animation-delay: .22s; }
+.modal:not(.hidden) { animation: bzFade .16s ease-out; }
+.modal:not(.hidden) .modal-card { animation: bzSheet .26s cubic-bezier(.22,.85,.3,1) both; }
+.cns-head b { display: inline-block; animation: bzPop .24s ease-out; }
+.btn, .cns-add, .md-mgr-btn, .seg-btn { transition: transform .12s ease, background-color .12s ease; }
+.btn:active, .cns-add:active, .md-mgr-btn:active, .seg-btn:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .list > .list-row, .modal:not(.hidden), .modal:not(.hidden) .modal-card, .cns-head b { animation: none !important; }
+  .btn, .cns-add, .md-mgr-btn, .seg-btn { transition: none; }
+}
 </style>
   <script>window.__d={t:Date.now(),m:[]};setInterval(function(){var e=document.getElementById('diag');if(e&&!e.__on)e.__on=1;if(e&&window.__shDiag)e.textContent='diag: '+(Date.now()-window.__d.t)+'ms'+(window.__d.m.length?' | '+window.__d.m.join(' | '):'');},1000);window.__shDiag=(location.search.indexOf('diag=1')>=0);if(window.__shDiag){var e=document.getElementById('diag');if(e)e.style.display='block';}</script>
 
@@ -2725,7 +2750,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.25.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.26.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -2798,7 +2823,24 @@ async function refreshCounts() {
 function paintCounts() {
   document.querySelectorAll('[data-cnt]').forEach(el => {
     const k = el.dataset.cnt;
-    el.textContent = tabCounts[k] != null ? tabCounts[k] : '';
+    const to = tabCounts[k] != null ? Number(tabCounts[k]) : null;
+    if (to == null || !Number.isFinite(to)) { el.textContent = ''; return; }
+    const hasPrev = el.dataset.cntCur !== undefined;
+    const cur = Number(el.dataset.cntCur);
+    if (hasPrev && cur !== to) {
+      const from = cur; const t0 = performance.now(); const dur = 300;
+      if (el._cuRaf) cancelAnimationFrame(el._cuRaf);
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) el._cuRaf = requestAnimationFrame(step);
+        else el.textContent = String(to);
+      };
+      el._cuRaf = requestAnimationFrame(step);
+    } else {
+      el.textContent = String(to);
+    }
+    el.dataset.cntCur = String(to);
   });
 }
 
