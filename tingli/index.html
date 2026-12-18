@@ -42965,7 +42965,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.92.5';
+const APP_VER = '6.93.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -44709,30 +44709,44 @@ function audUrl(name) {
   return AUDIO_BASE + encodeURIComponent(name) + '?v=' + APP_VER;
 }
 const AUDIO_CACHE = 'tingli-audio-v1';
+const MEDIA_CACHE = 'tingli-media-v1';
+// 6.93.0: офлайн-аудио лежит в ДВУХ кэшах: старый tingli-audio-v1 (ключ с ?v=)
+// и tingli-media-v1, куда его кладёт service worker при «Скачать для полёта».
+// Раньше плеер смотрел только в AUDIO_CACHE и в самолёте не находил ни одного файла,
+// хотя все 230 mp3 уже были сохранены в media-кэше.
+async function audioFromCaches(url) {
+  if (typeof caches === 'undefined') return null;
+  const bare = url.split('?')[0];
+  const order = [AUDIO_CACHE, MEDIA_CACHE];
+  try {
+    const all = await caches.keys();
+    for (const n of all) if (order.indexOf(n) < 0 && n.indexOf('tingli-') === 0) order.push(n);
+  } catch (_) {}
+  for (const cn of order) {
+    try {
+      const c = await caches.open(cn);
+      const r = (await c.match(url)) || (await c.match(url, { ignoreSearch: true })) ||
+        (await c.match(bare)) || (await c.match(bare, { ignoreSearch: true }));
+      if (r && r.ok) return r;
+    } catch (_) {}
+  }
+  return null;
+}
 async function getAudioUrl(name) {
   if (audioBlobCache[name]) return audioBlobCache[name];
   const url = audUrl(name);
   let resp = null;
   try {
-    if (typeof caches !== 'undefined') {
-      const c = await caches.open(AUDIO_CACHE);
-      resp = await c.match(url);
-      if (!resp) {
-        const net = await fetch(url);
-        if (net.ok) { try { await c.put(url, net.clone()); } catch (_) {} resp = net; }
-      }
-    } else {
+    resp = await audioFromCaches(url);
+    if (!resp) {
       const net = await fetch(url);
-      if (net.ok) resp = net;
+      if (net.ok) {
+        resp = net;
+        if (typeof caches !== 'undefined') { try { const c = await caches.open(AUDIO_CACHE); await c.put(url, net.clone()); } catch (_) {} }
+      }
     }
   } catch (e) {
-    // 6.92.3: офлайн — ищем сохранённое аудио без учёта ?v=APP_VER.
-    // Раньше после обновления версии все ключи в кэше были со старым ?v=,
-    // и в самолёте не открывалось НИ ОДНО аудио.
-    try {
-      const c = await caches.open(AUDIO_CACHE);
-      resp = await c.match(url) || await c.match(url, { ignoreSearch: true }) || await c.match(AUDIO_BASE + encodeURIComponent(name));
-    } catch (_) {}
+    if (!resp) resp = await audioFromCaches(url);
   }
   if (!resp || !resp.ok) return AUDIO_BASE + encodeURIComponent(name);
   const blobUrl = URL.createObjectURL(await resp.blob());
@@ -44748,7 +44762,7 @@ async function prefetchAllAudio(onProgress) {
   });
   let ok = 0;
   for (let i = 0; i < names.length; i++) {
-    try { await getAudioUrl(names[i]); ok++; } catch (e) {}
+    try { const u = await getAudioUrl(names[i]); if (u && u.indexOf('blob:') === 0) ok++; } catch (e) {}
     if (onProgress) onProgress(i + 1, names.length);
   }
   return { ok: ok, total: names.length };
@@ -65658,7 +65672,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.90.0';
+  const SW_BUILD = 'offline-6.93.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
