@@ -1170,6 +1170,24 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
 .rik-q-why-hint{margin-top:6px;font-size:13.5px;color:#4d6a5c}
 .rik-q-why{margin-top:8px;font-size:14.5px;line-height:1.5;color:#1f5a45;background:#EAF4EE;
   border-left:3px solid #7fb08f;border-radius:8px;padding:8px 10px}
+/* 6.94.0: живые переходы — полоса прогресса, карточки словаря, конфетти, кнопка плеера */
+@keyframes tlBarIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tlFlipIn { from { opacity: 0; transform: perspective(700px) rotateX(-55deg) translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes tlIconSwap { from { opacity: .2; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes tlConfFall { 0% { transform: translate3d(0,-20px,0) rotate(0deg); opacity: 1; } 100% { transform: translate3d(var(--dx,0px), 105vh, 0) rotate(720deg); opacity: .85; } }
+@keyframes tlPop { 0% { transform: scale(.85); opacity: .4; } 60% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+.pbar i { transform-origin: left center; animation: tlBarIn .5s cubic-bezier(.2,.8,.3,1) both; }
+.dict-item { animation: tlFlipIn .32s ease both; }
+.pp-btn { transition: transform .14s ease; }
+.pp-btn:active { transform: scale(.88); }
+.pp-btn svg { animation: tlIconSwap .2s ease; }
+.rik-check, .done-badge { animation: tlPop .3s ease-out; }
+.tl-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 9999; }
+.tl-confetti i { position: absolute; top: -20px; width: 8px; height: 13px; border-radius: 2px; animation: tlConfFall linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .pbar i, .dict-item, .pp-btn svg, .rik-check, .done-badge { animation: none !important; }
+  .pp-btn { transition: none; }
+}
 </style>
 <style id="hw-centering-5953">
 /* ДЗ: вертикальная центровка текста и иконок внутри плашек и кнопок.
@@ -42965,7 +42983,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.93.0';
+const APP_VER = '6.94.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -48348,6 +48366,7 @@ function rikExamCheck(to) {
   });
   const need = Math.ceil(quiz.length * 0.8);
   const pass = right >= need;
+  if (pass) try { tlConfetti(); } catch (_) {}
   const p = rikProgress(), k = 'ex' + Math.round(to / RIK_EXAM_EVERY);
   const prev = p[k] || {};
   p[k] = pass ? { ok: true, at: Date.now() } : { ok: false, at: Date.now(), tries: (prev.tries || 0) + 1 };
@@ -48463,6 +48482,7 @@ function rikCheck(n) {
   });
   const need = Math.max(1, Math.floor(quiz.length * 0.8));   // 6.89.0: 3 из 4, 4 из 5
   const pass = right >= need;
+  if (pass) try { tlConfetti(); } catch (_) {}
   rikSave(n, pass, RIK_REVIEW);
   const res = document.getElementById('rikRes');
   if (res) res.innerHTML = pass
@@ -48556,6 +48576,24 @@ function dictAdd(items,label){
   const d=dictLoad();let added=0,dup=0;
   items.forEach(w=>{const zh=String(w.zh||'').trim();if(!zh)return;if(d.some(x=>x.zh===zh)){dup++;return;}d.push({zh,py:w.py||'',ru:w.ru||'',src:label||'',added:Date.now()});added++;});
   dictSave(d);return {added,dup};
+}
+function tlConfetti(){
+  try{
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var host=document.createElement('div'); host.className='tl-confetti';
+    var colors=['#e0782a','#1f7a45','#2a8fe0','#d94b4b','#eab308','#8b5cf6'];
+    for(var i=0;i<44;i++){
+      var p=document.createElement('i');
+      p.style.left=(Math.random()*100)+'vw';
+      p.style.background=colors[i%colors.length];
+      p.style.setProperty('--dx',(Math.random()*200-100)+'px');
+      p.style.animationDelay=(Math.random()*0.25).toFixed(2)+'s';
+      p.style.animationDuration=(1.1+Math.random()*0.8).toFixed(2)+'s';
+      host.appendChild(p);
+    }
+    document.body.appendChild(host);
+    setTimeout(function(){ if(host.parentNode) host.parentNode.removeChild(host); },2800);
+  }catch(e){}
 }
 function toastPlain(msg){
   const old=document.getElementById('tlToast');if(old)old.remove();
@@ -65672,7 +65710,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.93.0';
+  const SW_BUILD = 'offline-6.94.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
