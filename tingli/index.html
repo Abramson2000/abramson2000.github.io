@@ -42983,14 +42983,16 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.94.0';
+const APP_VER = '6.94.1';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
   try {
-    const on = /[?&]beta=1/.test(location.search) || /\/beta\/?$/.test(location.pathname)
-      || sessionStorage.getItem('rik_beta') === '1';
-    if (on) sessionStorage.setItem('rik_beta', '1');
+    // 6.94.1: раньше бета-режим «залипал» через sessionStorage — в десктопном Web App
+    // после одного открытия ?beta=1 он оставался навсегда, и вкладка «付钱» исчезала.
+    // Теперь бета только по ссылке ?beta=1 (или /beta/), а старый флаг сбрасываем.
+    const on = /[?&]beta=1/.test(location.search) || /\/beta\/?$/.test(location.pathname);
+    try { if (!on) sessionStorage.removeItem('rik_beta'); } catch (_) {}
     return on;
   } catch (e) { return false; }
 })();
@@ -65710,7 +65712,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.94.0';
+  const SW_BUILD = 'offline-6.94.1';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
