@@ -452,7 +452,7 @@
         <p>${esc(item.raw)}</p>
         ${item.pretty ? `<div class="ai-result">${esc(item.pretty)}</div>` : ''}
         <div class="ref-actions"><button class="ai-btn" data-ai="${esc(item.id)}">${item.pretty ? 'ИИ · переделать' : 'ИИ · оформить'}</button>${sourceUrl(item) ? `<a class="source-link" href="${esc(sourceUrl(item))}">${esc(item.source)}</a>` : esc(item.source)}</div>
-      </article>`).join('') : `<div class="empty-state">Пока здесь пусто. Добавляй материалы в избранное внутри разделов — звёздочки спрятаны внутри карточек, а не на главной.</div>`;
+      </article>`).join('') : '';
     const mythBlock = '<a class="myth-entry" href="myth.html"><span class="myth-entry-cn">神话</span><span class="myth-entry-copy"><b>Мифология Китая</b><small>Справочник персонажей: кто это, за что отвечает, откуда известен — 57 записей в 8 категориях</small></span><span class="myth-entry-go">→</span></a>';
     const savedEntry = (href, cn, title, note) => `<a class="myth-entry" href="${href}"><span class="myth-entry-cn">${cn}</span><span class="myth-entry-copy"><b>${title}</b><small>${note}</small></span><span class="myth-entry-go">→</span></a>`;
     const savedBlock = '<h2>Сохранённое из Telegram</h2>'
@@ -464,7 +464,7 @@
       + savedEntry('saved.html?sec=other','杂','Не по теме','Нейросети, промпты, техника, кино и прочее — 59 постов');
     const cityBlock = '<h2>Путешествия</h2>' + savedEntry('cities.html','城','Города Китая','39 городов: обзор, история, современность, местные особенности. По книге «Города Китая», 2008 год');
     const basics = '<h2>Справочный портал</h2>' + mythBlock + cityBlock + savedBlock + '';
-    return pageChrome('Справочники','Люди, учения и сохранённые материалы', basics+'<h2>Моё избранное</h2>'+content);
+    return pageChrome('Справочники','Люди, учения и сохранённые материалы', basics+'<h2 id="my-favorites">Моё избранное</h2>'+savedEntry('favorite-routes.html','行','Маршруты по Китаю','Пять маршрутов по дням с картами, фотографиями и ночёвками')+content);
   }
 
   function render(){

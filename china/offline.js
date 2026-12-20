@@ -46,7 +46,7 @@
       'books/thea.html','books/wine.html'
     ];
     return [
-      'index.html', 'styles.css', 'data.js', 'favorites.js', 'app.js',
+      'index.html', 'favorite-routes.html', 'styles.css', 'data.js', 'favorites.js', 'app.js',
       'books/reader.js', 'books/reader-theme.css',
       ...books,
       'cities.html', 'cities.css', 'cities-data.js',
