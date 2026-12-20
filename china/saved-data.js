@@ -3110,6 +3110,26 @@ window.SAVED = {
    "srcKind": "channel"
   },
   {
+   "n": 318,
+   "date": "2024-11-16",
+   "ts": 1731743370,
+   "section": "food",
+   "source": "Елена Макк и китайский язык",
+   "channel": "kitaiskiy_with_em",
+   "links": [],
+   "text": "Чайные яйца 茶叶蛋 cháyèdàn (вкусная закуска/завтрак) по-китайски\n\nРецепт на видео, вот ингредиенты:\n\n鸡蛋 jīdàn яйца\n茶叶 cháyè чайные листы (лучше черный)\n葱段 cōngduàn кусочки зелёного лука \n姜片 jiāngpiàn кусочки имбиря\n桂皮 guìpí палочка корицы\n香叶 xiāngyè лавровый лист \n花椒 huājiāo сычуаньский перец\n干红辣椒 gānhónglàjiāo сушёный острый перец\n大料 dàliào анис\n生抽 shēngchōu легкий соевый соус \n老抽 lǎo chōu темный соевый соус\n\n慢吃 màn chī приятного аппетита!",
+   "title": "Чайные яйца 茶叶蛋 cháyèdàn",
+   "parts": [
+    {
+     "html": "<b>Чайные яйца 茶叶蛋 cháyèdàn (вкусная</b> <b>закуска/завтрак) по-китайски<br><br></b><div style=\"max-width:560px;margin:12px auto\"><iframe src=\"https://t.me/kitaiskiy_with_em/749?embed=1&amp;mode=tme\" title=\"Чайные яйца — видео Елены Макк (39 секунд)\" loading=\"lazy\" allow=\"fullscreen;autoplay\" allowfullscreen style=\"display:block;width:100%;height:650px;border:0;border-radius:12px;background:#f6faf5\"></iframe></div><a href=\"https://t.me/kitaiskiy_with_em/749\" target=\"_blank\" rel=\"noopener noreferrer\">Смотреть оригинальное видео в Telegram (0:39) ↗</a><br><br>Ингредиенты:<br><br>鸡蛋 jīdàn яйца<br>茶叶 cháyè чайные листы (лучше черный)<br>葱段 cōngduàn кусочки зелёного лука <br>姜片 jiāngpiàn кусочки имбиря<br>桂皮 guìpí палочка корицы<br>香叶 xiāngyè лавровый лист <br>花椒 huājiāo сычуаньский перец<br>干红辣椒 gānhónglàjiāo сушёный острый перец<br>大料 dàliào анис<br>生抽 shēngchōu легкий соевый соус <br>老抽 lǎo chōu темный соевый соус<br><br>慢吃 màn chī приятного аппетита!<br><br>",
+     "media": []
+    }
+   ],
+   "srcUrl": "https://t.me/kitaiskiy_with_em/749",
+   "srcKind": "post",
+   "postUrl": "https://t.me/kitaiskiy_with_em/749"
+  },
+  {
    "n": 317,
    "date": "2024-10-26",
    "ts": 1729941396,
