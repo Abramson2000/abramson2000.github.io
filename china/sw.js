@@ -1,4 +1,4 @@
-const CACHE='my-china-v2.81.0-r1';
+const CACHE='my-china-v2.81.0-r2';
 const SHELL = './index.html?v=2.81.0';
 const ASSETS=[
   './favorite-routes.html',
@@ -103,7 +103,7 @@ async function handle(request, path, isNav, shellNavigation, event){
     }catch(e){}
     return isNav ? offlinePage() : Response.error();
   }
-  const netFirst=path==='tea.html' || /^tea\/[^/]+\.html$/.test(path);
+  const netFirst=path==='favorite-routes.html' || path==='tea.html' || /^tea\/[^/]+\.html$/.test(path);
   if (netFirst){
     try {
       const live=await withTimeoutFetch(request,{cache:'no-store'},2500);
