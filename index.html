@@ -365,6 +365,25 @@ body.plan-mode .view, body.plan-mode .work > #view { max-width: none; padding-le
 .cal-bar.past { background: #e6f0fb; color: #2c6fb0; }
 .cal-bar.now { background: #e8f6ec; color: #1f7a45; }
 .cal-bar.idea { background: #fff6d9; color: #8a6d00; border: 1px dashed #e0cd7a; }
+/* 6.27.0: отпуск — розовым в календаре и списке */
+.cal-bar.vac { background: #ffd6e6; color: #a51d58; }
+.cal-bar.vac.past { background: #f9d7e6; color: #a84674; }
+.visit-vac { background: #fff0f6 !important; border-color: #f4c6d7 !important; box-shadow: inset 4px 0 0 #e36fa0 !important; }
+.visit-vac .visit-title-sm { color: #b02a63; }
+/* 6.27.0: годовой календарь визитов (десктоп) */
+.visits-gran { display: none !important; }
+@media (min-width: 900px) { .visits-gran { display: inline-flex !important; } }
+.cal-year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 12px; padding: 0 10px 16px; }
+@media (max-width: 1199px) { .cal-year { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ycal-m { border: 1px solid var(--line); border-radius: 12px; background: var(--card, #fff); padding: 6px 6px 8px; min-width: 0; }
+.ycal-t { font-size: 12.5px; font-weight: 800; color: var(--ink); text-transform: capitalize; padding: 0 2px 4px; }
+.ycal-dows { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.ycal-dow { font-size: 9px; color: var(--muted); text-align: center; }
+.ycal-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 2px; }
+.ycal-d { height: 15px; line-height: 15px; font-size: 9.5px; color: var(--muted); text-align: center; }
+.ycal-week .cal-bar { height: 14px; max-height: 14px; min-height: 0; border-radius: 4px; padding: 0 3px; font-size: 8.5px; font-weight: 700; }
+.ycal-week .cal-bar > span { line-height: 12px; max-height: 12px; white-space: nowrap; text-overflow: ellipsis; word-break: normal; }
+
 .cal-dow { font-size: 11px; color: var(--muted); text-align: center; padding: 2px 0; }
 .cal-cell { min-height: 58px; border: 1px solid #e8e8e8; border-radius: 8px; padding: 3px; font-size: 11px; background: var(--card, #fff); }
 .cal-cell.empty { border: 0; background: transparent; }
@@ -2750,7 +2769,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.26.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.27.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -5815,7 +5834,8 @@ async function renderPlan() {
 // v4.42.0: «Визиты» — диапазон дат, прошедшие, месячный обзор, фильтр по менеджерам, календарь
 const VISITS_UI = {
   mode: (localStorage.getItem('visitsMode') === 'cal') ? 'cal' : 'list',
-  month: null
+  month: null,
+  gran: (localStorage.getItem('visitsGran') === 'year') ? 'year' : 'month'   // 6.27.0: месяц / год
 };
 function visitRange(p) {
   const a = String((p && p.date) || '').slice(0, 10);
@@ -5951,6 +5971,26 @@ async function renderVisits() {
         <span class="month-stat">визитов <b>${inMonth.length}</b> · городов <b>${cities.size}</b> · дней <b>${days}</b>${cities.size ? '<br>' + esc([...cities].join(', ')) : ''}</span>
       </div>
     </div>`;
+  // 6.27.0: в годовом виде — итоги за год
+  let statsOut = statsHtml;
+  if (VISITS_UI.mode === 'cal' && VISITS_UI.gran === 'year' && (window.innerWidth || 0) >= 900) {
+    const yqS = curMonth.slice(0, 4), yS = yqS + '-01-01', yE = yqS + '-12-31';
+    const inY = visitRows.filter(p => visitEnd(p) >= yS && String(p.date).slice(0, 10) <= yE);
+    const cY = new Set(inY.map(p => String(p.city || cityById[p.clinic_id] || '').trim()).filter(Boolean));
+    const dY = new Set();
+    inY.forEach(p => {
+      const a0 = String(p.date).slice(0, 10), b0 = visitEnd(p);
+      if (!a0) return;
+      const pa = a0.split('-').map(Number), pb = b0.split('-').map(Number);
+      for (let d = new Date(pa[0], pa[1] - 1, pa[2]), e = new Date(pb[0], pb[1] - 1, pb[2]); d <= e; d.setDate(d.getDate() + 1)) dY.add(localISO(d));
+    });
+    statsOut = `<div class="md-gap">
+      <div class="md-sec">Итоги · ${esc(yqS)} год</div>
+      <div class="month-bar">
+        <span class="month-stat">визитов <b>${inY.length}</b> · городов <b>${cY.size}</b> · дней <b>${dY.size}</b>${cY.size ? '<br>' + esc([...cY].join(', ')) : ''}</span>
+      </div>
+    </div>`;
+  }
 
   // ---- календарь месяца: полосы на несколько дней, дни фиксированной высоты ----
   let calHtml = '';
@@ -5981,7 +6021,8 @@ async function renderVisits() {
       if (a > b) return;
       const extra = (g.items.length > 1) ? (g.items.map(x => byId[x.clinic_id]).filter(Boolean).join(' + ')) : '';
       const title = extra || labelOf(p);
-      evs.push({ a, b, noteId: p.noteId, title, cls: (b0 < today) ? 'past' : 'now' });
+      const vacM = String(p.kind || '').trim().toLowerCase() === 'отпуск';
+      evs.push({ a, b, noteId: p.noteId, title, cls: vacM ? ('vac' + (b0 < today ? ' past' : '')) : ((b0 < today) ? 'past' : 'now') });
     });
     // 5.11.0: в календаре идеи тоже подчиняются фильтру по менеджеру
     // v6.16.0: дубли «идея + визит» на одни и те же даты не рисуем (идея остаётся в базе)
@@ -6008,7 +6049,7 @@ async function renderVisits() {
       const nm = clinic ? clinic : (i.goal || i.title || 'идея');
       const dupCity = city && nm.toLowerCase().replace(/ё/g, 'е').includes(city.toLowerCase().replace(/ё/g, 'е'));
       const showCity = city && !/^москва$/i.test(city) && !dupCity;   // v6.16.1: город не дублируем
-      evs.push({ a, b, noteId: i.noteId, idea: true, cls: 'idea', title: (showCity ? city + ' · ' : '') + nm });
+      evs.push({ a, b, noteId: i.noteId, idea: true, cls: (String(i.kind || '').trim().toLowerCase() === 'отпуск') ? 'vac' : 'idea', title: (showCity ? city + ' · ' : '') + nm });
     });
 
     // 6.19.9: идеи с месяцем без точных дат — показываем полосой над сеткой месяца,
@@ -6071,6 +6112,79 @@ async function renderVisits() {
         ${weeksHtml}
       </div>`;
 
+    // 6.27.0: годовой календарь (десктоп) — 12 мини-месяцев, полосы визитов по дням
+    if (VISITS_UI.gran === 'year' && (window.innerWidth || 0) >= 900) {
+      const yq = Number(curMonth.slice(0, 4));
+      const yFrom = yq + '-01-01', yTo = yq + '-12-31';
+      const vacOf = (o) => String((o && o.kind) || '').trim().toLowerCase() === 'отпуск';
+      const yEvs = [];
+      groupTrips(visitRows).forEach(g => {
+        const p = g.main, a0 = g.from, b0 = g.to;
+        if (!a0 || b0 < yFrom || a0 > yTo) return;
+        const extra = (g.items.length > 1) ? (g.items.map(x => byId[x.clinic_id]).filter(Boolean).join(' + ')) : '';
+        const title = extra || labelOf(p);
+        yEvs.push({ a: a0, b: b0, title, noteId: p.noteId, cls: vacOf(p) ? ('vac' + (b0 < today ? ' past' : '')) : ((b0 < today) ? 'past' : 'now') });
+      });
+      ideasCal.filter(i => visible(i) && passMgr(i)).forEach(i => {
+        const a0 = String(i.from || '').slice(0, 10), b0 = String(i.to || i.from || '').slice(0, 10);
+        if (!a0 || a0 > yTo || b0 < yFrom) return;
+        if (ideaCoveredByVisit(i, a0, b0)) return;
+        const city = String(i.city || cityById[i.clinic_id] || '').trim();
+        const clinic = String(byId[i.clinic_id] || '').trim();
+        const nm = clinic ? clinic : (i.goal || i.title || 'идея');
+        const dupCity = city && nm.toLowerCase().replace(/ё/g, 'е').includes(city.toLowerCase().replace(/ё/g, 'е'));
+        const showCity = city && !/^москва$/i.test(city) && !dupCity;
+        yEvs.push({ a: a0, b: b0, noteId: i.noteId, idea: true, cls: vacOf(i) ? 'vac' : 'idea', title: (showCity ? city + ' · ' : '') + nm });
+      });
+      const yMonthHtml = (mk) => {
+        const yy2 = Number(mk.slice(0, 4)), mm2 = Number(mk.slice(5, 7));
+        const dim = new Date(yy2, mm2, 0).getDate();
+        const wks = [];
+        for (let d = 1; d <= dim; d++) {
+          const iso = mk + '-' + String(d).padStart(2, '0');
+          const dow = (new Date(yy2, mm2 - 1, d).getDay() + 6) % 7;
+          if (!wks.length || dow === 0) wks.push({ cells: [] });
+          wks[wks.length - 1].cells.push({ iso, day: d, col: dow + 1 });
+        }
+        const wksHtml2 = wks.map(wk => {
+          const wStart = wk.cells[0].iso, wEnd = wk.cells[wk.cells.length - 1].iso;
+          const bars = [];
+          yEvs.forEach(ev => {
+            const a = ev.a > wStart ? ev.a : wStart;
+            const b = ev.b < wEnd ? ev.b : wEnd;
+            if (a > b) return;
+            const dayA = Number(a.slice(8)), dayB = Number(b.slice(8));
+            const colA = (new Date(yy2, mm2 - 1, dayA).getDay() + 6) % 7 + 1;
+            const colB = (new Date(yy2, mm2 - 1, dayB).getDay() + 6) % 7 + 1;
+            bars.push({ col: colA, span: Math.max(1, colB - colA + 1), title: ev.title, cls: ev.cls, noteId: ev.noteId, idea: ev.idea });
+          });
+          const rowsUsed = [];
+          bars.sort((x, y) => x.col - y.col || y.span - x.span);
+          bars.forEach(bar => {
+            let r = 0;
+            while (rowsUsed[r] && rowsUsed[r].some(x => !(bar.col + bar.span - 1 < x.col || x.col + x.span - 1 < bar.col))) r++;
+            (rowsUsed[r] = rowsUsed[r] || []).push(bar);
+            bar.row = r + 2;
+          });
+          return `<div class="ycal-week">
+            ${wk.cells.map(c => `<div class="ycal-d" style="grid-column:${c.col};grid-row:1">${c.day}</div>`).join('')}
+            ${bars.map(b => `<div class="cal-bar ${b.cls}" style="grid-column:${b.col}/${b.col + b.span};grid-row:${b.row}" ${b.idea ? `data-idea="${b.noteId}"` : `data-visit="${b.noteId}"`} title="${esc(b.title)}"><span>${esc(b.title)}</span></div>`).join('')}
+          </div>`;
+        }).join('');
+        return `<div class="ycal-m"><div class="ycal-t">${esc(monthLabel(mk).replace(/ \d{4}$/, ''))}</div>
+          <div class="ycal-dows">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(d => `<div class="ycal-dow">${d}</div>`).join('')}</div>
+          ${wksHtml2}</div>`;
+      };
+      const yMonths = [];
+      for (let mmn = 1; mmn <= 12; mmn++) yMonths.push(yMonthHtml(yq + '-' + String(mmn).padStart(2, '0')));
+      calHtml = `<div class="cal-head">
+        <button class="cal-nav" data-month="-12" aria-label="Предыдущий год"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="cal-title" style="text-transform:none">${yq} год</span>
+        <button class="cal-nav" data-month="12" aria-label="Следующий год"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="cal-year" id="calYear">${yMonths.join('')}</div>`;
+    }
+
   }
 
   // ---- список: прошедшие и предстоящие ----
@@ -6079,7 +6193,8 @@ async function renderVisits() {
     const clinics = items.map(x => byId[x.clinic_id]).filter(Boolean);
     const range = (g.from && g.to && g.from !== g.to) ? (fmtDate(g.from) + ' — ' + fmtDate(g.to)) : visitRange(p);
     const tripIds = items.map(x => x.noteId).join(',');
-    return `<div class="card list-row${isPast ? ' visit-past' : ''}"${isPast ? ' style="box-shadow:inset 4px 0 0 #93a1a9"' : ''} data-visit="${p.noteId}" data-trip="${tripIds}">
+    const vacRow = String(p.kind || '').trim().toLowerCase() === 'отпуск';
+    return `<div class="card list-row${isPast ? ' visit-past' : ''}${vacRow ? ' visit-vac' : ''}"${isPast && !vacRow ? ' style="box-shadow:inset 4px 0 0 #93a1a9"' : ''} data-visit="${p.noteId}" data-trip="${tripIds}">
       <div class="list-row-top"><span class="rn-wrap"><span class="visit-title-sm">${esc(visitTitleOf(p))}</span></span><span class="row-next">${esc(range)}</span></div>
       <div class="row-why"><b>${esc(String(p.city || '').trim() || 'без города')}</b>${items.length > 1 ? ' · ' + items.length + ' клиники' : ''}</div>
       <div class="row-why">${clinics.length ? esc(clinics.join(' + ')) : '&nbsp;'}</div>
@@ -6123,7 +6238,7 @@ async function renderVisits() {
       const clinic = byId[i.clinic_id] || '';
       const who = [...new Set((i.participants || []).map(canonManager).filter(Boolean))];
       const remind = i.remind ? `<span class="remind-com">Напоминание ${esc(fmtDate(i.remind))}</span>` : '';
-      return `<div class="card list-row idea-month" data-idea-month="${i.noteId}">
+      return `<div class="card list-row idea-month${String(i.kind || '').trim().toLowerCase() === 'отпуск' ? ' visit-vac' : ''}" data-idea-month="${i.noteId}">
         <div class="list-row-top"><span class="rn-wrap"><span class="visit-title-sm">${esc(title)}</span></span><span class="row-next">${esc(label)}</span></div>
         <div class="row-why"><b>${esc(city || 'без города')}</b>${clinic ? ' · ' + esc(clinic) : ''}</div>
         <div class="row-why">${who.length ? 'Участники: ' + esc(who.join(', ')) : 'Участники: —'}${remind}</div>
@@ -6134,6 +6249,7 @@ async function renderVisits() {
   view.innerHTML = `
     <div class="plan-bar visits-bar">
       <button class="btn ghost mini" id="visitsModeBtn">${VISITS_UI.mode === 'cal' ? 'Список' : 'Календарь'}</button>
+      ${VISITS_UI.mode === 'cal' ? `<button class="btn ghost mini visits-gran" id="visitsGranBtn">${VISITS_UI.gran === 'year' ? 'Месяц' : 'Год'}</button>` : ''}
       <button class="btn primary mini" id="newIdeaBtn">＋ Идея визита</button>
     </div>
     <div class="plan-filters" style="display:flex">
@@ -6142,7 +6258,7 @@ async function renderVisits() {
     ${calHtml}
     ${VISITS_UI.mode === 'cal' ? '' : listHtml}
     ${ideasHtml}
-    ${VISITS_UI.mode === 'cal' ? statsHtml : ''}
+    ${VISITS_UI.mode === 'cal' ? statsOut : ''}
     ${pastHtml}`;
 
   // 5.30.0: идея визита открывается на редактирование по клику
@@ -6159,6 +6275,12 @@ async function renderVisits() {
   const shAll = document.getElementById('visitsShowAll');
   if (shAll) shAll.addEventListener('click', () => { VISITS_UI.mgr = ''; renderVisits(); });
 
+  const gb = document.getElementById('visitsGranBtn');
+  if (gb) gb.addEventListener('click', () => {
+    VISITS_UI.gran = VISITS_UI.gran === 'year' ? 'month' : 'year';
+    try { localStorage.setItem('visitsGran', VISITS_UI.gran); } catch (_) {}
+    renderVisits();
+  });
   const mb = document.getElementById('visitsModeBtn');
   if (mb) mb.addEventListener('click', () => {
     VISITS_UI.mode = VISITS_UI.mode === 'cal' ? 'list' : 'cal';
@@ -6266,7 +6388,8 @@ async function renderVisits() {
   // 5.7.0: плашка идеи — тоже сразу окно редактирования
   view.querySelectorAll('[data-idea]').forEach(el => el.addEventListener('click', async (e) => {
     if (e.target.closest('button')) return;
-    const idea = ideas.find(x => Number(x.noteId) === Number(el.dataset.idea));
+    const idea = ideas.find(x => Number(x.noteId) === Number(el.dataset.idea))
+      || (visitIdeasAllCache || []).find(x => Number(x.noteId) === Number(el.dataset.idea));   // 6.27.0: и запланированные идеи из календаря
     if (idea) await openIdeaModal(idea.clinic_id, idea);
   }));
 }
@@ -6710,7 +6833,7 @@ const VISIT_MANAGERS = [
   { id: 'Евсеев', label: 'Евсеев' }
 ];
 const VISIT_MANAGER_ALIAS = { 'Саша': 'Абрамов', 'Настя': 'Осечкина', 'Галя': 'Скокова' };
-const VISIT_KINDS = ['Встреча', 'Апробация', 'Мастер-класс', 'Конференция'];
+const VISIT_KINDS = ['Встреча', 'Апробация', 'Мастер-класс', 'Конференция', 'Отпуск'];
 function canonManager(name) { const v = String(name || '').trim(); return VISIT_MANAGER_ALIAS[v] || v; }
 let visitPlansMap = null, visitPlansList = null, visitIdeasCache = null, visitIdeasAllCache = null;
 
