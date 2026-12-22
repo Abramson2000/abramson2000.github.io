@@ -46,7 +46,7 @@
       'books/thea.html','books/wine.html'
     ];
     return [
-      'index.html', 'favorite-routes.html', 'styles.css', 'data.js', 'favorites.js', 'app.js',
+      'index.html', 'favorite-routes.html', 'guide-places.html', 'guide-places.css?v=2.82.0', 'guide-places.js?v=2.82.0','guide-catalog.js?v=2.82.0', 'styles.css', 'data.js', 'favorites.js', 'app.js',
       'books/reader.js', 'books/reader-theme.css',
       ...books,
       'cities.html', 'cities.css', 'cities-data.js',
@@ -65,6 +65,7 @@
       } catch (e) {}
     };
     await grab('saved-data.js', /"src"\s*:\s*"([^"]+\.(?:webp|jpg|jpeg|png|mp4))"/g);
+    await grab('guide-catalog.js?v=2.82.0', /"src"\s*:\s*"([^"]+\.(?:webp|jpg|jpeg|png|mp4))"/g);
     await grab('myth-data.js', /"img"\s*:\s*"([^"]+\.(?:webp|jpg|jpeg|png))"/g);
     return [...set].map(u => u.endsWith('.mp4')
       ? u.replace('/videos/', '/videos/posters/').replace(/\.mp4$/, '.jpg') : u);
@@ -84,7 +85,7 @@
   async function start(onProgress) {
     if (!('caches' in window)) throw new Error('браузер не поддерживает кэш');
     let urls = allUrls();
-    if (urls.length < 50) { (await urlsFromDataFiles()).forEach(u => urls.push(u)); }
+    urls = [...new Set([...urls, ...await urlsFromDataFiles()])];
     const cache = await caches.open(CACHE);
     let done = 0, failed = 0;
     const batch = 6;

@@ -36,9 +36,10 @@
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<script src="saved-data.js?v=2.81.2"></script>
+<script src="saved-data.js?v=2.82.0"></script>
 <script>
 (function(){
+  if(new URLSearchParams(location.search).get('sec')==='travel'){location.replace('guide-places.html');return;}
   const DATA = window.SAVED;
   const order = DATA.order;
   const bySection = {};

@@ -239,6 +239,7 @@
           <a href="travel/index.html">Все заметки о путешествиях</a>
           ${geographyTopics[selected.id]?.length ? `<details><summary>География Китая · ${geographyTopics[selected.id].length} тем</summary>${geographyTopics[selected.id].map(([page,title])=>`<a href="books/geography.html#p${page}">${esc(title)}</a>`).join('')}</details>` : ''}
         </nav>
+        ${window.ChinaGuide ? window.ChinaGuide.summary(selected.id) : ''}
         <div class="info-list">
           <div class="info-card">
             <div class="info-body">
@@ -456,7 +457,6 @@
     const mythBlock = '<a class="myth-entry" href="myth.html"><span class="myth-entry-cn">神话</span><span class="myth-entry-copy"><b>Мифология Китая</b><small>Справочник персонажей: кто это, за что отвечает, откуда известен — 57 записей в 8 категориях</small></span><span class="myth-entry-go">→</span></a>';
     const savedEntry = (href, cn, title, note) => `<a class="myth-entry" href="${href}"><span class="myth-entry-cn">${cn}</span><span class="myth-entry-copy"><b>${title}</b><small>${note}</small></span><span class="myth-entry-go">→</span></a>`;
     const savedBlock = '<h2>Сохранённое из Telegram</h2>'
-      + savedEntry('saved.html?sec=travel','旅','Поездки и маршруты','Города, маршруты, достопримечательности, практика поездок — 29 постов с фото')
       + savedEntry('saved.html?sec=lang','语','Китайский язык и учёба','Методика, фонетика, аудирование, учебники, каналы и сериалы — 12 постов')
       + savedEntry('saved.html?sec=culture','文','Культура и история','Династии, эпохи, памятники, лекции — 6 постов')
       + savedEntry('saved.html?sec=food','食','Кулинария','Рецепты из канала «Кулинарные заметки» — 188 постов')
