@@ -1,14 +1,14 @@
-const CACHE='my-china-v2.82.0';
-const SHELL = './index.html?v=2.82.0';
+const CACHE='my-china-v2.83.0';
+const SHELL = './index.html?v=2.83.0';
 const ASSETS=[
-  './favorite-routes.html','./guide-places.html','./guide-places.css?v=2.82.0','./guide-places.js?v=2.82.0','./guide-catalog.js?v=2.82.0',
+  './favorite-routes.html','./guide-places.html','./visit-stats-data.js?v=2.83.0','./visit-stats.js?v=2.83.0','./guide-gallery.js?v=2.83.0','./guide-places.css?v=2.83.0','./guide-places.js?v=2.83.0','./guide-catalog.js?v=2.83.0',
   './tea/classification.html',
-  './tea/cards.css?v=2.82.0','./tea/cards.js?v=2.82.0',
-  './tea/reader.css?v=2.82.0','./tea/green.html','./tea/yellow.html','./tea/white.html','./tea/black.html','./tea/oolong.html','./tea/red.html','./tea/gaba.html','./tea/scented.html',
-  './travel/catalog.js?v=2.82.0','./travel/index.html','./travel/reader.css','./travel/reader.js',
+  './tea/cards.css?v=2.83.0','./tea/cards.js?v=2.83.0',
+  './tea/reader.css?v=2.83.0','./tea/green.html','./tea/yellow.html','./tea/white.html','./tea/black.html','./tea/oolong.html','./tea/red.html','./tea/gaba.html','./tea/scented.html',
+  './travel/catalog.js?v=2.83.0','./travel/index.html','./travel/reader.css','./travel/reader.js',
   './books/chinese-tea-culture.html','./books/culture-outline.html','./books/culture-course.html','./books/china-and-chinese.html','./books/tan-picture.html','./books/chinese-mythology.html','./books/chinese-mythology-cover.webp','./books/chinese-culture.html','./books/chinese-culture-cover.webp','./books/chinese-gardens.html','./books/chinese-gardens-cover.webp','./books/hanzi.html','./books/hanzi-cover.webp','./books/houses.html','./books/houses-cover.webp','./books/tibet.html','./books/tibet-cover.webp','./books/yangtze.html','./books/yangtze-cover.webp','./books/huanghe.html','./books/huanghe-cover.webp','./books/great-wall.html','./books/great-wall-cover.webp','./books/chinese-food.html','./books/chinese-food-cover.webp','./books/chinese-tea-culture-cover.webp','./books/tea-history.html','./books/tea-history-cover.svg','./books/geography.html','./tea.html','./books/history.html','./books/culture.html',
   './books/caps.html','./books/charms.html','./books/cities.html','./books/clay.html','./books/cloth.html','./books/fest.html','./books/med.html','./books/paint.html','./books/poet.html','./books/thea.html','./books/wine.html',
-  './cities.html','./cities.css','./cities-data.js','./saved.html','./saved.css','./saved-data.js?v=2.82.0','./myth.html','./myth-data.js','./offline.js?v=2.82.0','./books/culture-cover.webp','./books/history-cover.webp','./books/reader-theme.css','./books/reader.js?v=2.82.0',SHELL,'./styles.css?v=2.82.0','./data.js?v=2.82.0','./favorites.js?v=2.82.0','./app.js?v=2.82.0','./manifest.json?v=2.82.0',
+  './cities.html','./cities.css','./cities-data.js','./saved.html','./saved.css','./saved-data.js?v=2.83.0','./myth.html','./myth-data.js','./offline.js?v=2.83.0','./books/culture-cover.webp','./books/history-cover.webp','./books/reader-theme.css','./books/reader.js?v=2.83.0',SHELL,'./styles.css?v=2.83.0','./data.js?v=2.83.0','./favorites.js?v=2.83.0','./app.js?v=2.83.0','./manifest.json?v=2.83.0',
   './assets/tea/classification-landscape.svg','./assets/tea/class-green.svg','./assets/tea/leaf-green.webp','./assets/tea/extra-puer.webp','./assets/tea/extra-jasmine.webp','./assets/tea/extra-chrys.webp','./assets/tea/extra-gaba.webp','./assets/tea/leaf-yellow.webp','./assets/tea/leaf-black.webp','./assets/tea/leaf-white.webp','./assets/tea/leaf-oolong.webp','./assets/tea/leaf-red.webp','./assets/tea/class-yellow.svg','./assets/tea/class-black.svg','./assets/tea/class-white.svg','./assets/tea/class-oolong.svg','./assets/tea/class-red.svg','./assets/brand/logo-main.webp','./assets/brand/logo-main.png','./assets/brand/app-icon-192.png','./assets/brand/app-icon-512.png','./assets/guide/china-relief-map.webp','./assets/maps/china-guide.svg','./assets/maps/china-library.svg','./assets/maps/relief-guide.webp','./assets/maps/relief-color.webp','./assets/maps/relief-gray.webp','./assets/guide/mobile-bg.jpg','./assets/guide/desktop-bg.jpg','./assets/library/china-geography-cover.webp','./assets/library/china-geography-territory-page.webp','./assets/library/china-geography-relief-page.webp','./assets/sections/library.svg','./assets/sections/tea.svg','./assets/sections/trips.svg','./assets/icons/menu/guide.svg','./assets/icons/menu/library.svg','./assets/icons/menu/tea.svg','./assets/icons/menu/trips.svg','./assets/icons/menu/reference.svg','./assets/icons/brand/sidebar-mark.svg','./assets/icons/browser/favicon.svg','./assets/icons/browser/favicon-32.png','./assets/icons/browser/favicon.ico','./assets/fonts/noto-serif-sc-reg.woff2','./assets/fonts/noto-serif-sc-bold.woff2'
 ];
 const PREFIX='my-china-';
@@ -103,7 +103,7 @@ async function handle(request, path, isNav, shellNavigation, event){
     }catch(e){}
     return isNav ? offlinePage() : Response.error();
   }
-  const netFirst=path==='favorite-routes.html' || path==='tea.html' || /^tea\/[^/]+\.html$/.test(path);
+  const netFirst=path==='guide-places.html' || path==='cities.html' || path==='favorite-routes.html' || path==='tea.html' || /^tea\/[^/]+\.html$/.test(path);
   if (netFirst){
     try {
       const live=await withTimeoutFetch(request,{cache:'no-store'},2500);
