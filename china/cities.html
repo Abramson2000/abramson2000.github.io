@@ -6,23 +6,23 @@
 <title>Города Китая — Мой Китай</title>
 <meta name="theme-color" content="#124738">
 <link rel="stylesheet" href="cities.css">
-</head>
+<style>.city-visit-filter{display:block;color:#124738;margin:12px 0;font:14px system-ui}.city-visit{border:1px solid #cddccf;background:#f4faf4;color:#124738;border-radius:9px;padding:10px 12px;font:600 14px system-ui;margin:8px 0;cursor:pointer}.city-visit[aria-pressed=true]{color:white;background:#124738}</style></head>
 <body>
 <header class="bar">
-  <a class="back" href="index.html?section=references">← Справочник</a>
+  <a class="back" href="index.html?section=references">← Справочник</a> <a class="back" href="guide-places.html">Мои путешествия</a>
 </header>
 
 <main class="wrap">
   <section class="hero">
     <h1>Города Китая</h1>
-    <p>39 городов: где находятся, чем известны, что смотреть и что попробовать.</p>
+    <p id="cityVisitCount" aria-live="polite"></p><p>39 городов: где находятся, чем известны, что смотреть и что попробовать.</p>
   </section>
 
   <div class="searchbox">
     <input id="q" type="search" placeholder="Поиск по названию" autocomplete="off">
   </div>
 
-  <div class="grid" id="grid"></div>
+  <label class="city-visit-filter"><input type="checkbox" id="cityUnvisited"> Только непосещённые</label><div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>Ничего не нашлось.</p>
 </main>
 
@@ -33,26 +33,35 @@
 (function(){
   const C = window.CITIES || [];
   const grid = document.getElementById('grid');
-  grid.innerHTML = C.map(c => `
+  const key="my-china-city-visits-v1";
+  const load=()=>{try{const a=JSON.parse(localStorage.getItem(key)||"[]");return new Set(Array.isArray(a)?a:[])}catch(e){return new Set()}};
+  let visited=load();
+  grid.innerHTML = C.map((c,i) => `
     <article class="city" data-text="${(c.ru + ' ' + c.zh + ' ' + c.en).toLowerCase()}">
       <div class="city-head">
         <div class="names"><b>${c.ru}</b><small>${c.zh} · ${c.en}</small></div>
       </div>
-      <p class="city-text">${c.summary || ''}</p>
+      <button type="button" class="city-visit" data-city="${i}" aria-pressed="false">Я здесь был</button><p class="city-text">${c.summary || ''}</p>
     </article>`).join('');
 
   const q = document.getElementById('q');
   const empty = document.getElementById('empty');
-  q.addEventListener('input', () => {
+  const unvisited=document.getElementById('cityUnvisited');
+  function update(){
+    document.getElementById('cityVisitCount').textContent='Посещено: '+C.filter(c=>visited.has(c.zh)).length+' из '+C.length;
+    grid.querySelectorAll('[data-city]').forEach(b=>{const yes=visited.has(C[Number(b.dataset.city)].zh);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'✓ Я здесь был':'○ Я здесь был'});
     const v = q.value.trim().toLowerCase();
     let shown = 0;
     grid.querySelectorAll('.city').forEach(el => {
-      const hit = !v || el.dataset.text.indexOf(v) !== -1;
+      const hit = (!v || el.dataset.text.indexOf(v) !== -1) && (!unvisited.checked||el.querySelector('[data-city]').getAttribute('aria-pressed')!=='true');
       el.hidden = !hit;
       if(hit) shown++;
     });
     empty.hidden = shown !== 0;
-  });
+  }
+  q.addEventListener('input',update);unvisited.addEventListener('change',update);
+  grid.addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(!b)return;const id=C[Number(b.dataset.city)].zh,next=new Set(visited);next.has(id)?next.delete(id):next.add(id);try{localStorage.setItem(key,JSON.stringify([...next]));visited=next;update()}catch(e){document.getElementById('cityVisitCount').textContent='Не удалось сохранить отметку'}});
+  window.addEventListener('pageshow',()=>{visited=load();update()});window.addEventListener('storage',()=>{visited=load();update()});update();
 
   const totop = document.getElementById('totop');
   window.addEventListener('scroll', () => {
