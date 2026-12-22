@@ -1303,7 +1303,7 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
 }
 </style>
 <style>
-/* 6.95.1 */
+/* 6.95.2 */
 .tl95-ab{display:flex;align-items:center;justify-content:center;gap:5px;max-width:calc(100% - 24px);padding:3px 6px;border-radius:12px;background:var(--ink);color:var(--surface);pointer-events:auto;font:12px var(--f-ui);box-shadow:0 2px 8px #0002}
 .tl95-btn{font:inherit;min-height:36px;border:1px solid var(--line,#ddd);background:var(--surface);color:var(--ink);padding:5px 10px;border-radius:9px;cursor:pointer}
 .tl95-btn:disabled{opacity:.45;cursor:default}
@@ -43605,7 +43605,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.95.1';
+const APP_VER = '6.95.2';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -66332,7 +66332,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.95.1';
+  const SW_BUILD = 'offline-6.95.2';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
@@ -66369,7 +66369,7 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   navigator.serviceWorker.ready.then(() => offlineRefreshStatus()).catch(() => {});
 }
 
-/* 6.95.1: A–B repetition, shadowing practice and homework navigation. */
+/* 6.95.2: A–B repetition, shadowing practice and homework navigation. */
 (function () {
   'use strict';
   const player = document.getElementById('player');
@@ -66389,6 +66389,7 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
     aBtn.disabled = !valid(); bBtn.disabled = !valid() || a === null;
     clearBtn.disabled = a === null; status.textContent = active ? 'Повтор' : 'A–B';
     group.classList.toggle('active', active);
+    bBtn.setAttribute('aria-pressed',String(active));
     if (valid() && a !== null && b !== null) {
       range.style.setProperty('--tl95-a', 100 * a / audio.duration + '%');
       range.style.setProperty('--tl95-b', 100 * b / audio.duration + '%');
@@ -66474,7 +66475,7 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
       n.textContent = phrases.length ? (idx+1)+' / '+phrases.length : 'Запись тренировки';
       prev.disabled = waiting || !!rec || idx===0; next.disabled = waiting || !!rec || idx>=phrases.length-1;
       revealBtn.hidden = !phrases.length;
-      recBtn.disabled = waiting; recBtn.textContent = rec ? 'Остановить запись' : 'Записать себя';
+      recBtn.disabled = waiting; recBtn.setAttribute('aria-pressed',String(!!rec)); recBtn.textContent = rec ? 'Остановить запись' : 'Записать себя';
       const url = recordings.get(idx); if (url && play.getAttribute('src')!==url) play.src=url;
       if (!url && play.hasAttribute('src')) { play.pause(); play.removeAttribute('src'); play.load(); }
       play.hidden = !url;
