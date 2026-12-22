@@ -1,0 +1,13 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const src=fs.readFileSync(__dirname+'/../../spin/app.4.1.0.js','utf8');
+const helpers=src.slice(src.indexOf('const np47Memory'),src.indexOf('// ============ ПРОГРАММА'));
+const practice=src.slice(src.indexOf('function practiceHtml('),src.indexOf('// шпаргалка как'));
+function fixture(rows=new Map()){
+ const ctx=vm.createContext({window:{addEventListener(){}},localStorage:{getItem:k=>rows.get(k)??null,setItem:(k,v)=>rows.set(k,v)},USER:{id:'one'},S:{done:[0],spicedDone:[],medDone:[],proDone:[]},L:[{title:'A'},{title:'B'},{title:'C'}],SPICED:[{}],MED:[],PRO:[],EXTRA:[],COURSES:[{from:0},{from:2}],REVIEW_MODE:false,esc:String,console});
+ vm.runInContext(helpers+'\n'+practice,ctx);
+ return {ctx,rows,run:s=>vm.runInContext(s,ctx)};
+}
+test('lesson navigation cannot bypass the SPICED gate',()=>{const f=fixture();assert.equal(f.run('np47MainOpen(0)'),true);assert.equal(f.run('np47MainOpen(1)'),true);assert.equal(f.run('np47MainOpen(2)'),false);f.run('S.done.push(1);S.spicedDone.push(0)');assert.equal(f.run('np47MainOpen(2)'),true);});
+test('unfinished practice survives reload, is isolated by account and invalidated by changed questions',()=>{const rows=new Map(),a=fixture(rows);const lesson="{id:'abc',practice:[{q:'q1'},{q:'q2'}]}";a.run('let l='+lesson+';let st=np47PracticeState(l,"main");st.i=1;st.score=0;st.wrong=[0];np47SavePractice(st)');const b=fixture(rows);assert.equal(b.run('np47PracticeState('+lesson+',"main").i'),1);assert.equal(b.run('np47PracticeState('+lesson+',"main").wrong[0]'),0);b.run('USER={id:"two"}');assert.equal(b.run('np47PracticeState('+lesson+',"main").i'),0);b.run('USER={id:"one"}');assert.equal(b.run('np47PracticeState({id:"abc",practice:[{q:"changed"},{q:"q2"}]},"main").i'),0);});
+test('completed practice has one summary and explicit wrong-answer retry',()=>{const f=fixture();const html=f.run('let l={id:"a",practice:[{q:"one",options:[]},{q:"two",options:[]}]};let pState=np47PracticeState(l,"main");pState.i=2;pState.score=1;pState.wrong=[0];practiceHtml(l,0,true)');assert.match(html,/1 из 2 верно/);assert.match(html,/Повторить ошибки \(1\)/);assert.equal((html.match(/id="pArea"/g)||[]).length,1);});
+test('question screen contains one section and a progress indicator',()=>{const f=fixture();const html=f.run('let l={id:"a",practice:[{q:"one",options:[{label:"A"}]},{q:"two",options:[]}]};let pState=np47PracticeState(l,"main");practiceHtml(l,0,false)');assert.match(html,/Самопроверка · 1 из 2/);assert.equal((html.match(/id="pArea"/g)||[]).length,1);assert.match(html,/<progress/);});
