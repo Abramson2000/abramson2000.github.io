@@ -1327,6 +1327,34 @@ body.has-player .app{padding-bottom:calc(195px + env(safe-area-inset-bottom))}
 .tl95-record{width:100%;margin-top:8px}
 @media(max-width:375px){.tl95-nav-controls{gap:4px}.tl95-btn{padding:5px 7px}.tl95-ab .tl95-btn{padding:3px 6px}}
 </style>
+<style id="pron-6950">
+/* 6.95.0: «Моё произношение» — компактные элементы записи и разбора */
+.pron-top-btn { border: 1px solid var(--line); border-radius: 10px; background: var(--card,#fff); font-size: 15px; padding: 6px 9px; cursor: pointer; color: var(--ink); margin-left: 4px; }
+.pron-zh { font-size: 19px; font-weight: 700; line-height: 1.45; margin: 2px 0; }
+.pron-py { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+.pron-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.pron-b { border: 1px solid var(--line); background: var(--card,#fff); border-radius: 10px; padding: 7px 10px; font: inherit; font-size: 13.5px; cursor: pointer; color: var(--ink); }
+.pron-b.rec { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.pron-seek { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.pron-seek input[type=range] { flex: 1 1 auto; accent-color: var(--accent); }
+.pron-time { font-size: 12px; color: var(--muted); min-width: 62px; text-align: right; }
+.pron-lbl { font-size: 12.5px; color: var(--muted); }
+.pron-chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; font-size: 12px; padding: 3px 8px; cursor: pointer; color: var(--ink); }
+.pron-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pron-msg { font-size: 12.5px; color: var(--muted); min-height: 18px; margin-top: 2px; }
+.pron-bad { color: #c0392b; }
+.pron-ok { color: #1f7a45; }
+.pron-mid { color: #b7791f; }
+.pron-res { margin-top: 6px; font-size: 14px; }
+.pron-score { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.pron-score b { font-size: 22px; }
+.pron-w { margin: 6px 0 0; line-height: 1.7; }
+.pron-syl { display: inline-block; margin-right: 9px; }
+.pron-syl .phz { font-size: 18px; font-weight: 700; }
+.pron-syl .ppy { font-size: 12px; color: var(--muted); margin-right: 2px; }
+.pron-adv { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+.pron-adv li { margin: 3px 0; }
+</style>
 </head>
 <body>
 <div id="splash"><div class="splash-in">
@@ -43605,7 +43633,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.95.2';
+const APP_VER = '6.96.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -49662,7 +49690,8 @@ function renderText(u, part) {
   const pimg = imgs.map(src => `<div class="lesson-fig"><img class="lesson-img" src="${esc(src)}" alt="" loading="lazy"></div>`).join('');
   app.innerHTML = `
     <div class="topbar"><button class="back" onclick="goBack()">←</button>
-      <div style="flex:1;min-width:0"><div class="u-title">${esc(part.title)}</div><div class="u-sub">${esc(u.zh || '')}</div></div></div>
+      <div style="flex:1;min-width:0"><div class="u-title">${esc(part.title)}</div><div class="u-sub">${esc(u.zh || '')}</div></div>
+      ${String(u.src || '') === 'yin' ? '<button class="pron-top-btn" onclick="pronTextOpen()" title="Записать своё чтение">🎙</button>' : ''}</div>
     <div class="lesson-text">${pimg}${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
     ${part.speak ? speakBoxHtml() : ''}`;
   posRestore();
@@ -65591,7 +65620,7 @@ function crsSheet(title, html, opts) {
   if (opts.after) opts.after(sheet);
   return sheet;
 }
-function closeCrsSheets() { document.querySelectorAll('.crs-sheet,.crs-scrim').forEach(function (n) { n.remove(); }); document.body.style.overflow = ''; }
+function closeCrsSheets() { try { if (typeof window.pronOnClose === 'function') window.pronOnClose(); } catch (e) {} document.querySelectorAll('.crs-sheet,.crs-scrim').forEach(function (n) { n.remove(); }); document.body.style.overflow = ''; }
 
 /* ---------- форма занятия ---------- */
 function crsForm(id, preset, evId) {
@@ -66332,7 +66361,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.95.2';
+  const SW_BUILD = 'offline-6.96.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
@@ -66537,6 +66566,305 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   window.addEventListener('pagehide',()=>{if(cleanupShadow){cleanupShadow();cleanupShadow=null;}});
 })();
 
+</script>
+<script id="pron-6950">
+/* ===== 6.95.0: «Моё произношение» — запись голоса, сравнение с оригиналом, ИИ-разбор ===== */
+(function(){
+  var DB='tingli-pron-v1', ST='rec', S=null;
+
+  function idb(){
+    return new Promise(function(res,rej){
+      if(!window.indexedDB) return rej(new Error('IndexedDB недоступен'));
+      var q=indexedDB.open(DB,1);
+      q.onupgradeneeded=function(){ var d=q.result; if(!d.objectStoreNames.contains(ST)) d.createObjectStore(ST); };
+      q.onsuccess=function(){ res(q.result); };
+      q.onerror=function(){ rej(q.error||new Error('DB error')); };
+    });
+  }
+  function rk(u,p,k){ return u+'|'+p+'|'+k; }
+  async function putRec(u,p,k,blob){
+    var d=await idb();
+    await new Promise(function(res,rej){
+      var tx=d.transaction(ST,'readwrite');
+      tx.objectStore(ST).put({blob:blob,type:blob.type||'',ts:Date.now()}, rk(u,p,k));
+      tx.oncomplete=res; tx.onerror=function(){ rej(tx.error); };
+    });
+    try{ d.close(); }catch(e){}
+    try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  }
+  async function getRec(u,p,k){
+    try{
+      var d=await idb();
+      var v=await new Promise(function(res,rej){
+        var tx=d.transaction(ST,'readonly');
+        var q=tx.objectStore(ST).get(rk(u,p,k));
+        q.onsuccess=function(){ res(q.result||null); }; q.onerror=function(){ rej(q.error); };
+      });
+      try{ d.close(); }catch(e){}
+      return v;
+    }catch(e){ return null; }
+  }
+  async function delRec(u,p,k){
+    try{
+      var d=await idb();
+      await new Promise(function(res,rej){ var tx=d.transaction(ST,'readwrite'); tx.objectStore(ST).delete(rk(u,p,k)); tx.oncomplete=res; tx.onerror=function(){ rej(tx.error); }; });
+      try{ d.close(); }catch(e){}
+    }catch(e){}
+  }
+
+  function msg(t,bad){ var el=document.getElementById('pronMsg'); if(!el) return; el.textContent=t||''; el.className='pron-msg'+(bad?' pron-bad':''); }
+  function mmss(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+  function scls(s){ return s==null? '': (s>=85?'pr-ok':(s>=60?'pr-mid':'pr-bad')); }
+
+  window.pronWordOpen=function(i){
+    if(!curPart||!curPart.words) return;
+    var w=curPart.words[i]||{};
+    pronOpen({unit:curUnit.unit, part:curPart.id, key:'w'+i, zh:w.zh||'', py:w.py||'', orig:(curPart.audio||'')});
+  };
+  window.pronTextOpen=function(){
+    if(!curPart) return;
+    var txt=String(curPart.text||'').split(/\n+/).map(function(s){return s.trim();}).filter(Boolean).join(' ');
+    pronOpen({unit:curUnit.unit, part:curPart.id, key:'t', zh:txt, py:'', orig:(curPart.audio||'')});
+  };
+  window.pronDialogueOpen=function(){
+    if(!curPart||!curPart.dialogueLines) return;
+    var txt=curPart.dialogueLines.map(function(l){return l.zh||'';}).filter(Boolean).join(' ');
+    pronOpen({unit:curUnit.unit, part:curPart.id, key:'d', zh:txt, py:'', orig:(curPart.audio||'')});
+  };
+
+  function pronOpen(cfg){
+    var html=[
+      '<div class="pron">',
+      '<div class="pron-zh">'+esc(cfg.zh)+'</div>',
+      cfg.py? '<div class="pron-py">'+esc(cfg.py)+'</div>':'',
+      '<div class="pron-row"><button type="button" class="pron-b" onclick="pronPlay(\'orig\')">▶ Оригинал</button>',
+      '<button type="button" class="pron-b" onclick="pronPlay(\'mine\')">▶ Моя</button>',
+      '<button type="button" class="pron-b" onclick="pronPlay(\'both\')">🔁 Оригинал → моя</button></div>',
+      '<div class="pron-seek"><input type="range" id="pronSeek" min="0" max="1000" value="0" step="1" oninput="pronSeekTo(this.value)"><span class="pron-time" id="pronTime">0:00</span></div>',
+      '<div class="pron-row"><span class="pron-lbl">Темп</span>',
+      [0.5,0.75,1,1.25].map(function(r){ return '<button type="button" class="pron-chip'+(r===1?' on':'')+'" data-r="'+r+'" onclick="pronRate('+r+')">'+String(r).replace('.',',')+'×</button>'; }).join(''),
+      '</div>',
+      '<div class="pron-row"><button type="button" class="pron-b rec" id="pronRecBtn" onclick="pronRecToggle()">🎙 Записать</button>',
+      '<button type="button" class="pron-b" id="pronDelBtn" onclick="pronDelete()" style="display:none">🗑 Удалить</button>',
+      '<button type="button" class="pron-b" id="pronCheckBtn" onclick="pronCheck()" style="display:none">🤖 Разобрать</button></div>',
+      '<div class="pron-msg" id="pronMsg">Нажми «Записать» и повтори. Потом послушай оригинал и себя.</div>',
+      '<div class="pron-res" id="pronRes"></div>',
+      '</div>'
+    ].join('');
+    crsSheet('🎙 Моё произношение', html);
+    S={u:cfg.unit, p:cfg.part, k:cfg.key, zh:cfg.zh||'', py:cfg.py||'', origName:cfg.orig||'', rate:1,
+       rec:null, mineUrl:null, pl:new Audio(), afterOrig:false, recorder:null, stream:null, chunks:[], timer:null, t0:0};
+    S.pl.addEventListener('timeupdate', pronSync);
+    S.pl.addEventListener('ended', pronEndedOnce);
+    loadPronRec();
+  }
+  window.pronOpen=pronOpen;
+
+  async function loadPronRec(){
+    if(!S) return;
+    var rec=await getRec(S.u,S.p,S.k);
+    if(S && rec && rec.blob){ S.rec=rec; if(S.mineUrl){try{URL.revokeObjectURL(S.mineUrl);}catch(e){}} S.mineUrl=URL.createObjectURL(rec.blob); }
+    refreshPron();
+  }
+  function refreshPron(){
+    if(!S) return;
+    var b=document.getElementById('pronRecBtn'); if(b) b.textContent=(S.mineUrl?'🎙 Перезаписать':'🎙 Записать');
+    var d=document.getElementById('pronDelBtn'); if(d) d.style.display=S.mineUrl?'':'none';
+    var c=document.getElementById('pronCheckBtn'); if(c) c.style.display=S.mineUrl?'':'none';
+  }
+
+  function pronStopAll(){
+    if(!S) return;
+    try{ S.pl && S.pl.pause(); }catch(e){}
+    try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+    if(S.recorder && S.recorder.state==='recording'){ try{ S.recorder.stop(); }catch(e){} }
+    if(S.timer){ clearInterval(S.timer); S.timer=null; }
+    if(S.stream){ try{ S.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} S.stream=null; }
+    S.afterOrig=false;
+  }
+  window.pronOnClose=function(){ if(S){ pronStopAll(); try{ if(S.mineUrl) URL.revokeObjectURL(S.mineUrl); }catch(e){} S=null; } };
+
+  window.pronPlay=async function(mode){
+    if(!S) return;
+    try{ S.pl.pause(); }catch(e){}
+    try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+    S.afterOrig=false;
+    if(mode==='mine'){ playMine(); return; }
+    if(mode==='both'){ S.afterOrig=true; await playOrig(); return; }
+    await playOrig();
+  };
+  window.pronRate=function(r){
+    if(!S) return; S.rate=Number(r)||1;
+    try{ S.pl.playbackRate=S.rate; }catch(e){}
+    document.querySelectorAll('.pron-chip').forEach(function(b){ b.classList.toggle('on', Number(b.dataset.r)===S.rate); });
+  };
+  window.pronSeekTo=function(v){
+    if(!S||!S.pl) return;
+    if(isFinite(S.pl.duration) && S.pl.duration>0){ try{ S.pl.currentTime=(Number(v)/1000)*S.pl.duration; }catch(e){} }
+  };
+  function pronSync(){
+    if(!S||!S.pl) return;
+    var r=document.getElementById('pronSeek'), t=document.getElementById('pronTime');
+    if(r && isFinite(S.pl.duration) && S.pl.duration>0) r.value=Math.round(1000*S.pl.currentTime/S.pl.duration);
+    if(t) t.textContent=mmss(S.pl.currentTime)+' / '+mmss(S.pl.duration||0);
+  }
+  function pronEndedOnce(){
+    if(S && S.afterOrig){ S.afterOrig=false; playMine(); }
+  }
+  async function playOrig(){
+    if(!S) return;
+    if(S.origName){
+      try{
+        var url=await getAudioUrl(S.origName);
+        S.pl.src=url; S.pl.playbackRate=S.rate; try{ S.pl.currentTime=0; }catch(e){}
+        await S.pl.play(); return;
+      }catch(e){}
+    }
+    if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){ msg('Оригинала нет — послушай свою запись.', true); return; }
+    try{ speechSynthesis.cancel(); }catch(e){}
+    var u=new SpeechSynthesisUtterance(S.zh); u.lang='zh-CN'; u.rate=0.9*S.rate;
+    try{ var v=(typeof dlgVoice==='function')?dlgVoice('A'):null; if(v) u.voice=v; }catch(e){}
+    u.onend=function(){ if(S&&S.afterOrig){ S.afterOrig=false; playMine(); } };
+    speechSynthesis.speak(u);
+  }
+  function playMine(){
+    if(!S) return;
+    if(!S.mineUrl){ msg('Записи пока нет.', true); return; }
+    try{ S.pl.src=S.mineUrl; S.pl.playbackRate=S.rate; try{ S.pl.currentTime=0; }catch(e){} S.pl.play(); }catch(e){}
+  }
+
+  window.pronRecToggle=async function(){
+    if(!S) return;
+    if(S.recorder && S.recorder.state==='recording'){ try{ S.recorder.stop(); }catch(e){} return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){ msg('Запись недоступна в этом браузере.', true); return; }
+    try{ S.stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ msg('Нет доступа к микрофону — разреши его для этого сайта.', true); return; }
+    var types=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm'];
+    var mime=''; for(var i=0;i<types.length;i++){ try{ if(MediaRecorder.isTypeSupported(types[i])){ mime=types[i]; break; } }catch(e){} }
+    try{ S.recorder = mime? new MediaRecorder(S.stream,{mimeType:mime}) : new MediaRecorder(S.stream); }catch(e){ S.recorder=new MediaRecorder(S.stream); }
+    S.chunks=[];
+    S.recorder.ondataavailable=function(ev){ if(ev.data && ev.data.size) S.chunks.push(ev.data); };
+    S.recorder.onstop=async function(){
+      var stopAt=Date.now();
+      try{ if(S.stream) S.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      S.stream=null;
+      if(S.timer){ clearInterval(S.timer); S.timer=null; }
+      var blob=new Blob(S.chunks, {type:(S.recorder && S.recorder.mimeType)||mime||'audio/webm'});
+      S.chunks=[]; S.recorder=null;
+      var b=document.getElementById('pronRecBtn'); if(b){ b.disabled=false; }
+      if(blob.size<800){ msg('Слишком короткая запись — попробуй ещё раз.', true); refreshPron(); return; }
+      await putRec(S.u,S.p,S.k,blob);
+      if(S.mineUrl){ try{ URL.revokeObjectURL(S.mineUrl); }catch(e){} }
+      S.rec={blob:blob,type:blob.type};
+      S.mineUrl=URL.createObjectURL(blob);
+      refreshPron();
+      var res=document.getElementById('pronRes'); if(res) res.innerHTML='';
+      msg('Записано. Послушай себя или жми «Разобрать».');
+    };
+    S.recorder.start();
+    S.t0=Date.now();
+    var rb=document.getElementById('pronRecBtn'); if(rb) rb.textContent='⏹ Остановить';
+    msg('● идёт запись 0:00');
+    S.timer=setInterval(function(){ if(!S) return; var sec=Math.floor((Date.now()-S.t0)/1000); msg('● идёт запись '+mmss(sec)); }, 500);
+  };
+
+  window.pronDelete=async function(){
+    if(!S||!S.mineUrl) return;
+    if(!confirm('Удалить запись?')) return;
+    pronStopAll();
+    await delRec(S.u,S.p,S.k);
+    try{ URL.revokeObjectURL(S.mineUrl); }catch(e){}
+    S.mineUrl=null; S.rec=null;
+    var res=document.getElementById('pronRes'); if(res) res.innerHTML='';
+    refreshPron(); msg('Запись удалена.');
+  };
+
+  async function blobToWav16(blob){
+    var ab=await blob.arrayBuffer();
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) throw new Error('AudioContext недоступен');
+    var ac=new AC();
+    var buf=await new Promise(function(res,rej){ try{ ac.decodeAudioData(ab, res, rej); }catch(e){ rej(e); } });
+    try{ ac.close(); }catch(e){}
+    var nch=buf.numberOfChannels, sr=buf.sampleRate, len=buf.length;
+    var mono=new Float32Array(len);
+    for(var c=0;c<nch;c++){ var d=buf.getChannelData(c); for(var i=0;i<len;i++) mono[i]+=d[i]/nch; }
+    var outRate=16000, ratio=sr/outRate, n=Math.max(1,Math.floor(len/ratio));
+    var out=new Int16Array(n);
+    for(var i=0;i<n;i++){
+      var x=i*ratio, i0=Math.floor(x), i1=Math.min(len-1,i0+1), f=x-i0;
+      var v=mono[i0]*(1-f)+mono[i1]*f;
+      v=Math.max(-1,Math.min(1,v));
+      out[i]=v<0? v*0x8000 : v*0x7FFF;
+    }
+    var buf2=new ArrayBuffer(44+n*2), vw=new DataView(buf2);
+    function ws(off,str){ for(var k=0;k<str.length;k++) vw.setUint8(off+k,str.charCodeAt(k)); }
+    ws(0,'RIFF'); vw.setUint32(4,36+n*2,true); ws(8,'WAVE'); ws(12,'fmt '); vw.setUint32(16,16,true);
+    vw.setUint16(20,1,true); vw.setUint16(22,1,true); vw.setUint32(24,outRate,true); vw.setUint32(28,outRate*2,true); vw.setUint16(32,2,true); vw.setUint16(34,16,true);
+    ws(36,'data'); vw.setUint32(40,n*2,true);
+    new Int16Array(buf2,44,n).set(out);
+    return new Blob([buf2],{type:'audio/wav'});
+  }
+  function blobToB64(blob){
+    return new Promise(function(res,rej){ var fr=new FileReader(); fr.onload=function(){ res(String(fr.result).split(',')[1]||''); }; fr.onerror=function(){ rej(fr.error); }; fr.readAsDataURL(blob); });
+  }
+
+  function renderPronResult(j){
+    var h=['<div class="pron-res-in">'];
+    if(j.overall!=null){
+      h.push('<div class="pron-score">Оценка <b class="'+scls(j.overall).replace('pr-','pron-')+'">'+Math.round(j.overall)+'</b>');
+      var bits=[];
+      if(j.accuracy!=null) bits.push('точность '+Math.round(j.accuracy));
+      if(j.fluency!=null) bits.push('беглость '+Math.round(j.fluency));
+      if(j.completeness!=null) bits.push('полнота '+Math.round(j.completeness));
+      if(bits.length) h.push('<span class="pron-msg">'+esc(bits.join(' · '))+'</span>');
+      h.push('</div>');
+    }
+    if(j.words && j.words.length){
+      h.push('<div class="pron-w">');
+      j.words.forEach(function(wd){
+        if(wd.syl && wd.syl.length){
+          wd.syl.forEach(function(sy){
+            h.push('<span class="pron-syl"><span class="phz '+scls(sy.score)+'">'+esc(sy.ch||'')+'</span>');
+            h.push('<span class="ppy '+scls(sy.score)+'">'+esc(sy.py||'')+'</span></span>');
+          });
+        } else {
+          h.push('<span class="pron-syl"><span class="phz '+scls(wd.score)+'">'+esc(wd.w||'')+'</span></span>');
+        }
+      });
+      h.push('</div>');
+    }
+    if(j.advices && j.advices.length){
+      h.push('<ul class="pron-adv">');
+      j.advices.forEach(function(a){ h.push('<li>'+esc(a)+'</li>'); });
+      h.push('</ul>');
+    }
+    h.push('</div>');
+    return h.join('');
+  }
+
+  window.pronCheck=async function(){
+    if(!S||!S.rec||!S.mineUrl) return;
+    var btn=document.getElementById('pronCheckBtn');
+    var out=document.getElementById('pronRes');
+    if(btn) btn.disabled=true;
+    if(out) out.innerHTML='';
+    msg('Готовлю запись…');
+    try{
+      var wav=await blobToWav16(S.rec.blob);
+      var b64=await blobToB64(wav);
+      msg('Анализирую произношение…');
+      var r=await apiFetch('/api/tingli-pron', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text:S.zh, audio:b64, lang:'zh-CN'})});
+      var j=null; try{ j=await r.json(); }catch(e){}
+      if(!j||!j.ok) throw new Error((j&&j.error)||('ошибка '+r.status));
+      if(out) out.innerHTML=renderPronResult(j);
+      msg('Готово.');
+    }catch(e){
+      if(out) out.innerHTML='<div class="pron-msg pron-bad">'+esc(String((e&&e.message)||e))+'</div>';
+      msg('', false);
+    }
+    if(btn) btn.disabled=false;
+  };
+})();
 </script>
 </body>
 </html>

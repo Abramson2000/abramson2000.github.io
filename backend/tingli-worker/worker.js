@@ -328,6 +328,86 @@ const CHECK_SYSTEM = [
   'В comment обращайся к ученику на «ты»: при ошибке — что именно не так и как правильно, при верном ответе — короткое подтверждение.'
 ].join('\n');
 
+/* ---------- Тингли: акустический разбор произношения (Azure Speech Pronunciation Assessment) ----------
+ * POST /api/tingli-pron {text, audio (base64 WAV 16 kHz mono), lang}
+ * Секреты воркера: AZURE_SPEECH_KEY, AZURE_SPEECH_REGION (по умолчанию westeurope).
+ */
+async function handleTingliPron(request, env, origin) {
+  let body = null;
+  try { body = await request.json(); } catch (_) { return json({ ok: false, error: 'bad json' }, 400, origin); }
+  const text = String((body && body.text) || '').trim().slice(0, 2000);
+  const audioB64 = String((body && body.audio) || '');
+  if (!text || !audioB64) return json({ ok: false, error: 'нужен текст и аудио' }, 400, origin);
+  if (!env.AZURE_SPEECH_KEY) return json({ ok: false, error: 'сервис разбора произношения не подключён: нет ключа Azure Speech' }, 503, origin);
+  const REGION = env.AZURE_SPEECH_REGION || 'westeurope';
+  let bin;
+  try { bin = Uint8Array.from(atob(audioB64), function (c) { return c.charCodeAt(0); }); }
+  catch (_) { return json({ ok: false, error: 'bad audio base64' }, 400, origin); }
+  if (!bin.length) return json({ ok: false, error: 'пустое аудио' }, 400, origin);
+  const paCfg = { ReferenceText: text, GradingSystem: 'HundredMark', Granularity: 'Phoneme', Dimension: 'Comprehensive', EnableMiscue: true };
+  let paB64 = '';
+  try { paB64 = btoa(unescape(encodeURIComponent(JSON.stringify(paCfg)))); } catch (_) {}
+  const lang = String((body && body.lang) || 'zh-CN');
+  const url = 'https://' + REGION + '.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=' + encodeURIComponent(lang) + '&format=detailed';
+  let r;
+  try {
+    r = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Ocp-Apim-Subscription-Key': env.AZURE_SPEECH_KEY,
+        'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000',
+        'Accept': 'application/json',
+        'Pronunciation-Assessment': paB64
+      },
+      body: bin
+    });
+  } catch (e) { return json({ ok: false, error: 'Azure Speech недоступен: ' + String((e && e.message) || e) }, 502, origin); }
+  const raw = await r.text();
+  if (!r.ok) return json({ ok: false, error: 'Azure Speech HTTP ' + r.status + ' ' + raw.slice(0, 200) }, 502, origin);
+  let d = null; try { d = JSON.parse(raw); } catch (_) {}
+  if (!d) return json({ ok: false, error: 'Azure: ответ не JSON' }, 502, origin);
+  if (d.RecognitionStatus && d.RecognitionStatus !== 'Success') return json({ ok: false, error: 'речь не распознана (' + d.RecognitionStatus + ')' }, 200, origin);
+  const best = (d.NBest && d.NBest[0]) || null;
+  if (!best) return json({ ok: false, error: 'Azure: пустой ответ' }, 200, origin);
+  const pa = best.PronunciationAssessment || {};
+  const words = (best.Words || []).map(function (w) {
+    const wpa = w.PronunciationAssessment || {};
+    const ws = (wpa.AccuracyScore != null) ? Math.round(wpa.AccuracyScore) : (wpa.PronScore != null ? Math.round(wpa.PronScore) : null);
+    const chars = Array.from(String(w.Word || ''));
+    const ph = Array.isArray(w.Phonemes) ? w.Phonemes : [];
+    const syl = [];
+    if (ph.length && chars.length && ph.length % chars.length === 0) {
+      const per = ph.length / chars.length;
+      for (let i = 0; i < chars.length; i++) {
+        const chunk = ph.slice(i * per, (i + 1) * per);
+        let sum = 0, list = [];
+        for (let k = 0; k < chunk.length; k++) {
+          const sc = Number((chunk[k].PronunciationAssessment || {}).AccuracyScore != null ? chunk[k].PronunciationAssessment.AccuracyScore : chunk[k].AccuracyScore) || 0;
+          sum += sc; list.push({ p: String(chunk[k].Phoneme || ''), s: Math.round(sc) });
+        }
+        syl.push({ ch: chars[i], py: chunk.map(function (x) { return x.Phoneme || ''; }).join(''), score: Math.round(sum / chunk.length), phones: list });
+      }
+    }
+    return { w: String(w.Word || ''), score: ws, err: wpa.ErrorType || 'None', syl: syl };
+  });
+  const advices = [];
+  words.forEach(function (w) {
+    if (w.err === 'Omission') advices.push('Слово «' + w.w + '» пропущено — произнеси его целиком.');
+    else if (w.err === 'Mispronunciation') advices.push('«' + w.w + '»' + (w.score != null ? ' (' + w.score + '/100)' : '') + ' — звучит иначе, чем в оригинале: послушай и повтори по слогам.');
+    else if (w.score != null && w.score < 60) advices.push('«' + w.w + '» (' + w.score + '/100) — повтори медленнее и чётче.');
+  });
+  if (words.some(function (w) { return w.err === 'Insertion'; })) advices.push('В записи есть лишние слова, которых нет в тексте.');
+  if (!advices.length && pa.PronScore != null) advices.push(pa.PronScore >= 85 ? 'Хорошее произношение — держи темп.' : 'Есть небольшие неточности — послушай оригинал и повтори.');
+  return json({
+    ok: true,
+    overall: pa.PronScore != null ? Math.round(pa.PronScore) : null,
+    accuracy: pa.AccuracyScore != null ? Math.round(pa.AccuracyScore) : null,
+    fluency: pa.FluencyScore != null ? Math.round(pa.FluencyScore) : null,
+    completeness: pa.CompletenessScore != null ? Math.round(pa.CompletenessScore) : null,
+    words: words, advices: advices
+  }, 200, origin);
+}
+
 async function handleTingliCheck(request, env, origin) {
   let body = null;
   try { body = await request.json(); } catch (_) { return json({ ok: false, error: 'bad json' }, 400, origin); }
@@ -462,6 +542,10 @@ export default {
     if (url.pathname === '/api/china-beautify') {
       if (method !== 'POST') return json({ ok: false, error: 'POST only' }, 405, origin);
       return handleBeautify(request, env, origin);
+    }
+    if (url.pathname === '/api/tingli-pron') {
+      if (method !== 'POST') return json({ ok: false, error: 'POST only' }, 405, origin);
+      return handleTingliPron(request, env, origin);
     }
     if (url.pathname === '/api/tingli-check') {
       if (method !== 'POST') return json({ ok: false, error: 'POST only' }, 405, origin);
