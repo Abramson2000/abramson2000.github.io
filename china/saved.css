@@ -8,15 +8,7 @@
 html{background:#eef4ee;min-height:100%}
 body{margin:0;padding:0;color:var(--text);min-height:100%;-webkit-text-size-adjust:100%;
   font-family:Georgia,"Times New Roman",serif;
-  background-image:
-    url('assets/guide/china-relief-map.webp'),
-    radial-gradient(1100px 600px at 75% 0%,rgba(202,237,114,.20),transparent 62%),
-    radial-gradient(900px 520px at 5% 35%,rgba(140,191,154,.22),transparent 60%),
-    linear-gradient(180deg,#f8fcf7 0%,#eaf2e8 55%,#e2ece1 100%);
-  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat;
-  background-position:center 60px,0 0,0 0,0 0;
-  background-size:1000px auto,auto,auto,auto;
-  background-attachment:fixed,fixed,fixed,fixed;}
+  background:linear-gradient(180deg,#f8fbf8 0%,#edf4ef 100%);}
 img{display:block;max-width:100%}
 a{color:var(--green)}
 
