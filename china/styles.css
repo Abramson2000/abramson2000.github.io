@@ -20,7 +20,7 @@ body::before{content:"";position:fixed;inset:0;background:
 radial-gradient(1200px 600px at 60% 10%,rgba(179,214,189,.28),transparent 60%),
 radial-gradient(900px 500px at 20% 100%,rgba(140,191,154,.18),transparent 55%),
 linear-gradient(180deg,rgba(255,255,255,.85),rgba(241,247,242,.92));z-index:-2}
-body::after{content:"";position:fixed;inset:0;background:url('assets/guide/china-relief-map.webp') center/1000px no-repeat;opacity:.035;filter:blur(8px) saturate(.7);z-index:-3}
+
 button{font:inherit}
 img{display:block;max-width:100%}
 a{text-decoration:none;color:inherit}
