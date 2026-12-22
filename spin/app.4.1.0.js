@@ -164,7 +164,7 @@ function cloudHtml(m) {
 const SUPABASE_URL = 'https://mkehzkobjxnjobkqeiwt.supabase.co';
 const SUPABASE_ANON = 'sb_publishable_4RVlpOkywKmEjsnKsHpRiA_q_Af-f0v';
 let LS_KEY = 'spin-lab-v1';
-const APP_VER = '4.6.7';
+const APP_VER = '4.7.0';
 
 // 4.3.0: видимые номера версии берём из APP_VER, чтобы больше не расходились
 (function () {
@@ -1271,6 +1271,126 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// 4.7.0: account-local navigation, filters and unfinished lesson practice.
+const np47Memory = new Map();
+function np47Read(name, fallback) {
+  if (!USER) return fallback;
+  const key = 'spin-ui-47:' + USER.id + ':' + name;
+  if (np47Memory.has(key)) return np47Memory.get(key);
+  try { const raw = localStorage.getItem(key); if (raw !== null) return JSON.parse(raw); } catch (_) {}
+  return fallback;
+}
+function np47Write(name, value) {
+  if (!USER) return;
+  const key = 'spin-ui-47:' + USER.id + ':' + name;
+  np47Memory.set(key, value);
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+}
+function np47MainOpen(i) {
+  if (!Number.isInteger(i) || i < 0 || i >= L.length) return false;
+  if (REVIEW_MODE) return true;
+  const first = L.findIndex((_,k)=>!S.done.includes(k));
+  const gate = COURSES.length > 1 ? COURSES[1].from : L.length;
+  const spFull = !SPICED.length || SPICED.every((_,k)=>S.spicedDone.includes(k));
+  return (S.done.includes(i) || first === -1 || i <= first) && (i < gate || spFull);
+}
+function np47Open(mode, i, xb=0) {
+  if(!Number.isInteger(i)||i<0)return false;
+  const lists={main:L,spiced:SPICED,med:MED,pro:PRO,extra:EXTRA};
+  const list=lists[mode]; if(!list||!list[i])return false;
+  if(mode==='main'&&!np47MainOpen(i))return false;
+  if(mode==='spiced'&&!seqOk(S.spicedDone,i))return false;
+  if(mode==='med'&&!seqOk(S.medDone,i))return false;
+  if(mode==='pro'&&!seqOk(S.proDone,i))return false;
+  curExtra=curSpiced=curMed=curPro=null;
+  if(mode==='main')S.lesson=i;
+  else if(mode==='spiced')curSpiced=i;
+  else if(mode==='med')curMed=i;
+  else if(mode==='pro')curPro=i;
+  else {curExtra=i;curXb=Math.max(0, Math.min(Number(xb)||0, (list[i].blocks||[]).length-1));npExtrasOpen=true;}
+  switchTab(mode==='extra'?'extras':'theory');return true;
+}
+function np47Lesson(mode,i,xb,l) {
+  if(!USER||!l)return;
+  const prior=np47Read('last',null);
+  const same=prior&&prior.mode===mode&&prior.id===l.id&&prior.i===i&&prior.xb===xb;
+  np47Write('last',{mode,i,xb,id:l.id,title:mode==='extra'&&l.course&&l.blocks[xb]?l.blocks[xb].h:l.title,at:same?prior.at:Date.now(),y:same?prior.y||0:0});
+}
+let np47ScrollT;
+window.addEventListener('scroll',()=>{
+  if(!USER||!(S.tab==='theory'||S.tab==='extras'&&npExtrasOpen))return;
+  clearTimeout(np47ScrollT);
+  const user=USER.id, row=np47Read('last',null), y=window.scrollY;
+  if(!row)return;
+  np47ScrollT=setTimeout(()=>{if(!USER||USER.id!==user)return;const now=np47Read('last',null);if(now&&now.mode===row.mode&&now.i===row.i&&now.xb===row.xb)np47Write('last',{...now,y});},120);
+},{passive:true});
+function np47Bar(done,total) {
+  return '<progress class="np47-progress" max="'+Math.max(1,total)+'" value="'+done+'" aria-label="Пройдено '+done+' из '+total+'"></progress>';
+}
+function np47ProgramControls() {
+  const root=$('programBody');if(!root)return;
+  const last=np47Read('last',null), card=root.querySelector('.continue-card');
+  if(card&&L.every((_,i)=>S.done.includes(i))){
+    const pending=[['spiced',SPICED,S.spicedDone],['med',MED,S.medDone],['pro',PRO,S.proDone]].map(([mode,list,done])=>({mode,list,i:list.findIndex((_,k)=>!done.includes(k))})).find(x=>x.i>=0);
+    if(pending){const l=pending.list[pending.i],copy=card.querySelector('.continue-copy'),btn=copy.querySelector('[data-open]');copy.querySelector('h2').textContent=l.title;copy.querySelector('p').textContent=l.intro.length>130?l.intro.slice(0,130)+'…':l.intro;copy.querySelector('.module-tag').textContent='Следующий непройденный урок';copy.querySelector('.lesson-meta span:last-child').textContent=(pending.i+1)+' из '+pending.list.length;copy.querySelector('.duration').textContent='◷ '+l.mins;delete btn.dataset.open;btn.dataset[pending.mode]=pending.i;btn.textContent='Продолжить урок →';}
+  }
+  if(last&&card){
+    const row=document.createElement('div');row.className='np47-resume';
+    row.innerHTML='<div><strong>Последний открытый урок</strong><small>'+esc(last.title||'')+' · '+esc(new Date(last.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</small></div><button type="button" class="secondary-button">Вернуться</button>';
+    row.querySelector('button').addEventListener('click',()=>{
+      const list={main:L,spiced:SPICED,med:MED,pro:PRO,extra:EXTRA}[last.mode];const l=list&&list[last.i];
+      if(!l||l.id!==last.id||!np47Open(last.mode,last.i,last.xb)){toast('Урок сейчас недоступен');return;}
+      requestAnimationFrame(()=>window.scrollTo({top:Math.max(0,Number(last.y)||0),behavior:'auto'}));
+    });card.after(row);
+  }
+  const route=root.querySelector('#completedCount')?.closest('.section-title-row');
+  if(route){
+    const wrap=document.createElement('div');wrap.className='np47-tools';
+    wrap.innerHTML='<label><input type="checkbox" class="np47-unfinished"> Только непройденные</label>';
+    route.after(wrap);
+    const check=wrap.querySelector('input');check.checked=!!np47Read('unfinished',false);
+    const apply=()=>{root.querySelectorAll('.module-grid .module-card').forEach(el=>{el.hidden=check.checked&&el.classList.contains('completed');});np47Write('unfinished',check.checked);};
+    check.addEventListener('change',apply);apply();
+  }
+  root.querySelectorAll('.section-title-row').forEach(row=>{
+    const p=row.querySelector('p');if(!p||row.querySelector('.np47-progress'))return;
+    const m=p.textContent.match(/пройдено\s+(\d+)\s+из\s+(\d+)/i);
+    if(m){const bar=document.createElement('div');bar.className='np47-module-meter';bar.innerHTML=np47Bar(+m[1],+m[2]);row.querySelector('div')?.append(bar);}
+  });
+}
+function np47Rail(root,mode,i,xb,l) {
+  const list=root.querySelector('.lesson-list');if(!list)return;
+  const items=[...list.querySelectorAll('.lesson-item')];if(!items.length)return;
+  const current=items.findIndex(el=>el.classList.contains('active'));
+  const box=document.createElement('div');box.className='np47-tools np47-rail-tools';
+  box.innerHTML=np47Bar(items.filter(el=>el.classList.contains('done')||el.querySelector('b')?.textContent==='✓').length,items.length)+'<label><input type="checkbox"> Только непройденные</label>';
+  list.prepend(box);
+  const check=box.querySelector('input');check.checked=!!np47Read('railFilter',false);
+  const apply=()=>{items.forEach(el=>{el.hidden=check.checked&&!el.classList.contains('active')&&(el.classList.contains('done')||el.querySelector('b')?.textContent==='✓');});np47Write('railFilter',check.checked);};
+  check.addEventListener('change',apply);apply();
+  const footer=root.querySelector('.lesson-footer');if(!footer)return;
+  let prev=null;
+  if(mode==='main'&&i>0&&np47MainOpen(i-1))prev=()=>np47Open(mode,i-1);
+  else if(['spiced','med','pro'].includes(mode)&&i>0)prev=()=>np47Open(mode,i-1);
+  else if(mode==='extra'&&l.course&&xb>0)prev=()=>np47Open(mode,i,xb-1);
+  else if(current>0&&!items[current-1].dataset.locked)prev=()=>items[current-1].click();
+  if(prev){const b=document.createElement('button');b.type='button';b.className='secondary-button np47-prev';b.textContent='← Предыдущий урок';b.addEventListener('click',prev);footer.prepend(b);}
+}
+function np47Fingerprint(qs) {
+  let h=2166136261;const raw=JSON.stringify(qs);
+  for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619);}
+  return (h>>>0).toString(36);
+}
+function np47DraftKey(mode,l,questions,suffix='') {return 'practice:'+mode+':'+(l.id||l.title)+':'+suffix+':'+np47Fingerprint(questions);}
+function np47PracticeState(l,mode) {
+  const qs=l.practice||[],key=np47DraftKey(mode,l,qs), saved=np47Read(key,null);
+  const valid=saved&&Array.isArray(saved.order)&&saved.order.length>0&&new Set(saved.order).size===saved.order.length&&saved.order.every(x=>Number.isInteger(x)&&x>=0&&x<qs.length)&&Number.isInteger(saved.i)&&saved.i>=0&&saved.i<=saved.order.length&&Array.isArray(saved.wrong)&&saved.wrong.every(x=>saved.order.includes(x))&&Number.isInteger(saved.score)&&saved.score>=0&&saved.score<=saved.i;
+  return valid?{...saved,key,pick:null}:{key,order:qs.map((_,i)=>i),i:0,wrong:[],score:0,pick:null,review:false};
+}
+function np47SavePractice(state) {
+  np47Write(state.key,{order:state.order,i:state.i,wrong:state.wrong,score:state.score,review:state.review});
+}
+
 // ============ ПРОГРАММА ============
 // Ротация иллюстрации на первом экране (карточка «Продолжить урок»)
 const HERO_SHOTS = ['./np40/01_program_everest.webp'];
@@ -1497,6 +1617,7 @@ function renderProgram() {
   ${extraCtlHtml}
   `;
 
+  np47ProgramControls();
   $('programBody').querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.jump)));
   $('programBody').querySelectorAll('[data-cheat]').forEach((b) => b.addEventListener('click', () => switchTab('cheat')));
   $('programBody').querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => {
@@ -1585,7 +1706,8 @@ function renderTheory() {
   const done = mode === 'spiced' ? S.spicedDone.includes(i) : mode === 'med' ? S.medDone.includes(i) : mode === 'extra' ? false : mode === 'pro' ? S.proDone.includes(i) : S.done.includes(i);
   const free = mode !== 'main'; // у выжимок, MEDDPICC, SPICED и ProActive практика не блокирует следующий шаг
   const hasP = !(l.practice && l.practice.length) || (free ? true : S.practiced.includes(i)); // практика пройдена (или её нет) — можно дальше
-  pState = { i: 0, pick: null, score: 0 }; // практика урока всегда начинается с первого вопроса
+  pState = np47PracticeState(l,mode); // возобновление незаконченной практики
+  np47Lesson(mode,i,xb,l);
 
   const curT = L.findIndex((x, k) => !S.done.includes(k));
   let railItems = '';
@@ -1740,6 +1862,7 @@ function renderTheory() {
       </div>
       ${mode === 'main' ? (hasP ? '' : '<p class="next-hint">Сначала ответьте на все вопросы самопроверки — тогда откроется следующий урок.</p>') : ''}
     </article>`;
+  np47Rail(lessonRoot,mode,i,xb,l);
   const restoredRail = lessonRoot.querySelector('.lesson-rail');
   if (restoredRail) restoredRail.scrollTop = previousRailScroll;
 
@@ -1834,10 +1957,12 @@ function renderTheory() {
 }
 
 // мини-практика после урока-блока курса (extra с course:true): по одному вопросу за раз
-let bpState = {}; // { [blockIdx]: { i, pick } }
+let bpState = {}; // keyed by user, lesson and question set
+function np47BlockState(l,bi,b){const key=np47DraftKey('block',l,b.practice,String(bi));const full=(USER?USER.id:'anon')+':'+key; if(!bpState[full]){const n=np47Read(key,0);bpState[full]={i:Number.isInteger(n)&&n>=0&&n<=b.practice.length?n:0,pick:null,key};}return bpState[full];}
 function blockPracticeHtml(l, bi, b) {
   const qs = b.practice;
-  const st = bpState[bi] || (bpState[bi] = { i: 0, pick: null });
+  const st = np47BlockState(l,bi,b);
+  if(st.pick!==null){st.i++;st.pick=null;}
   if (st.i >= qs.length) {
     return `<div class="question-levels" style="margin:18px 0"><div class="level-card" style="grid-template-columns:1fr;gap:6px;text-align:center"><h3 style="font-size:18px">✓ Практика урока ${bi + 1} пройдена</h3><p style="font-size:13px;opacity:.7">Ответы разобраны выше — листайте к следующему уроку.</p></div></div>`;
   }
@@ -1856,16 +1981,17 @@ function blockPracticeHtml(l, bi, b) {
 }
 function bindBlockPractice(l) {
   if (!l || !l.course || !l.blocks) return;
-  document.querySelectorAll('[data-bp]').forEach((btn) => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-bp]').forEach((btn) => {if(btn.dataset.np47Bound)return;btn.dataset.np47Bound='1';btn.addEventListener('click', () => {
     const bi = +btn.dataset.bp;
     const b = l.blocks[bi];
     if (!b || !b.practice) return;
-    const st = bpState[bi] || (bpState[bi] = { i: 0, pick: null });
+    const st = np47BlockState(l,bi,b);
     if (st.pick !== null) return;
     const oi = +btn.dataset.p;
     const q = b.practice[st.i];
     const o = q.options[oi];
     st.pick = oi;
+    np47Write(st.key,st.i+1);
     S.attempts++; if (o.good) { S.correct++; addXp(5); }
     save();
     btn.classList.add(o.good ? 'correct' : 'wrong');
@@ -1874,81 +2000,46 @@ function bindBlockPractice(l) {
     const last = st.i + 1 >= b.practice.length;
     fb.innerHTML = `<div class="feedback-area"><div class="feedback-tip"><strong>${o.good ? '✓ Верно' : '✗ Не совсем'}</strong><p>${esc(o.fb)}</p></div><button class="primary-button" id="bpNext-${bi}">${last ? 'К следующему уроку ↓' : 'Дальше →'}</button></div>`;
     document.getElementById('bpNext-' + bi).addEventListener('click', () => {
-      if (last) { delete bpState[bi]; bpState[bi] = { i: b.practice.length, pick: null }; }
-      else { bpState[bi] = { i: st.i + 1, pick: null }; }
+      st.i = last?b.practice.length:st.i+1; st.pick=null;
       const area = document.getElementById('bpArea-' + bi);
-      if (area) { const html = blockPracticeHtml(l, bi, b); area.outerHTML = html.replace('id="bpArea-' + bi + '"', 'id="bpArea-' + bi + '"'); bindBlockPractice(l); }
+      if (area) { const html = blockPracticeHtml(l, bi, b); area.outerHTML = html; bindBlockPractice(l); }
     });
-  }));
+  });});
 }
 
 // практика урока (по одному вопросу)
 let pState = { i: 0, pick: null, score: 0 };
 function practiceHtml(l, i, done) {
-  if (!l.practice || !l.practice.length) return '';
-  const q = l.practice[pState.i] || l.practice[0];
-  if (!q) return '';
-  const total = l.practice.length;
-  const n = pState.i + 1;
-  return `
-    <h2 class="content-heading">Самопроверка · ${n} из ${total}</h2>
-    <div class="question-levels" id="pArea">
-      <div class="level-card" style="grid-template-columns:1fr;gap:10px">
-        <p style="font-weight:800;color:var(--ink);font-size:17px">${esc(q.q)}</p>
-        <div id="pOpts">
-          ${q.options.map((o, oi) => `<button class="answer-option" data-p="${oi}" ${pState.pick !== null ? 'disabled' : ''}><span>${String.fromCharCode(65 + oi)}</span><p>${esc(o.label)}</p></button>`).join('')}
-        </div>
-        <div id="pFb"></div>
-      </div>
-    </div>`;
+  if(!l.practice||!l.practice.length)return '';
+  const total=pState.order.length, n=pState.i+1;
+  if(pState.i>=total)return `<section id="pArea"><h2 class="content-heading">Самопроверка завершена</h2><div class="level-card np47-practice-done"><h3>${pState.score} из ${total} верно</h3>${np47Bar(pState.score,total)}<div class="np47-tools"><button type="button" class="secondary-button" id="np47Repeat">Повторить всё</button>${pState.wrong.length?'<button type="button" class="primary-button" id="np47Errors">Повторить ошибки ('+pState.wrong.length+')</button>':''}</div></div></section>`;
+  const q=l.practice[pState.order[pState.i]];
+  return `<section id="pArea"><h2 class="content-heading">Самопроверка · ${n} из ${total}</h2>${np47Bar(pState.i,total)}<div class="question-levels"><div class="level-card" style="grid-template-columns:1fr;gap:10px">
+    <p style="font-weight:800;color:var(--ink);font-size:17px">${esc(q.q)}</p><div id="pOpts">${q.options.map((o,oi)=>`<button class="answer-option" data-p="${oi}"><span>${String.fromCharCode(65+oi)}</span><p>${esc(o.label)}</p></button>`).join('')}</div><div id="pFb" aria-live="polite"></div></div></div></section>`;
 }
 function bindPractice(lessonIdx, done, mode) {
-  const l = mode === 'spiced' ? SPICED[lessonIdx] : mode === 'med' ? MED[lessonIdx] : mode === 'extra' ? EXTRA[lessonIdx] : mode === 'pro' ? PRO[lessonIdx] : L[lessonIdx];
-  if (!l.practice || !l.practice.length) return;
-  const q = l.practice[pState.i] || l.practice[0];
-  const total = l.practice.length;
-  const last = pState.i + 1 >= total;
-  document.querySelectorAll('#pOpts .answer-option').forEach((b) => b.addEventListener('click', () => {
-    if (pState.pick !== null) return;
-    const oi = +b.dataset.p;
-    const o = q.options[oi];
-    pState.pick = oi;
-    S.attempts++; if (o.good) { S.correct++; addXp(5); }
-    if (last && mode === 'main' && !S.practiced.includes(lessonIdx)) {
-      S.practiced.push(lessonIdx);
-      toast('Практика пройдена — следующий урок открыт');
+  const l=mode==='spiced'?SPICED[lessonIdx]:mode==='med'?MED[lessonIdx]:mode==='extra'?EXTRA[lessonIdx]:mode==='pro'?PRO[lessonIdx]:L[lessonIdx];
+  const area=document.getElementById('pArea');
+  if(!area||!l?.practice?.length)return;
+  function redraw(){const old=document.getElementById('pArea');if(!old)return;old.outerHTML=practiceHtml(l,lessonIdx,done);bindPractice(lessonIdx,done,mode);}
+  function restart(wrong){pState={...pState,order:wrong?pState.wrong.slice():l.practice.map((_,i)=>i),i:0,score:0,wrong:[],pick:null,review:wrong};np47SavePractice(pState);redraw();}
+  if(pState.i>=pState.order.length){area.querySelector('#np47Repeat')?.addEventListener('click',()=>restart(false));area.querySelector('#np47Errors')?.addEventListener('click',()=>restart(true));return;}
+  const index=pState.order[pState.i],q=l.practice[index];
+  area.querySelectorAll('#pOpts .answer-option').forEach(btn=>btn.addEventListener('click',()=>{
+    if(pState.pick!==null)return;
+    const oi=+btn.dataset.p,o=q.options[oi];if(!o)return;
+    pState.pick=oi;S.attempts++;if(o.good){S.correct++;pState.score++;addXp(5);}else pState.wrong.push(index);
+    const last=pState.i+1>=pState.order.length;
+    if(last&&!pState.review){
+      const completed={main:'practiced',spiced:'spPracticed',med:'medPracticed',pro:'proPracticed'}[mode];
+      if(completed&&!S[completed].includes(lessonIdx))S[completed].push(lessonIdx);
+      if(mode==='main'){const nb=document.getElementById('nextBtn');if(nb)nb.disabled=false;const hint=document.querySelector('.next-hint');if(hint)hint.remove();}
     }
-    if (last && mode === 'spiced' && !S.spPracticed.includes(lessonIdx)) S.spPracticed.push(lessonIdx);
-    if (last && mode === 'med' && !S.medPracticed.includes(lessonIdx)) S.medPracticed.push(lessonIdx);
-    if (last && mode === 'pro' && !S.proPracticed.includes(lessonIdx)) S.proPracticed.push(lessonIdx);
-    save();
-    if (last && mode === 'main') {
-      // разблокировать переход к следующему уроку
-      const nb = document.getElementById('nextBtn');
-      if (nb) nb.disabled = false;
-      const nh = document.querySelector('.next-hint');
-      if (nh) nh.remove();
-    }
-    b.classList.add(o.good ? 'correct' : 'wrong');
-    document.querySelectorAll('#pOpts .answer-option').forEach((x, xi) => { if (xi !== oi && !o.good) x.classList.add(xi === q.options.findIndex((z) => z.good) ? 'correct' : 'dim'); });
-    $('pFb').innerHTML = `<div class="feedback-area"><div class="feedback-tip"><strong>${o.good ? '✓ Верно' : '✗ Не совсем'}</strong><p>${esc(o.fb)}</p></div><button class="primary-button" id="pNext">${last ? 'Показать итог' : 'Дальше →'}</button></div>`;
-    $('pNext').addEventListener('click', () => {
-      if (last) {
-        const goodN = l.practice.filter((x) => true).length;
-        const verdict = pState.score >= goodN ? '' : '';
-        $('pArea').outerHTML = `
-          <div class="question-levels" id="pDone">
-            <div class="level-card" style="grid-template-columns:1fr;gap:6px;text-align:center">
-              <h3 style="font-size:26px">${mode === 'main' ? 'Практика урока ' + (lessonIdx + 1) + ' завершена' : 'Практика завершена'}</h3>
-              <p>${mode === 'med' ? 'Разберите фидбеки выше — и отметьте урок изученным.' : mode === 'extra' ? 'Материал усвоен — можно отметить его изученным выше.' : 'Разберите фидбеки выше — и отметьте урок пройденным.'}</p>
-            </div>
-          </div>`;
-      } else { pState.i++; pState.pick = null; const html = practiceHtml(l, lessonIdx, done); const area = document.getElementById('pArea'); area.outerHTML = html.replace('id="pArea"', 'id="pArea"'); bindPractice(lessonIdx, done, mode); }
-    });
-    const goodIdx = q.options.findIndex((z) => z.good);
-    document.querySelectorAll('#pOpts .answer-option').forEach((x, xi) => { if (xi !== oi && xi === goodIdx && !o.good) x.classList.add('correct'); });
+    save();np47SavePractice({...pState,i:pState.i+1});
+    area.querySelectorAll('#pOpts .answer-option').forEach((el,k)=>{el.disabled=true;if(k===oi)el.classList.add(o.good?'correct':'wrong');else if(q.options[k].good)el.classList.add('correct');else if(!o.good)el.classList.add('dim');});
+    area.querySelector('#pFb').innerHTML=`<div class="feedback-area"><div class="feedback-tip"><strong>${o.good?'✓ Верно':'✗ Не совсем'}</strong><p>${esc(o.fb)}</p></div><button type="button" class="primary-button" id="pNext">${last?'Показать итог':'Дальше →'}</button></div>`;
+    area.querySelector('#pNext').addEventListener('click',()=>{pState.i++;pState.pick=null;redraw();},{once:true});
   }));
-  pState.pick = null;
 }
 
 // шпаргалка как «урок 99»
@@ -1972,44 +2063,41 @@ function renderPractice() {
 
 // ============ ШПАРГАЛКИ ============
 function renderCheatPage() {
-  const b = $('cheatBody');
-  b.innerHTML = `
-    <div class="page-heading">
-      <p class="eyebrow">ШПАРГАЛКИ</p>
-      <h1 id="cheat-title">Шпаргалки</h1>
-      <p>Только самое нужное — освежить перед встречей. Нажмите на памятку, чтобы раскрыть. Подробности — в уроках курсов.</p>
-    </div>
-    <div class="cheat-list">
-      ${cheat.map((c, ci) => `
-        <div class="cheat-item">
-          <button class="cheat-row" data-cheat-idx="${ci}" aria-expanded="false">
-            <span class="cheat-num">${ci + 1}</span>
-            <span class="cheat-row-main"><strong>${esc(c.title)}</strong><small>${c.items.length} ${pluralN(c.items.length, ['пункт', 'пункта', 'пунктов'])} · ${esc(c.intro || '')}</small></span>
-            <span class="cheat-chevron">▾</span>
-          </button>
-          <div class="cheat-body" id="cheatBody-${ci}" hidden>
-            <div class="question-levels">
-              ${c.items.map((it, ii) => `<div class="level-card"><span>${ii + 1}</span><div><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p></div></div>`).join('')}
-            </div>
-            ${c.note ? `<div class="example-block"><div class="example-label">ВАЖНО</div><div class="coach-note"><p>${esc(c.note)}</p></div></div>` : ''}
-          </div>
-        </div>
-      `).join('')}
-    </div>`;
-  b.querySelectorAll('[data-cheat-idx]').forEach((row) => row.addEventListener('click', () => {
-    const idx = row.dataset.cheatIdx;
-    const body = document.getElementById('cheatBody-' + idx);
-    const opening = body.hidden;
-    // закрываем все, открываем одну
-    b.querySelectorAll('.cheat-body').forEach((x) => { x.hidden = true; });
-    b.querySelectorAll('.cheat-row').forEach((r) => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); });
-    if (opening) {
-      body.hidden = false;
-      row.classList.add('open');
-      row.setAttribute('aria-expanded', 'true');
-      body.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+  const b=$('cheatBody');
+  let fav=np47Read('cheatFav',[]);if(!Array.isArray(fav))fav=[];
+  let only=false;
+  // Stable lesson IDs/titles checked against the existing course; no links guessed for unmatched topics.
+  const lessonTitles=['СПИН: четыре вопроса','Характеристика и выгода','Возражения','Вызов: клиент не знает','Когда продаётся решение','Консультативные продажи',null];
+  b.innerHTML=`
+    <div class="page-heading"><p class="eyebrow">ШПАРГАЛКИ</p><h1 id="cheat-title">Шпаргалки</h1><p>Быстро освежить нужное перед встречей.</p></div>
+    <div class="np47-cheat-tools"><input id="np47CheatSearch" type="search" placeholder="Поиск по шпаргалкам" aria-label="Поиск по шпаргалкам"><button type="button" class="secondary-button" id="np47CheatFav" aria-pressed="false">☆ Избранное</button><small id="np47CheatCount" aria-live="polite"></small></div>
+    <div class="cheat-list">${cheat.map((c,ci)=>{
+      const li=lessonTitles[ci]?L.findIndex(l=>l.title===lessonTitles[ci]):-1;
+      return `<div class="cheat-item" data-np47-cheat="${ci}"><div class="np47-cheat-row"><button type="button" class="cheat-row" data-cheat-idx="${ci}" aria-expanded="false" aria-controls="cheatBody-${ci}"><span class="cheat-num">${ci+1}</span><span class="cheat-row-main"><strong>${esc(c.title)}</strong><small>${c.items.length} ${pluralN(c.items.length,['пункт','пункта','пунктов'])} · ${esc(c.intro||'')}</small></span><span class="cheat-chevron">▾</span></button><button type="button" class="np47-star" data-np47-star="${ci}" aria-label="Избранное: ${esc(c.title)}" aria-pressed="false">☆</button></div>
+      <div class="cheat-body" id="cheatBody-${ci}" hidden><div class="question-levels">${c.items.map((it,ii)=>`<div class="level-card"><span>${ii+1}</span><div><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p></div></div>`).join('')}</div>
+      ${c.note?`<div class="example-block"><div class="example-label">ВАЖНО</div><div class="coach-note"><p>${esc(c.note)}</p></div></div>`:''}
+      ${li>=0?`<button type="button" class="secondary-button" data-np47-lesson="${li}" ${np47MainOpen(li)?'':'disabled'}>${np47MainOpen(li)?'К уроку: '+esc(L[li].title):'Урок пока закрыт: '+esc(L[li].title)}</button>`:''}</div></div>`;
+    }).join('')}</div><p id="np47CheatEmpty" hidden>Ничего не найдено.</p>`;
+  const search=b.querySelector('#np47CheatSearch'),toggle=b.querySelector('#np47CheatFav');
+  function filter(){
+    const q=search.value.toLocaleLowerCase('ru').trim();let count=0;
+    b.querySelectorAll('[data-np47-cheat]').forEach(item=>{
+      const c=cheat[+item.dataset.np47Cheat],on=fav.includes(c.title);
+      const star=item.querySelector('[data-np47-star]');star.textContent=on?'★':'☆';star.setAttribute('aria-pressed',String(on));
+      const hay=[c.title,c.intro,c.note,...c.items.flatMap(x=>[x.t,x.d])].join(' ').toLocaleLowerCase('ru');
+      item.hidden=(only&&!on)||(q&&!hay.includes(q));if(!item.hidden)count++;
+    });
+    toggle.setAttribute('aria-pressed',String(only));b.querySelector('#np47CheatCount').textContent=count+' из '+cheat.length;b.querySelector('#np47CheatEmpty').hidden=count>0;
+  }
+  search.addEventListener('input',filter);toggle.addEventListener('click',()=>{only=!only;filter();});
+  b.querySelectorAll('[data-np47-star]').forEach(btn=>btn.addEventListener('click',()=>{const title=cheat[+btn.dataset.np47Star].title;fav=fav.includes(title)?fav.filter(x=>x!==title):[...fav,title];np47Write('cheatFav',fav);filter();}));
+  b.querySelectorAll('[data-cheat-idx]').forEach(row=>row.addEventListener('click',()=>{
+    const body=document.getElementById('cheatBody-'+row.dataset.cheatIdx),opening=body.hidden;
+    b.querySelectorAll('.cheat-body').forEach(x=>x.hidden=true);b.querySelectorAll('.cheat-row').forEach(x=>{x.classList.remove('open');x.setAttribute('aria-expanded','false');});
+    if(opening){body.hidden=false;row.classList.add('open');row.setAttribute('aria-expanded','true');}
   }));
+  b.querySelectorAll('[data-np47-lesson]').forEach(btn=>btn.addEventListener('click',()=>np47Open('main',+btn.dataset.np47Lesson)));
+  filter();
 }
 
 // ============ ТРЕНАЖЁР ============
@@ -2703,24 +2791,22 @@ function renderProgress() {
   const lvl = level();
   const nextLvl = lvlNeed(lvl + 1);
   const toNext = Math.max(0, nextLvl - xp);
+  // Coverage of actual lessons, not a fictional proficiency score.
   const skills = [
-    { n: 'Ситуационные вопросы', l: 1, v: S.done.includes(1) ? 84 : 0 },
-    { n: 'Болевые вопросы', l: 2, v: S.done.includes(2) ? 78 : 0 },
-    { n: 'Извлекающие вопросы', l: 3, v: S.done.includes(3) ? 86 : 0 },
-    { n: 'Направляющие вопросы', l: 4, v: S.done.includes(4) ? 72 : 0 },
-    { n: 'Выгоды и возражения', l: 5, v: S.done.includes(5) || S.done.includes(6) ? 66 : 0 },
-    { n: 'Challenger: вызов', l: 9, v: S.done.includes(9) || S.done.includes(10) ? 70 : 0 },
-    { n: 'Продажи решений', l: 11, v: S.done.includes(11) || S.done.includes(12) ? 70 : 0 },
-    { n: 'Консультативные продажи', l: 13, v: S.done.includes(13) || S.done.includes(14) ? 70 : 0 },
-  ];
-  const skillLabel = (v) => v === 0 ? 'Не начато' : v > 60 ? 'Уверенный уровень' : v > 40 ? 'Хорошая база' : 'Требует практики';
+    {n:'Ситуационные вопросы', ids:[1]}, {n:'Болевые вопросы',ids:[2]},
+    {n:'Извлекающие вопросы',ids:[3]}, {n:'Направляющие вопросы',ids:[4]},
+    {n:'Выгоды и возражения',ids:[5,6]}, {n:'Challenger: вызов',ids:[8,9]},
+    {n:'Продажи решений',ids:[10,11,12,13,14,15,16,17]},
+    {n:'Консультативные продажи',ids:[18,19]},
+  ].map(sk=>({...sk,done:sk.ids.filter(i=>S.done.includes(i)).length,total:sk.ids.length,v:Math.round(100*sk.ids.filter(i=>S.done.includes(i)).length/sk.ids.length)}));
+  const skillLabel = v => v === 0 ? 'Не начато' : v === 100 ? 'Уроки изучены' : 'Изучается';
   const next = L.findIndex((l, i) => !S.done.includes(i));
-  const jumpSpiced = next === -1 && spicedN < SPICED.length;   // основная пройдена — остался курс 1а
+  const jumpSpiced = spicedN < SPICED.length && (next === -1 || (COURSES.length > 1 && next >= COURSES[1].from));   // основная пройдена — остался курс 1а
   const jumpMed = next === -1 && !jumpSpiced && medN < MED.length; // остался MEDDPICC
   const jumpPro = next === -1 && !jumpSpiced && !jumpMed && proN < PRO.length; // остался ProActive
   const allDone = next === -1 && !jumpSpiced && !jumpMed && !jumpPro;
-  const rec = next !== -1 ? 'Следующий шаг — урок «' + L[next].title + '».'
-    : jumpSpiced ? 'Основная программа пройдена. Остался курс 1а SPICED — расширение СПИН: ' + (SPICED.length - spicedN) + ' из ' + SPICED.length + ' уроков.'
+  const rec = next !== -1 && !jumpSpiced ? 'Следующий шаг — урок «' + L[next].title + '».'
+    : jumpSpiced ? 'Продолжите курс 1а SPICED — расширение СПИН: ' + (SPICED.length - spicedN) + ' из ' + SPICED.length + ' уроков.'
     : jumpMed ? 'Курс 1а пройден. Остался MEDDPICC — квалификация сделки: ' + (MED.length - medN) + ' из ' + MED.length + ' уроков.'
     : jumpPro ? 'Методологии пройдены. Остался ProActive — управление сделкой: ' + (PRO.length - proN) + ' из ' + PRO.length + ' уроков.'
     : 'Всё пройдено — закрепите навык в кейсах.';
@@ -2828,15 +2914,15 @@ function renderProgress() {
         </div>
       </article>
       <article class="skill-map">
-        <div class="card-heading"><div><span class="eyebrow">КАРТА НАВЫКОВ</span><h2>Ваш профиль продавца</h2></div><span class="updated">обновляется автоматически</span></div>
-        ${skills.map((sk) => `<div class="skill-row"><div><strong>${sk.n}</strong><span>${skillLabel(sk.v)}</span></div><div class="skill-track"><i style="width:${sk.v}%"></i></div><b>${sk.v === 0 ? '—' : sk.v}</b></div>`).join('')}
+        <div class="card-heading"><div><span class="eyebrow">КАРТА НАВЫКОВ</span><h2>Изученность тем</h2></div><span class="updated">по пройденным урокам</span></div>
+        ${skills.map((sk) => `<div class="skill-row"><div><strong>${sk.n}</strong><span>${skillLabel(sk.v)}</span></div><div class="skill-track"><i style="width:${sk.v}%"></i></div><b>${sk.done}/${sk.total}</b></div>`).join('')}
       </article>
       <article class="recommendation-card">
         <span class="eyebrow">РЕКОМЕНДАЦИЯ</span>
         <div class="recommendation-icon">↗</div>
         <h2>${allDone ? 'Повторите пройденное' : 'Продолжайте курс'}</h2>
         <p>${rec}</p>
-        <button class="dark-button" data-jump="${allDone ? 'practice' : 'theory'}" data-jt="${next !== -1 ? 'main' : jumpSpiced ? 'spiced' : jumpMed ? 'med' : jumpPro ? 'pro' : 'main'}">${next !== -1 ? 'К следующему уроку' : jumpSpiced ? 'К курсу 1а SPICED' : jumpMed ? 'К MEDDPICC' : jumpPro ? 'К ProActive' : 'К кейсам'} <span>→</span></button>
+        <button class="dark-button" data-jump="${allDone ? 'practice' : 'theory'}" data-jt="${jumpSpiced ? 'spiced' : next !== -1 ? 'main' : jumpMed ? 'med' : jumpPro ? 'pro' : 'main'}">${jumpSpiced ? 'К курсу 1а SPICED' : next !== -1 ? 'К следующему уроку' : jumpMed ? 'К MEDDPICC' : jumpPro ? 'К ProActive' : 'К кейсам'} <span>→</span></button>
       </article>
     </div>`;
   $('progressBody').querySelectorAll('[data-pjump]').forEach((b) => b.addEventListener('click', () => { S.pTab = b.dataset.pjump; switchTab('practice'); }));
