@@ -46,11 +46,11 @@
       'books/thea.html','books/wine.html'
     ];
     return [
-      'index.html', 'favorite-routes.html', 'guide-places.html', 'visit-stats-data.js?v=2.83.0','visit-stats.js?v=2.83.0','guide-gallery.js?v=2.83.0', 'guide-places.css?v=2.83.0', 'guide-places.js?v=2.83.0','guide-catalog.js?v=2.83.0', 'styles.css', 'data.js', 'data.js?v=2.83.0', 'favorites.js', 'app.js',
+      'index.html', 'favorite-routes.html', 'guide-places.html', 'visit-stats-data.js?v=2.83.1','visit-stats.js?v=2.83.1','guide-gallery.js?v=2.83.1', 'guide-places.css?v=2.83.1', 'guide-places.js?v=2.83.1','guide-catalog.js?v=2.83.1', 'styles.css', 'data.js', 'data.js?v=2.83.1', 'favorites.js', 'app.js',
       'books/reader.js', 'books/reader-theme.css',
       ...books,
-      'cities.html', 'cities.css', 'cities-data.js',
-      'saved.html', 'saved.css', 'saved-data.js',
+      'cities.html', 'cities.css','cities.css?v=2.83.1', 'cities-data.js',
+      'saved.html', 'saved.css','saved.css?v=2.83.1', 'saved-data.js',
       'myth.html', 'myth-data.js',
       'manifest.json'
     ];
@@ -65,7 +65,7 @@
       } catch (e) {}
     };
     await grab('saved-data.js', /"src"\s*:\s*"([^"]+\.(?:webp|jpg|jpeg|png|mp4))"/g);
-    await grab('guide-catalog.js?v=2.83.0', /"src"\s*:\s*"([^"]+\.(?:webp|jpg|jpeg|png|mp4))"/g);
+    await grab('guide-catalog.js?v=2.83.1', /"src"\s*:\s*"([^"]+\.(?:webp|jpg|jpeg|png|mp4))"/g);
     await grab('myth-data.js', /"img"\s*:\s*"([^"]+\.(?:webp|jpg|jpeg|png))"/g);
     return [...set].map(u => u.endsWith('.mp4')
       ? u.replace('/videos/', '/videos/posters/').replace(/\.mp4$/, '.jpg') : u);
