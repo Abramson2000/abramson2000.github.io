@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const dir=path.join(__dirname,'../../cidian'),src=fs.readFileSync(path.join(dir,'app.2.24.0.js'),'utf8');
+const dir=path.join(__dirname,'../../cidian'),src=fs.readFileSync(path.join(dir,'app.2.24.1.js'),'utf8');
 function fixture(rows=new Map()){
  const ctx=vm.createContext({localStorage:{getItem:k=>rows.get(k)||null,setItem:(k,v)=>rows.set(k,v)},query:'',esc:s=>String(s).replace(/</g,'&lt;').replace(/"/g,'&quot;')});
  vm.runInContext(src.slice(src.indexOf('function norm(s)'),src.indexOf('function pl(n,f)')),ctx);
@@ -23,11 +23,13 @@ test('recent queries bounded, deduplicated and independent of data',()=>{
 test('release shell and pinned dependencies are coherent',()=>{
  const sw=fs.readFileSync(path.join(dir,'sw.js'),'utf8');
  const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
- assert.equal(html,fs.readFileSync(path.join(dir,'index.2.24.0.html'),'utf8'));
- assert.match(sw,/const V = '2\.24\.0'/);
- assert.match(src,/VERSION='2\.24\.0'/);
+ assert.equal(html,fs.readFileSync(path.join(dir,'index.2.24.1.html'),'utf8'));
+ assert.match(sw,/const V = '2\.24\.1'/);
+ assert.match(src,/VERSION='2\.24\.1'/);
  for(const name of ['styles.css','app.js','pinyin-pro.js','offline.js','sync-core.js','sync-transport.js','word-sync.js','data-bkrs.js','manifest.json']){
- const file=name.replace(/\.(js|json|css)$/,'.2.24.0.$1');assert.ok(fs.existsSync(path.join(dir,file)),file);}
- assert.match(fs.readFileSync(path.join(dir,'offline.2.24.0.js'),'utf8'),/data.version!=='2\.24\.0'/);
- assert.match(JSON.parse(fs.readFileSync(path.join(dir,'manifest.2.24.0.json'),'utf8')).start_url,/2\.24\.0/);
+ const file=name.replace(/\.(js|json|css)$/,'.2.24.1.$1');assert.ok(fs.existsSync(path.join(dir,file)),file);}
+ assert.match(fs.readFileSync(path.join(dir,'offline.2.24.1.js'),'utf8'),/data.version!=='2\.24\.1'/);
+ assert.match(JSON.parse(fs.readFileSync(path.join(dir,'manifest.2.24.1.json'),'utf8')).start_url,/2\.24\.1/);
 });
+
+test('word detail binds every copy button and preserves existing actions',()=>{assert.ok(src.includes("$$('[data-copy]').forEach"));assert.ok(src.includes("$('#laoshiBtn').onclick"));});
