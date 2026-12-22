@@ -1493,6 +1493,29 @@ textarea.priv-note { width: 100%; min-height: 70px; border: 1px solid var(--line
   .list > .list-row, .modal:not(.hidden), .modal:not(.hidden) .modal-card, .cns-head b { animation: none !important; }
   .btn, .cns-add, .md-mgr-btn, .seg-btn { transition: none; }
 }
+
+/* 6.28.0: плотные списки, раскрытие и закреплённый поиск. */
+#view .crm-peek-toggle { display:inline-flex; align-items:center; justify-content:center; width:36px; min-height:36px; flex:none; border:1px solid var(--line); background:var(--card); color:var(--brand-dark); border-radius:9px; cursor:pointer; padding:0; }
+#view .crm-peek-toggle[aria-expanded="true"] { border-color:var(--brand); background:var(--bg); }
+#view .crm-peek-toggle[aria-expanded="true"] svg { transform:rotate(180deg); }
+#view .crm-peek-body { cursor:default; border-top:1px solid var(--line); margin-top:8px; padding-top:9px; min-width:0; }
+.crm-peek-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:8px 12px; }
+.crm-peek-fields>div { min-width:0; display:flex; flex-direction:column; gap:3px; }
+.crm-peek-fields span,.crm-peek-note>span { font-size:11px; color:var(--muted); }
+.crm-peek-fields strong { font-size:13px; overflow-wrap:anywhere; }
+.crm-peek-note { margin-top:9px; }
+.crm-peek-note p { font-size:13px; margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+.crm-peek-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+.crm-peek-actions .pane-btn { min-height:36px; }
+#view .list-row:has(.crm-peek-toggle) { animation:none; }
+#view .list-row:has(.crm-peek-toggle) .rn-wrap { min-width:0; }
+#filters .f-ctl { gap:6px; }
+#filters .f-ctl select,#filters .f-ctl .tagpick summary { min-height:32px; }
+#filters .fchip { font-family:inherit; max-width:100%; overflow-wrap:anywhere; }
+#filters .fchip:focus-visible,#view .crm-peek-toggle:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+@media(min-width:900px){body #searchTop {position:sticky;top:0;z-index:25;background:var(--bg);padding:6px 12px 4px;margin-bottom:8px;}}
+@media(max-width:899px){#view .crm-peek-toggle {width:36px;min-height:36px;}#view .row-actions{gap:5px;}#view .crm-peek-body{padding-top:8px;}#filters .f-ctl{gap:5px;}}
+
 </style>
   <script>window.__d={t:Date.now(),m:[]};setInterval(function(){var e=document.getElementById('diag');if(e&&!e.__on)e.__on=1;if(e&&window.__shDiag)e.textContent='diag: '+(Date.now()-window.__d.t)+'ms'+(window.__d.m.length?' | '+window.__d.m.join(' | '):'');},1000);window.__shDiag=(location.search.indexOf('diag=1')>=0);if(window.__shDiag){var e=document.getElementById('diag');if(e)e.style.display='block';}</script>
 
@@ -2744,6 +2767,7 @@ const DICT_LABELS = {
   sub: 'Суб / партнёр'
 };
 
+let crmListSeq=0;
 const state = { view: 'myday', search: '', selId: null, selKind: null, filters: { region: '', city: '', manager: '', type: '', tag: '', tags: [], prods: [], srcs: [] }, moneySort: 'desc', moneySource: 'both', moneyYear: '', moneyFilter: 'all', nastyaId: null, fromCalls: false, mydayOffset: 0, mydayMgr: '' };
 
 // ---------- цвет выделения ----------
@@ -2769,7 +2793,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.27.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.28.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -4127,7 +4151,7 @@ window.addEventListener('resize', () => {
 });
 function filterActiveCount() {
   const f = state.filters || {};
-  return [f.region, f.city, f.manager, f.type].filter(Boolean).length + (f.prods || []).length + (f.srcs || []).length + (f.tags || []).length;
+  return [f.region, f.city, f.manager, f.type].filter(Boolean).length + (f.prods || []).length + (f.srcs || []).length + (f.tags || []).length + (f.chans || []).length;
 }
 function updateFilterChips() {
   const box = document.getElementById('fChips');
@@ -4144,9 +4168,10 @@ function updateFilterChips() {
   (f.prods || []).forEach(p => parts.push({ t: 'Продукт: ' + p, fn: () => { state.filters.prods = state.filters.prods.filter(x => x !== p); } }));
   (f.srcs || []).forEach(p => parts.push({ t: 'Источник: ' + p, fn: () => { state.filters.srcs = state.filters.srcs.filter(x => x !== p); } }));
   (f.tags || []).forEach(p => parts.push({ t: 'Метка: ' + p, fn: () => { state.filters.tags = state.filters.tags.filter(x => x !== p); } }));
+  (f.chans || []).forEach(p => parts.push({ t: 'Канал: ' + p, fn: () => { state.filters.chans = state.filters.chans.filter(x => x !== p); } }));
   box.classList.toggle('hidden', !parts.length);
   box.innerHTML = parts.length
-    ? parts.map((p, i) => `<span class="fchip" data-fi="${i}">${esc(p.t)}<span class="x">✕</span></span>`).join('')
+    ? parts.map((p, i) => `<button type="button" class="fchip" data-fi="${i}" aria-label="Убрать фильтр: ${esc(p.t)}">${esc(p.t)}<span class="x" aria-hidden="true">✕</span></button>`).join('')
       + `<button type="button" class="f-reset" id="fReset">Сбросить фильтры</button>`
     : '';
   box.querySelectorAll('.fchip').forEach(el => el.addEventListener('click', () => {
@@ -4154,7 +4179,7 @@ function updateFilterChips() {
   }));
   const rst = document.getElementById('fReset');
   if (rst) rst.addEventListener('click', () => {
-    Object.assign(state.filters, { region: '', city: '', manager: '', type: '', tag: '', tags: [], prods: [], srcs: [] });
+    Object.assign(state.filters, { region: '', city: '', manager: '', type: '', tag: '', tags: [], prods: [], srcs: [], chans: [] });
     syncAllFilterUI(); render();   // вкладку «Мои клиники» НЕ переключаем
   });
 }
@@ -4162,7 +4187,7 @@ function syncAllFilterUI() {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
   set('f_region', state.filters.region); set('f_city', state.filters.city);
   set('f_manager', state.filters.manager); set('f_type', state.filters.type);
-  syncGroupMenu(PROD_MENU_CFG); syncGroupMenu(SRC_MENU_CFG);
+  syncGroupMenu(PROD_MENU_CFG); syncGroupMenu(SRC_MENU_CFG); syncGroupMenu(CHAN_MENU_CFG);
   syncTagMenu();
   updateFilterChips();
 }
@@ -4511,18 +4536,17 @@ document.addEventListener('click', (e) => {
   document.querySelectorAll('[data-more][aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
 });
 
-let __gsTimer = null, __gsClinics = null;
+let __gsTimer = null, __gsSeq = 0;
 async function gsSuggest() {
   const inp = document.getElementById('globalSearch');
   const box = document.getElementById('gsResults');
   if (!inp || !box) return;
-  const q = inp.value.trim().toLowerCase().replace(/ё/g, 'е');
-  if (q.length < 2) { box.classList.add('hidden'); box.innerHTML = ''; return; }
-  if (!__gsClinics) { try { __gsClinics = await listClinics(); } catch (e) { __gsClinics = []; } }
-  const hits = (__gsClinics || []).filter(c => !c.markedDel && (
-    String(c.name || '').toLowerCase().replace(/ё/g, 'е').includes(q) ||
-    String(c.city || '').toLowerCase().replace(/ё/g, 'е').includes(q)
-  )).slice(0, 12);
+  const q = crmSearchNorm(inp.value), seq = ++__gsSeq, owner = CURRENT_EMAIL, view = state.view;
+  if (q.length < 2 || window.innerWidth < 900) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+  let clinics;
+  try { clinics = await listClinics(); } catch (_) { clinics=[]; }
+  if (seq!==__gsSeq || owner!==CURRENT_EMAIL || view!==state.view || q!==crmSearchNorm(inp.value) || document.activeElement!==inp) return;
+  const hits = clinics.filter(c => !c.markedDel && crmClinicSearch(c,q)).sort((a,b)=>crmSuggestionRank(a,q)-crmSuggestionRank(b,q)||(a.name||'').localeCompare(b.name||'','ru')).slice(0,12);
   if (!hits.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
   box.innerHTML = hits.map(c => `<button type="button" class="cp-item" data-gs-clinic="${Number(c.id)}">
       <span class="cp-name">${esc(c.name)}</span><span class="cp-city">${esc(c.city || '')}${c.manager ? ' · ' + esc(c.manager) : ''}</span></button>`).join('');
@@ -4552,8 +4576,11 @@ document.getElementById('globalSearch').addEventListener('input', e => {
   state.search = e.target.value.trim().toLowerCase().replace(/ё/g, 'е');
   searchUITick();
   render();
+  ++__gsSeq;
+  const gsBox = document.getElementById('gsResults');
+  if (gsBox) { gsBox.classList.add('hidden'); gsBox.innerHTML=''; }
   clearTimeout(__gsTimer);
-  __gsTimer = setTimeout(gsSuggest, 200);
+  __gsTimer = setTimeout(gsSuggest, 180);
 });
 document.addEventListener('click', e => {
   const box = document.getElementById('gsResults');
@@ -4567,6 +4594,7 @@ function searchUITick() {
   const inp = document.getElementById('globalSearch');
   const clr = document.getElementById('searchClear');
   if (inp && clr) clr.classList.toggle('hidden', !(inp.value || ''));
+  if (inp && !inp.value) { const box=document.getElementById('gsResults'); if(box){box.classList.add('hidden');box.innerHTML='';} }
 }
 (function initSearchUI() {
   const inp = document.getElementById('globalSearch');
@@ -4665,6 +4693,7 @@ function decorateGoneRows() {
 })();
 let __lastRenderedView = null;
 async function render() {
+  ++crmListSeq;
   renderLoadAlert();
   if (isRefEdit() && REFEDIT_DENIED.includes(state.view)) { state.view = 'clinics'; }
   // 4.65.0: перешли в другой раздел — скрытая карточка не должна занимать место
@@ -7818,10 +7847,55 @@ async function renderContacts() {
   restorePanelSelection();
 }
 
+// 6.28.0 — быстрый обзор и поиск по текущим данным списка.
+function crmSearchNorm(value) { return String(value == null ? '' : value).toLowerCase().replace(/ё/g, 'е').trim(); }
+function crmClinicSearch(c, query) {
+  const tokens = crmSearchNorm(query).split(/\s+/).filter(Boolean);
+  const fields = [c.name, c.city, c.region, c.manager, c.inn, c.situation, ...(c.tags || [])].map(crmSearchNorm);
+  return tokens.every(token => fields.some(field => field.includes(token)));
+}
+function crmSuggestionRank(c, query) {
+  const q = crmSearchNorm(query), name = crmSearchNorm(c.name);
+  return name === q ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : 3;
+}
+function crmPeekButton(c) {
+  return '<button type="button" class="crm-peek-toggle" aria-label="Быстрый просмотр: '+esc(c.name)+'" aria-expanded="false" aria-controls="crm-peek-'+Number(c.id)+'" title="Быстрый просмотр"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>';
+}
+function crmPeekBody(c, editable) {
+  const rows = [['Регион',c.region],['Ответственный',c.manager],['ИНН',c.inn],['Канал продаж',c.salesChannel],['Следующий контакт',c.nextContact ? String(c.nextContact).slice(0,10) : '']].filter(x=>x[1]);
+  const situation = String(c.situation||'').trim();
+  return '<div class="crm-peek-fields">'+rows.map(([k,v])=>'<div><span>'+esc(k)+'</span><strong>'+esc(v)+'</strong></div>').join('')+'</div>'+
+    (situation?'<div class="crm-peek-note"><span>Текущая ситуация</span><p>'+esc(situation)+'</p></div>':'')+
+    '<div class="crm-peek-actions"><button type="button" class="pane-btn" data-peek-open>Карточка</button>'+(editable?'<button type="button" class="pane-btn primary" data-peek-edit>Изменить</button>':'')+'</div>';
+}
+function crmBindPeeks(view, clinics) {
+  const byId = new Map(clinics.map(c=>[Number(c.id),c]));
+  view.querySelectorAll('.crm-peek-toggle').forEach(button => button.addEventListener('click', e => {
+    e.stopPropagation();
+    const row=button.closest('.list-row'), c=byId.get(Number(row.dataset.id));
+    if(!c) return;
+    const existing=row.querySelector('.crm-peek-body');
+    if(existing){existing.remove();button.setAttribute('aria-expanded','false');return;}
+    view.querySelectorAll('.crm-peek-body').forEach(el=>el.remove());
+    view.querySelectorAll('.crm-peek-toggle[aria-expanded=true]').forEach(el=>el.setAttribute('aria-expanded','false'));
+    const body=document.createElement('div');body.className='crm-peek-body';body.id='crm-peek-'+Number(c.id);
+    body.innerHTML=crmPeekBody(c,canEditMain() || (isRefEdit()&&isRefKind(c.kind)));
+    body.addEventListener('click', ev=>ev.stopPropagation());
+    body.querySelector('[data-peek-open]').addEventListener('click',()=>row.click());
+    const edit=body.querySelector('[data-peek-edit]');
+    if(edit) edit.addEventListener('click',()=>{if(canEditMain()||(isRefEdit()&&isRefKind(c.kind)))openClinicForm(Number(c.id));});
+    row.appendChild(body);button.setAttribute('aria-expanded','true');
+  }));
+}
+function crmListRequest(){return {seq:++crmListSeq,view:state.view,user:CURRENT_EMAIL};}
+function crmListCurrent(t){return t.seq===crmListSeq && t.view===state.view && t.user===CURRENT_EMAIL;}
+
 async function renderOrgList(kind) {
+  const request = crmListRequest();
   const view = document.getElementById('view');
   const emptyWord = kind === 'distributor' ? 'Партнеров' : 'Клиник';
   let clinics = await listClinics();
+  if (!crmListCurrent(request)) return;
   // v3.28.0: в рабочих «Клиниках» — больницы + справочные карточки, взятые в работу (есть ответственный)
   clinics = clinics.filter(c => {
     const k = c.kind || 'hospital';
@@ -7833,18 +7907,12 @@ async function renderOrgList(kind) {
   const mineOnly = false;   // v4.4.1: переключатель «Все клиники / Мои клиники» убран — дублировал фильтр «Менеджер»
   const mym = myManager();
   clinics = clinics.filter(c =>
-    (!s ||
-      (c.name || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
-      (c.city || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
-      (c.region || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
-      (c.manager || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
-      (c.situation || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
-      (c.tags || []).some(t => t.toLowerCase().replace(/ё/g,'е').includes(s))) &&
+    crmClinicSearch(c, s) &&
     matchFilters(f, c) &&
     (!mineOnly || (c.manager || '').trim() === mym)
   );
   const active = s || f.type || f.region || f.city || f.manager || mineOnly ||
-    (f.prods || []).length || (f.srcs || []).length || (f.tags || []).length;
+    (f.prods || []).length || (f.srcs || []).length || (f.tags || []).length || (f.chans || []).length;
   if (!clinics.length) {
     view.innerHTML = `<div class="empty">${active ? 'Ничего не найдено' : emptyWord + ' пока нет. Нажми ＋'}</div>`;
     if (document.body.classList.contains('detail-mode') && state.selId) clearDetailPanel();   // выбранная выпала из фильтра
@@ -7857,6 +7925,7 @@ async function renderOrgList(kind) {
   // какие клиники уже есть на листах пользователя — подсветка значка ⇄
   let myWlIds = new Set();
   if (canTransfer) { try { myWlIds = await myWorklistIds(myEmail); } catch (_) { myWlIds = new Set(); } }
+  if (!crmListCurrent(request)) return;
   const subTabs = '';   // v4.4.1: дублировал фильтр по менеджеру
   view.innerHTML = subTabs + '<div class="list">' + clinics.map(c => {
     const loc = c.city || '';
@@ -7872,12 +7941,13 @@ async function renderOrgList(kind) {
       <div class="list-row-top">
         <span class="rn-wrap"><span class="list-row-name">${esc(c.name)}</span></span>
         ${c.markedDel ? '<span class="mark-badge">на удалении</span>' : ''}
-        <span class="row-actions">${tr}</span>
+        <span class="row-actions">${tr}${crmPeekButton(c)}</span>
       </div>
       ${subMarks(c, loc ? esc(loc) : '—')}
       ${nc ? `<div class="list-row-tags">${nc}</div>` : ''}
     </div>`;
   }).join('') + '</div>';
+  crmBindPeeks(view, clinics);
   view.querySelectorAll('.subtab').forEach(b => b.addEventListener('click', () => {
     state.mineOnly = (b.dataset.sub === 'mine');
     render();
@@ -8283,6 +8353,7 @@ function refEmpty(s, extra) {
 }
 
 async function renderRefOrgs(kind) {
+  const request = crmListRequest();
   const view = document.getElementById('view');
   const label = REF_KIND_LABEL[kind] || kind;
   const s = state.search;
@@ -8290,24 +8361,21 @@ async function renderRefOrgs(kind) {
   // Рабочие карточки (hospital) живут в разделе «Клиники»; раньше они тоже попадали сюда и счёт раздувался до 1024/245.
   // v3.37.1: скрытые карточки (marked_del) в справочниках не показываем — иначе сведённый дубль остаётся второй строкой
   let clinics = (await listClinics()).filter(c => c.kind === kind && !c.markedDel);
-  if (s) clinics = clinics.filter(c =>
-    (c.name || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
-    (c.city || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
-    (c.region || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
-    (c.situation || '').toLowerCase().replace(/ё/g,'е').includes(s) ||
-    (c.tags || []).some(t => t.toLowerCase().replace(/ё/g,'е').includes(s)));
+  if (!crmListCurrent(request)) return;
+  if (s) clinics = clinics.filter(c => crmClinicSearch(c,s));
   const f = state.filters;
   clinics = clinics.filter(c => matchFilters(f, c));
   clinics.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ru'));
   const head = `<div class="cns-head"><span>${esc(label)} · <b>${clinics.length}</b></span>${canEditRef() ? '<button class="cns-add" id="refAddBtn">＋ Добавить</button>' : ''}</div>`;
   view.innerHTML = head + (clinics.length
     ? '<div class="list">' + clinics.map(c => `<div class="card list-row" data-id="${c.id}" data-kind="refclinic">
-        <div class="list-row-top"><span class="rn-wrap"><span class="list-row-name">${esc(c.name)}</span></span></div>
+        <div class="list-row-top"><span class="rn-wrap"><span class="list-row-name">${esc(c.name)}</span></span><span class="row-actions">${crmPeekButton(c)}</span></div>
         ${subMarks(c, refLoc(c) ? esc(refLoc(c)) : '—')}
       </div>`).join('') + '</div>'
     : refEmpty(s));
   const b = document.getElementById('refAddBtn');
   if (b) b.addEventListener('click', () => openClinicForm(null, kind));
+  crmBindPeeks(view, clinics);
   restorePanelSelection();
 }
 
