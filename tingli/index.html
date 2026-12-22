@@ -1302,6 +1302,31 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
   .tbl-v{flex:1;min-width:0;word-break:break-word}
 }
 </style>
+<style>
+/* 6.95.0 */
+.tl95-ab{display:flex;align-items:center;justify-content:center;gap:5px;max-width:calc(100% - 24px);padding:3px 6px;border-radius:12px;background:var(--ink);color:var(--surface);pointer-events:auto;font:12px var(--f-ui);box-shadow:0 2px 8px #0002}
+.tl95-btn{font:inherit;min-height:36px;border:1px solid var(--line,#ddd);background:var(--surface);color:var(--ink);padding:5px 10px;border-radius:9px;cursor:pointer}
+.tl95-btn:disabled{opacity:.45;cursor:default}
+.tl95-ab .tl95-btn{min-height:34px;padding:3px 8px;border-color:#ffffff30;color:var(--surface);background:#ffffff14;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl95-ab.active .tl95-btn:not(:last-child){background:var(--jade,#22755a);color:white}
+.tl95-ab-status{min-width:36px;text-align:center}
+.p-seek .tl95-range::-webkit-slider-runnable-track{background:linear-gradient(to right,#ffffff4d 0%,#ffffff4d var(--tl95-a),#66c99d var(--tl95-a),#66c99d var(--tl95-b),#ffffff4d var(--tl95-b),#ffffff4d 100%)}
+.p-seek .tl95-range::-moz-range-track{background:linear-gradient(to right,#ffffff4d 0%,#ffffff4d var(--tl95-a),#66c99d var(--tl95-a),#66c99d var(--tl95-b),#ffffff4d var(--tl95-b),#ffffff4d 100%)}
+body.has-player .app{padding-bottom:calc(195px + env(safe-area-inset-bottom))}
+.tl95-nav,.tl95-shadow{border:1px solid var(--line,#ddd);border-radius:14px;background:var(--surface);color:var(--ink);padding:12px;margin:12px 0;min-width:0}
+.tl95-nav{position:sticky;top:0;z-index:12;display:grid;gap:6px;box-shadow:0 2px 6px #0001}
+.tl95-nav-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tl95-count{font-size:13px;font-weight:600;white-space:nowrap}
+.tl95-progress{width:100%;height:7px;accent-color:var(--jade)}
+.tl95-select{min-width:0;flex:1;min-height:36px;border:1px solid var(--line,#ddd);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}
+.tl95-target{scroll-margin-top:135px}
+.tl95-shadow-heading{font-weight:700;font-size:16px}
+.tl95-note{font-size:13px;line-height:1.5;margin:8px 0;color:var(--ink-2)}
+.tl95-phrase{font-family:var(--f-kai);font-size:24px;line-height:1.55;padding:12px 0;overflow-wrap:anywhere}
+.tl95-shadow>.tl95-btn{margin-top:10px}
+.tl95-record{width:100%;margin-top:8px}
+@media(max-width:375px){.tl95-nav-controls{gap:4px}.tl95-btn{padding:5px 7px}.tl95-ab .tl95-btn{padding:3px 6px}}
+</style>
 </head>
 <body>
 <div id="splash"><div class="splash-in">
@@ -43580,7 +43605,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.94.4';
+const APP_VER = '6.95.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -66307,7 +66332,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.94.4';
+  const SW_BUILD = 'offline-6.95.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
@@ -66343,6 +66368,173 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   }).catch(() => {});
   navigator.serviceWorker.ready.then(() => offlineRefreshStatus()).catch(() => {});
 }
+
+/* 6.95.0: A–B repetition, shadowing practice and homework navigation. */
+(function () {
+  'use strict';
+  const player = document.getElementById('player');
+  const range = document.getElementById('pRange');
+  if (!player || !range) return;
+  const make = (tag, cls, label) => { const el = document.createElement(tag); if (cls) el.className = cls; if (label != null) el.textContent = label; return el; };
+  const button = (label, action) => { const b = make('button', 'tl95-btn', label); b.type = 'button'; b.addEventListener('click', action); return b; };
+  let a = null, b = null, active = false;
+  const group = make('div', 'tl95-ab');
+  const status = make('span', 'tl95-ab-status', 'A–B');
+  status.setAttribute('aria-live', 'polite');
+  const valid = () => Number.isFinite(audio.duration) && audio.duration > 0;
+  const stamp = t => Math.floor(t / 60) + ':' + (t % 60).toFixed(1).padStart(4,'0');
+  function paint() {
+    aBtn.textContent = a === null ? 'A' : 'A ' + stamp(a);
+    bBtn.textContent = b === null ? 'B' : 'B ' + stamp(b);
+    aBtn.disabled = !valid(); bBtn.disabled = !valid() || a === null;
+    clearBtn.disabled = a === null; status.textContent = active ? 'Повтор' : 'A–B';
+    group.classList.toggle('active', active);
+    if (valid() && a !== null && b !== null) {
+      range.style.setProperty('--tl95-a', 100 * a / audio.duration + '%');
+      range.style.setProperty('--tl95-b', 100 * b / audio.duration + '%');
+      range.classList.add('tl95-range');
+    } else range.classList.remove('tl95-range');
+  }
+  function clear() { a = b = null; active = false; paint(); }
+  const aBtn = button('A', () => { if (!valid()) return; a = audio.currentTime; b = null; active = false; paint(); });
+  const bBtn = button('B', () => {
+    if (!valid() || a === null) return;
+    if (audio.currentTime - a < .4) { status.textContent = 'B позже A'; return; }
+    b = audio.currentTime; active = true;
+    audio.loop = false;
+    document.getElementById('loopBtn').classList.remove('loop-on');
+    audio.currentTime = a; paint();
+  });
+  const clearBtn = button('×', clear);
+  aBtn.setAttribute('aria-label','A — начало фрагмента'); bBtn.setAttribute('aria-label','B — конец и повтор фрагмента');
+  clearBtn.setAttribute('aria-label','Сбросить A–B');
+  group.append(status, aBtn, bBtn, clearBtn);
+  player.insertBefore(group, player.firstChild);
+  audio.addEventListener('loadedmetadata', paint);
+  audio.addEventListener('emptied', clear);
+  audio.addEventListener('loadstart', clear);
+  audio.addEventListener('timeupdate', () => { if (active && !audio.paused && (audio.currentTime >= b || audio.currentTime < a - .1)) audio.currentTime = a; });
+  audio.addEventListener('ended', () => { if (active && valid()) { audio.currentTime = a; audio.play().catch(() => {}); } });
+  // An intentional seek outside A–B cancels the loop instead of trapping the user.
+  audio.addEventListener('seeking', () => { if (active && (audio.currentTime < a - .1 || audio.currentTime > b + .1)) clear(); });
+  document.getElementById('loopBtn').addEventListener('click', () => { if (active) clear(); });
+  paint();
+
+  let cleanupShadow = null;
+  let hwView = null;
+  function homework(u, part) {
+    const rows = [...app.querySelectorAll(part.kind === 'record_hw' ? '.rec-hw-item' : part.voiceHomework ? '.vhw-item' : '.hw-item')];
+    if (!rows.length) return;
+    const nav = make('div','tl95-nav');
+    const count = make('span','tl95-count');
+    const progress = make('progress','tl95-progress'); progress.max = rows.length;
+    progress.setAttribute('aria-label','Заполненные задания');
+    const sel = make('select','tl95-select'); sel.setAttribute('aria-label','Номер задания');
+    rows.forEach((row,i) => { const opt = make('option','', 'Задание ' + (i+1)); opt.value = i; sel.append(opt); });
+    let selected = 0;
+    const prev = button('←', () => jump(selected-1)), next = button('→', () => jump(selected+1));
+    prev.setAttribute('aria-label','Предыдущее задание'); next.setAttribute('aria-label','Следующее задание');
+    const remaining = button('Без ответа', () => { const flags = filled(); const idx = flags.findIndex((v,i)=>!v && i>selected); const first = idx < 0 ? flags.indexOf(false) : idx; if(first>=0) jump(first); });
+    function filled() { return rows.map((r,i) => part.kind === 'record_hw' ? recHwHasSync(u,part,i) : part.voiceHomework ? !!voiceHwFlags(u.unit,part.id,rows.length)[i] : !!hwLoad(u.unit,part.id,i).trim()); }
+    function refresh() {
+      if(!nav.isConnected) return;
+      const flags = filled(), done = flags.filter(Boolean).length;
+      const label = (part.kind === 'record_hw' || part.voiceHomework ? 'Записано: ' : 'Ответов: ') + done + '/' + rows.length; if(count.textContent!==label) count.textContent=label;
+      progress.value = done; remaining.disabled = done === rows.length;
+      flags.forEach((v,i)=>{ const label = (v?'✓ ':'')+'Задание '+(i+1); if(sel.options[i].textContent!==label) sel.options[i].textContent=label; });
+      prev.disabled = selected === 0; next.disabled = selected === rows.length-1; sel.value = String(selected);
+    }
+    function jump(i) { if (i<0 || i>=rows.length) return; selected = i; refresh(); rows[i].scrollIntoView({block:'start', behavior:'smooth'}); }
+    sel.addEventListener('change',()=>jump(Number(sel.value)));
+    const ctl = make('div','tl95-nav-controls'); ctl.append(prev,sel,next,remaining); nav.append(count,progress,ctl);
+    rows[0].before(nav);
+    rows.forEach((row,i)=>{ row.classList.add('tl95-target'); row.addEventListener('focusin',()=>{selected=i;refresh();}); row.addEventListener('click',()=>{selected=i;refresh();}); });
+    hwView = {nav, refresh}; refresh();
+  }
+  function shadow(u, part) {
+    let source = part;
+    if (!part.text && !part.lines?.length && !part.dialogueLines?.length && part.audio)
+      source = (u.parts || []).find(p=>p.audio===part.audio && (p.text || p.lines?.length || p.dialogueLines?.length)) || part;
+    const phrases = (source.dialogueLines || source.lines || (source.text ? source.text.split(/\n+/) : [])).map(x=>typeof x==='string'?x:x.zh || '').map(x=>x.trim()).filter(Boolean);
+    const panel = make('section','tl95-shadow');
+    const heading = make('div','tl95-shadow-heading','Практика шэдоуинга');
+    const message = make('p','tl95-note','Слушайте оригинал в плеере. Отмечайте A и B для повтора фрагмента. Запись голоса временная, не отправляется на сервер.');
+    const txt = make('div','tl95-phrase'); const nav = make('div','tl95-nav-controls');
+    let idx = 0, revealed = part.kind !== 'listen', rec = null, stream = null, disposed = false, waiting = false;
+    const recordings = new Map(), chunks = [];
+    const play = make('audio','tl95-record'); play.controls = true; play.hidden = true;
+    const revealBtn = button('Показать фразу',()=>{revealed=!revealed; draw();});
+    const prev = button('←',()=>move(idx-1)), next = button('→',()=>move(idx+1));
+    prev.setAttribute('aria-label','Предыдущая фраза');next.setAttribute('aria-label','Следующая фраза');
+    const n = make('span','tl95-count');
+    const recBtn = button('Записать себя',record);
+    function draw() {
+      const phrase = phrases[idx]; txt.textContent = revealed ? (phrase || '') : '';
+      txt.hidden = !revealed || !phrase; revealBtn.textContent = revealed?'Скрыть фразу':'Показать фразу';
+      n.textContent = phrases.length ? (idx+1)+' / '+phrases.length : 'Запись тренировки';
+      prev.disabled = waiting || !!rec || idx===0; next.disabled = waiting || !!rec || idx>=phrases.length-1;
+      revealBtn.hidden = !phrases.length;
+      recBtn.disabled = waiting; recBtn.textContent = rec ? 'Остановить запись' : 'Записать себя';
+      const url = recordings.get(idx); if (url && play.getAttribute('src')!==url) play.src=url;
+      if (!url && play.hasAttribute('src')) { play.pause(); play.removeAttribute('src'); play.load(); }
+      play.hidden = !url;
+    }
+    function move(i) { if(i<0||i>=phrases.length||rec||waiting) return; idx=i; draw(); }
+    async function record() {
+      if(rec) { if(rec.state==='recording')rec.stop(); return; }
+      if(waiting) return;
+      if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { message.textContent='Запись микрофона недоступна в этом браузере.'; return; }
+      waiting=true; draw();
+      try {
+        stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        if(disposed) { stream.getTracks().forEach(t=>t.stop()); return; }
+        audio.pause(); play.pause(); chunks.length=0;
+        rec=new MediaRecorder(stream);
+        const capture=rec, captureIndex=idx;
+        rec.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
+        rec.onstop=()=>{
+          stream?.getTracks().forEach(t=>t.stop()); stream=null; rec=null;
+          if(disposed) return;
+          const blob=new Blob(chunks,{type:capture.mimeType||'audio/webm'});
+          if(blob.size) { const old=recordings.get(captureIndex); if(old)URL.revokeObjectURL(old); recordings.set(captureIndex,URL.createObjectURL(blob)); message.textContent='Запись готова. Прослушайте себя и сравните с оригиналом.'; }
+          draw();
+        };
+        rec.onerror=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;rec=null;message.textContent='Ошибка записи. Попробуйте снова.';draw();};
+        rec.start(); message.textContent='Идёт запись…';
+      } catch(e) { stream?.getTracks().forEach(t=>t.stop());stream=null;rec=null;message.textContent='Не удалось включить микрофон. Проверьте разрешение.'; }
+      finally { waiting=false; if(!disposed)draw(); }
+    }
+    play.addEventListener('play',()=>audio.pause());
+    const pauseCapture=()=>{if(rec?.state==='recording')rec.stop();};
+    audio.addEventListener('play',pauseCapture);
+    nav.append(prev,n,next,revealBtn);
+    panel.append(heading,message,nav,txt,recBtn,play);
+    app.append(panel); draw();
+    cleanupShadow=()=>{disposed=true;audio.removeEventListener('play',pauseCapture); if(rec?.state==='recording')rec.stop();stream?.getTracks().forEach(t=>t.stop());play.pause();recordings.forEach(url=>URL.revokeObjectURL(url));};
+    panel._tl95cleanup=cleanupShadow;
+  }
+  function enhance(u, part) {
+    if(!u||!part) return;
+    if (part.kind==='hw'||part.kind==='record_hw') { if(!app.querySelector('.tl95-nav')) homework(u,part); }
+    if ((part.kind==='shadow'||/ш[эе]доуинг|shadowing|影子跟读/i.test((part.title||'')+' '+(part.titleZh||''))) && !app.querySelector('.tl95-shadow')) shadow(u,part);
+  }
+  const oldOpen = openPart;
+  openPart = function(...args) { if(cleanupShadow){cleanupShadow();cleanupShadow=null;} hwView=null; const result=oldOpen.apply(this,args); enhance(curUnit,curPart); return result; };
+  // Homework can be re-rendered by an existing synchronization callback.
+  for (const name of ['renderHw','renderRecordHw','renderVoiceHw']) {
+    const old = window[name]; if(typeof old!=='function')continue;
+    window[name] = function(u,part,...args) { const result=old.call(this,u,part,...args); enhance(u,part); return result; };
+  }
+  const obs = new MutationObserver(()=>{
+    if(cleanupShadow && !app.querySelector('.tl95-shadow')) {cleanupShadow(); cleanupShadow=null;}
+    if(hwView?.nav.isConnected) hwView.refresh();
+    else hwView=null;
+  });
+  obs.observe(app,{childList:true,subtree:true,characterData:true});
+  // Avoid observing our own repeated text writes by refreshing only when values change.
+  window.addEventListener('pagehide',()=>{if(cleanupShadow){cleanupShadow();cleanupShadow=null;}});
+})();
+
 </script>
 </body>
 </html>
