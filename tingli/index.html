@@ -1303,7 +1303,7 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
 }
 </style>
 <style>
-/* 6.95.0 */
+/* 6.95.1 */
 .tl95-ab{display:flex;align-items:center;justify-content:center;gap:5px;max-width:calc(100% - 24px);padding:3px 6px;border-radius:12px;background:var(--ink);color:var(--surface);pointer-events:auto;font:12px var(--f-ui);box-shadow:0 2px 8px #0002}
 .tl95-btn{font:inherit;min-height:36px;border:1px solid var(--line,#ddd);background:var(--surface);color:var(--ink);padding:5px 10px;border-radius:9px;cursor:pointer}
 .tl95-btn:disabled{opacity:.45;cursor:default}
@@ -43605,7 +43605,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.95.0';
+const APP_VER = '6.95.1';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -66332,7 +66332,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.95.0';
+  const SW_BUILD = 'offline-6.95.1';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
@@ -66369,12 +66369,12 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   navigator.serviceWorker.ready.then(() => offlineRefreshStatus()).catch(() => {});
 }
 
-/* 6.95.0: A–B repetition, shadowing practice and homework navigation. */
+/* 6.95.1: A–B repetition, shadowing practice and homework navigation. */
 (function () {
   'use strict';
   const player = document.getElementById('player');
   const range = document.getElementById('pRange');
-  if (!player || !range) return;
+  if (!player || !range || typeof MutationObserver !== 'function' || typeof player.insertBefore !== 'function' || typeof document.createElement('div').append !== 'function') return;
   const make = (tag, cls, label) => { const el = document.createElement(tag); if (cls) el.className = cls; if (label != null) el.textContent = label; return el; };
   const button = (label, action) => { const b = make('button', 'tl95-btn', label); b.type = 'button'; b.addEventListener('click', action); return b; };
   let a = null, b = null, active = false;
@@ -66514,6 +66514,7 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
     panel._tl95cleanup=cleanupShadow;
   }
   function enhance(u, part) {
+    if(cleanupShadow && !app.querySelector('.tl95-shadow')) {cleanupShadow(); cleanupShadow=null;}
     if(!u||!part) return;
     if (part.kind==='hw'||part.kind==='record_hw') { if(!app.querySelector('.tl95-nav')) homework(u,part); }
     if ((part.kind==='shadow'||/ш[эе]доуинг|shadowing|影子跟读/i.test((part.title||'')+' '+(part.titleZh||''))) && !app.querySelector('.tl95-shadow')) shadow(u,part);
@@ -66521,7 +66522,7 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   const oldOpen = openPart;
   openPart = function(...args) { if(cleanupShadow){cleanupShadow();cleanupShadow=null;} hwView=null; const result=oldOpen.apply(this,args); enhance(curUnit,curPart); return result; };
   // Homework can be re-rendered by an existing synchronization callback.
-  for (const name of ['renderHw','renderRecordHw','renderVoiceHw']) {
+  for (const name of ['renderHw','renderRecordHw','renderVoiceHw','renderListen','renderText','renderShadow']) {
     const old = window[name]; if(typeof old!=='function')continue;
     window[name] = function(u,part,...args) { const result=old.call(this,u,part,...args); enhance(u,part); return result; };
   }
