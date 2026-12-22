@@ -5,9 +5,9 @@
 //      сразу применяются к кэшу (оптимистично) и отправляются в базу, как только появится связь;
 //   3) локальная оболочка (index.html, supabase-js, иконки) — тоже в кэше.
 // Онлайн-поведение НЕ меняется: при живой сети запросы идут напрямую, как раньше.
-// Имя кэша привязано к видимой версии: см. APP_VER в index.html (сейчас 4.7.1).
+// Имя кэша привязано к видимой версии: см. APP_VER в index.html (сейчас 6.28.0).
 // При выпуске новой версии поднимать оба числа вместе — иначе старый HTML останется в кэше.
-const APP_CACHE = 'crm-app-6.19.20';
+const APP_CACHE = 'crm-app-6.28.0';
 const DATA_CACHE = 'crm-data-v1';
 const SUPABASE_HOST = 'mkehzkobjxnjobkqeiwt.supabase.co';
 const SHELL = ['./', './index.html', './manifest.json', './supabase.v139.min.js?v=139', './icon.svg', './logo-192.png', './logo-512.png', './logo.jpg', './bg-wide.jpg', './bg-narrow.jpg'];
@@ -15,7 +15,7 @@ const SHELL = ['./', './index.html', './manifest.json', './supabase.v139.min.js?
 // Под-приложения на том же домене (/tingli, /spin, /cidian) — у каждого свой
 // сервис-воркер. CRM не должна подменять их своим «shell»: раньше проверка была
 // только на '/cidian/' со слэшем, и адрес '/cidian' без слэша открывал Базу.
-const SUBAPPS = ['/spin', '/tingli', '/cidian', '/mynote'];
+const SUBAPPS = ['/spin', '/tingli', '/cidian', '/mynote', '/china', '/taichi'];
 function isSubAppPath(p) {
   for (const s of SUBAPPS) { if (p === s || p.indexOf(s + '/') === 0) return true; }
   return false;
@@ -479,7 +479,7 @@ self.addEventListener('activate', (e) => {
       if (!busy) {
         const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
         for (const c of wins) {
-          try { if (c.url && c.navigate) await c.navigate(c.url); } catch (_) {}
+          try { if (c.url && c.navigate && ['/', '/index.html'].includes(new URL(c.url).pathname)) await c.navigate(c.url); } catch (_) {}
         }
       }
     } catch (_) {}
