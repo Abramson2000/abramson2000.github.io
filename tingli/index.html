@@ -41667,7 +41667,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.96.3';
+const APP_VER = '6.96.4';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -43921,6 +43921,10 @@ function tingliSyncChanged(k) {
   syncPaintTimer=setTimeout(()=>{
     // Keep the real input and task while the writing screen is open.
     if (window.TingliWritingFocus && window.TingliWritingFocus.isOpen()) return;
+    // 6.96.4: сюда приходит ЛЮБОЕ изменение из синхронизации (любой ключ).
+    // На экране урока/повтора 日课 curUnit пуст, и refreshAfterMan() рисовал
+    // renderRik() — начатый повтор вылетал к списку («программа уходит в перезагрузку»).
+    if (window.RIK_OPEN) return;
     // Never recreate a textarea while the user is typing an answer.
     crsHwRefreshButtons();
     if (document.activeElement && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) return;
@@ -64381,7 +64385,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.96.3';
+  const SW_BUILD = 'offline-6.96.4';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
