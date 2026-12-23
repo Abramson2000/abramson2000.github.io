@@ -278,11 +278,66 @@ width:32px;height:32px;border-radius:10px;border:1px solid var(--line);backgroun
 .update-bar span{flex:1;min-width:0}
 .update-bar button{border:0;border-radius:12px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;background:#fff;color:#1d2b25;cursor:pointer}
 .update-bar .upd-close{background:transparent;color:rgba(255,255,255,.75);font-size:20px;padding:4px 8px;font-weight:400}
+/* My Wave 0.37 */
+.mw-nav,.mw-shade{display:none}
+.mw-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.mw-week button,.mw-nav button,.mw-link,.mw-retry{font:inherit;color:var(--btn);border:1px solid var(--line);background:#fff;cursor:pointer;border-radius:12px;padding:8px;font-size:13px;font-weight:600}
+.mw-week button{padding:7px 0;display:grid;justify-items:center;gap:3px;color:var(--muted);font-size:12px}
+.mw-week b{font-size:16px;color:var(--ink)}
+.mw-week i{width:5px;height:5px;border-radius:100%}
+.mw-week .busy i{background:var(--btn)}
+.mw-week [aria-current=date]{border-color:var(--btn)}
+.mw-week [aria-pressed=true],.mw-nav button.on{background:var(--btn);color:white}
+.mw-week [aria-pressed=true] b{color:white}
+.mw-week [aria-pressed=true].busy i{background:white}
+.mw-summary{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:13px;color:var(--ink);margin:10px 0;flex-wrap:wrap}
+.mw-summary progress,.mw-meter{height:7px;accent-color:var(--btn);width:100%;display:block;border:0;border-radius:8px;overflow:hidden;background:#d7eaf3}
+progress::-webkit-progress-bar{background:#d7eaf3}progress::-webkit-progress-value{background:var(--btn);border-radius:8px}
+.mw-lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:10px}
+.mw-lesson summary{cursor:pointer;padding:14px;list-style:none}
+.mw-lesson summary::-webkit-details-marker{display:none}
+.mw-lesson summary:after{content:"＋";float:right;margin-top:-30px;color:var(--btn)}
+.mw-lesson[open] summary:after{content:"−"}
+.mw-lesson summary b{display:block;padding-right:25px;overflow-wrap:anywhere}
+.mw-lesson .c-meta{margin:5px 20px 8px 0;font-size:13px}
+.mw-links{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.mw-link,.mw-retry{font-size:13px;min-height:38px}
+.mw-retry{margin:6px 0}
+#view .hw-item{margin:9px 0;padding:13px}
+.hw-item[data-done="1"] .hw-bank,.hw-item[data-done="1"] .crs-b{display:none}
+.hw-item.need:after{content:"Сначала выбери слово";display:block;color:#9b301f;font-size:13px;margin-top:8px}
+.mw-result{font-size:13px;color:var(--btn);margin-top:5px}
+.mw-result.bad{color:#9b301f}
+.mw-course{flex:1;min-width:0;text-align:left;background:none;border:0;font:inherit;color:inherit;display:flex;gap:10px;cursor:pointer;overflow-wrap:anywhere}
+.crs-card .crs-card-top{align-items:center}
+.crs-day.today .crs-card{border-left:4px solid var(--btn)}
+.crs-card .crs-mat{display:block;margin-top:4px}
+#view .row{min-height:70px;height:auto;padding:12px 14px;overflow-wrap:anywhere}
+#view .row .chip{flex:none}
+.mw-nav button:focus-visible,main button:focus-visible,summary:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
+@media(min-width:900px){.side{position:sticky;top:0;height:100dvh;overflow-y:auto}}
+@media(max-width:899px){
+.mw-nav{position:sticky;top:0;background:var(--menu);display:flex;align-items:center;gap:6px;z-index:18;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid var(--line)}
+#mwTabs{display:flex;gap:5px;min-width:0;overflow:auto;scrollbar-width:none}
+.mw-nav button{white-space:nowrap;flex:none;min-height:38px;padding:7px 10px}
+.side{padding-top:calc(12px + env(safe-area-inset-top));max-width:90vw}
+.wrap:has(.side.open) .mw-shade{display:block;position:fixed;inset:0;background:#173f6055;border:none;z-index:29}
+.side:not(.open){visibility:hidden}.side.open{visibility:visible}
+main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+#view .crs-bar{gap:5px;padding:7px}
+#view .crs-today{padding:9px 7px}
+#view .crs-range b{font-size:13px}
+#view .hw-w{min-height:39px}
+#view .card{overflow-wrap:anywhere}
+}
+.hw-actions .mw-meter{margin-bottom:12px}.hw-w[aria-pressed=true]{color:white;background:var(--btn)}.mw-result button{margin-left:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <aside class="side">
+  <header class="mw-nav"><button id="mobMenu" aria-controls="mwSide" aria-expanded="false">☰ Меню</button><div id="mwTabs"></div></header>
+  <button class="mw-shade" aria-label="Закрыть меню" onclick="mwCloseMenu()"></button>
+  <aside class="side" id="mwSide">
     <img class="logo" src="assets/wave-mark.png" alt="My wave">
     <button class="mi on" data-s="sched"><span class="ic"><img src="assets/i1.png"></span><span><b>Расписание</b><small>занятия и оплаты</small></span></button>
     <button class="mi" data-s="lessons"><span class="ic"><img src="assets/i2.png"></span><span><b>Китайский</b><small>HSK 4上</small></span></button>
@@ -298,7 +353,7 @@ width:32px;height:32px;border-radius:10px;border:1px solid var(--line);backgroun
   <main id="view"></main>
 </div>
 <script>
-const APP_VER='0.36.0';
+const APP_VER='0.37.0';
 const LESSONS=[
  {id:'L1',daily:false,date:'2026-11-02',time:'17:00',course:'中文 · 口语',teacher:'Люба',mat:'HSK 4上 · Урок 1',lang:'中文'},
  {id:'L2',daily:false,date:'2026-11-03',time:'18:00',course:'Español',teacher:'Сайра',mat:'Разговорная практика',lang:'Español'},
@@ -334,7 +389,9 @@ const MONTHS_N=['Январь','Февраль','Март','Апрель','Ма�
 const WD=['ВОСКРЕСЕНЬЕ','ПОНЕДЕЛЬНИК','ВТОРНИК','СРЕДА','ЧЕТВЕРГ','ПЯТНИЦА','СУББОТА'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function monOf(d){const x=new Date(d); x.setHours(0,0,0,0); const w=(x.getDay()+6)%7; x.setDate(x.getDate()-w); return x;}
-let WEEK=monOf(new Date());
+function mwMoscow(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return new Date(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)}
+let WEEK=monOf(mwMoscow()), mwDay='',mwExpanded=0;
+function mwChoose(k){mwDay=mwDay===k?'':k;go('sched')}
 let LESSF=false;
 function extraLessons(){try{const o=JSON.parse(localStorage.getItem(LESS_KEY)||'[]'); return Array.isArray(o)?o:[]}catch(e){return []}}
 const OVK='mywave-less-ov-v1';
@@ -375,8 +432,8 @@ function weekRange(mon){const a=new Date(mon), b=new Date(mon); b.setDate(b.getD
   return a.getMonth()===b.getMonth()
     ? a.getDate()+' — '+b.getDate()+' '+MONTHS[a.getMonth()]
     : a.getDate()+' '+MONTHS[a.getMonth()]+' — '+b.getDate()+' '+MONTHS[b.getMonth()];}
-function shiftWeek(n){const w=new Date(WEEK); w.setDate(w.getDate()+7*n); WEEK=w; go('sched')}
-function goToday(){WEEK=monOf(new Date()); go('sched')}
+function shiftWeek(n){const w=new Date(WEEK); w.setDate(w.getDate()+7*n); WEEK=w; mwDay=''; go('sched')}
+function goToday(){WEEK=monOf(mwMoscow());mwDay=iso(mwMoscow());go('sched')}
 function fmtDate(x){const d=new Date(x+'T00:00:00'); return d.getDate()+' '+MONTHS[d.getMonth()]}
 function money(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0')+'\u00A0₽'}
 const q=s=>String(s==null?'':s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
@@ -448,7 +505,7 @@ function payDelete(){if(!PAYF||PAYF==='new') return;
   paysSet(paysStored().filter(p=>p.id!==id));
   try{const hid=paysHidden(); if(!hid.includes(id)){hid.push(id); localStorage.setItem(PAYDEL,JSON.stringify(hid));}}catch(e){}
   PAYF=null; go('sched')}
-function lessOpen(){LESSF=true; go('sched')}
+function lessOpen(){LESSF=true; go('sched');document.getElementById('lf-date')?.scrollIntoView({block:'center'})}
 function lessClose(){LESSF=false; go('sched')}
 function lessSave(){const $=x=>document.getElementById(x);
   const arr=extraLessons(); const te=$('lf-teacher').value.trim();
@@ -531,7 +588,7 @@ function payForm(){
    <button class="crs-b s" style="margin-top:0" onclick="payClose()">Отмена</button>
    ${ed?`<button class="crs-b s" style="margin-top:0;color:#B91C1C;border-color:#F3C9C9" onclick="payDelete()">Удалить</button>`:''}</div></div>`;
 }
-function lessForm(){const t=iso(new Date());
+function lessForm(){const t=mwDay||(iso(monOf(mwMoscow()))===iso(WEEK)?iso(mwMoscow()):iso(WEEK));
   return `<div class="crs-form"><b style="font-size:13.5px">Новое занятие</b>
   <label for="lf-date">Дата</label><input id="lf-date" type="date" value="${t}">
   <div class="row2"><div><label for="lf-time">Время</label><input id="lf-time" type="time" value="17:00"></div>
@@ -587,38 +644,34 @@ function payView(){
   </div>`;
 }
 function sched(){
-  if(SUB==='pay') return payView();
-  const inst=weekInstances(WEEK);
-  const tk=iso(new Date());
-  const days=[];
-  for(let i=0;i<7;i++){const d=new Date(WEEK); d.setDate(d.getDate()+i); const k=iso(d);
-    days.push({d,k,items:inst.filter(o=>o._key===k).sort((x,y)=>x.time.localeCompare(y.time))});}
-  return `<h1>Расписание</h1><div class="sub">Арина · ${weekRange(WEEK)}</div>
-  <div class="crs-seg"><button class="on" onclick="SUB='lessons';go('sched')">Занятия</button><button onclick="SUB='pay';go('sched')">Оплаты</button></div>
-  <div class="crs-bar"><button class="crs-nb" onclick="shiftWeek(-1)" aria-label="Предыдущая неделя">‹</button>
-    <div class="crs-range"><b>${weekRange(WEEK)}</b><span>Москва · UTC+3</span></div>
-    <button class="crs-nb" onclick="shiftWeek(1)" aria-label="Следующая неделя">›</button>
-    <button class="crs-today" onclick="goToday()">Сегодня</button></div>
-  <div class="crs-col"><div class="crs-col-h">Расписание занятий</div>
-  ${days.map(({d,k,items})=>`<div class="crs-day${k===tk?' today':''}"><div class="crs-day-h">${WD[d.getDay()]} · ${d.getDate()} ${MONTHS[d.getMonth()]}</div>
-    ${items.map(l=>`<div class="crs-card${l.cancelled?' off':''}" onclick="openLesson('${l.id}','${l._key}')">
-      <div class="crs-card-top"><div class="crs-c-time">${esc(l.time)}</div>
-        <div class="crs-c-tag">${esc(l.course)}${l.teacher?`<span>${esc(l.teacher)}</span>`:''}</div>
-        <button class="crs-done${l.done?' on':''}" onclick="event.stopPropagation();lessonDone('${l.id}','${l._key}')" aria-label="Урок проведён" title="Урок проведён">✓</button></div>
-      ${l.cancelled?'<div class="crs-chips"><span class="crs-chip off">отменено</span></div>':''}
-    </div>`).join('')}</div>`).join('')}
-    ${LESSEDIT?lessonSheet():''}
-    ${LESSF?lessForm():''}
-    <button class="crs-add-big" onclick="lessOpen()">+ Добавить занятие</button>
-  </div>`;
+ if(SUB==='pay')return payView();
+ const now=mwMoscow(),tk=iso(now),time=now.toTimeString().slice(0,5);
+ const inst=weekInstances(WEEK).sort((a,b)=>(a._key+a.time).localeCompare(b._key+b.time));
+ const days=Array.from({length:7},(_,i)=>{const d=new Date(WEEK);d.setDate(d.getDate()+i);const k=iso(d);return {d,k,items:inst.filter(x=>x._key===k)}});
+ const active=inst.filter(x=>!x.cancelled),done=active.filter(x=>x.done).length;
+ const next=active.find(x=>!x.done&&x._key+x.time>=tk+time);
+ const shown=days.filter(x=>mwDay?x.k===mwDay:x.items.length);
+ return `<h1>Расписание</h1><div class="sub">Арина · Москва, UTC+3</div>
+ <div class="crs-seg"><button class="on" onclick="SUB='lessons';go('sched')">Занятия</button><button onclick="SUB='pay';go('sched')">Оплаты</button></div>
+ <div class="crs-bar"><button class="crs-nb" onclick="shiftWeek(-1)" aria-label="Предыдущая неделя">‹</button><div class="crs-range"><b>${weekRange(WEEK)}</b></div><button class="crs-nb" onclick="shiftWeek(1)" aria-label="Следующая неделя">›</button><button class="crs-today" onclick="goToday()">Сегодня</button></div>
+ <div class="mw-week">${days.map(({d,k,items},i)=>`<button class="${items.some(l=>!l.cancelled)?'busy':''}" aria-label="${WD[d.getDay()]} ${fmtDate(k)}, занятий ${items.filter(l=>!l.cancelled).length}" aria-pressed="${mwDay===k}" ${k===tk?'aria-current="date"':''} onclick="mwChoose('${k}')">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]}<b>${d.getDate()}</b><i></i></button>`).join('')}</div>
+ <div class="mw-summary"><b>За неделю проведено ${done} из ${active.length}</b>${mwDay?'<button class="mw-link" onclick="mwChoose(mwDay)">Вся неделя</button>':''}${active.length?`<progress aria-label="Проведено занятий" max="${active.length}" value="${done}"></progress>`:''}</div>
+ <div class="crs-col">${shown.map(({d,k,items})=>`<div class="crs-day${k===tk?' today':''}"><div class="crs-day-h">${k===tk?'Сегодня · ':''}${WD[d.getDay()]} · ${fmtDate(k)}</div>
+ ${items.map(l=>`<div class="crs-card${l.cancelled?' off':''}"><div class="crs-card-top">
+ <button class="mw-course" data-lesson="${esc(l.id)}" onclick="openLesson(this.dataset.lesson,'${k}')"><span class="crs-c-time">${esc(l.time)}</span><span class="crs-c-tag">${esc(l.course)}${l.teacher?`<span>${esc(l.teacher)}</span>`:''}${l.mat?`<span class="crs-mat">${esc(l.mat)}</span>`:''}</span></button>
+ ${l.cancelled?'<span class="crs-chip off">Отменено</span>':`<button class="crs-done${l.done?' on':''}" data-lesson="${esc(l.id)}" onclick="lessonDone(this.dataset.lesson,'${k}')" aria-pressed="${!!l.done}" aria-label="Проведено · ${esc(l.course)} ${esc(l.time)}">✓</button>`}</div>
+ ${l===next?'<div class="mw-result">Ближайшее на этой неделе</div>':''}</div>`).join('')||'<div class="card">Занятий нет</div>'}</div>`).join('')||'<div class="card">На этой неделе занятий нет</div>'}
+ ${LESSEDIT?lessonSheet():''}${LESSF?lessForm():''}
+ <button class="crs-add-big" onclick="lessOpen()">+ Добавить занятие</button></div>`;
 }
+function mwMeter(n){return `<progress class="mw-meter" aria-label="Верных ответов" max="${hwTotal(n)||1}" value="${hwCount(n)}"></progress>`}
 function lessons(){
-  return `<h1>Китайский</h1><div class="sub">HSK 4上</div><div class="list">
-  ${LESSON_DATA.map(l=>{const d=hwCount(l.n), t=hwTotal(l.n), done=t>0&&d>=t;
-    return `<div class="row" onclick="CUR=${l.n};go('u')"><div><b>Урок ${l.n} · ${esc(l.title)}</b>
-    <div class="c-meta">Слова ${l.words.length} · задания ${d}/${t}${done?' · готово ✓':''}</div></div>
-    <span class="chip${done?' ok':''}">${done?'готово':'открыть'}</span></div>`}).join('')}
-  </div>`;
+ const total=LESSON_DATA.reduce((a,l)=>a+hwTotal(l.n),0),done=LESSON_DATA.reduce((a,l)=>a+hwCount(l.n),0);
+ return `<h1>Китайский</h1><div class="sub">HSK 4上 · верных ответов ${done} из ${total}</div>
+ ${LESSON_DATA.map(l=>{const n=l.n,t=hwTotal(n),d=hwCount(n),q=(QZ2[n]||[]).length,st=hwLesson(n),a=(QZ2[n]||[]).filter((_,i)=>st['q'+(i+1)]?.ok).length;
+ return `<details class="mw-lesson" ${mwExpanded===n?'open':''} ontoggle="if(this.open)mwExpanded=${n};else if(mwExpanded===${n})mwExpanded=0">
+ <summary><b>Урок ${n} · ${esc(l.title)}</b><div class="c-meta">Слов · ${l.words.length}　Верно · ${d}/${t}${t&&d===t?' ✓':''}</div>${mwMeter(n)}</summary>
+ <div class="mw-links">${[['u','Весь урок'],['wp','Слова'],['tx','Текст '+a+'/'+q],['gr','Грамматика'],['ex','Упражнения '+(d-a)+'/'+(t-q)]].map(([key,title])=>`<button class="mw-link" onclick="CUR=${n};mwExpanded=CUR;go('${key}')">${title}</button>`).join('')}</div></details>`}).join('')}`;
 }
 function L(){return LESSON_DATA.find(x=>x.n===CUR)||LESSON_DATA[0]}
 function lessonHome(){
@@ -657,7 +710,7 @@ function qzAnswer(btn,i,ok,l,q){
   box.dataset.done='1'; box.dataset.ok=(i===ok)?'1':'0';
   box.querySelectorAll('.qz-o').forEach((el,k)=>{el.classList.add(k===i?'picked':'dim'); if(k===ok) el.classList.add('right');});
   if(i!==ok) btn.classList.add('wrong');
-  const st=hwAll(); st[l]=st[l]||{}; st[l]['q'+q]={ok:i===ok,val:btn.textContent}; hwSave(st); hwRefreshHead();
+  const st=hwAll(); st[l]=st[l]||{}; st[l]['q'+q]={ok:i===ok,val:btn.textContent}; if(!hwSave(st))alert('Ответ не сохранён. Проверь свободное место.'); mwFeedback(box);hwRefreshHead();
 }
 function qz2Html(l,qBase){
   const arr=QZ2[l]||[]; const st=hwLesson(l);
@@ -679,7 +732,7 @@ function partText(){
   const per=2;
   return `<button class="back" onclick="go('u')">← урок ${l.n}</button>
   <h1>Текст</h1><div class="sub">课文 · урок ${l.n} · ${esc(l.title)} <span id="hwProg" class="hw-prog">выполнено ${hwCount(l.n)} из ${hwTotal(l.n)}</span></div>
-  <div class="hw-actions"><button class="crs-b" onclick="hwSend()">Отправить учителю</button></div>
+  <div class="hw-actions">${mwMeter(l.n)}<button class="crs-b" onclick="hwSend()">Скопировать итог для учителя</button></div>
   ${c.texts.map((tx,ti)=>`<div class="card" style="margin-bottom:12px">
     <div class="tx-h">${esc(tx.t)}</div>
     ${tx.ru?`<div class="c-meta" style="margin-bottom:6px">${esc(tx.ru)}</div>`:''}
@@ -722,16 +775,22 @@ const HWKEY='mywave-hw-v1';
 function hwAll(){try{const o=JSON.parse(localStorage.getItem(HWKEY)||'{}'); return o&&typeof o==='object'?o:{}}catch(e){return {}}}
 function hwSave(o){try{localStorage.setItem(HWKEY,JSON.stringify(o)); return true}catch(e){return false}}
 function hwLesson(n){const a=hwAll(); return a[n]||{}}
-function hwCount(n){const d=hwLesson(n); return Object.values(d).filter(x=>x&&x.ok).length}
+function hwCount(n){
+ const d=hwLesson(n),e=HWEX[n]||{};
+ return (QZ2[n]||[]).filter((_,i)=>d['q'+(i+1)]?.ok).length+
+ (e.items||[]).filter((_,i)=>d['i'+i]?.ok).length+
+ (e.passage?.ans||[]).filter((_,i)=>d['p'+i]?.ok&&d['p'+i].val).length
+}
 function hwTotal(n){const e=HWEX[n]; const q=(QZ2[n]||[]).length; if(!e) return q; return q+e.items.length+(e.passage?e.passage.ans.length:0)}
 function hwPick(slot,word){
-  const box=slot.closest('.hw-item'); if(!box||box.dataset.done==='1') return;
+  const box=slot.closest('.hw-item')||document.querySelector('[data-k=p'+[...document.querySelectorAll('.hw-slot-p')].indexOf(slot)+']'); if(!box||box.dataset.done==='1') return;
   box.querySelectorAll('.hw-slot').forEach(x=>{if(x!==slot)x.classList.remove('on')});
+  box.classList.remove('need');box.querySelectorAll('.hw-w').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===word)));
   slot.dataset.val=word; slot.textContent=word; slot.classList.add('on');
 }
 function hwCheck(btn){
   const box=btn.closest('.hw-item'); if(!box||box.dataset.done==='1') return;
-  const slots=[...box.querySelectorAll('.hw-slot')];
+  const slots=mwSlots(box);if(!slots.length)return;
   if(slots.some(x=>!x.dataset.val)){ box.classList.add('need'); return; }
   box.classList.remove('need');
   let all=true;
@@ -739,13 +798,33 @@ function hwCheck(btn){
     x.classList.add(ok?'ok':'bad'); if(!ok) all=false;});
   box.dataset.done='1'; box.dataset.ok=all?'1':'0';
   const n=L().n; const st=hwAll(); st[n]=st[n]||{};
-  st[n][box.dataset.k]={ok:all,val:slots.map(x=>x.dataset.val).join('|')}; hwSave(st);
+  st[n][box.dataset.k]={ok:all,val:slots.map(x=>x.dataset.val).join('|')}; if(!hwSave(st))alert('Ответ не сохранён. Проверь свободное место.'); mwFeedback(box);
   hwRefreshHead();
+}
+function mwSlots(box){
+ if(box.dataset.k?.startsWith('p'))return [...document.querySelectorAll('.hw-slot-p')].slice(+box.dataset.k.slice(1),+box.dataset.k.slice(1)+1);
+ return [...box.querySelectorAll('.hw-slot')]
+}
+function mwFeedback(box){
+ if(box.dataset.done!=='1'||box.querySelector('.mw-result'))return;
+ const ok=box.dataset.ok==='1',el=document.createElement('div');
+ el.className='mw-result'+(ok?'':' bad');el.setAttribute('role','status');
+ el.textContent=ok?'✓ Верно':'Попробуй ещё раз';
+ if(!ok){
+ const b=document.createElement('button');b.className='mw-retry';b.textContent='Исправить';
+ b.onclick=()=>{box.dataset.done='0';delete box.dataset.ok;el.remove();
+ box.querySelectorAll('.qz-o').forEach(x=>x.classList.remove('picked','dim','wrong','right'));
+ box.querySelectorAll('.hw-w').forEach(x=>x.removeAttribute('aria-pressed'));
+ mwSlots(box).forEach(x=>{x.classList.remove('ok','bad','on');delete x.dataset.val;x.textContent='＿＿'});
+ box.querySelector('button')?.focus()};
+ el.append(' ',b);
+ }
+ box.append(el)
 }
 function hwRefreshHead(){
   const el=document.getElementById('hwProg'); if(!el) return;
   const n=L().n, d=hwCount(n), t=hwTotal(n);
-  el.textContent='выполнено '+d+' из '+t;
+  el.textContent='Верно по уроку '+d+' из '+t; const meter=document.querySelector('.mw-meter');if(meter)meter.value=d;
   el.classList.toggle('done', d>=t&&t>0);
 }
 function hwSend(){
@@ -756,7 +835,7 @@ function hwSend(){
     lines.push((r&&r.ok?'✓':'✗')+' '+it.q+' → '+(r&&r.val?r.val:'—'));});
   e.items.forEach((it,i)=>{const r=st['i'+i]; total++; if(r&&r.ok) ok++;
     lines.push((r&&r.ok?'✓':'✗')+' '+it.zh.replace('__', r&&r.val?r.val:'___'));});
-  if(e.passage){const p=e.passage; p.ans.forEach((_,i)=>{const r=st['p'+i]; total++;
+  if(e.passage){const p=e.passage; p.ans.forEach((_,i)=>{const r=st['p'+i]?.val?st['p'+i]:null; total++;
     if(r&&r.ok) ok++; lines.push((r&&r.ok?'✓':'✗')+' пропуск '+(i+1)+': '+(r&&r.val?r.val:'___'));});}
   lines.push('Итог: '+ok+' из '+total);
   const txt=lines.join('\n');
@@ -768,7 +847,7 @@ function hwItemHtml(it,i,st){
   const bank=HWEX[L().n].bank;
   const r=st['i'+i];
   const parts=it.zh.split('__');
-  const slot=`<span class="hw-slot${r?(r.ok?' ok':' bad'):''}" data-ans="${it.a}" ${r?'data-val="'+r.val+'"':''}>${r&&r.val?r.val:'＿＿'}</span>`;
+  const slot=`<span class="hw-slot${r?(r.ok?' ok':' bad'):''}" data-ans="${it.a}" ${r?'data-val="'+esc(r.val)+'"':''}>${r&&r.val?esc(r.val):'＿＿'}</span>`;
   return `<div class="card hw-item" data-k="i${i}" ${r?'data-done="1" data-ok="'+(r.ok?'1':'0')+'"':''}>
     <div class="tx-zh" style="font-size:16px">${esc(parts[0])}${slot}${esc(parts[1]||'')}</div>
     <div class="tx-ru">${esc(it.ru)}</div>
@@ -782,13 +861,13 @@ function hwPassageHtml(p,st){
   segs.forEach((seg,i)=>{
     html+=esc(seg);
     if(i<segs.length-1){
-      const r=st['p'+i];
-      html+=`<span class="hw-slot hw-slot-p${r?(r.ok?' ok':' bad'):''}" data-ans="${p.opts[p.ans[i]]}" ${r?'data-val="'+r.val+'"':''}>${r&&r.val?r.val:'＿＿'}</span>`;
+      const r=st['p'+i]?.val?st['p'+i]:null;
+      html+=`<span class="hw-slot hw-slot-p${r?(r.ok?' ok':' bad'):''}" data-ans="${p.opts[p.ans[i]]}" ${r?'data-val="'+esc(r.val)+'"':''}>${r&&r.val?esc(r.val):'＿＿'}</span>`;
     }
   });
   html+='</div><div class="tx-ru">'+esc(p.ru)+'</div></div>';
   p.ans.forEach((ansIdx,i)=>{
-    const r=st['p'+i];
+    const r=st['p'+i]?.val?st['p'+i]:null;
     html+=`<div class="card hw-item" data-k="p${i}" ${r?'data-done="1" data-ok="'+(r.ok?'1':'0')+'"':''}>
       <div class="c-meta">Пропуск ${i+1}</div>
       <div class="hw-bank">${p.opts.map((o,k)=>`<button class="hw-w" onclick="hwPick(document.querySelectorAll('.hw-slot-p')[${i}],this.textContent)">${esc(o)}</button>`).join('')}</div>
@@ -802,7 +881,7 @@ function partEx(){
   return `<button class="back" onclick="go('u')">← урок ${l.n}</button>
   <h1>Упражнения</h1>
   <div class="sub">综合练习 · 选词填空 <span id="hwProg" class="hw-prog">выполнено ${hwCount(l.n)} из ${hwTotal(l.n)}</span></div>
-  <div class="hw-actions"><button class="crs-b" onclick="hwSend()">Отправить учителю</button></div>
+  <div class="hw-actions">${mwMeter(l.n)}<button class="crs-b" onclick="hwSend()">Скопировать итог для учителя</button></div>
   ${e.bank?`<div class="card"><div class="c-meta" style="margin-bottom:8px">Выбери слово и вставь в пропуск</div>
     <div class="hw-bank">${e.bank.map(w=>`<span class="hw-word">${esc(w)}</span>`).join('')}</div></div>`:''}
   ${e.items.map((it,i)=>hwItemHtml(it,i,st)).join('')}
@@ -937,14 +1016,23 @@ function gCheck(){
     ? (GMODE==='rev'?`Повтор: верно ${right} из ${GVIEW.length} — закреплено`:`Верно ${right} из ${GVIEW.length} — урок зачтён`)
     : `Верно ${right} из ${GVIEW.length}. Нужно ${need}. Повтори правило и попробуй ещё`;
 }
+function mwCloseMenu(){document.querySelector('.side').classList.remove('open')}
+function mwSection(s){return ['wp','u','tx','gr','ex'].includes(s)?'lessons':s==='ggu'?'ggr':['s1','s1a','s1b'].includes(s)?'listen':s}
+const mwSide=document.querySelector('.side');
+new MutationObserver(()=>document.getElementById('mobMenu').setAttribute('aria-expanded',String(mwSide.classList.contains('open')))).observe(mwSide,{attributes:true,attributeFilter:['class']});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mwSide.classList.contains('open'))mwCloseMenu()});
+document.getElementById('mwTabs').innerHTML=[['sched','Расписание'],['lessons','中文'],['en','English'],['es','Español'],['ggr','Грамматика'],['listen','听力']].map(([k,t])=>`<button data-tab="${k}" onclick="go('${k}')">${t}</button>`).join('');
 function go(s){
+ const parent=mwSection(s);
+ document.querySelectorAll('#mwTabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===parent);b.setAttribute('aria-pressed',String(b.dataset.tab===parent));if(b.dataset.tab===parent)b.scrollIntoView({inline:'nearest',block:'nearest'})});
   if(!['wp','s1a','s1b'].includes(s) && typeof mwPlayerHide==='function') mwPlayerHide();
-  document.querySelectorAll('.mi').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  document.querySelectorAll('.mi').forEach(b=>b.classList.toggle('on',b.dataset.s===parent));
   const v=document.getElementById('view');
   v.innerHTML = s==='sched'?sched(): s==='lessons'?lessons(): s==='u'?lessonHome(): s==='wp'?partWords(): s==='tx'?partText(): s==='gr'?partGram(): s==='ggr'?gramList(): s==='ggu'?gramLesson(): s==='ex'?partEx(): s==='s1'?shadow1(): s==='s1a'?shadowPlay(false): s==='s1b'?shadowPlay(true): s==='listen'?listen():
     s==='dict'?dict('词典','zh'): s==='dicten'?dict('Dictionary','en'): s==='dictes'?dict('Diccionario','es'):
     s==='en'?soon('Английский','уроки'):soon('Испанский','уроки');
-  document.querySelector('.side').classList.remove('open');
+  if(s==='ex'||s==='tx'){v.querySelectorAll('.hw-item,.qz2').forEach(mwFeedback);hwRefreshHead()}
+  mwCloseMenu();
   window.scrollTo(0,0);
 }
 document.querySelectorAll('.mi').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
