@@ -5,9 +5,9 @@
 //      сразу применяются к кэшу (оптимистично) и отправляются в базу, как только появится связь;
 //   3) локальная оболочка (index.html, supabase-js, иконки) — тоже в кэше.
 // Онлайн-поведение НЕ меняется: при живой сети запросы идут напрямую, как раньше.
-// Имя кэша привязано к видимой версии: см. APP_VER в index.html (сейчас 6.28.2).
+// Имя кэша привязано к видимой версии: см. APP_VER в index.html (сейчас 6.28.3).
 // При выпуске новой версии поднимать оба числа вместе — иначе старый HTML останется в кэше.
-const APP_CACHE = 'crm-app-6.28.2';
+const APP_CACHE = 'crm-app-6.28.3';
 const DATA_CACHE = 'crm-data-v1';
 const SUPABASE_HOST = 'mkehzkobjxnjobkqeiwt.supabase.co';
 const SHELL = ['./', './index.html', './manifest.json', './supabase.v139.min.js?v=139', './icon.svg', './logo-192.png', './logo-512.png', './logo.jpg', './bg-wide.jpg', './bg-narrow.jpg'];

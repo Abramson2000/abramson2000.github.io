@@ -2793,7 +2793,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.28.2';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.28.3';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -9834,7 +9834,8 @@ function relBlockHtml(c, linked, related) {
 
 // ---- v3.12.2: «Работа и продажи · Вам и руководителю» + история записей ----
 // — обе части живут в закрытых таблицах (clinic_private, notes) с RLS:
-//   сервер отдаёт их только руководителю и ответственному менеджеру.
+//   деньги (clinic_private) — только руководителю и ответственному менеджеру;
+//   6.28.3: записи notes читает любой вошедший (политика notes_read_all с 02.11.2026).
 function canSeePrivate(c) {
   // v4.61.0: клинику и контакты видят все, ДЕНЬГИ — только свои
   if (CURRENT_ROLE === 'admin') return true;
@@ -9883,7 +9884,10 @@ function situationItem(c, canEditNow) {
     </div>`;
 }
 function notesBlock(c, canEditNow) {
-  const priv = canSeePrivate(c);
+  // 6.28.3: лента записей (#notesList) — всем, кто может писать, а не только ответственному.
+  // Раньше у клиники с чужим ответственным (Скокова → ОКБ Киров, ответственный Абрамов)
+  // список не рисовался: запись легла в notes, но в карточке не появилась.
+  const priv = canSeePrivate(c) || !!canEditNow;
   const sit = situationItem(c, canEditNow);
   const sitTxt = splitSite(c.situation).rest.trim();
   if (!priv && !sitTxt && !canEditNow) return '';   // 5.49.0: блок записей виден и без комментария
