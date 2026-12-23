@@ -2793,7 +2793,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.28.1';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.28.2';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -5443,7 +5443,7 @@ async function openClinicCardModal(id) {
   MNY_ROWS[moneyCard.id] = (monthly || []).slice();
   const related = (pair.others || []).map(r => ({ id: r.id, name: r.name, kind: r.kind }));
   openModal(c.name || 'Клиника',
-    clinicHeadHtml(c, canEditC) + clinicDetailBody(c, pair.linked, contacts, undefined, related, monthly, pair));
+    clinicHeadHtml(c, canEditC, false) + clinicDetailBody(c, pair.linked, contacts, undefined, related, monthly, pair));
   hydrateCard(Number(c.id) || 0);
 
 }
@@ -10529,8 +10529,8 @@ function personClinicsFromCache(p) {
   } catch (_) { return []; }
 }
 // v4.2.1: шапка карточки клиники — одной функцией, чтобы не дублировать разметку
-function clinicHeadHtml(c, canEditC) {
-  return `<div class="card-head"><div class="card-head-txt"><h3>${esc(c.name)}</h3>${clinicSubLine(c) ? `<div class="card-top">${esc(clinicSubLine(c))}</div>` : ''}</div>`
+function clinicHeadHtml(c, canEditC, showName = true) {
+  return `<div class="card-head"><div class="card-head-txt">${showName ? `<h3>${esc(c.name)}</h3>` : ''}${clinicSubLine(c) ? `<div class="card-top">${esc(clinicSubLine(c))}</div>` : ''}</div>`
     + `<div class="card-head-acts">${canEditC ? `<button class="pane-btn primary" id="paneEditClinic" data-id="${c.id}">Изменить</button>` : ''}${siteChipHtml(c.situation)}</div></div>`;
 }
 const CARD_SKEL_HTML = `<div class="card-skel"><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-block"></div></div>`;
