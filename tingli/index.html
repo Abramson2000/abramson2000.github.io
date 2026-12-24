@@ -616,7 +616,16 @@
 
 
 .crs-top { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px; flex-wrap: wrap; }
-.crs-rik-due { margin: 0 0 10px; width: 100%; }   /* 6.97.0: ссылка на повторы 日课 на главной */
+.crs-rik-due { display:flex; align-items:center; gap:12px; width:100%; box-sizing:border-box; border:0; cursor:pointer; text-align:left; font-family:inherit;
+  background:linear-gradient(180deg, var(--ochre-soft), var(--card) 78%); border-radius:16px; padding:11px 14px; margin:0 0 12px;
+  box-shadow: var(--shadow-card); transition: transform .12s ease, box-shadow .12s ease; }
+.crs-rik-due:active { transform: scale(.985); box-shadow: 0 1px 3px rgba(29,29,33,.06); }
+.crs-rik-due:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+.crs-rik-ic { width:40px; height:40px; border-radius:14px; background:var(--surface); color:var(--ochre-ink); display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:700; box-shadow: inset 0 0 0 1px rgba(29,29,33,.05); flex-shrink:0; }
+.crs-rik-txt { display:flex; flex-direction:column; min-width:0; flex:1; }
+.crs-rik-title { font-size:15px; font-weight:700; color:var(--ink); line-height:1.25; }
+.crs-rik-sub { font-size:12.5px; color:var(--ink-2); line-height:1.35; margin-top:2px; }
+.crs-rik-arrow { font-size:22px; color:var(--ink-3); margin-left:auto; padding-left:4px; }
 .crs-seg { display: inline-flex; background: var(--paper); border-radius: 12px; padding: 3px; gap: 2px; }
 .crs-seg button { border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink-2);
   padding: 8px 14px; border-radius: 12px; cursor: pointer; transition: .15s ease; }
@@ -63007,7 +63016,11 @@ function rikDueHomeLink() {
     if (!due.length) return '';
     const n = due.length, tens = n % 100, unit = n % 10;
     const word = (tens > 10 && tens < 20) ? 'уроков' : (unit === 1 ? 'урок' : (unit >= 2 && unit <= 4 ? 'урока' : 'уроков'));
-    return '<button class="rik-due crs-rik-due" onclick="rikDueHomeGo()">↻ Повторы 日课: ' + n + ' ' + word + '<span class="rik-due-go">Начать ›</span></button>';
+    return '<button type="button" class="crs-rik-due" onclick="rikDueHomeGo()" aria-label="Открыть повторы 日课">' +
+      '<span class="crs-rik-ic" aria-hidden="true">↻</span>' +
+      '<span class="crs-rik-txt"><span class="crs-rik-title">Повторы 日课</span>' +
+      '<span class="crs-rik-sub">' + n + ' ' + word + ' жд' + (n === 1 ? 'ёт' : 'ут') + ' повторения</span></span>' +
+      '<span class="crs-rik-arrow" aria-hidden="true">›</span></button>';
   } catch (e) { return ''; }
 }
 function rikDueHomeGo() { goTab('rik'); try { rikQueueStart(); } catch (e) {} }
