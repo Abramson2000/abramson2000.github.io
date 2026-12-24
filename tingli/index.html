@@ -616,6 +616,7 @@
 
 
 .crs-top { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px; flex-wrap: wrap; }
+.crs-rik-due { margin: 0 0 10px; width: 100%; }   /* 6.97.0: ссылка на повторы 日课 на главной */
 .crs-seg { display: inline-flex; background: var(--paper); border-radius: 12px; padding: 3px; gap: 2px; }
 .crs-seg button { border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink-2);
   padding: 8px 14px; border-radius: 12px; cursor: pointer; transition: .15s ease; }
@@ -41667,7 +41668,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.96.4';
+const APP_VER = '6.97.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -62993,10 +62994,23 @@ function crsShell() {
       '<button class="crs-add crs-top-mini" style="margin-left:0" onclick="crsForm(\'\')">+课</button>' +
       (RIK_BETA ? '' : '<button class="crs-add crs-top-mini" style="margin-left:0" onclick="crsPayForm()">+钱</button>') +
     '</div>' +
+    rikDueHomeLink() +
     '<div class="crs-bar" id="crsBar"></div>' +
     '<div id="crsBody"></div>' +
     '<div class="crs-foot"><button class="crs-sync" onclick="crsRetry()" title="Синхронизировать сейчас">↻</button><span id="crsSave" class="crs-save"></span><span class="crs-ver">Abramson © ' + APP_VER + '</span></div>';
 }
+/* 6.97.0: ссылка на повторы «Ежедневной грамматики» на главной — только если сегодня есть что повторять */
+function rikDueHomeLink() {
+  try {
+    if (RIK_BETA) return '';
+    const due = rikReviewDue(rikProgress());
+    if (!due.length) return '';
+    const n = due.length, tens = n % 100, unit = n % 10;
+    const word = (tens > 10 && tens < 20) ? 'уроков' : (unit === 1 ? 'урок' : (unit >= 2 && unit <= 4 ? 'урока' : 'уроков'));
+    return '<button class="rik-due crs-rik-due" onclick="rikDueHomeGo()">↻ Повторы 日课: ' + n + ' ' + word + '<span class="rik-due-go">Начать ›</span></button>';
+  } catch (e) { return ''; }
+}
+function rikDueHomeGo() { goTab('rik'); try { rikQueueStart(); } catch (e) {} }
 function renderCourses() {
   showTabbar(true); partAudioKey = null; stopAudioHome();
   curUnit = null; curPart = null;
@@ -64385,7 +64399,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.96.4';
+  const SW_BUILD = 'offline-6.97.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
