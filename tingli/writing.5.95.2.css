@@ -116,12 +116,9 @@ body.tl-writing-open > :not(.tl-writing) { visibility:hidden; }
 .tl-writing.tl-writing-keyboard .hw-ans,
 .tl-writing.tl-writing-keyboard .fill { grid-column: 1 / -1; grid-row: 2; width: 100%; min-width: 0; min-height: 0; height: auto; resize: none;
   font-size: 18px; line-height: 1.5; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; }
-.tl-writing.tl-writing-keyboard .hw-ex-btn { grid-column: 1; grid-row: 3; justify-self: start; flex: 0 0 auto; width: auto; height: 36px; min-height: 36px;
-  margin: 0; padding: 0 12px; font-size: 0; border-radius: 12px; }
-.tl-writing.tl-writing-keyboard .hw-ex-btn::after { content: "Показать ответ"; font-size: 13px; font-weight: 600; color: var(--ink); }
+.tl-writing.tl-writing-keyboard .hw-ex-btn { grid-column: 1; grid-row: 3; justify-self: start; margin: 0; }
 .tl-writing.tl-writing-keyboard .hw-tools { grid-column: 2; grid-row: 3; justify-self: end; margin: 0; display: flex; flex-direction: row; justify-content: flex-end; align-items: center; gap: 8px; }
 .tl-writing.tl-writing-keyboard .hw-chk { padding: 8px 14px; font-size: 13px; border-radius: 12px; }
-.tl-writing.tl-writing-keyboard .hw-chk { background: var(--seal); color: var(--surface); border: 0; }
 .tl-writing.tl-writing-keyboard .tl-writing-context { display: none; }
 .tl-writing.tl-writing-keyboard .tl-writing-nav { padding: 4px 10px 4px; }
 .tl-writing.tl-writing-keyboard .tl-writing-nav button { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: 12px; }
