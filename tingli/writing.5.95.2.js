@@ -3,6 +3,27 @@
   'use strict';
   let active=null;
   const selector='#taskCard .fill, .hw-item .hw-ans';
+  let moved=[];
+  /* 6.99.0: в компактном режиме кнопки «👁» и «Проверить» переезжают в нижнюю строку к навигации */
+  function compactLayout(on){
+    if(!active)return;
+    const row=active.screen.querySelector('.tl-writing-nav-row');
+    if(!row)return;
+    if(on){
+      if(moved.length)return;
+      const ex=active.block.querySelector('.hw-ex-btn');
+      const chk=active.block.querySelector('.hw-chk');
+      [ex,chk].forEach(function(el,idx){
+        if(!el || !el.parentNode)return;
+        moved.push({el:el,p:el.parentNode,nx:el.nextSibling});
+        if(idx===0) row.insertBefore(el,row.firstChild);
+        else row.insertBefore(el, row.firstChild ? row.firstChild.nextSibling : null);
+      });
+    }else{
+      for(let i=moved.length-1;i>=0;i--){ const m=moved[i]; try{ m.p.insertBefore(m.el,(m.nx && m.nx.parentNode===m.p)?m.nx:null); }catch(e){} }
+      moved=[];
+    }
+  }
   function viewport(){
     if(!active)return;
     const v=root.visualViewport;
@@ -10,6 +31,7 @@
     active.screen.classList.toggle('tl-writing-keyboard',!!(v && layoutHeight-v.height>120));
     const lbl=active.screen.querySelector('.tl-writing-label');
     if(lbl && lbl.dataset.full){ const full=lbl.dataset.full; lbl.textContent=active.screen.classList.contains('tl-writing-keyboard')?(String(full).split('·')[0].trim()||full):full; }
+    compactLayout(active.screen.classList.contains('tl-writing-keyboard'));
     active.screen.style.top=(v ? v.offsetTop : 0)+'px';
     active.screen.style.height=(v ? v.height : root.innerHeight)+'px';
   }
@@ -49,7 +71,7 @@
     if(!nav)return;
     const prev=nav.querySelector('.tl-writing-prev'),next=nav.querySelector('.tl-writing-next'),cnt=nav.querySelector('.tl-writing-count');
     if(!a.items){ prev.disabled=false; cnt.textContent=''; next.textContent='Готово'; return; }
-    prev.disabled=a.index===0;
+    prev.disabled=a.index===0 && !active.screen.classList.contains('tl-writing-keyboard');
     cnt.textContent=(a.index+1)+' / '+a.items.length;
     next.textContent=a.index===a.items.length-1 ? 'К списку' : 'Дальше →';
   }
@@ -60,6 +82,7 @@
     if(next>=a.items.length){close();return;}
     const item=a.items[next];
     if(!a.marker.isConnected || !item.block.isConnected)return;
+    compactLayout(false);
     a.input.blur();
     if(a.input.matches('.hw-ans')){ a.items[a.index].input=hwToButton(a.input); }
     restoreBlock(a);
@@ -75,6 +98,7 @@
   }
   function close(){
     if(!active)return;
+    compactLayout(false);
     saveAnswer();                       // v5.98.0: сохраняем всегда, даже при закрытии свайпом
     const a=active;active=null;
     a.input.blur();
@@ -102,7 +126,7 @@
     const nav=document.createElement('footer');nav.className='tl-writing-nav';
     nav.innerHTML='<div class="tl-writing-save-error" role="alert" hidden>Не удалось сохранить ответ. Оставь экран открытым и попробуй ещё раз.</div><div class="tl-writing-nav-row"><button class="tl-writing-prev" type="button" aria-label="Назад">← Назад</button><span class="tl-writing-count" aria-live="polite"></span><button class="tl-writing-next" type="button">Дальше →</button></div>';
     screen.appendChild(nav);
-    nav.querySelector('.tl-writing-prev').addEventListener('click',()=>{ if(items) step(-1); else close(); });
+    nav.querySelector('.tl-writing-prev').addEventListener('click',()=>{ if(active && active.index===0){ close(); return; } if(items) step(-1); else close(); });
     nav.querySelector('.tl-writing-next').addEventListener('click',()=>{ if(items) step(1); else { if(saveAnswer()) close(); } });
     const body=screen.querySelector('.tl-writing-body'),marker=document.createComment('writing answer location');
     const hidden=[...document.body.children].filter(el=>!['SCRIPT','STYLE','LINK'].includes(el.tagName)).map(el=>[el,el.inert]);

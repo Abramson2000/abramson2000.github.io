@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="小山听力">
 <meta name="description" content="小山听力— тренажёр китайского на слух: уроки, фразы, слова, диктанты и повторение по расписанию.">
 
-<link rel="stylesheet" href="writing.5.95.2.css?v=6.98.0">
+<link rel="stylesheet" href="writing.5.95.2.css?v=6.99.0">
 <style>
   @font-face { font-family: "Zhi Mang Xing"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/zhimang-course.ttf?v=6.8.24") format("truetype"); }
   @font-face { font-family: 'XSHand'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/xiaoshan-title.woff2?v=5.59.1') format('woff2'); }
@@ -1426,7 +1426,7 @@ body.has-player .app{padding-bottom:calc(195px + env(safe-area-inset-bottom))}
   <div class="sb-ver" id="sbVerLine"></div>
 </div>
 <script src="offline.5.95.2.js"></script>
-<script src="writing.5.95.2.js?v=6.98.0"></script>
+<script src="writing.5.95.2.js?v=6.99.0"></script>
 <script>
 /* Offline data bundle: embedded so the app can start without any external JS fetches. */
 const UNITS = [
@@ -41677,7 +41677,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.98.0';
+const APP_VER = '6.99.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -64412,7 +64412,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.98.0';
+  const SW_BUILD = 'offline-6.99.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
