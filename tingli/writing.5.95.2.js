@@ -8,6 +8,8 @@
     const v=root.visualViewport;
     const layoutHeight=document.documentElement.clientHeight || root.innerHeight;
     active.screen.classList.toggle('tl-writing-keyboard',!!(v && layoutHeight-v.height>120));
+    const lbl=active.screen.querySelector('.tl-writing-label');
+    if(lbl && lbl.dataset.full){ const full=lbl.dataset.full; lbl.textContent=active.screen.classList.contains('tl-writing-keyboard')?(String(full).split('·')[0].trim()||full):full; }
     active.screen.style.top=(v ? v.offsetTop : 0)+'px';
     active.screen.style.height=(v ? v.height : root.innerHeight)+'px';
   }
@@ -94,6 +96,7 @@
     screen.querySelector('.top-title').textContent=heading.title;
     screen.querySelector('.sub').textContent=heading.subtitle;
     screen.querySelector('.tl-writing-label').textContent=heading.label;
+    screen.querySelector('.tl-writing-label').dataset.full=heading.label||'';
     screen.querySelector('.tl-writing-label').hidden=!heading.label;
     // v5.98.0: кнопки «Назад» и «Дальше» есть всегда — и когда пункт один
     const nav=document.createElement('footer');nav.className='tl-writing-nav';
