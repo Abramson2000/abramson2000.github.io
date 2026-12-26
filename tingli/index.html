@@ -41697,7 +41697,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.138.0';
+const APP_VER = '6.139.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -47083,7 +47083,28 @@ let RIK_QUEUE = false;
 })();
 
 /* 6.65.0: по одному заданию «собери предложение» в каждый урок (возвращены) */
-const RIK_ORD_TIME = /^(在|从|到|今天|昨天|明天|现在|每天|早上|晚上|上午|下午|中午|今年|去年|明年|上个|这个|下个|星期|[\d一二三四五六七八九十两]+点|[\d一二三四五六七八九十两]+年|[\d一二三四五六七八九十两]+月|[\d一二三四五六七八九十两]+号)/;
+const RIK_ORD_TIME = /^(在|从|到|今天|昨天|明天|刚才|现在|每天|早上|晚上|上午|下午|中午|今年|去年|明年|上个|这个|下个|星期|[\d一二三四五六七八九十两]+点|[\d一二三四五六七八九十两]+年|[\d一二三四五六七八九十两]+月|[\d一二三四五六七八九十两]+号)/;
+/* 6.139.0: допустимые альтернативные порядки в «Собери предложение» (равноправные варианты) */
+const RIK_ORD_ALTS_RAW = {
+  '你要咖啡还是茶？': ['你要茶还是咖啡？'],
+  '我在中国住了三年。': ['在中国我住了三年。'],
+  '对于我来说，汉语不难。': ['汉语对于我来说不难。'],
+  '在学习上，他很努力。': ['他在学习上很努力。'],
+  '在这个方面，我们不一样。': ['我们在这个方面不一样。'],
+  '刚才我看见老师了。': ['我刚才看见老师了。'],
+  '我去过中国两次。': ['我去过两次中国。'],
+  '这个字我看得懂。': ['我看得懂这个字。'],
+  '谁都知道这件事。': ['这件事谁都知道。'],
+  '等我回家，我们再吃饭。': ['我们等我回家再吃饭。'],
+  '我一个苹果也不吃。': ['一个苹果我也不吃。'],
+  '对外国人来说，汉语声调很难。': ['汉语声调对外国人来说很难。'],
+  '我找到了他的电话。': ['我找到他的电话了。'],
+  '这件事看起来很简单。': ['看起来这件事很简单。'],
+  '这么多菜，我一个人吃不完。': ['我一个人吃不完这么多菜。'],
+  '我去过三次中国。': ['我去过中国三次。']
+};
+const RIK_ORD_ALTS = {};
+Object.keys(RIK_ORD_ALTS_RAW).forEach(function (k) { RIK_ORD_ALTS[k.replace(/[。！？，、\s]/g, '')] = RIK_ORD_ALTS_RAW[k]; });
 (function rikAddOrderTasks() {
   const MARKS = ['那儿','这儿','常常','往往','偶尔','一再','不但','不仅','虽然','而且','但是','可是','不过','如果','因为','所以','只要','除了','还是','或者',
                  '我们','你们','他们','她们','什么','怎么','哪儿','为什么','可以',
@@ -54099,6 +54120,26 @@ function rikCheck(n) {
         for (let i = 0; i < words.length; i++) if (words[i] !== seq[i]) diff.push(i);
         if (diff.length === 2 && diff[1] === diff[0] + 1 &&
             (RIK_ORD_TIME.test(words[diff[0]]) || RIK_ORD_TIME.test(words[diff[1]]))) ok = true;
+      }
+      if (!ok && seq && words.length === seq.length) {
+        // 6.139.0: 还是 (только в вопросе) / 或者 — части до и после союза равноправны
+        // (你要茶还是咖啡 = 你要咖啡还是茶)
+        const qEnd = /[?？]\s*$/.test(String(q.answer || ''));
+        for (let j = 0; j < seq.length && !ok; j++) {
+          if (seq[j] !== '或者' && !(seq[j] === '还是' && qEnd)) continue;
+          for (let k = 1; k <= j && j + k < seq.length && !ok; k++) {
+            const alt = seq.slice(0, j - k)
+              .concat(seq.slice(j + 1, j + 1 + k), [seq[j]], seq.slice(j - k, j), seq.slice(j + 1 + k));
+            if (norm(alt.join('')) === norm(built)) ok = true;
+          }
+        }
+      }
+      if (!ok) {
+        // 6.139.0: равноправные варианты порядка разбора (топик/обстоятельство/了 и т.п.)
+        const alts = q.alts || RIK_ORD_ALTS[norm(q.answer)] || null;
+        if (alts) for (let a = 0; a < alts.length; a++) {
+          if (norm(alts[a]) === norm(built)) { ok = true; break; }
+        }
       }
       if (ok) right++;
       else { try { rikMisAdd(n, u.zh, q.q, built, q.answer); } catch (_) {} }
@@ -71452,7 +71493,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.138.0';
+  const SW_BUILD = 'offline-6.139.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
