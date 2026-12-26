@@ -41697,7 +41697,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.139.0';
+const APP_VER = '6.140.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -51641,7 +51641,12 @@ function renderRik() {
   const reviewDone = rikReviewCount(p);
   const todayKey = rikDayKey(Date.now());
   const limitHit = !RIK_BETA && todayDone >= RIK_PER_DAY;
-  const rows = RIK_UNITS.filter(u => !u.soon).map(u => {
+  // 6.140.0: сначала все пройденные подряд (по номеру), затем непройденные (по номеру)
+  const rikList = RIK_UNITS.filter(u => !u.soon).slice().sort(function (a, b) {
+    const oa = (p[a.n] && p[a.n].ok) ? 0 : 1, ob = (p[b.n] && p[b.n].ok) ? 0 : 1;
+    return oa - ob || a.n - b.n;
+  });
+  const rows = rikList.map(u => {
     const ok = !!(p[u.n] && p[u.n].ok);
     const can = rikAvailable(u.n, p);
     const rec = p[u.n] || {};
@@ -71493,7 +71498,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.139.0';
+  const SW_BUILD = 'offline-6.140.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
