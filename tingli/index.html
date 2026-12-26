@@ -1194,6 +1194,26 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
 .rik-check, .done-badge { animation: tlPop .3s ease-out; }
 .tl-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 9999; }
 .tl-confetti i { position: absolute; top: -20px; width: 8px; height: 13px; border-radius: 2px; animation: tlConfFall linear forwards; }
+/* 6.138.0: шуточный антисалют только для незачтённого повтора 日课. */
+.tl-fail-salute { position:fixed; inset:0; z-index:9999; overflow:hidden; pointer-events:none; }
+.tl-fail-rocket,.tl-fail-smoke { position:absolute; left:50%; font-size:42px; line-height:1; transform:translateX(-50%); }
+.tl-fail-rocket { top:0; animation:tlFailLaunch .65s ease-out both; }
+.tl-fail-smoke { top:22%; font-size:58px; animation:tlFailSmoke .65s .57s ease-out both; }
+.tl-fail-poo { position:absolute; top:-54px; font-size:var(--fs,30px); line-height:1; animation:tlFailFall var(--dur,1.5s) var(--delay,.75s) cubic-bezier(.36,.1,.76,1) both; }
+.tl-fail-stamp-box { position:absolute; inset:0; display:grid; place-items:center; padding:16px; }
+.tl-fail-stamp { display:flex; flex-direction:column; align-items:center; gap:5px; max-width:100%; padding:13px 22px 15px; color:#b3261e; background:rgba(255,249,241,.97); border:4px double currentColor; border-radius:12px; box-shadow:0 6px 20px rgba(90,28,12,.18); text-align:center; transform:rotate(-8deg); animation:tlFailStamp 1.65s 1.05s both; }
+.tl-fail-stamp strong { font-family:var(--f-kai,serif), "TLCJK", sans-serif; font-size:clamp(36px,12vw,66px); line-height:1.04; letter-spacing:.08em; }
+.tl-fail-stamp .tl-fail-phrase { font-size:clamp(17px,4.5vw,25px); font-weight:750; }
+.tl-fail-stamp small { font-size:13px; font-weight:600; }
+@keyframes tlFailLaunch { 0% { transform:translate(-50%,105vh) rotate(-23deg); opacity:1; } 85% { transform:translate(-50%,22vh) rotate(-23deg); opacity:1; } 100% { transform:translate(-50%,22vh) scale(.5); opacity:0; } }
+@keyframes tlFailSmoke { 0% { transform:translateX(-50%) scale(.25); opacity:0; } 25% { opacity:1; } 100% { transform:translateX(-50%) scale(1.7); opacity:0; } }
+@keyframes tlFailFall { 0% { transform:translate(0,-24px) rotate(0deg); opacity:0; } 12% { opacity:1; } 90% { opacity:1; } 100% { transform:translate(var(--dx,0px),112vh) rotate(var(--spin,400deg)); opacity:0; } }
+@keyframes tlFailStamp { 0% { opacity:0; transform:rotate(-8deg) scale(2.2); } 15% { opacity:1; transform:rotate(-8deg) scale(.92); } 24%,80% { opacity:1; transform:rotate(-8deg) scale(1); } 100% { opacity:0; transform:rotate(-8deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .tl-fail-rocket,.tl-fail-smoke,.tl-fail-poo { display:none; }
+  .tl-fail-stamp { animation:none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pbar i, .dict-item, .pp-btn svg, .rik-check, .done-badge { animation: none !important; }
   .pp-btn { transition: none; }
@@ -41677,7 +41697,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.137.0';
+const APP_VER = '6.138.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -54112,6 +54132,7 @@ function rikCheck(n) {
   const need = Math.max(1, Math.floor(quiz.length * 0.8));   // 6.89.0: 3 из 4, 4 из 5
   const pass = right >= need;
   if (pass) try { tlConfetti(); } catch (_) {}
+  else if (RIK_REVIEW && !RIK_CHECKED && quiz.length) try { tlFailSalute(); } catch (_) {}
   rikSave(n, pass, RIK_REVIEW);
   const res = document.getElementById('rikRes');
   if (res) res.innerHTML = pass
@@ -54225,6 +54246,78 @@ function tlConfetti(){
     setTimeout(function(){ if(host.parentNode) host.parentNode.removeChild(host); },2800);
   }catch(e){}
 }
+
+/* 6.138.0: эффект провала не трогает прогресс, проверку и обычный салют. */
+function tlFailSalute() {
+  if (document.getElementById('tlFailSalute')) return;
+  const host = document.createElement('div');
+  host.id = 'tlFailSalute'; host.className = 'tl-fail-salute';
+  host.setAttribute('aria-hidden', 'true');
+  const phrases = [
+    ['没救了！','Безнадёжно!'], ['太丢脸了！','Какой позор!'],
+    ['老师哭了！','Учитель заплакал!'], ['回去学习！','Иди учись!'],
+    ['你的汉语呢？！','И где твой китайский?!'], ['再来一次！','Давай ещё раз!']
+  ];
+  const phrase = phrases[Math.floor(Math.random()*phrases.length)];
+  const make = (cls, value, tag = 'span') => {
+    const el = document.createElement(tag); el.className = cls;
+    if (value) el.textContent = value; return el;
+  };
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!reduce) {
+    host.appendChild(make('tl-fail-rocket','🚀'));
+    host.appendChild(make('tl-fail-smoke','💨'));
+    for (let i=0; i<28; i++) {
+      const p=make('tl-fail-poo','💩');
+      p.style.left=(2+Math.random()*93)+'%';
+      p.style.setProperty('--fs',(22+Math.random()*24)+'px');
+      p.style.setProperty('--delay',(.73+Math.random()*.38)+'s');
+      p.style.setProperty('--dur',(1.05+Math.random()*.65)+'s');
+      p.style.setProperty('--dx',(Math.random()*140-70)+'px');
+      p.style.setProperty('--spin',(Math.random()>.5?1:-1)*(250+Math.random()*360)+'deg');
+      host.appendChild(p);
+    }
+  }
+  const box=make('tl-fail-stamp-box','','div');
+  const stamp=make('tl-fail-stamp','','div');
+  stamp.appendChild(make('','丢脸！','strong'));
+  stamp.appendChild(make('tl-fail-phrase',phrase[0]));
+  stamp.appendChild(make('',phrase[1],'small'));
+  box.appendChild(stamp); host.appendChild(box); document.body.appendChild(host);
+  setTimeout(()=>host.remove(),reduce?2600:3000);
+  // Короткий оригинальный звуковой эффект: пшик, нисходящий глиссандо и глухой удар.
+  // Создаётся в обработчике пользовательского нажатия (в том числе Safari), без сетевых файлов.
+  try { tlFailSound(); } catch (_) {}
+}
+function tlFailSound() {
+  const AudioCtor=window.AudioContext||window.webkitAudioContext;
+  if (!AudioCtor) return;
+  const ac=new AudioCtor();
+  const close=()=>{try{ac.close().catch(()=>{});}catch(_){}};
+  const timer=setTimeout(close,3800);
+  const play=()=>{
+    if(ac.state!=='running') return;
+    const start=ac.currentTime;
+    const tone=(offset,duration,from,to,volume,type)=>{
+      const o=ac.createOscillator(), g=ac.createGain(), f=ac.createBiquadFilter();
+      const t=start+offset;
+      o.type=type; o.frequency.setValueAtTime(from,t);
+      o.frequency.exponentialRampToValueAtTime(to,t+duration);
+      f.type='lowpass'; f.frequency.value=900; f.Q.value=.7;
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(volume,t+.035);
+      g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+      o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+duration+.01);
+    };
+    tone(.06,.48,145,390,.035,'triangle');
+    tone(.56,.21,180,48,.045,'triangle');
+    tone(.92,.48,190,115,.07,'sawtooth');
+    tone(1.47,.72,138,52,.065,'sawtooth');
+    setTimeout(()=>{clearTimeout(timer);close();},2500);
+  };
+  if(ac.state==='running') play();
+  else ac.resume().then(play).catch(()=>{clearTimeout(timer);close();});
+}
+
 function toastPlain(msg){
   const old=document.getElementById('tlToast');if(old)old.remove();
   const d=document.createElement('div');d.id='tlToast';d.className='tl-toast';
@@ -71359,7 +71452,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.137.0';
+  const SW_BUILD = 'offline-6.138.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
