@@ -41697,7 +41697,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.140.0';
+const APP_VER = '6.141.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -44778,15 +44778,32 @@ function rikFirstChar(u) {
   return first || '日';
 }
 /* 6.9.0: зачёт по последним пяти урокам */
-function rikExamUnits(to) { return RIK_UNITS.filter(u => u.n > to - RIK_EXAM_EVERY && u.n <= to); }
+/* 6.141.0: номера уроков — сквозные по порядку списка (пройденные подряд, затем остальные) */
+function rikOrderList(pr) {
+  const p = pr || rikProgress();
+  return RIK_UNITS.filter(u => !u.soon).slice().sort(function (a, b) {
+    const oa = (p[a.n] && p[a.n].ok) ? 0 : 1, ob = (p[b.n] && p[b.n].ok) ? 0 : 1;
+    return oa - ob || a.n - b.n;
+  });
+}
+function rikNumMap(pr) {
+  const m = {};
+  rikOrderList(pr).forEach(function (u, i) { m[u.n] = i + 1; });
+  return m;
+}
+function rikNumOf(n, pr) {
+  const m = rikNumMap(pr);
+  return m[n] || n;
+}
+function rikExamUnits(to, pr) { return rikOrderList(pr).slice(to - RIK_EXAM_EVERY, to); }
 function rikExamReady(to, pr) {
   if (RIK_BETA) return true;                    // в бете зачёт можно открыть на проверку
-  const us = rikExamUnits(to);
+  const us = rikExamUnits(to, pr);
   return us.length === RIK_EXAM_EVERY && us.every(u => pr[u.n] && pr[u.n].ok);
 }
 function rikExamBuild(to) {                     // 10 заданий: по два из каждого урока, вперемешку
   const byUnit = {};
-  rikExamUnits(to).forEach(function (u) {
+  rikExamUnits(to, rikProgress()).forEach(function (u) {
     /* только задания с вариантами: «собери предложение» в экране зачёта не рендерится */
     const add = [].concat(u.quiz || [], RIK_EXTRA_QUIZ[u.n] || [], u.rvQuiz || [])
       .filter(q => q && Array.isArray(q.opts) && q.opts.length && typeof q.a === 'number');
@@ -51622,7 +51639,7 @@ function renderRikMistakes() {
     <div class="rik-mis-list">
       ${rows.map(r => `
         <div class="rik-mis-row">
-          <div class="rik-mis-top"><span class="rik-mis-unit">Урок ${r.u}${r.t ? ' · ' + esc(r.t) : ''}</span><span class="rik-mis-n">×${r.n}</span></div>
+          <div class="rik-mis-top"><span class="rik-mis-unit">Урок ${rikNumOf(r.u)}${r.t ? ' · ' + esc(r.t) : ''}</span><span class="rik-mis-n">×${r.n}</span></div>
           <div class="rik-mis-q">${esc(r.q)}</div>
           <div class="rik-mis-a"><span class="rik-mis-bad">${esc(r.chosen || '—')}</span><span class="rik-mis-arr">→</span><span class="rik-mis-good">${esc(r.right || '—')}</span><span class="rik-mis-date">${ruDateShortLocal(r.last)}</span></div>
         </div>`).join('')}
@@ -51641,11 +51658,14 @@ function renderRik() {
   const reviewDone = rikReviewCount(p);
   const todayKey = rikDayKey(Date.now());
   const limitHit = !RIK_BETA && todayDone >= RIK_PER_DAY;
-  // 6.140.0: сначала все пройденные подряд (по номеру), затем непройденные (по номеру)
-  const rikList = RIK_UNITS.filter(u => !u.soon).slice().sort(function (a, b) {
-    const oa = (p[a.n] && p[a.n].ok) ? 0 : 1, ob = (p[b.n] && p[b.n].ok) ? 0 : 1;
-    return oa - ob || a.n - b.n;
-  });
+  // 6.141.0: порядок списка и сквозные номера — пройденные подряд, затем остальные
+  const rikList = rikOrderList(p);
+  const rikPos = {}; rikList.forEach(function (u, i) { rikPos[u.n] = i + 1; });
+  const examAfter = {};
+  for (let q = RIK_EXAM_EVERY; q <= rikList.length; q += RIK_EXAM_EVERY) {
+    const grp = rikList.slice(q - RIK_EXAM_EVERY, q);
+    if (grp.every(function (x) { return x.n <= 95; })) examAfter[q] = true;
+  }
   const rows = rikList.map(u => {
     const ok = !!(p[u.n] && p[u.n].ok);
     const can = rikAvailable(u.n, p);
@@ -51666,7 +51686,7 @@ function renderRik() {
     const card = `<div class="unit-card ${cls}" ${click}>
       <div class="unit-emoji rik-glyph" style="background:var(--paper)">${rikFirstChar(u)}</div>
       <div style="flex:1;min-width:0">
-        <div class="unit-zh">${u.n}. ${u.zh}</div>
+        <div class="unit-zh">${rikPos[u.n]}. ${u.zh}</div>
         <div class="unit-zh-sub">${u.ru}</div>
         <div class="unit-meta">
           <div class="pbar"><i style="width:${ok ? 100 : 0}%"></i></div>
@@ -51676,7 +51696,8 @@ function renderRik() {
       </div>
       <div class="unit-right">${ok ? (due ? '<div class="unit-arrow rik-arrow-review">›</div>' : '<span class="rik-check" aria-hidden="true">✓</span>') : (can ? '' : '<span class="rik-lock">🔒</span>')}</div>
     </div>`;
-    return head + ((u.n % RIK_EXAM_EVERY === 0 && u.n <= 95) ? card + rikExamCard(u.n, p) : card);
+    const posN = rikPos[u.n];
+    return head + card + (examAfter[posN] ? rikExamCard(posN, p) : '');
   }).join('');
   app.innerHTML = `
     <div class="topbar">
@@ -53951,7 +53972,7 @@ function openRik(n, review) {
   app.innerHTML = `
     <div class="topbar">
       <div class="logo"><img src="logo.png?v=5.35.0" alt="日"></div>
-      <div class="top-title" style="font-family:'TLKai','TLCJK',serif">${u.zh}</div><div class="sub">${RIK_REVIEW ? ('повтор ' + (rvN >= 2 ? '3' : String(rvN + 1))) : 'урок ' + u.n} · ${u.ru}</div>
+      <div class="top-title" style="font-family:'TLKai','TLCJK',serif">${u.zh}</div><div class="sub">${RIK_REVIEW ? ('повтор ' + (rvN >= 2 ? '3' : String(rvN + 1))) : 'урок ' + rikNumOf(u.n)} · ${u.ru}</div>
     </div>
     ${RIK_REVIEW ? `<div class="rik-sec">复习 · Повтор</div>
     <div class="rik-review-note">Новые примеры и новые задания по тому же правилу. Забыл правило — <b>открой урок целиком</b>.
@@ -71498,7 +71519,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.140.0';
+  const SW_BUILD = 'offline-6.141.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
