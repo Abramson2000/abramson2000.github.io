@@ -1,5 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const root=__dirname+'/../..',html=fs.readFileSync(root+'/index.html','utf8'),source=fs.readFileSync(root+'/sw.js','utf8');
+const release=html.match(/\bconst\s+APP_VER\s*=\s*['"](\d+\.\d+\.\d+)['"]/)[1];
+const sdk=html.match(/<script\b[^>]*\bsrc=['"]([^'"]*supabase[^'"]*\.js[^'"]*)['"]/i)[1];
 const base='https://crmuro.ru/',api='https://mkehzkobjxnjobkqeiwt.supabase.co/rest/v1/clinics?select=*';
 const jwt=(sub,iat=1)=>'Bearer x.'+Buffer.from(JSON.stringify({sub,iat})).toString('base64url')+'.x';
 function worker(){
@@ -45,8 +47,8 @@ test('CRM stalled write is durably queued with its original body',async()=>{
 });
 test('CRM shell prepares the exact SDK URL and opens offline',async()=>{
  const w=worker();w.network(async()=>new Response('cached',{headers:{'content-encoding':'br','content-length':'999'}}));await w.install();assert.equal(w.skipped(),true);
- const sdk=[...html.matchAll(/<script[^>]+src="([^"]+)"/g)][0][1];assert.equal(sdk,'supabase.v139.min.js?v=139');assert.ok(w.cache('crm-app-v24').rows.has(base+sdk));
- w.offline();w.network(async()=>{throw Error('offline');});const r=await w.ctx.handleShell(new Request(base+sdk));assert.equal(await r.text(),'cached');assert.equal(r.headers.has('content-encoding'),false);
+ assert.ok(w.cache('crm-app-'+release).rows.has(new URL(sdk,base).href));
+ w.offline();w.network(async()=>{throw Error('offline');});const r=await w.ctx.handleShell(new Request(new URL(sdk,base)));assert.equal(await r.text(),'cached');assert.equal(r.headers.has('content-encoding'),false);
 });
 test('CRM previous plain SDK cache supports migration without network',async()=>{
  const w=worker();await w.cache('crm-app-old').put('./supabase.v139.min.js',new Response('old SDK'));w.network(async()=>{throw Error('offline');});
@@ -68,5 +70,8 @@ test('CRM bootstrap chooses stored identity before session lookup and honors exp
  const explicit=await ctx.bootstrap({email:'new@crm.ru'});assert.equal(explicit.user.email,'new@crm.ru');assert.equal(explicit.stored,false);
 });
 test('CRM SDK paths and release version remain consistent; no added update button',()=>{
- assert.match(html,/const APP_VER = '4\.7\.0'/);assert.match(html,/offline-safe-24/);assert.equal(html.includes('updateApp'),false);
+ assert.equal(source.match(/\bAPP_CACHE\s*=\s*['"]crm-app-([^'"]+)['"]/)[1],release);
+ assert.match(html,/serviceWorker\.register\(\s*['"]sw\.js\?v=['"]\s*\+\s*SW_BUILD/);
+ assert.match(html,/\bconst\s+SW_BUILD\s*=\s*['"][^'"]+['"]/);
+ assert.equal(html.includes('updateApp'),false);
 });
