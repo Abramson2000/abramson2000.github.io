@@ -23,7 +23,7 @@ function scenario(id, name, exercise, width=390) {
       ? route.fulfill({contentType:'text/html',body:html.replace(/^init\(\);/m,'')})
       : route.abort());
     await page.addInitScript(()=>{
-      window.mockDb={auth:{onAuthStateChange(){}},from(){throw Error('Unexpected database access')}};
+      window.mockDb={auth:{onAuthStateChange(){}},from(t){if(window.__dbOverride)return window.__dbOverride(t);throw Error('Unexpected database access')}};
       window.supabase={createClient:()=>window.mockDb};
     });
     await page.goto('https://crm.invalid/');assert.deepEqual(errors,[]);
@@ -237,4 +237,53 @@ scenario(68,'Note feed recovers after temporary failure',async run=>{
     const cached=rcHas('nt:all');
     const notes=await allNotesByClinic();
     return [cached,notes[7]?.[0]?.id]`),[false,12]);
+});
+
+// ---- Этап 1 аудита: сохранение заметок (сценарии 201–202) ----
+const fakeNotes = `
+  window.__notes = [];
+  window.__notesId = 0;
+  window.__fakeNotesDb = (table) => ({
+    select(){ let f=null; const o={eq(c,v){f=[c,v];return o;},order(){return o;},then(ok){let rows=__notes.slice();if(f)rows=rows.filter(r=>String(r[f[0]])===String(f[1]));ok({data:rows,error:null});}};return o;},
+    insert(row){ __notes.push(Object.assign({id:++__notesId},row,{created_at:'2026-01-0'+( __notesId+1 )+'T00:00:00Z'})); return {then(ok){ok({error:null});}}; },
+    update(row){ return {eq(c,v){const t=__notes.find(r=>String(r[c])===String(v));if(t)Object.assign(t,row);return {then(ok){ok({error:null});}};}}; },
+    delete(){ return {eq(c,v){__notes=__notes.filter(r=>String(r[c])!==String(v));return {then(ok){ok({error:null});}};}}; }
+  });
+  window.__mountNotes = () => { const d=document.createElement('div'); d.innerHTML=notesBlock(c,true); document.body.appendChild(d); };
+`;
+scenario(201,'Note editor saves new note to storage and shows it in feed',async(run,page)=>{
+  const out=await run(fakeNotes+`
+    __notes=[{id:1,clinic_id:7,text:'старая запись',created_at:'2026-01-01T00:00:00Z'}]; __notesId=1;
+    mockDb.auth.getUser=async()=>({data:{user:{email:'owner@crm.ru'}}});
+    window.__dbOverride=__fakeNotesDb; __mountNotes();
+    await fillNotesBlock(7);
+    openNoteEditor(7,null,'');
+    document.getElementById('neModalTa').value='Новая запись';
+    document.getElementById('neModalSave').click();
+    await new Promise(r=>setTimeout(r,80));
+    return {rows:__notes.map(n=>n.text), feed:(document.querySelector('#notesList')||{}).textContent||''};
+  `);
+  assert.deepEqual(out.rows,['старая запись','Новая запись']);
+  assert.match(out.feed,/Новая запись/);
+});
+scenario(202,'Note editor updates and deletes an existing note',async(run,page)=>{
+  const out=await run(fakeNotes+`
+    __notes=[{id:1,clinic_id:7,text:'до правки',created_at:'2026-01-01T00:00:00Z'}]; __notesId=1;
+    mockDb.auth.getUser=async()=>({data:{user:{email:'owner@crm.ru'}}});
+    window.__dbOverride=__fakeNotesDb; __mountNotes();
+    await fillNotesBlock(7);
+    openNoteEditor(7,1,'до правки');
+    document.getElementById('neModalTa').value='после правки';
+    document.getElementById('neModalSave').click();
+    await new Promise(r=>setTimeout(r,80));
+    const afterEdit=__notes.map(n=>n.text);
+    window.confirm=()=>true;
+    openNoteEditor(7,1,'после правки');
+    document.getElementById('neModalDel').click();
+    await new Promise(r=>setTimeout(r,80));
+    return {afterEdit, afterDel:__notes.map(n=>n.text), feed:(document.querySelector('#notesList')||{}).textContent||''};
+  `);
+  assert.deepEqual(out.afterEdit,['после правки']);
+  assert.deepEqual(out.afterDel,[]);
+  assert.doesNotMatch(out.feed,/после правки/);
 });
