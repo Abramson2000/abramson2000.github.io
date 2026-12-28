@@ -7,4 +7,16 @@ test('clinic search combines words across fields and handles ё, INN and tags',(
 test('preview escapes data and edit action follows role check',()=>{const f=fixture();const p="({id:42,name:'A',region:'<script>',situation:'<img onerror=x>',manager:'Менеджер'})";const view=f.run('crmPeekBody('+p+',false)');assert.match(view,/&lt;script&gt;/);assert.match(view,/&lt;img/);assert.doesNotMatch(view,/data-peek-edit/);assert.match(f.run('crmPeekBody('+p+',true)'),/data-peek-edit/);assert.match(f.run('crmPeekButton('+p+')'),/aria-expanded="false"/);});
 test('stale requests cannot overwrite results after a new render, navigation or account change',()=>{const f=fixture();assert.equal(f.run('var a=crmListRequest(); crmListCurrent(a)'),true);assert.equal(f.run('crmListRequest(); crmListCurrent(a)'),false);assert.equal(f.run("var b=crmListRequest(); state.view='people'; crmListCurrent(b)"),false);assert.equal(f.run("var c=crmListRequest(); CURRENT_EMAIL='other'; crmListCurrent(c)"),false);});
 test('channel filter is counted and cleared with other filters',()=>{const f=fixture();vm.runInContext(src.slice(src.indexOf('function filterActiveCount()'),src.indexOf('function updateFilterChips()')),f.ctx);assert.equal(f.run("state.filters={region:'X',chans:['A','B']};filterActiveCount()"),3);assert.match(src,/region: '', city: '', manager: '', type: '', tag: '', tags: \[\], prods: \[\], srcs: \[\], chans: \[\]/);assert.match(src,/Канал: ' \+ p/);});
-test('CRM 6.28.0 shell version matches and queue/database identifiers are preserved',()=>{assert.match(src,/APP_VER = '6\.28\.0'/);assert.match(sw,/APP_CACHE = 'crm-app-6\.28\.0'/);assert.match(sw,/DB_NAME = 'crm-offline'/);assert.match(sw,/DATA_CACHE = 'crm-data-v1'/);assert.match(sw,/STORE = 'queue'/);assert.match(sw,/supabase\.v139\.min\.js\?v=139/);assert.match(sw,/'\/china', '\/taichi'/);});
+test('CRM shell version matches',()=>{
+  const version=src.match(/\bconst\s+APP_VER\s*=\s*['"](\d+\.\d+\.\d+)['"]/);
+  assert.ok(version,'missing semantic APP_VER');
+  assert.equal(sw.match(/\bconst\s+APP_CACHE\s*=\s*['"]([^'"]+)['"]/)?.[1], 'crm-app-'+version[1]);
+});
+test('offline storage stays compatible',()=>{
+  assert.match(sw,/DB_NAME\s*=\s*['"]crm-offline['"]/);
+  assert.match(sw,/DATA_CACHE\s*=\s*['"]crm-data-v1['"]/);
+  assert.match(sw,/STORE\s*=\s*['"]queue['"]/);
+  const sdk=src.match(/src=['"](supabase[^'"]+\.js[^'"]*)['"]/);
+  assert.ok(sdk && sw.includes(sdk[1]),'SDK missing from offline shell');
+  for(const app of ['china','taichi']) assert.ok(sw.includes('/'+app));
+});

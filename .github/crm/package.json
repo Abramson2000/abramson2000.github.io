@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"test":"node --test *.test.js","check":"node static.js"},"devDependencies":{"eslint":"10.17.0","playwright":"1.56.1","typescript":"5.9.3"}}

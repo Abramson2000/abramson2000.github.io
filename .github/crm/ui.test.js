@@ -1,0 +1,240 @@
+import {test, before, after} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {chromium} from 'playwright';
+
+let browser;
+before(async () => { browser = await chromium.launch({executablePath:process.env.CHROME}); });
+after(async () => { await browser?.close(); });
+
+const current = new URL('../../index.html', import.meta.url);
+function scenario(id, name, exercise, width=390) {
+  if (process.env.REPLAY && !process.env.REPLAY.split(',').includes(String(id))) return;
+  test(name, {timeout:15000}, async t => {
+    const page = await browser.newPage({timezoneId:id===93?'UTC':'Europe/Moscow',viewport:{width,height:844},serviceWorkers:'block'});
+    t.after(()=>page.close());
+    const errors=[];
+    page.on('pageerror', e=>errors.push(e.message));
+    const file = process.env.HISTORY ? process.env.HISTORY+'/'+id+process.env.SIDE+'.html' : current;
+    const html = readFileSync(file,'utf8');
+    // Keep actual markup, CSS and event listeners. Replace only startup and network I/O.
+    assert.match(html,/^init\(\);/m);
+    await page.route('**/*', route=>route.request().isNavigationRequest()
+      ? route.fulfill({contentType:'text/html',body:html.replace(/^init\(\);/m,'')})
+      : route.abort());
+    await page.addInitScript(()=>{
+      window.mockDb={auth:{onAuthStateChange(){}},from(){throw Error('Unexpected database access')}};
+      window.supabase={createClient:()=>window.mockDb};
+    });
+    await page.goto('https://crm.invalid/');assert.deepEqual(errors,[]);
+    await page.evaluate(`
+      CURRENT_ROLE='admin';
+      document.body.classList.remove('logged-out');
+      window.c={id:7,name:'ТестЛПУ',city:'Омск',kind:'hospital',manager:'Абрамов',tags:['Клей','ЦНС'],nextContact:'2020-03-05'};
+      window.v={noteId:42,clinic_id:7,date:'2031-03-04',city:'Томск',title:'Презентация',participants:['Абрамов']};
+      window.rows=[c]; window.plans=[v]; window.ideas=[];
+      listAllClinics=listClinics=async()=>rows;
+      window.readClinic=getClinic;getClinic=async id=>rows.find(x=>x.id===Number(id));
+      listPeople=allPeopleList=async()=>[];
+      loadVisitMeta=async()=>({});
+      loadVisitPlans=async()=>plans;
+      loadVisitIdeas=async()=>ideas;
+      if(typeof VISITS_UI!=='undefined') Object.assign(VISITS_UI,{mode:'list',month:'2031-03',gran:'month'});
+      state.view='visits';
+    `);
+    const run=body=>page.evaluate('(async()=>{'+body+'})()');
+    await exercise(run,page);
+    assert.deepEqual(errors,[]);
+  });
+}
+scenario(22,'Note writers see the feed without getting private sales',async run=>{
+  assert.deepEqual(await run(`
+    CURRENT_ROLE='manager'; window.CURRENT_MANAGER='Другой';
+    const feed=edit=>{const el=document.createElement('div'); el.innerHTML=notesBlock(c,edit);return !!el.querySelector('#notesList')};
+    return [feed(true),canSeePrivate(c),feed(false)]`),[true,false,false]);
+});
+const cardSetup=`
+  linkedPairInfo=async()=>null;
+  listMonthly=peopleByClinic=async()=>[];
+  hydrateCard=()=>{};
+  state.view='myday';`;
+scenario(1,'Clinic name appears once in dialog',async run=>{
+  assert.equal(await run(cardSetup+`
+    await openClinicCardModal(7);
+    return document.querySelector('#modal').textContent.split(c.name).length-1`),1);
+});
+scenario(2,'Visit opens the correct clinic from My Day',async(run,page)=>{
+  await run(cardSetup+`await openVisitCard(v);document.querySelector('#vcClinic').click();`);
+  await page.waitForFunction(()=>document.querySelector('#modalTitle').textContent==='ТестЛПУ' &&
+    document.querySelector('#modal').getClientRects().length,null,{timeout:1500});
+});
+scenario(9,'Product list includes references once and excludes linked copies',async run=>{
+  assert.deepEqual(await run(`
+    rows.push({...c,id:8,kind:'ref_priv'},{...c,id:9,kind:'ref_gos',linkedClinicId:7});
+    await renderCns();
+    return [...document.querySelectorAll('#view .list-row')].map(e=>+e.dataset.id).sort()`),[7,8]);
+});
+scenario(38,'Product counts include glue',async run=>{
+  assert.equal(await run('await refreshCounts();return tabCounts.klei'),1);
+});
+scenario(39,'Product opens full detail panel',async run=>{
+  assert.equal(await run("state.view='klei';await render();return document.body.classList.contains('detail-mode')"),true);
+});
+scenario(24,'Unclassified past contacts are missed calls, visits excluded',async run=>{
+  assert.deepEqual(await run(`
+    rows.push({...c,id:8,actionType:'visit'});
+    await renderActionList('call','Звонки');
+    return [...document.querySelectorAll('#view .nd-over')].map(e=>e.closest('[data-id]').dataset.id)`),['7']);
+});
+scenario(24,'Planned idea stays on calendar without a matching visit',async run=>{
+  assert.equal(await run(`
+    VISITS_UI.mode='cal';
+    window.i={noteId:80,clinic_id:7,from:'2031-03-12',status:'planned',title:'Доклад'};
+    if(typeof visitIdeasAllCache!=='undefined')visitIdeasAllCache=[i];
+    await renderVisits();return !!document.querySelector('#view [data-idea="80"]')`),true);
+});
+scenario(37,'City already in trip title is not repeated',async run=>{
+  assert.equal(await run(`
+    VISITS_UI.mode='cal';v.clinic_id=null;v.title='Томск. Доклад';
+    await renderVisits();return document.querySelector('.cal-bar').textContent.split('Томск').length-1`),1);
+});
+scenario(49,'Visit absorbs matching idea but leaves unrelated ideas',async run=>{
+  assert.deepEqual(await run(`
+    VISITS_UI.mode='cal';ideas=[{noteId:80,clinic_id:7,from:v.date},{noteId:81,clinic_id:7,from:'2031-03-12'}];
+    await renderVisits();return [...document.querySelectorAll('.cal-bar[data-idea]')].map(e=>e.dataset.idea)`),['81']);
+});
+scenario(55,'Same trip merges clinics and keeps separate dates',async run=>{
+  assert.equal(await run(`
+    rows.push({...c,id:8,name:'Вторая'});plans.push({...v,noteId:43,clinic_id:8},{...v,noteId:44,date:'2031-03-20'});
+    await renderVisits();return document.querySelectorAll('#view .card[data-visit]').length`),2);
+});
+scenario(72,'Invalid stored manager cannot hide scheduled visits',async run=>{
+  assert.equal(await run("localStorage.setItem('visitsMgr','obsolete-filter');await renderVisits();return !!document.querySelector('#view [data-visit]')"),true);
+});
+scenario(64,'Participant shown once',async run=>{
+    assert.equal((await run("await renderVisits();return document.querySelector('#view [data-visit]').textContent")).split('Абрамов').length-1,1);
+  });
+scenario(75,'New visit starts with an empty date',async run=>{
+  assert.equal(await run(`
+    clinicDoctors=async()=>[];visitPlanOf=()=>v;
+    await openVisitModal({clinicId:7});return document.querySelector('#modal input[type=date]').value`),'');
+});
+scenario(79,'Plan reachable in mobile drawer',async run=>{
+  assert.ok(await run(`return !!document.querySelector('.drawer [data-view="plan"]')`));
+});
+scenario(88,'Changing section clears selected card',async run=>{
+  assert.deepEqual(await run(`
+    renderVisits=renderPeople=async()=>{};await render();
+    state.selId=7;document.body.classList.add('card-open');state.view='people';await render();
+    return [state.selId,document.body.classList.contains('card-open')]`),[null,false]);
+});
+scenario(90,'Cached clinics preserve linked ID and deletion flag',async run=>{
+  assert.deepEqual(await run(`
+    rcSet('t:clinics',[{id:7,linked_clinic_id:8,marked_del:true}]);
+    mergeClinicPrivate=async list=>list; const item=await readClinic(7);return [item.linkedClinicId,item.markedDel]`),[8,true]);
+});
+scenario(68,'Retry after load failure actually renders again',async run=>{
+  assert.equal(await run('let calls=0;render=async()=>calls++;refreshCounts=async()=>{};await retryLoad();return calls'),1);
+});
+const mobilePlan=`
+  state.view='plan';loadPlans=async()=>({7:100});
+  loadMonthlyAll=async()=>({7:[{year:new Date().getFullYear(),month:1,sale:20}]});
+  await renderPlan();`;
+scenario(94,'Mobile plan renders with filters',async run=>{
+  assert.ok(await run(mobilePlan+"return !!document.querySelector('#planFiltersBtn') && !!document.querySelector('.pl-card')"));
+});
+scenario(99,'Mobile plan explains calculation period',async run=>{
+  assert.ok(await run(mobilePlan+"return document.querySelector('.plan-note')?.textContent.includes(new Date().getFullYear())"));
+});
+scenario(78,'Clicking plan card background opens its sales',async run=>{
+  assert.equal(await run(mobilePlan+`
+    let opened;openSalesPopup=async id=>{opened=id};document.querySelector('.pl-card').click();return opened`),7);
+});
+scenario(60,'Dismissed visit cannot reopen on immediate redraw',async run=>{
+  assert.equal(await run(`
+    let opens=0;openVisitCard=()=>opens++;visitPlanOf=()=>v;
+    openModal('Visit','');closeModal();
+    await showHoverCard({dataset:{visitOpen:'42',id:'7'}},true);return opens`),0);
+});
+scenario(69,'Participant checkbox does not consume the form width',async run=>{
+  assert.ok(await run(`
+    openModal('Visit','<div class="field"><label class="vm-chk"><input type="checkbox">Test</label></div>');
+    const box=document.querySelector('#modal .vm-chk input');
+    return box.offsetWidth>0 && box.offsetWidth<box.parentNode.offsetWidth/2`));
+});
+scenario(84,'Visit details keep side padding',async run=>{
+  assert.ok(await run(`await openVisitCard(v);
+    return parseFloat(getComputedStyle(document.querySelector('#modal .detail-block')).paddingLeft)>0`));
+});
+scenario(67,'Restore action leaves space for clinic name',async run=>{
+  assert.ok(await run(`
+    loadControlExclusions=async()=>[7];await openCtrlExcluded();
+    const button=document.querySelector('[data-ctrl-back]');
+    return button.offsetWidth<button.closest('.list-row').offsetWidth*0.5 && document.querySelector('#modal .list-row-name').offsetWidth>0`));
+});
+scenario(95,'Plan grid retains vertical borders on desktop',async run=>{
+  assert.ok(await run(mobilePlan+`
+    const cell=document.querySelector('.plan-tbl tbody td');
+    return parseFloat(getComputedStyle(cell).borderRightWidth)>0`));
+},1440);
+for(const id of [93,102]) scenario(id,'Month statistics count overlapping days once in '+(id===93?'UTC':'Moscow'),async run=>{
+  assert.equal(await run(`
+    VISITS_UI.mode='cal';v.date='2031-02-28';v.dateTo='2031-03-03';
+    plans.push({...v,noteId:43,date:'2031-03-02',dateTo:'2031-03-04'});
+    await renderVisits();return [...document.querySelectorAll('.month-stat b')].at(-1)?.textContent`),'4');
+});
+scenario(87,'Settings hide global search controls',async run=>{
+  assert.ok(await run(`state.view='settings';renderSettings=()=>{};await render();
+    return document.body.classList.contains('myday-mode')`));
+});
+scenario(71,'My Day does not duplicate the ideas prompt',async run=>{
+  assert.ok(await run(`
+    state.view='myday';loadPlans=loadMonthlyAll=async()=>({});loadControlExclusions=async()=>[];
+    ideas=[{clinic_id:7,noteId:77,goal:'Доклад'}];await renderMyDay();
+    return !document.querySelector('#view').textContent.includes('Пора выбрать дату визита')`));
+});
+scenario(82,'Upcoming idea is visible before reminder',async run=>{
+  assert.ok(await run(`ideas=[{clinic_id:7,noteId:77,goal:'Доклад',title:'Доклад',remind:'2099-12-01'}];
+    await renderVisits();return document.querySelector('#view').textContent.includes('Доклад')`));
+});
+scenario(80,'Desktop plan opens reference clinic',async run=>{
+  assert.ok(await run(`c.kind='ref_gos';`+mobilePlan+`
+    let target;render=async()=>{if(state.view==='refgos')target=state.selId};
+    window.openClinicCardModal=async id=>{target=id};
+    document.querySelector('[data-plan-clinic]').click();await Promise.resolve();return target===7`));
+},1440);
+scenario(76,'Trip city is the primary location',async run=>{
+  assert.equal(await run("await renderVisits();return document.querySelector('#view [data-visit] .row-why b').textContent"),'Томск');
+});
+scenario(90,'Switching users clears the previous clinic cache',async run=>{
+  assert.equal(await run(`
+    if(typeof ensureCacheOwner==='function')ensureCacheOwner('first@example.invalid');rcSet('t:clinics',[c]);
+    if(typeof ensureCacheOwner==='function')ensureCacheOwner('second@example.invalid');return rcHas('t:clinics')`),false);
+});
+scenario(68,'A failed clinic link read is retried and pagination keeps row 1001',async run=>{
+  assert.deepEqual(await run(`
+    let failed=false;
+    mockDb.from=()=>({
+      select(){return this},order(){return this},
+      async range(start){
+        if(!failed){failed=true;return {error:{message:'unavailable'}}}
+        return {data:start?[{person_id:1001}]:Array.from({length:1000},(_,i)=>({person_id:i+1}))};
+      }
+    });
+    await listClinicLinks();const cached=rcHas('cpl');
+    const links=await listClinicLinks();return [cached,links.length,links.at(-1)?.person_id]`),[false,1001,1001]);
+});
+scenario(68,'Note feed recovers after temporary failure',async run=>{
+  assert.deepEqual(await run(`
+    let reads=0;
+    mockDb.from=()=>({
+      select(){return this},order(){return this},
+      async range(){
+        return ++reads===1?{error:{message:'unavailable'}}:{data:[{id:12,clinic_id:7,text:'Запись'}]};
+      }
+    });
+    await allNotesByClinic();
+    const cached=rcHas('nt:all');
+    const notes=await allNotesByClinic();
+    return [cached,notes[7]?.[0]?.id]`),[false,12]);
+});
