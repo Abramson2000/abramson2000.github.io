@@ -239,51 +239,88 @@ scenario(68,'Note feed recovers after temporary failure',async run=>{
     return [cached,notes[7]?.[0]?.id]`),[false,12]);
 });
 
-// ---- Этап 1 аудита: сохранение заметок (сценарии 201–202) ----
+// ---- Этап 1 аудита: сохранение заметок (сценарии 201–204) ----
+// Имитатор БД строгий: только таблица notes, только select/insert/update/delete;
+// любые другие таблицы или операции — исключение, тест падает.
 const fakeNotes = `
-  window.__notes = [];
-  window.__notesId = 0;
-  window.__fakeNotesDb = (table) => ({
-    select(){ let f=null; const o={eq(c,v){f=[c,v];return o;},order(){return o;},then(ok){let rows=__notes.slice();if(f)rows=rows.filter(r=>String(r[f[0]])===String(f[1]));ok({data:rows,error:null});}};return o;},
-    insert(row){ __notes.push(Object.assign({id:++__notesId},row,{created_at:'2026-01-0'+( __notesId+1 )+'T00:00:00Z'})); return {then(ok){ok({error:null});}}; },
-    update(row){ return {eq(c,v){const t=__notes.find(r=>String(r[c])===String(v));if(t)Object.assign(t,row);return {then(ok){ok({error:null});}};}}; },
-    delete(){ return {eq(c,v){__notes=__notes.filter(r=>String(r[c])!==String(v));return {then(ok){ok({error:null});}};}}; }
-  });
+  window.__notes = []; window.__notesId = 0; window.__dbLog = []; window.__lastInsert = null; window.__insertFail = false;
+  window.__fakeNotesDb = (table) => {
+    if (table !== 'notes') throw new Error('unexpected table: ' + table);
+    const done = (v) => ({ then(ok){ ok(v); } });
+    return {
+      select(){ __dbLog.push('notes.select'); let f=null;
+        const o={ eq(c,v){ f=[c,v]; return o; }, order(){ return o; },
+          then(ok){ let rows=__notes.slice(); if(f) rows=rows.filter(r=>String(r[f[0]])===String(f[1])); ok({data:rows, error:null}); } };
+        return o; },
+      insert(row){ __dbLog.push('notes.insert'); __lastInsert=row;
+        if (__insertFail) return done({error:{message:'boom'}});
+        __notes.push(Object.assign({id:++__notesId}, row, {created_at:'2026-01-01T00:00:00Z'}));
+        return done({error:null}); },
+      update(row){ __dbLog.push('notes.update');
+        return { eq(c,v){ const t=__notes.find(r=>String(r[c])===String(v)); if(t) Object.assign(t,row); return done({error:null}); } }; },
+      delete(){ __dbLog.push('notes.delete');
+        return { eq(c,v){ __notes=__notes.filter(r=>String(r[c])!==String(v)); return done({error:null}); } }; }
+    };
+  };
   window.__mountNotes = () => { const d=document.createElement('div'); d.innerHTML=notesBlock(c,true); document.body.appendChild(d); };
+  mockDb.auth.getUser=async()=>({data:{user:{email:'owner@crm.ru'}}});
+  window.__dbOverride=__fakeNotesDb;
 `;
-scenario(201,'Note editor saves new note to storage and shows it in feed',async(run,page)=>{
-  const out=await run(fakeNotes+`
-    __notes=[{id:1,clinic_id:7,text:'старая запись',created_at:'2026-01-01T00:00:00Z'}]; __notesId=1;
-    mockDb.auth.getUser=async()=>({data:{user:{email:'owner@crm.ru'}}});
-    window.__dbOverride=__fakeNotesDb; __mountNotes();
-    await fillNotesBlock(7);
-    openNoteEditor(7,null,'');
-    document.getElementById('neModalTa').value='Новая запись';
-    document.getElementById('neModalSave').click();
-    await new Promise(r=>setTimeout(r,80));
-    return {rows:__notes.map(n=>n.text), feed:(document.querySelector('#notesList')||{}).textContent||''};
+
+scenario(201,'Note: кнопка «＋ Добавить запись» открывает редактор, сохраняет и показывает запись в ленте',async(run,page)=>{
+  await run(fakeNotes+`
+    __notes=[{id:1,clinic_id:7,text:'старая запись',created_at:'2026-01-01T00:00:00Z'}]; __notesId=1; CURRENT_EMAIL='osechkina@crm.ru'; mockDb.auth.getUser=async()=>({data:{user:{email:'osechkina@crm.ru'}}});
+    __mountNotes(); await fillNotesBlock(7);
   `);
+  await page.click('#noteNew');
+  await page.waitForSelector('#neModalTa',{timeout:2000});
+  await page.fill('#neModalTa','Новая запись');
+  await page.click('#neModalSave');
+  await page.waitForFunction(()=>/Новая запись/.test((document.querySelector('#notesList')||{}).textContent||''),null,{timeout:3000});
+  const out=await page.evaluate(()=>({rows:__notes.map(n=>n.text), ins:__lastInsert, ops:__dbLog.slice()}));
   assert.deepEqual(out.rows,['старая запись','Новая запись']);
-  assert.match(out.feed,/Новая запись/);
+  assert.equal(out.ins.clinic_id,7); assert.equal(out.ins.text,'Новая запись');
+  assert.equal(out.ins.author_email,'osechkina@crm.ru');
+  assert.equal(out.ins.author_name,'Осечкина');
+  assert.ok(out.ops.includes('notes.insert'));
 });
-scenario(202,'Note editor updates and deletes an existing note',async(run,page)=>{
-  const out=await run(fakeNotes+`
+
+scenario(202,'Note: правка из ленты и удаление с подтверждением работают через UI',async(run,page)=>{
+  await run(fakeNotes+`
     __notes=[{id:1,clinic_id:7,text:'до правки',created_at:'2026-01-01T00:00:00Z'}]; __notesId=1;
-    mockDb.auth.getUser=async()=>({data:{user:{email:'owner@crm.ru'}}});
-    window.__dbOverride=__fakeNotesDb; __mountNotes();
-    await fillNotesBlock(7);
-    openNoteEditor(7,1,'до правки');
-    document.getElementById('neModalTa').value='после правки';
-    document.getElementById('neModalSave').click();
-    await new Promise(r=>setTimeout(r,80));
-    const afterEdit=__notes.map(n=>n.text);
-    window.confirm=()=>true;
-    openNoteEditor(7,1,'после правки');
-    document.getElementById('neModalDel').click();
-    await new Promise(r=>setTimeout(r,80));
-    return {afterEdit, afterDel:__notes.map(n=>n.text), feed:(document.querySelector('#notesList')||{}).textContent||''};
+    __mountNotes(); await fillNotesBlock(7);
   `);
-  assert.deepEqual(out.afterEdit,['после правки']);
-  assert.deepEqual(out.afterDel,[]);
-  assert.doesNotMatch(out.feed,/после правки/);
+  await page.click('[data-note-edit="1"]');
+  await page.waitForSelector('#neModalTa',{timeout:2000});
+  await page.fill('#neModalTa','после правки');
+  await page.click('#neModalSave');
+  await page.waitForFunction(()=>/после правки/.test((document.querySelector('#notesList')||{}).textContent||''),null,{timeout:3000});
+  assert.deepEqual(await page.evaluate(()=>__notes.map(n=>n.text)),['после правки']);
+  await page.click('[data-note-del="1"]');
+  await page.waitForSelector('#ndYes',{timeout:2000});
+  await page.click('#ndYes');
+  await page.waitForFunction(()=>!/после правки/.test((document.querySelector('#notesList')||{}).textContent||''),null,{timeout:3000});
+  assert.deepEqual(await page.evaluate(()=>__notes.map(n=>n.text)),[]);
+});
+
+scenario(203,'Note: отказ сервера не теряет введённый текст — окно остаётся открытым',async(run,page)=>{
+  await run(fakeNotes+`__notes=[]; __insertFail=true; __mountNotes(); await fillNotesBlock(7);`);
+  await page.click('#noteNew');
+  await page.waitForSelector('#neModalTa',{timeout:2000});
+  await page.fill('#neModalTa','важный текст');
+  await page.click('#neModalSave');
+  await page.waitForFunction(()=>!!document.getElementById('neModalTa'),null,{timeout:3000});
+  const out=await page.evaluate(()=>({txt:document.getElementById('neModalTa').value, n:__notes.length, log:__dbLog.slice()}));
+  assert.equal(out.txt,'важный текст'); assert.equal(out.n,0); assert.ok(out.log.includes('notes.insert'));
+});
+
+scenario(204,'Note: двойное нажатие «Сохранить» пишет одну запись',async(run,page)=>{
+  await run(fakeNotes+`__notes=[]; __mountNotes(); await fillNotesBlock(7);`);
+  await page.click('#noteNew');
+  await page.waitForSelector('#neModalTa',{timeout:2000});
+  await page.fill('#neModalTa','одна запись');
+  await page.evaluate(()=>{ const b=document.getElementById('neModalSave'); b.click(); b.click(); });
+  await page.waitForFunction(()=>document.getElementById('modal').classList.contains('hidden') && /одна запись/.test((document.querySelector('#notesList')||{}).textContent||''),null,{timeout:3000});
+  const out=await page.evaluate(()=>({n:__notes.length, inserts:__dbLog.filter(x=>x==='notes.insert').length}));
+  assert.equal(out.n,1); assert.equal(out.inserts,1);
 });
