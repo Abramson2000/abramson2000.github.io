@@ -380,14 +380,17 @@ const fakeAny = `
   window.__fakeDbAny = (table) => {
     const st = {f: [], single: false, mode: 'select', payload: null};
     const rows = () => (__DB[table] = __DB[table] || []);
+    const arr_includes = (arr, val) => (Array.isArray(arr) ? arr : []).some(x => String(x) === String(val));
     const match = (r) => st.f.every(([c, op, v]) => {
       if (op === 'eq') return String(r[c]) === String(v);
+      if (op === 'in') return arr_includes(v, r[c]);
       if (op === 'like') return String(r[c] == null ? '' : r[c]).toLowerCase().indexOf(String(v).replace(/%/g, '').toLowerCase()) === 0;
       return true;
     });
     const b = {
       select(){ __dbLog.push(table + '.select'); return b; },
       eq(c, v){ st.f.push([c, 'eq', v]); return b; },
+      in(c, arr){ st.f.push([c, 'in', arr]); return b; },
       like(c, v){ st.f.push([c, 'like', v]); return b; },
       order(){ return b; }, range(){ return b; }, limit(){ return b; },
       maybeSingle(){ st.single = true; return b; }, single(){ st.single = true; return b; },
@@ -684,3 +687,53 @@ scenario(613,'Строка визита не открывает карточку
     return pan.innerHTML.includes('sentinel') && pan.classList.contains('hidden');
   `),true);
 });
+
+
+// ---- Остаток этапа 1: D-041, D-042, D-046, D-047, D-048 ----
+// id 546 = D-046 (5.54.0): результат встречи — в общей ленте с меткой «встреча», отдельного блока-дубля нет; даты по местному времени.
+scenario(546,'Результат встречи: отдельного блока «Результаты встреч» нет, дата записи — по местному времени',async run=>{
+  assert.equal(await run(`return fmtDate('2026-11-06T22:30:00Z')`),'07.11.2026');   // 22:30 UTC = 01:30 МСК следующего дня
+  assert.equal(await run(`return typeof clinicResultsBlockHtml`),'undefined');      // отдельный блок убран
+});
+
+// id 548 = D-048 (5.57.0): результат встречи не пропадает из ленты карточки при холодном кэше.
+scenario(548,'Результат встречи виден в ленте карточки при холодном кэше (метка «встреча»)',async(run,page)=>{
+  await run(fakeAny+`
+    __resetDB({notes:[{id:1,clinic_id:7,text:'[[R]]{"v":42,"t":"Обсудили поставку","at":"2026-11-07T09:00:00.000Z","docs":[5]}',created_at:'2026-11-07T09:00:00Z'}]});
+    __notesId=1;
+    const d=document.createElement('div'); d.innerHTML=notesBlock(c,true); document.body.appendChild(d);
+    await fillNotesBlock(7);
+  `);
+  const txt=await page.evaluate(()=>document.querySelector('#notesList[data-cid="7"]').textContent);
+  assert.match(txt,/Обсудили поставку/);
+  assert.match(txt,/встреча/);
+});
+
+
+// id 542 = D-042 (5.29.0): напоминание о звонке из результата не перетирает отметку визита.
+scenario(542,'Напоминание о звонке из результата не перетирает отметку визита',async(run,page)=>{
+  await run(fakeAny+`__resetDB({clinic_private:[{clinic_id:7, manager:'Абрамов', action_type:'visit', next_contact:'2031-03-04'}]});
+    allPeopleList=async()=>[{id:5,full_name:'Иванов Иван'}];
+    doctorClinicFor=async()=>7;
+    window.__plan={noteId:42, date:'2031-03-04', clinic_id:7, city:'Томск'};
+    window.__clinic={id:7,name:'ТестЛПУ', manager:'Абрамов'};
+    if (openResultEditor.length>=5) await openResultEditor(__plan,{id:5,fullName:'Иванов Иван'},__clinic,null,[]);
+    else await openResultEditor(__plan,null,__clinic,[]);
+  `);
+  if (await page.$('#vrSearch')) {
+    await page.fill('#vrSearch','Иван');
+    await page.waitForSelector('.cp-item[data-pid="5"]',{timeout:3000});
+    await page.click('.cp-item[data-pid="5"]');
+  }
+  const taSel = (await page.$('#vrt')) ? '#vrt' : '#vmResText';
+  const btnSel = (await page.$('#vrSave')) ? '#vrSave' : '#vmResSave';
+  await page.fill(taSel,'Позвонить завтра, обсудить поставку');
+  await page.click(btnSel);
+  await page.waitForTimeout(600);
+  const pr=await page.evaluate(()=>(__DB.clinic_private||[]).find(x=>Number(x.clinic_id)===7)||{});
+  assert.equal(pr.action_type,'visit');
+  assert.equal(pr.next_contact,'2031-03-04');
+});
+
+
+
