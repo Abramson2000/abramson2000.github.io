@@ -366,3 +366,151 @@ scenario(204,'Note: двойное нажатие «Сохранить» пиш�
   const out=await page.evaluate(()=>({n:__notes.length, inserts:__dbLog.filter(x=>x==='notes.insert').length}));
   assert.equal(out.n,1); assert.equal(out.inserts,1);
 });
+
+
+
+// Универсальный фейк БД для UI-сценариев сохранения: таблицы в localStorage
+// (переживают перезагрузку страницы), цепочки select/eq/like/order/range/limit/
+// maybeSingle/single/insert/update/upsert/delete. Проверяет реальный путь записи.
+const fakeAny = `
+  window.__DB = JSON.parse(localStorage.getItem('fakeAnyDB') || 'null') || {notes: [], clinic_private: [], people: [], clinics: [], clinic_people: [], sales_monthly: [], dicts: []};
+  window.__dbLog = [];
+  window.__resetDB = (extra) => { window.__DB = Object.assign({notes: [], clinic_private: [], people: [], clinics: [], clinic_people: [], sales_monthly: [], dicts: []}, extra || {}); window.__notes = window.__DB.notes; window.__priv = window.__DB.clinic_private; localStorage.setItem('fakeAnyDB', JSON.stringify(window.__DB)); };
+  window.__persistDB = () => { try { localStorage.setItem('fakeAnyDB', JSON.stringify(window.__DB)); } catch (e) {} };
+  window.__fakeDbAny = (table) => {
+    const st = {f: [], single: false, mode: 'select', payload: null};
+    const rows = () => (__DB[table] = __DB[table] || []);
+    const match = (r) => st.f.every(([c, op, v]) => {
+      if (op === 'eq') return String(r[c]) === String(v);
+      if (op === 'like') return String(r[c] == null ? '' : r[c]).toLowerCase().indexOf(String(v).replace(/%/g, '').toLowerCase()) === 0;
+      return true;
+    });
+    const b = {
+      select(){ __dbLog.push(table + '.select'); return b; },
+      eq(c, v){ st.f.push([c, 'eq', v]); return b; },
+      like(c, v){ st.f.push([c, 'like', v]); return b; },
+      order(){ return b; }, range(){ return b; }, limit(){ return b; },
+      maybeSingle(){ st.single = true; return b; }, single(){ st.single = true; return b; },
+      insert(row){ st.mode = 'insert'; st.payload = row; __dbLog.push(table + '.insert'); return b; },
+      update(row){ st.mode = 'update'; st.payload = row; __dbLog.push(table + '.update'); return b; },
+      upsert(row){ st.mode = 'upsert'; st.payload = row; __dbLog.push(table + '.upsert'); return b; },
+      delete(){ st.mode = 'delete'; __dbLog.push(table + '.delete'); return b; },
+      then(ok){
+        let data = null;
+        const arr = rows();
+        if (st.mode === 'insert') {
+          const list = Array.isArray(st.payload) ? st.payload : [st.payload];
+          const ins = list.map((r) => { const id = (arr.reduce((m, x) => Math.max(m, x.id || 0), 0)) + 1; const row = Object.assign({id: id, created_at: '2026-01-01T00:00:00Z'}, r); arr.push(row); return row; });
+          data = st.single ? ins[0] : ins;
+        } else if (st.mode === 'update') {
+          arr.filter(match).forEach((r) => Object.assign(r, st.payload)); data = null;
+        } else if (st.mode === 'upsert') {
+          const list = Array.isArray(st.payload) ? st.payload : [st.payload];
+          list.forEach((p) => { const i = arr.findIndex((r) => r.clinic_id === p.clinic_id && p.clinic_id != null && table === 'clinic_private'); if (i >= 0) Object.assign(arr[i], p); else arr.push(Object.assign({}, p)); });
+          data = null;
+        } else if (st.mode === 'delete') {
+          for (let i = arr.length - 1; i >= 0; i--) if (match(arr[i])) arr.splice(i, 1);
+          data = null;
+        } else {
+          const list = arr.filter(match); data = st.single ? (list[0] || null) : list;
+        }
+        __persistDB();
+        ok({data: data, error: null, count: arr.length});
+      }
+    };
+    return b;
+  };
+  window.__dbOverride = window.__fakeDbAny;
+  window.__notes = window.__DB.notes; window.__priv = window.__DB.clinic_private;
+`;
+
+// ---- Этап 1 аудита: S1 — исторические дефекты (проверяются и на версии до исправления) ----
+// id 501 = D-035 (4.19.0): после сохранения визита на телефоне оставался card-open → белый экран.
+scenario(501,'Визит (S1): после сохранения на телефоне не остаётся card-open',async(run,page)=>{
+  await run(fakeAny+`
+    __resetDB();
+    state.view='visits';
+    document.body.classList.add('card-open');
+    state.selId=7;
+    await openVisitModal({clinicId:7});
+  `);
+  await page.waitForSelector('#vmSave',{timeout:3000});
+  await page.fill('#vmDate','2031-03-04');
+  await page.click('#vmSave');
+  await page.waitForFunction(()=>document.getElementById('modal').classList.contains('hidden'),null,{timeout:4000});
+  await page.waitForTimeout(200);
+  const out=await page.evaluate(()=>({cardOpen:document.body.classList.contains('card-open'),visits:__notes.filter(n=>String(n.text||'').startsWith('[[V]]')).length}));
+  assert.equal(out.cardOpen,false);                       // белого экрана больше нет
+  assert.equal(out.visits,1,'визит должен сохраниться одной записью [[V]]');
+});
+
+// id 545 = D-045a (5.52.0): двойное нажатие «Сохранить» в форме идеи писало дубль.
+scenario(545,'Идея (S1): двойное нажатие «Сохранить» пишет одну запись',async(run,page)=>{
+  await run(fakeAny+`__resetDB(); state.view='visits'; await openIdeaMonthModal(null,null);`);
+  await page.waitForSelector('#imSave',{timeout:3000});
+  await page.fill('#imCity','Иваново');
+  await page.fill('#imMonth','2031-05');
+  await page.evaluate(()=>{ const b=document.getElementById('imSave'); b.click(); b.click(); });
+  await page.waitForFunction(()=>document.getElementById('modal').classList.contains('hidden'),null,{timeout:4000});
+  await page.waitForTimeout(200);
+  const out=await page.evaluate(()=>__notes.filter(n=>String(n.text||'').startsWith('[[I]]')).length);
+  assert.equal(out,1);
+});
+
+
+// ---- Этап 1 аудита (п.7): сохранение через интерфейс + перезагрузка страницы ----
+// Фейк БД живёт в localStorage, поэтому после reload видно, дошло ли сохранение до базы.
+scenario(205,'Визит: сохранение через форму переживает перезагрузку',async(run,page)=>{
+  await run(fakeAny+`__resetDB(); state.view='visits'; await openVisitModal({clinicId:7});`);
+  await page.waitForSelector('#vmSave',{timeout:3000});
+  await page.fill('#vmDate','2031-03-04');
+  await page.click('#vmSave');
+  await page.waitForFunction(()=>document.getElementById('modal').classList.contains('hidden'),null,{timeout:4000});
+  await page.reload();
+  const dates=await run(fakeAny+`const list=await loadVisitPlans(); return list.map(p=>String(p.date).slice(0,10)).sort();`);
+  assert.deepEqual(dates,['2031-03-04']);
+});
+
+scenario(206,'Звонок: дата следующего контакта из карточки переживает перезагрузку',async(run,page)=>{
+  const now=new Date();
+  const iso=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  await run(fakeAny+`__resetDB({clinics:[{id:7,name:'ТестЛПУ',city:'Омск',kind:'hospital',manager:'Абрамов',tags:['Клей'],next_contact:null,situation:null,type:'ЛПУ'}]});
+    state.view='clinics'; document.body.classList.add('detail-mode');
+    const rowEl=document.createElement('div'); rowEl.dataset.id='7'; rowEl.dataset.kind='clinic';
+    await showHoverCard(rowEl,true);
+    await new Promise(r=>setTimeout(r,300));
+  `);
+  await page.waitForSelector('#hoverCard #cpNext',{state:'attached',timeout:3000});
+  await page.evaluate(()=>document.getElementById('cpNext').click());
+  await page.waitForSelector('.cal-pop [data-today]',{state:'attached',timeout:3000});
+  await page.evaluate(()=>document.querySelector('.cal-pop [data-today]').click());
+  await page.waitForTimeout(400);
+  await page.reload();
+  const v=await run(fakeAny+`const r=await sb.from('clinic_private').select('*').eq('clinic_id',7); return (r.data[0]||{}).next_contact||null;`);
+  assert.equal(v,iso);
+},1440);
+
+scenario(207,'Контакт: новый человек из карточки переживает перезагрузку',async(run,page)=>{
+  await run(fakeAny+`__resetDB(); state.view='clinics'; await openPersonForm(null,7);`);
+  await page.waitForSelector('#f_fullName',{timeout:3000});
+  await page.fill('#f_fullName','Иванов Иван Иванович');
+  await page.fill('#f_position','Врач-эндоскопист');
+  await page.click('#f_save');
+  await page.waitForFunction(()=>document.getElementById('modal').classList.contains('hidden'),null,{timeout:4000});
+  await page.reload();
+  const names=await run(fakeAny+`const r=await sb.from('people').select('*'); return r.data.map(p=>p.full_name);`);
+  assert.ok(names.includes('Иванов Иван Иванович'),'сохранённый человек должен остаться в базе после перезагрузки: '+JSON.stringify(names));
+});
+
+scenario(208,'Финансы: продажи из формы клиники переживают перезагрузку',async(run,page)=>{
+  await run(fakeAny+`__resetDB(); state.view='clinics';
+    c.type='ЛПУ'; c.region='Омская';
+    await openClinicForm(7);`);
+  await page.waitForSelector('#f_sales2026',{timeout:3000});
+  await page.fill('#f_sales2026','1234567');
+  await page.click('#f_save');
+  await page.waitForFunction(()=>document.getElementById('modal').classList.contains('hidden'),null,{timeout:4000});
+  await page.reload();
+  const v=await run(fakeAny+`const r=await sb.from('clinic_private').select('*').eq('clinic_id',7); return Number((r.data[0]||{}).sales_2026);`);
+  assert.equal(v,1234567);
+});

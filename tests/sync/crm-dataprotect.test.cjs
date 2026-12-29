@@ -184,3 +184,30 @@ test('частичная отправка очереди: уже отправл�
   const r2=await w.ctx.flushQueue(jwt('owner'));
   assert.equal(r2.ok,1);assert.equal(sh.queue.length,0);
 });
+
+// ---- S1: исторические дефекты кэша и обновления воркера ----
+test('D-038 (4.68.0): новая версия воркера перезагружает открытые вкладки на свежий код', async () => {
+  const sh = store(), w = makeWorker(sh);
+  const nav = [];
+  w.ctx.self.clients = {claim: async () => {}, matchAll: async () => [{url: base + 'index.html', postMessage() {}, navigate: async (u) => nav.push(u)}]};
+  await w.activate();
+  assert.deepEqual(nav, [base + 'index.html'], 'активация должна перезагрузить вкладку с приложением');
+});
+
+test('D-039 (4.72.0): пока открыта форма, активация нового воркера не перезагружает вкладку', async () => {
+  const sh = store(), w = makeWorker(sh);
+  const fl = await w.ctx.caches.open('crm-flags');
+  await fl.put('/busy', new Response(String(Date.now())));
+  const nav = [];
+  w.ctx.self.clients = {claim: async () => {}, matchAll: async () => [{url: base + 'index.html', postMessage() {}, navigate: async (u) => nav.push(u)}]};
+  await w.activate();
+  assert.deepEqual(nav, [], 'при открытой форме вкладку перезагружать нельзя — ввод потеряется');
+  // старая отметка (больше 5 минут) вкладку уже не держит
+  const w2 = makeWorker(sh);
+  const nav2 = [];
+  w2.ctx.self.clients = {claim: async () => {}, matchAll: async () => [{url: base + 'index.html', postMessage() {}, navigate: async (u) => nav2.push(u)}]};
+  const fl2 = await w2.ctx.caches.open('crm-flags');
+  await fl2.put('/busy', new Response(String(Date.now() - 6 * 60 * 1000)));
+  await w2.activate();
+  assert.deepEqual(nav2, [base + 'index.html'], 'просроченная отметка формы не должна блокировать перезагрузку');
+});
