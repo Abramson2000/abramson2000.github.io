@@ -514,3 +514,173 @@ scenario(208,'Финансы: продажи из формы клиники пе
   const v=await run(fakeAny+`const r=await sb.from('clinic_private').select('*').eq('clinic_id',7); return Number((r.data[0]||{}).sales_2026);`);
   assert.equal(v,1234567);
 });
+
+// ---- Этап 1 аудита: оставшиеся дефекты реестра (601–612) ----
+
+// id 601 = D-034 (4.14.1): служебные записи визитов/идей не попадают в ленту комментариев.
+scenario(601,'Лента заметок: служебная запись визита не попадает в комментарии',async(run)=>{
+  await run(fakeNotes+`
+    __notes=[{id:1,clinic_id:7,text:'[[V]]{"date":"2031-03-04"}',created_at:'2026-01-01T00:00:00Z'},
+             {id:2,clinic_id:7,text:'Обычная запись',created_at:'2026-01-02T00:00:00Z'}];
+    __notesId=2; __mountNotes(); await fillNotesBlock(7);
+  `);
+  const txt=await run(`return document.querySelector('#notesList[data-cid="7"]').textContent`);
+  assert.ok(txt.includes('Обычная запись'));
+  assert.ok(!txt.includes('[[V]]'));
+});
+
+// id 602 = D-036 (4.63.0): фильтр визитов только в памяти, чужой сохранённый не прячет визиты.
+scenario(602,'Фильтр визитов не сохраняется между входами — чужой фильтр не прячет визиты',async(run)=>{
+  assert.equal(await run(`
+    localStorage.setItem('visitsMgr','Мазаева');
+    await renderVisits();
+    return document.querySelectorAll('#view [data-visit]').length`),1);
+  assert.equal(await run(`return localStorage.getItem('visitsMgr')`),null);
+});
+
+// id 603 = D-040 (5.14.0): при правке визита без клиники прежняя привязка сохраняется.
+scenario(603,'Визит: правка без названия клиники не теряет прежнюю привязку',async(run,page)=>{
+  await run(fakeAny+`__resetDB({notes:[{id:42, clinic_id:7, text:'[[V]]{}'}]});
+    clinicDoctors=async()=>[];
+    state.view='visits';
+    v.kind='Конференция';
+    await openVisitModal({clinicId:7, plan:v});`);
+  await page.fill('#vmClinicName','');
+  await page.click('#vmSave');
+  await page.waitForFunction(()=>document.getElementById('modal').classList.contains('hidden'),null,{timeout:4000});
+  const cid=await page.evaluate(()=>__DB.notes.find(n=>n.id===42).clinic_id);
+  assert.equal(cid,7);
+});
+
+// id 605 = D-043 (5.36.0): дубль клиники по названию и городу не создаётся.
+scenario(605,'Новая клиника: дубль по названию и городу не создаётся',async(run,page)=>{
+  await run(fakeAny+`
+    __resetDB({clinics:[{id:7,name:'ТестЛПУ',city:'Омск',region:'Омская',manager:'Абрамов',kind:'hospital'}]});
+    datalistOptions=async()=>''; mgrOptionsHtml=async()=>''; myManager=()=>'';
+    render=async()=>{}; updateFiltersUI=()=>{}; refreshCounts=async()=>{};
+    window.__opened=null; openClinicCardModal=async id=>{__opened=id};
+    await openNewClinicForm();
+  `);
+  await page.fill('#nc_name','ТестЛПУ');
+  await page.fill('#nc_region','Омская');
+  await page.fill('#nc_city','Омск');
+  await page.click('#nc_save');
+  await page.waitForTimeout(300);
+  const out=await page.evaluate(()=>({count:__DB.clinics.length, opened:__opened}));
+  assert.equal(out.count,1);
+  assert.equal(out.opened,7);
+});
+
+// id 606 = D-044 (5.38.0): закрытие окна не оставляет card-open при пустой панели.
+scenario(606,'После закрытия окна визита не остаётся белого экрана (card-open снимается)',async(run)=>{
+  assert.equal(await run(`
+    document.body.classList.add('card-open');
+    state.selId=7;
+    const pan=document.getElementById('hoverCard');
+    pan.classList.add('hidden'); pan.innerHTML='';
+    closeModal();
+    await new Promise(r=>setTimeout(r,80));
+    return document.body.classList.contains('card-open')`),false);
+});
+
+// id 607 = D-045b (5.52.0): ошибка загрузки продаж не выглядит пустым списком.
+scenario(607,'Ошибка загрузки продаж клиник показывается сообщением, а не пустым списком',async(run)=>{
+  assert.equal(await run(`
+    const err={data:null,error:{message:'unavailable'}};
+    const q={select(){return q},order(){return q},range(){return Promise.resolve(err)},
+      then(ok){ok(err)}};
+    mockDb.from=()=>q;
+    await mergeClinicPrivate([c]);
+    await new Promise(r=>setTimeout(r,80));
+    const el=document.getElementById('loadAlert');
+    return !!(el && !el.classList.contains('hidden') && /Не удалось загрузить/.test(el.textContent));
+  `),true);
+});
+
+// id 608 = D-045c (5.52.0): clinic_private читается постранично, строка 1001 не теряется.
+scenario(608,'Продажи клиник загружаются постранично — строка 1001 не теряется',async(run)=>{
+  assert.equal(await run(`
+    const page0=Array.from({length:1000},(_,i)=>({clinic_id:i+1,sales_2026:1}));
+    const q={select(){return q},order(){return q},
+      range(a){return Promise.resolve({data:a?[{clinic_id:1001,sales_2026:777}]:page0,error:null})},
+      then(ok){ok({data:page0,error:null})}};
+    mockDb.from=()=>q;
+    const merged=await mergeClinicPrivate([{id:1001,name:'Далеко'}]);
+    return merged[0].sales_2026;
+  `),777);
+});
+
+// id 609 = D-049 (4.55.0): визит сегодня в «Сегодня», закончившийся уходит.
+scenario(609,'Визит сегодня стоит в «Сегодня», закончившийся уходит из «Моего дня»',async(run)=>{
+  const out=await run(`
+    const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const now=new Date(); const today=fmt(now); const y=new Date(now); y.setDate(y.getDate()-1); const yest=fmt(y);
+    const c1=Object.assign({},c,{id:7,name:'Сегодняшняя',actionType:'visit',next_contact:yest});
+    const c2=Object.assign({},c,{id:8,name:'Прошедшая',actionType:'visit',next_contact:today});
+    rows=[c1,c2];
+    visitPlansMap={7:{date:today,dateTo:today},8:{date:yest,dateTo:yest}};
+    state.view='myday';
+    loadVisitMeta=async()=>({}); loadVisitIdeas=async()=>[];
+    loadMonthlyAll=async()=>({}); loadControlExclusions=async()=>[]; loadPlans=async()=>({});
+    await renderMyDay();
+    const card=document.querySelector('#view [data-id="7"]');
+    let n=card?.closest('.list'), sec='';
+    while(n){ if(n.classList&&n.classList.contains('md-sec')){sec=n.textContent;break;} n=n.previousElementSibling; }
+    return [/Сегодня|Визиты сегодня/.test(sec),document.getElementById('view').textContent.includes('Прошедшая')];
+  `);
+  assert.deepEqual(out,[true,false]);
+});
+
+// id 610 = D-050a (5.40.0): в «Деньгах» при «Все» видна разбивка Boston/HugeMed.
+scenario(610,'В «Деньгах» при «Все» видна разбивка Boston/HugeMed',async(run)=>{
+  assert.equal(await run(`
+    state.view='money'; state.moneySource='both'; state.moneyYear=null;
+    listClinics=async()=>[c];
+    moneyVal=()=>100; curYearSales=()=>60; curYearHM=()=>40;
+    await renderMoney();
+    const t=document.querySelector('#view .money-split').textContent;
+    return t.includes('Boston') && t.includes('HugeMed');
+  `),true);
+});
+
+// id 611 = D-050b (5.40.0): результат визита находится, даже если записан в клинику врача.
+scenario(611,'Результат визита находится, даже если записан в клинику врача',async(run)=>{
+  const out=await run(`
+    let rows=[{id:5,clinic_id:8,text:'[[R]]'+JSON.stringify({v:42,d:101,t:'Найдено',at:'2026-01-01'})}];
+    const q={select(){return q},eq(c,v){rows=rows.filter(r=>String(r[c])===String(v));return q},
+      like(){return q},limit(){return q},then(ok){ok({data:rows,error:null})}};
+    mockDb.from=()=>q;
+    const m=await loadVisitResults(7,42);
+    return [Object.keys(m),m['42:101']?.text||''];
+  `);
+  assert.deepEqual(out,[['42:101'],'Найдено']);
+});
+
+// id 612 = D-051 (4.71.0): в карточке визита у врача его собственная клиника.
+scenario(612,'В карточке визита у врача показана его собственная клиника',async(run,page)=>{
+  await run(`
+    v.people=[101];
+    allPeopleList=async()=>[{id:101,full_name:'Врач Чужой',position:'Уролог',phone:''}];
+    getClinic=async()=>rows[0];
+    mockDb.from=(t)=>{
+      if(t==='clinic_people') return {select(){return this},in(){return Promise.resolve({data:[{person_id:101,clinic_id:8}],error:null})}};
+      if(t==='clinics') return {select(){return this},in(){return Promise.resolve({data:[{id:8,name:'Своя Клиника',city:'Казань'}],error:null})}};
+      throw new Error('unexpected '+t);
+    };
+    await openVisitCard(v);
+  `);
+  const text=await page.evaluate(()=>document.querySelector('#modal .vm-doc-clinics')?.textContent||'');
+  assert.ok(text.includes('Своя Клиника'));
+  assert.ok(!text.includes('ТестЛПУ'));
+});
+
+// id 613 = D-037 (4.67.0): строка визита не открывает карточку клиники по битому id.
+scenario(613,'Строка визита не открывает карточку клиники (битый id не уходит в запрос)',async(run)=>{
+  assert.equal(await run(`
+    const pan=document.getElementById('hoverCard');
+    pan.innerHTML='<div id="sentinel">x</div>'; pan.classList.add('hidden');
+    const row=document.createElement('div'); row.setAttribute('data-visit',''); row.dataset.kind='clinic';
+    await showHoverCard(row,true);
+    return pan.innerHTML.includes('sentinel') && pan.classList.contains('hidden');
+  `),true);
+});
