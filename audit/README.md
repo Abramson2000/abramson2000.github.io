@@ -84,7 +84,7 @@ cd .github/crm && npm ci --ignore-scripts && npm run check && npm test
 3. **Интеграционный тест** `.github/crm/app.integration.test.js`: настоящее приложение (реальный index.html + его sw.js через importScripts + настоящий IndexedDB в Chromium). Сценарий: онлайн-загрузка → сеть пропала → сохранение заметки через интерфейс (`#noteNew` → `#neModalTa` → `#neModalSave`) → очередь IndexedDB → закрытие страницы → открытие → очередь жива → возврат сети → приложение САМО отправляет очередь по событию `online` (тест flush не вызывает). Сделано без подмены dbDo; сеть Supabase имитирует обёртка над fetch в воркере.
    Флейк, найденный при отладке: приложение регистрирует `sw.js?v=offline-safe-24`; регистрация другого URL (без ?v=) в тесте создавала «новую версию» воркера, `activate` перезагружал вкладку и стирал открытую карточку. Тест регистрирует тот же URL.
    Проверено вручную: снятие `offFlush` и переименование команды `flush` тест ловит.
-4. **`audit/mutations.mjs`** переписан: явный TAP (`--test-reporter=tap`), обязательный зелёный baseline (33 node + 48 browser), проверяются коды выхода, таймауты, число выполненных тестов (равно baseline), применение шаблона (все вхождения; сейчас 1..N), восстановление файла (sha). `SKIP` обязательной мутации = код выхода 1. В набор включены `dataprotect.test.js` и `app.integration.test.js`. Добавлены мутации: `note-update-id1`, `note-delete-id1`, `note-error-closes-modal`, `offflush-off`, `flush-command-renamed`, `online-handler-off`. Итог: **18/18 поймано**.
+4. **`audit/mutations.mjs`** переписан: явный TAP (`--test-reporter=tap`), обязательный зелёный baseline (35 node + 48 browser), проверяются коды выхода, таймауты, число выполненных тестов (равно baseline), применение шаблона (все вхождения; сейчас 1..N), восстановление файла (sha). `SKIP` обязательной мутации = код выхода 1. В набор включены `dataprotect.test.js` и `app.integration.test.js`. Добавлены мутации: `note-update-id1`, `note-delete-id1`, `note-error-closes-modal`, `offflush-off`, `flush-command-renamed`, `online-handler-off`. Итог: **18/18 поймано**.
    В `dataprotect.test.js` добавлен таймаут ожидания ответа воркера (8 с) — иначе мутация с переименованным flush вешала процесс на 5 минут.
 5. **S1 закрыты историческими тестами** (падают на родителе исправления, проходят на исправлении и в текущей версии):
    - D-035 (4.19.0): `ui`/id 501 — `card-open` после сохранения визита на телефоне;
@@ -102,6 +102,6 @@ cd .github/crm && npm ci --ignore-scripts && npm run check && npm test
 ### Актуальные цифры прогонов (29.12)
 
 - node: **35/35** (33 старых + 2 SW-теста S1);
-- браузер: **48/48** (ui.test.js 44: 40 старых + 202/203/204/501/545/205/206/207/208… фактически 44 сценария, dataprotect 1, app.integration 1);
+- браузер: **48/48** (ui.test.js 46, dataprotect.test.js 1, app.integration.test.js 1);
 - `npm run check` — чисто;
 - мутации: **18/18** (`node audit/mutations.mjs --ui`).
