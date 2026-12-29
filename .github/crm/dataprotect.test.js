@@ -52,7 +52,7 @@ const qinfo = (pg) => pg.evaluate(() => new Promise((res) => {
 }));
 const netMode = (pg, mode) => pg.evaluate((m) => navigator.serviceWorker.controller.postMessage({type: 'net', mode: m}), mode);
 
-test('настоящий SW + IndexedDB: офлайн-правка переживает закрытие страницы и уходит при сети', async () => {
+test('настоящий SW + IndexedDB: офлайн-правка переживает закрытие страницы и уходит при сети', {timeout: 30000}, async () => {
   const srv = await startServer();
   const base = 'http://127.0.0.1:' + srv.address().port;
   const browser = await chromium.launch({executablePath: process.env.CHROME});
@@ -84,7 +84,9 @@ test('настоящий SW + IndexedDB: офлайн-правка пережи�
       const ch = new MessageChannel();
       navigator.serviceWorker.controller.postMessage({type: 'flush', authorization: t}, [ch.port1]);
       ch.port2.onmessage = (e) => res(e.data);
+      setTimeout(() => res({ok: 0, left: -1, timeout: true}), 8000);   // воркер молчит — тест не должен висеть
     }), jwt);
+    assert.equal(res.timeout, undefined, 'воркер не ответил на flush за 8 с');
     assert.equal(res.ok, 1); assert.equal(res.left, 0);
     assert.equal(await qinfo(page2), 0);
     const seen = await page2.evaluate(() => new Promise((res) => {

@@ -263,6 +263,7 @@ const fakeNotes = `
     };
   };
   window.__mountNotes = () => { const d=document.createElement('div'); d.innerHTML=notesBlock(c,true); document.body.appendChild(d); };
+  window.__mountNotesFor = (cl) => { const d=document.createElement('div'); d.innerHTML=notesBlock(cl,true); document.body.appendChild(d); };
   mockDb.auth.getUser=async()=>({data:{user:{email:'owner@crm.ru'}}});
   window.__dbOverride=__fakeNotesDb;
 `;
@@ -285,33 +286,74 @@ scenario(201,'Note: кнопка «＋ Добавить запись» откр�
   assert.ok(out.ops.includes('notes.insert'));
 });
 
-scenario(202,'Note: правка из ленты и удаление с подтверждением работают через UI',async(run,page)=>{
+scenario(202,'Note: правка и удаление адресуют именно выбранную заметку своей клиники',async(run,page)=>{
+  // Несколько заметок с разными id и две клиники: мутация «id=1 всегда» больше не выживает.
   await run(fakeNotes+`
-    __notes=[{id:1,clinic_id:7,text:'до правки',created_at:'2026-01-01T00:00:00Z'}]; __notesId=1;
-    __mountNotes(); await fillNotesBlock(7);
+    __notes=[{id:1,clinic_id:7,text:'первая',created_at:'2026-01-01T00:00:00Z'},
+             {id:2,clinic_id:7,text:'вторая',created_at:'2026-01-02T00:00:00Z'},
+             {id:3,clinic_id:8,text:'чужая',created_at:'2026-01-03T00:00:00Z'}];
+    __notesId=3; window.c8=Object.assign({},c,{id:8,name:'Вторая'});
+    __mountNotes(); __mountNotesFor(c8);
+    await fillNotesBlock(7); await fillNotesBlock(8);
   `);
-  await page.click('[data-note-edit="1"]');
+  // 1) правим ВТОРУЮ заметку клиники 7 — первая и чужая не должны измениться
+  await page.click('#notesList[data-cid="7"] [data-note-edit="2"]');
   await page.waitForSelector('#neModalTa',{timeout:2000});
-  await page.fill('#neModalTa','после правки');
+  await page.fill('#neModalTa','вторая после правки');
   await page.click('#neModalSave');
-  await page.waitForFunction(()=>/после правки/.test((document.querySelector('#notesList')||{}).textContent||''),null,{timeout:3000});
-  assert.deepEqual(await page.evaluate(()=>__notes.map(n=>n.text)),['после правки']);
-  await page.click('[data-note-del="1"]');
+  await page.waitForFunction(()=>/вторая после правки/.test(document.querySelector('#notesList[data-cid="7"]').textContent||''),null,{timeout:3000});
+  let st=await page.evaluate(()=>({rows:__notes.map(n=>[n.id,n.clinic_id,n.text]), feed7:document.querySelector('#notesList[data-cid="7"]').textContent, feed8:document.querySelector('#notesList[data-cid="8"]').textContent}));
+  assert.deepEqual(st.rows,[[1,7,'первая'],[2,7,'вторая после правки'],[3,8,'чужая']]);
+  assert.ok(/первая/.test(st.feed7) && /вторая после правки/.test(st.feed7));
+  assert.ok(/чужая/.test(st.feed8) && !/после правки/.test(st.feed8));
+  // 2) правим заметку 3 (клиника 8) — она своя, клиника не меняется
+  await page.click('#notesList[data-cid="8"] [data-note-edit="3"]');
+  await page.waitForSelector('#neModalTa',{timeout:2000});
+  await page.fill('#neModalTa','чужая после правки');
+  await page.click('#neModalSave');
+  await page.waitForFunction(()=>/чужая после правки/.test(document.querySelector('#notesList[data-cid="8"]').textContent||''),null,{timeout:3000});
+  st=await page.evaluate(()=>__notes.map(n=>[n.id,n.clinic_id,n.text]));
+  assert.deepEqual(st,[[1,7,'первая'],[2,7,'вторая после правки'],[3,8,'чужая после правки']]);
+  // 3) удаляем ПЕРВУЮ заметку клиники 7 — вторая и чужая остаются
+  await page.click('#notesList[data-cid="7"] [data-note-del="1"]');
   await page.waitForSelector('#ndYes',{timeout:2000});
   await page.click('#ndYes');
-  await page.waitForFunction(()=>!/после правки/.test((document.querySelector('#notesList')||{}).textContent||''),null,{timeout:3000});
-  assert.deepEqual(await page.evaluate(()=>__notes.map(n=>n.text)),[]);
+  await page.waitForFunction(()=>!/первая/.test(document.querySelector('#notesList[data-cid="7"]').textContent||''),null,{timeout:3000});
+  st=await page.evaluate(()=>({rows:__notes.map(n=>n.id), feed7:document.querySelector('#notesList[data-cid="7"]').textContent, feed8:document.querySelector('#notesList[data-cid="8"]').textContent}));
+  assert.deepEqual(st.rows,[2,3]);
+  assert.ok(/вторая после правки/.test(st.feed7) && /чужая после правки/.test(st.feed8));
+  // 4) удаляем ВТОРУЮ (не первую) — оставшаяся заметка 3 на месте
+  await page.click('#notesList[data-cid="7"] [data-note-del="2"]');
+  await page.waitForSelector('#ndYes',{timeout:2000});
+  await page.click('#ndYes');
+  await page.waitForFunction(()=>!/вторая после правки/.test(document.querySelector('#notesList[data-cid="7"]').textContent||''),null,{timeout:3000});
+  st=await page.evaluate(()=>({rows:__notes.map(n=>n.id), feed8:document.querySelector('#notesList[data-cid="8"]').textContent}));
+  assert.deepEqual(st.rows,[3]);
+  assert.ok(/чужая после правки/.test(st.feed8));
 });
 
-scenario(203,'Note: отказ сервера не теряет введённый текст — окно остаётся открытым',async(run,page)=>{
+scenario(203,'Note: отказ сервера не теряет текст, редактор виден, повтор сохранения проходит',async(run,page)=>{
   await run(fakeNotes+`__notes=[]; __insertFail=true; __mountNotes(); await fillNotesBlock(7);`);
   await page.click('#noteNew');
   await page.waitForSelector('#neModalTa',{timeout:2000});
   await page.fill('#neModalTa','важный текст');
   await page.click('#neModalSave');
-  await page.waitForFunction(()=>!!document.getElementById('neModalTa'),null,{timeout:3000});
-  const out=await page.evaluate(()=>({txt:document.getElementById('neModalTa').value, n:__notes.length, log:__dbLog.slice()}));
-  assert.equal(out.txt,'важный текст'); assert.equal(out.n,0); assert.ok(out.log.includes('notes.insert'));
+  await page.waitForFunction(()=>!!document.getElementById('neModalTa') && !document.getElementById('neModalSave').disabled,null,{timeout:3000});
+  let out=await page.evaluate(()=>{const ta=document.getElementById('neModalTa'); const b=document.getElementById('neModalSave');
+    return {txt:ta.value, visible:ta.getClientRects().length>0, btnDisabled:b.disabled, btnVisible:b.getClientRects().length>0, n:__notes.length, log:__dbLog.slice()};});
+  assert.equal(out.txt,'важный текст');          // текст на месте
+  assert.equal(out.visible,true);                   // редактор не скрыт после ошибки
+  assert.equal(out.btnVisible,true);
+  assert.equal(out.btnDisabled,false);              // можно повторить сохранение
+  assert.equal(out.n,0); assert.ok(out.log.includes('notes.insert'));
+  // сеть вернулась — то же окно с тем же текстом сохраняется повторным нажатием
+  await page.evaluate(()=>{__insertFail=false;});
+  await page.click('#neModalSave');
+  await page.waitForFunction(()=>/важный текст/.test((document.querySelector('#notesList')||{}).textContent||'') && document.getElementById('modal').classList.contains('hidden'),null,{timeout:3000});
+  out=await page.evaluate(()=>({rows:__notes.map(n=>n.text), inserts:__dbLog.filter(x=>x==='notes.insert').length, modalClosed:document.getElementById('modal').classList.contains('hidden')}));
+  assert.deepEqual(out.rows,['важный текст']);
+  assert.equal(out.inserts,2);                      // первая попытка + успешный повтор
+  assert.equal(out.modalClosed,true);
 });
 
 scenario(204,'Note: двойное нажатие «Сохранить» пишет одну запись',async(run,page)=>{
