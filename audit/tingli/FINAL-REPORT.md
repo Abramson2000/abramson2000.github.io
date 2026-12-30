@@ -83,3 +83,21 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory . &
 CHROME="$HOME/Library/Caches/ms-playwright/chromium-1254/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing" node tingli/tools/offline-browser-check.cjs
 CHROME=... node tingli/tools/interface-check.cjs
 ```
+
+---
+
+## Доработка по независимой проверке (d050c41 → эта ветка)
+
+Все 4 независимых теста из `Tingli-6.144.0-review.zip` (положены в `tests/sync/tingli-independent.test.cjs`) теперь проходят.
+
+1. **Повреждённые данные не распространяются.** `reconcile` проверяет валидность JSON структурированных ключей ДО всех коротких выходов (`remote === base` и др.): битый локальный не уходит в облако, битый облачный не ложится на устройство; испорчены обе стороны — берётся целый базовый снимок. Простые текстовые ключи (ответы ДЗ `tingli-hw-u-p-i`, сроки `tingli-due-u-p`) JSON не обязаны. Воркер (`/api/sync` POST) отклоняет 400 «bad value json» битый JSON по структурированным ключам. Тесты: 4 независимых + `tingli-backup-restore`.
+2. **Первое подключение без базового снимка.** Если ответы ДЗ различаются, облачный ответ остаётся, оба варианта пишутся в журнал `tingli-conflicts-v2` (не молчаливая перезапись). Тест: независимый №2 + «written to the conflict journal with both versions».
+3. **Перенос + независимая правка материала.** В `mergeScheduleConflict`, если переносили обе стороны, поля переноса (`date/time/movedFrom`) берутся одним блоком у записи с большим `upd`, а остальные поля (материал, заметка, статус) объединяются через threeWay. Тест: независимый №3 (оба порядка) — материал сохраняется.
+4. **Целостность скачанных файлов.** В `sw.js` перед кэшированием проверяются размер (`bytes`) и git-blob SHA-1 содержимого (`revision` из манифеста). Подменённый файл (HTTP 200, 12 байт) не принимается: `failed`, `ready:false`. Тест: `a tampered media file is rejected…`; стенд пересчитывает ревизии под свои синтетические тела по-настоящему. Браузерная проверка с реальными файлами: precache 484/484, failed 0, `ready:true`, офлайн — 436 media, `verify` 484/484.
+5. **HSK 2–3.** Клиент `offline.5.95.2.js`: для имён `hsk23/…` URL теперь `./media/hsk23/…` (и в статусе, и при отдельной загрузке урока). Тест: urls/манифест; в Chromium после полной загрузки `unitDlState(335)` = `{done:3,total:3,outdated:0}` (было `unknown, 0/3`).
+6. **Новые мутации** (всего 11): `journal-write-off`, `restore-lesson-off`, `integrity-off` — добавлены и пойманы; тесты для них: журнал конфликтов (приложение) и возврат занятия.
+7. **Возврат одного занятия из журнала конфликтов.** Новый `tingli/conflicts-restore.js` (чистые функции: `diffLessons`, `restoreLesson`, `restoreVersion`), в `sync-check.html` для расписания показываются различающиеся занятия с кнопками «взять из этого устройства / из облака» — меняется только это занятие, остальные не откатываются. Тесты: `tingli-conflicts-restore.test.cjs` (4 шт.).
+8. **Node 24.** `mutations.mjs` запускает тесты с `--test-reporter=tap`.
+9. **CI.** В джоб `tingli` добавлены `build-offline-manifest.mjs --check` и новый `tingli/tools/verify-manifest.mjs` (размеры и ревизии: 239 внешних через GitHub API, 197 локальных с диска; bad 0).
+
+Тесты после доработки: `sync.test.cjs` 21, Тингли — 22 (офлайн) + 5 (восстановление) + 4 (возврат из журнала) + 9 (история) + 4 (независимые) + 10 (сохранность) + 3 (личные) + 4 (счётчики) + 9 (письменные) = 70; итого 91/91. Мутации 11/11. Манифест: shell 48 + media 436 = 484 файла.

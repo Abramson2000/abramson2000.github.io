@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   "./index.html",
   "./sync-check.html",
   "./sync-check.js?v=2",
+  "./conflicts-restore.js?v=6.144.0",
   "./sync-transport.5.67.0.js",
   "./manifest.json",
   "./sync-core.js?v=5.64.0",
@@ -84,7 +85,24 @@ async function put(cache, key, response, revision, heartbeat) {
   if (!response || !response.ok || response.status === 206) throw Error('Файл получен не полностью');
   await cache.put(key, await cleanResponse(response, revision, heartbeat));
 }
-async function downloadAsset(cache, key, url, revision, progress) {
+// Целостность: размер и git-blob SHA-1 содержимого (та же ревизия, что в манифесте).
+// Битый или подменённый файл в кэш не попадает — иначе интерфейс говорил бы «готово».
+async function sha1Hex(buffer) {
+  const digest = await crypto.subtle.digest('SHA-1', buffer);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function verifyAsset(response, revision, bytes) {
+  if (!revision) return;
+  const buf = await response.arrayBuffer();
+  if (bytes && buf.byteLength !== bytes) throw Error('Размер файла не совпал с манифестом');
+  const content = new Uint8Array(buf);
+  const head = new TextEncoder().encode('blob ' + content.byteLength + '\0');
+  const all = new Uint8Array(head.length + content.byteLength);
+  all.set(head, 0); all.set(content, head.length);
+  const hex = await sha1Hex(all.buffer);
+  if (hex !== revision) throw Error('Файл повреждён: ревизия не совпала');
+}
+async function downloadAsset(cache, key, url, revision, progress, bytes) {
   const controller = new AbortController(); let timer;
   const heartbeat = () => {
     clearTimeout(timer); timer = setTimeout(() => controller.abort(), 30000);
@@ -93,6 +111,8 @@ async function downloadAsset(cache, key, url, revision, progress) {
   heartbeat();
   try {
     const response = await fetch(url, { cache: 'reload', signal: controller.signal });
+    if (!response || !response.ok || response.status === 206) throw Error('Файл получен не полностью');
+    if (revision) await verifyAsset(response.clone(), revision, bytes);
     await put(cache, key, response, revision, heartbeat);
   } finally { clearTimeout(timer); }
 }
@@ -284,7 +304,7 @@ async function runDownload(selected, notify) {
         try {
           const url = item.shell ? item.url : canonical(item.url) + '?offline=' + item.revision;
           await downloadAsset(cache, key, url, item.revision,
-            () => notify({ type: 'progress', done, total: tasks.length, failed: failed.length }));
+            () => notify({ type: 'progress', done, total: tasks.length, failed: failed.length }), item.bytes);
           success = !!(await cache.match(key));
         } catch (_) {}
       }

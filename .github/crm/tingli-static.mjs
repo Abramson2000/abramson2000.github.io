@@ -21,8 +21,10 @@ const RULES = {'no-dupe-keys': 'error', 'no-duplicate-case': 'error', 'no-unreac
 const KNOWN = {'no-dupe-keys': 35, 'no-func-assign': 1};
 
 const lint = new Linter();
+const OFFLINE_JS = /<script src="(offline\.[^"?]+\.js)/.exec(html)[1];
 const files = [['tingli/index.html (inline)', inline, 'script'], ['tingli/sw.js', read('tingli/sw.js'), 'script'],
-  ['tingli/sync-core.js', read('tingli/sync-core.js'), 'script'], ['tingli/sync-check.js', read('tingli/sync-check.js'), 'script']];
+  ['tingli/sync-core.js', read('tingli/sync-core.js'), 'script'], ['tingli/sync-check.js', read('tingli/sync-check.js'), 'script'],
+  ['tingli/conflicts-restore.js', read('tingli/conflicts-restore.js'), 'script'], ['tingli/' + OFFLINE_JS, read('tingli/' + OFFLINE_JS), 'script']];
 const counts = {};
 let failed = false;
 for (const [name, code, sourceType] of files) {

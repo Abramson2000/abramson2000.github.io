@@ -10,9 +10,7 @@ try { ({chromium} = require('playwright')); } catch (_) { ({chromium} = require(
   await context.route('**/*', async route => {
     const u = new URL(route.request().url());
     if (u.hostname === '127.0.0.1') return route.continue();
-    if (u.hostname === 'raw.githubusercontent.com') {
-      return route.fulfill({status: 200, contentType: 'audio/mpeg', body: Buffer.from('ID3fakeaudio')});
-    }
+    if (u.hostname === 'raw.githubusercontent.com') return route.continue();  // настоящие файлы: проверяется SHA-1 содержимого
     return route.abort();
   });
   const page = await context.newPage();
@@ -45,5 +43,7 @@ try { ({chromium} = require('playwright')); } catch (_) { ({chromium} = require(
     return {ver: /const APP_VER = '([^']+)'/.exec(html) && /const APP_VER = '([^']+)'/.exec(html)[1], mediaKeys: keys.length, audioHit: !!audioHit, imgHit: !!imgHit, verify: {have:st.have,total:st.total,ready:st.ready,outdated:st.outdated}};
   });
   console.log('офлайн-холодный старт:', JSON.stringify(info));
+  const unit = await p2.evaluate(async () => { try { return await unitDlState(335); } catch (e) { return 'ERR ' + e.message; } });
+  console.log('unitDlState(335):', JSON.stringify(unit));
   await browser.close();
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

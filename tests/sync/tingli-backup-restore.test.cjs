@@ -76,3 +76,12 @@ test('worker daily backup stores a snapshot of every synced key', async () => {
   assert.equal(payload.rows.length, 2);
   assert.ok(payload.rows.some((x) => x.key === 'tingli-hw-109-6-0' && x.value === 'ответ'));
 });
+
+test('a conflicting homework answer is written to the conflict journal with both versions', async () => {
+  const c = cloud();
+  c.rows.set('tingli-hw-109-6-2', 'облачный ответ');
+  const b = surface('tingli', {quiet: true, exercise: false, fetch: c.fetch, seed: {'tingli-hw-109-6-2': 'местный ответ'}});
+  assert.equal(await run(b, 'tingliSync.run()'), true);
+  const log = JSON.parse(b.map.get('tingli-conflicts-v2') || '[]');
+  assert.ok(log.some((x) => x.key === 'tingli-hw-109-6-2' && x.local === 'местный ответ' && x.remote === 'облачный ответ'), 'обе версии в журнале');
+});

@@ -1,20 +1,29 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs'), vm = require('node:vm');
+const fs = require('node:fs'), vm = require('node:vm'), nodeCrypto = require('node:crypto');
 const root = __dirname + '/../..', base = 'https://crmuro.ru/tingli/';
 const swSource = fs.readFileSync(root + '/tingli/sw.js', 'utf8');
 const SW_VERSION = /const VERSION = '([^']+)'/.exec(swSource)[1];
 const MANIFEST_NAME = /const MANIFEST = '\.\/([^']+)'/.exec(swSource)[1];
-const manifest = JSON.parse(fs.readFileSync(root + '/tingli/' + MANIFEST_NAME));
-const TOTAL_FILES = manifest.shell.length + manifest.media.length;
 const workerSource = fs.readFileSync(root + '/tingli/sw.js', 'utf8');
 const html = fs.readFileSync(root + '/tingli/index.html', 'utf8');
+// Стенд отдаёт синтетические тела 'file:<path>'; ревизии и размеры в манифесте пересчитываем
+// под эти тела, чтобы проверка целостности (SHA-1 содержимого) работала по-настоящему.
+function fakeBody(p) { return p.endsWith('index.html') ? html : p.endsWith('sync-check.html') ? 'diagnostic' : 'file:' + p; }
+const manifestRaw = JSON.parse(fs.readFileSync(root + '/tingli/' + MANIFEST_NAME));
+const manifest = {...manifestRaw, media: manifestRaw.media.map(m => {
+  const p = new URL(new URL(m.url, base).href).pathname;
+  const buf = Buffer.from(fakeBody(p));
+  const rev = nodeCrypto.createHash('sha1').update('blob ' + buf.length + '\0').update(buf).digest('hex');
+  return {...m, bytes: buf.length, revision: rev};
+})};
+const TOTAL_FILES = manifest.shell.length + manifest.media.length;
 // имена клиентских файлов берём из страницы: они не переименовываются с каждой версией
 const OFFLINE_JS = /<script src="(offline\.[^"?]+\.js)/.exec(html)[1];
 const WRITING_JS = /<script src="(writing\.[^"?]+\.js)/.exec(html)[1];
 const WRITING_CSS = /<link rel="stylesheet" href="(writing\.[^"?]+\.css)/.exec(html)[1];
 function worker(stores = new Map()) {
-  const handlers = {}, requests = [], rejected = new Set();
+  const handlers = {}, requests = [], rejected = new Set(), tampered = new Set();
   let offline = false, hung = false, skipped = false, mediaQuota = false;
   const absolute = x => new URL(typeof x === 'string' ? x : x.url, base).href;
   const path = x => new URL(absolute(x)).pathname;
@@ -35,11 +44,12 @@ function worker(stores = new Map()) {
     if (offline || rejected.has(path(url))) throw Error('offline');
     if (hung) return new Promise((_, reject) => options.signal?.addEventListener('abort', () => reject(Error('aborted'))));
     const p = path(url);
-    const body = p.endsWith(MANIFEST_NAME) ? JSON.stringify(manifest) : p.endsWith('index.html') ? html : p.endsWith('sync-check.html') ? 'diagnostic' : 'file:' + p;
+    const body = p.endsWith(MANIFEST_NAME) ? JSON.stringify(manifest) : tampered.has(p) ? 'tampered-bytes' : fakeBody(p);
     return new Response(body, { headers: { 'content-type': p.endsWith('.json') ? 'application/json' : 'text/plain', 'content-encoding': 'br', 'content-length': '9999' } });
   };
   class LocalRequest extends Request { constructor(url, options) { super(new URL(url, base), options); } }
   vm.runInNewContext(workerSource, { URL, Request: LocalRequest, Response, Headers, AbortController, setTimeout, clearTimeout, fetch,
+    crypto: nodeCrypto.webcrypto, TextEncoder,
     caches: { open: async n => cache(n), keys: async () => [...stores.keys()], delete: async n => stores.delete(n) },
     self: { location: { origin: 'https://crmuro.ru', href: base + 'sw.js?v=offline-' + SW_VERSION }, addEventListener: (type, fn) => handlers[type] = fn,
       skipWaiting: async () => { skipped = true; }, clients: { claim: async () => {} } }
@@ -47,7 +57,7 @@ function worker(stores = new Map()) {
   async function lifecycle(type) { let promise; handlers[type]({ waitUntil: p => promise = p }); await promise; }
   async function message(data) { const messages = []; let promise; handlers.message({ data, ports: [{ postMessage: x => messages.push(x) }], waitUntil: p => promise = p }); await promise; return messages[messages.length - 1]; }
   function fetchEvent(url) { let response; const tasks = []; handlers.fetch({ request: { url: absolute(url), method: 'GET', mode: 'navigate' }, respondWith: p => response = p, waitUntil: p => tasks.push(p) }); return { response, tasks }; }
-  return { cache, stores, requests, rejected, lifecycle, message, fetchEvent, offline: () => { offline = true; }, hung: () => { hung = true; }, quota: () => { mediaQuota = true; }, skipped: () => skipped };
+  return { cache, stores, requests, rejected, tampered, lifecycle, message, fetchEvent, offline: () => { offline = true; }, hung: () => { hung = true; }, quota: () => { mediaQuota = true; }, skipped: () => skipped };
 }
 test('offline manifest includes every data-declared audio and image, including all Sounds illustrations', () => {
   const AUDIO_BASE = 'https://raw.githubusercontent.com/Abramson2000/tingli-media/main/audio/';
@@ -188,4 +198,26 @@ for (const file of [WRITING_JS, WRITING_CSS]) test('writing screen dependency '+
   const w = worker(); w.rejected.add('/tingli/'+file);
   await assert.rejects(w.lifecycle('install'), /shell missing/); assert.equal(w.skipped(), false);
   assert.ok(manifest.shell.includes('./'+file));
+});
+
+test('a tampered media file is rejected by the content check and never marks readiness', async () => {
+  const w = worker(); await w.lifecycle('install');
+  const item = manifest.media.find(x => /\.webp$|\.jpg$/.test(x.url) && x.url.startsWith('./img/'));
+  w.tampered.add(new URL(item.url, base).pathname);
+  const result = await w.message({ type: 'download-files', urls: [item.url] });
+  assert.deepEqual(JSON.parse(JSON.stringify(result.failed)), [item.url]);
+  assert.equal(result.status.have, 0);
+  assert.equal(result.status.ready, false);
+  assert.equal(await w.cache('tingli-media-v1').match(item.url), undefined);
+});
+
+test('HSK 2-3 unit audio resolves to ./media/hsk23/ paths that exist in the manifest', () => {
+  const code = fs.readFileSync(root + '/tingli/' + OFFLINE_JS, 'utf8');
+  const ctx = {window: {}, navigator: {}, document: {getElementById: () => ({}), querySelectorAll: () => []}};
+  ctx.window = ctx; vm.createContext(ctx); vm.runInContext(code, ctx);
+  const names = ['hsk23/hsk23-01_U01_Text.mp3', 'hsk23/hsk23-03_U01_Upr1.mp3'];
+  const urls = ctx.TingliOffline.urls(names);
+  assert.ok(urls.every((u) => u.startsWith('./media/hsk23/')), 'адрес локальный: ' + urls.join(', '));
+  const have = new Set(manifest.media.map((x) => x.url));
+  for (const u of urls) assert.ok(have.has(u), 'такой файл есть в манифесте: ' + u);
 });

@@ -47,30 +47,54 @@ document.getElementById('again').onclick=run;
 run();
 })();
 
-/* Журнал конфликтов синхронизации: сохранены обе версии, любую можно вернуть. */
+/* Журнал конфликтов синхронизации: сохранены обе версии, любую можно вернуть.
+   Для расписания возврат идёт ПО ОДНОМУ занятию — остальные занятия не откатываются. */
 (function(){
- const mainEl=document.querySelector('main'); if(!mainEl) return;
- const box=document.createElement('section'); box.id='conflicts';
+ var mainEl=document.querySelector('main'); if(!mainEl) return;
+ var R=(typeof window!=='undefined'&&window.TingliConflictsRestore)||{};
+ var box=document.createElement('section'); box.id='conflicts';
+ function dropEntry(item){
+  var rest=(JSON.parse(localStorage.getItem('tingli-conflicts-v2')||'[]')||[]).filter(function(x){return !(x.key===item.key&&x.ts===item.ts&&x.local===item.local&&x.remote===item.remote);});
+  localStorage.setItem('tingli-conflicts-v2',JSON.stringify(rest));
+ }
  function render(){
-  let list=[]; try{list=JSON.parse(localStorage.getItem('tingli-conflicts-v2')||'[]')||[];}catch(e){}
+  var list=[]; try{list=JSON.parse(localStorage.getItem('tingli-conflicts-v2')||'[]')||[];}catch(e){}
   box.innerHTML='';
-  const h=document.createElement('h2'); h.textContent='Конфликты синхронизации'; box.appendChild(h);
-  if(!list.length){ const p=document.createElement('p'); p.textContent='Конфликтов нет.'; box.appendChild(p); return; }
-  const note=document.createElement('p'); note.textContent='Одну и ту же запись правили на двух устройствах. Сохранены обе версии — можно вернуть любую.'; box.appendChild(note);
-  const cut=v=>{ v=String(v==null?'':v); return v.length>240 ? v.slice(0,240)+'…' : v; };
-  list.slice().reverse().forEach(item=>{
-   const d=document.createElement('div'); d.className='cf';
-   const t=document.createElement('div'); t.className='cf-t'; t.textContent=item.key+' · '+new Date(item.ts).toLocaleString('ru-RU'); d.appendChild(t);
-   [['local','на этом устройстве'],['remote','в облаке']].forEach(([side,label])=>{
-    const row=document.createElement('div'); row.className='cf-v';
-    const b0=document.createElement('b'); b0.textContent=label+': '; row.appendChild(b0);
-    const pre=document.createElement('pre'); pre.textContent=cut(item[side]); row.appendChild(pre);
-    const b=document.createElement('button'); b.type='button'; b.textContent='Вернуть эту версию';
-    b.onclick=()=>{ if(!confirm('Заменить текущее значение этой версией?')) return;
-     try{ localStorage.setItem(item.key, item[side]);
-      const rest=(JSON.parse(localStorage.getItem('tingli-conflicts-v2')||'[]')||[]).filter(x=>!(x.key===item.key&&x.ts===item.ts&&x.local===item.local&&x.remote===item.remote));
-      localStorage.setItem('tingli-conflicts-v2',JSON.stringify(rest)); render();
-      alert('Вернули. Откройте Тингли — изменение уйдёт в облако.');
+  var h=document.createElement('h2'); h.textContent='Конфликты синхронизации'; box.appendChild(h);
+  if(!list.length){ var p0=document.createElement('p'); p0.textContent='Конфликтов нет.'; box.appendChild(p0); return; }
+  var note=document.createElement('p'); note.textContent='Одну и ту же запись правили на двух устройствах. Сохранены обе версии — можно вернуть любую.'; box.appendChild(note);
+  var cut=function(v){ v=String(v==null?'':v); return v.length>240 ? v.slice(0,240)+'…' : v; };
+  list.slice().reverse().forEach(function(item){
+   var d=document.createElement('div'); d.className='cf';
+   var t=document.createElement('div'); t.className='cf-t'; t.textContent=item.key+' · '+new Date(item.ts).toLocaleString('ru-RU'); d.appendChild(t);
+   if(item.key==='tingli-schedule-v1' && R.diffLessons){
+    var ids=R.diffLessons(item.remote,item.local);
+    if(!ids.length){ var pn=document.createElement('p'); pn.textContent='Различий по занятиям нет.'; d.appendChild(pn); }
+    ids.forEach(function(id){
+     var row=document.createElement('div'); row.className='cf-v';
+     var b0=document.createElement('b'); b0.textContent='занятие '+id+' '; row.appendChild(b0);
+     ['local','remote'].forEach(function(side){
+      var btn=document.createElement('button'); btn.type='button'; btn.textContent='взять из '+(side==='local'?'этого устройства':'облака');
+      btn.onclick=function(){
+       if(!confirm('Заменить только это занятие?')) return;
+       try{ localStorage.setItem(item.key, R.restoreLesson(localStorage.getItem(item.key), item[side], id)); dropEntry(item); render(); alert('Занятие '+id+' вернули. Откройте Тингли — уйдёт в облако.'); }
+       catch(e){ alert('Не удалось: '+e.message); }
+      };
+      row.appendChild(btn);
+     });
+     d.appendChild(row);
+    });
+    box.appendChild(d); return;
+   }
+   [['local','на этом устройстве'],['remote','в облаке']].forEach(function(pair){
+    var side=pair[0], label=pair[1];
+    var row=document.createElement('div'); row.className='cf-v';
+    var b0=document.createElement('b'); b0.textContent=label+': '; row.appendChild(b0);
+    var pre=document.createElement('pre'); pre.textContent=cut(item[side]); row.appendChild(pre);
+    var b=document.createElement('button'); b.type='button'; b.textContent='Вернуть эту версию';
+    b.onclick=function(){ if(!confirm('Заменить текущее значение этой версией?')) return;
+     try{ localStorage.setItem(item.key, (R.restoreVersion?R.restoreVersion(localStorage.getItem(item.key), item[side]):item[side]));
+      dropEntry(item); render(); alert('Вернули. Откройте Тингли — изменение уйдёт в облако.');
      }catch(e){ alert('Не удалось: '+e.message); } };
     row.appendChild(b); d.appendChild(row);
    });
@@ -79,4 +103,3 @@ run();
  }
  mainEl.appendChild(box); render();
 })();
-

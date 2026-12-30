@@ -92,7 +92,20 @@
         if (!(l0 && r0 && b0) || JSON.stringify(l0) === JSON.stringify(r0)) return;
         const lMoved = MOVE.some(k => JSON.stringify(l0[k]) !== JSON.stringify(b0[k]));
         const rMoved = MOVE.some(k => JSON.stringify(r0[k]) !== JSON.stringify(b0[k]));
-        if (lMoved && rMoved) { lessons[id] = (+l0.upd || 0) > (+r0.upd || 0) ? l0 : r0; return; }
+        if (lMoved && rMoved) {
+          // Оба переносили занятие: дату/время/movedFrom берём одним блоком у более новой
+          // записи, а независимые поля (материал, заметка, статус) объединяем отдельно.
+          const newer = (+l0.upd || 0) > (+r0.upd || 0) ? l0 : r0;
+          const pick = Object.assign({}, newer);
+          new Set([...Object.keys(b0), ...Object.keys(l0), ...Object.keys(r0)]).forEach(k => {
+            if (MOVE.indexOf(k) >= 0 || k === 'upd') return;
+            const v = threeWay(b0[k], l0[k], r0[k]);
+            if (v !== undefined) pick[k] = v;
+          });
+          pick.upd = Math.max(+b0.upd || 0, +l0.upd || 0, +r0.upd || 0);
+          lessons[id] = pick;
+          return;
+        }
         const pick = {};
         new Set([...Object.keys(b0), ...Object.keys(l0), ...Object.keys(r0)]).forEach(k => {
           const v = threeWay(b0[k], l0[k], r0[k]);
@@ -105,9 +118,23 @@
     } catch (_) {}
     return out;
   }
+  const PLAIN_KEY = /^tingli-(hw-\d+-\d+-\d+|due-\d+-\d+)$/;
+  const isStructured = key => !PLAIN_KEY.test(key);
+  const validJson = v => { try { JSON.parse(v); return true; } catch (_) { return false; } };
   function reconcile(key, baseRaw, localRaw, remoteRaw, initialMerge) {
     if (localRaw === null) return remoteRaw;
     if (remoteRaw === null) return localRaw;
+    // Повреждённые структурированные данные не должны ни уехать в облако, ни лечь поверх
+    // целой копии — ни при коротких выходах (remote === base), ни при первом обмене.
+    if (isStructured(key)) {
+      const lOk = validJson(localRaw), rOk = validJson(remoteRaw);
+      if (!lOk || !rOk) {
+        if (lOk && !rOk) return localRaw;
+        if (!lOk && rOk) return remoteRaw;
+        if (baseRaw !== undefined && validJson(baseRaw)) return baseRaw;   // испорчены обе стороны
+        return localRaw;
+      }
+    }
     if (baseRaw === undefined) return initialMerge(key, localRaw, remoteRaw);
     if (localRaw === baseRaw) return remoteRaw;
     if (remoteRaw === baseRaw || localRaw === remoteRaw) return localRaw;

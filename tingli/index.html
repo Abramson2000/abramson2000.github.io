@@ -43907,6 +43907,12 @@ function localKeys() { const keys=[]; for(let i=0;i<localStorage.length;i++) key
 function saveLocal(k,v) { localStorage.setItem(k,v); scheduleBackup(k); }
 function scheduleBackup(key) { if (!key || tingliSyncKey(key)) tingliSync.mark(); }
 function initialTingliMerge(k, local, remote) {
+  // Первое подключение без базового снимка: если простой ответ ДЗ различается с облаком,
+  // молча его не перетираем — облачный остаётся, локальный сохраняем в журнал конфликтов.
+  if (/^tingli-hw-\d+-\d+-\d+$/.test(k) && local !== null && remote !== null && local !== remote) {
+    try { keepSyncConflict(k, local, remote); } catch (_) {}
+    return remote;
+  }
   try { return initialTingliMergeSafe(k, local, remote); }
   catch (e) {
     // Повреждённый JSON в локальном хранилище не должен блокировать синхронизацию:

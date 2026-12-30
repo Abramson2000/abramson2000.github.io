@@ -47,10 +47,22 @@ const MUTATIONS = [
    find: "const RIK_SKEY = 'tingli-rik-v2';",
    repl: "const RIK_SKEY = 'rik_progress_v2';",
    test: 'tests/sync/tingli-history-regressions.test.cjs', pattern: 'D-T-11'},
+  {id: 'journal-write-off', file: 'tingli/index.html', name: 'журнал конфликтов не пишется',
+   find: "function keepSyncConflict(k, local, remote) {\n  if (!/^tingli-(hw-|due-|record|schedule-v1)/.test(k) || local===remote) return;",
+   repl: "function keepSyncConflict(k, local, remote) {\n  return;\n  if (!/^tingli-(hw-|due-|record|schedule-v1)/.test(k) || local===remote) return;",
+   test: 'tests/sync/tingli-backup-restore.test.cjs', pattern: 'written to the conflict journal'},
+  {id: 'restore-lesson-off', file: 'tingli/conflicts-restore.js', name: 'возврат версии занятия ничего не меняет',
+   find: "  function restoreLesson(currentJSON, adoptedJSON, id) {\n    var cur = parse(currentJSON) || {}, ad = parse(adoptedJSON) || {};",
+   repl: "  function restoreLesson(currentJSON, adoptedJSON, id) {\n    if (currentJSON) return currentJSON;\n    var cur = parse(currentJSON) || {}, ad = parse(adoptedJSON) || {};",
+   test: 'tests/sync/tingli-conflicts-restore.test.cjs', pattern: 'restoring one lesson'},
+  {id: 'integrity-off', file: 'tingli/sw.js', name: 'целостность скачанных файлов не проверяется',
+   find: "async function verifyAsset(response, revision, bytes) {\n  if (!revision) return;",
+   repl: "async function verifyAsset(response, revision, bytes) {\n  return;\n  if (!revision) return;",
+   test: 'tests/sync/tingli-offline.test.cjs', pattern: 'tampered media file'},
 ];
 
 function runTests(file, pattern) {
-  const args = ['--test'];
+  const args = ['--test', '--test-reporter=tap'];
   if (pattern) args.push('--test-name-pattern', pattern);
   args.push(file);
   const r = spawnSync('node', args, {cwd: root, timeout: TIMEOUT_MS, encoding: 'utf8'});

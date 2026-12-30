@@ -45,3 +45,7 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           node tingli-static.mjs
+      - name: Офлайн-манифест — состав, размеры, ревизии
+        run: |
+          node tingli/tools/build-offline-manifest.mjs --check
+          node tingli/tools/verify-manifest.mjs

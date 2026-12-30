@@ -81,7 +81,8 @@
     } finally { allBusy = false; if (button) button.disabled = false; }
   }
   const AUDIO_BASE = 'https://raw.githubusercontent.com/Abramson2000/tingli-media/main/audio/';
-  const urls = names => names.map(name => AUDIO_BASE + encodeURIComponent(name));
+  // HSK 2–3 аудио лежит рядом с приложением: ./media/hsk23/… (как в манифесте и в плеере)
+  const urls = names => names.map(name => /^hsk23\//.test(name) ? './media/' + name : AUDIO_BASE + encodeURIComponent(name));
   async function unitState(names) {
     if (!names.length) return null;
     const result = await message({ type: 'unit-status', urls: urls(names) });
@@ -123,7 +124,7 @@
       }
     } finally { unitBusy = false; if (button) button.disabled = false; await refreshUnits(namesForUnit); }
   }
-  root.TingliOffline = { message, refresh, downloadAll, unitState, refreshUnits, downloadUnit };
+  root.TingliOffline = { message, refresh, downloadAll, unitState, refreshUnits, downloadUnit, urls };
   if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
     navigator.serviceWorker.addEventListener('controllerchange', () => refresh(false));
   }
