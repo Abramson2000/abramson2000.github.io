@@ -501,7 +501,7 @@ scenario(207,'Контакт: новый человек из карточки п
   await page.click('#f_save');
   await page.waitForFunction(()=>document.getElementById('modal').classList.contains('hidden'),null,{timeout:4000});
   await page.reload();
-  const names=await run(fakeAny+`const r=await sb.from('people').select('*'); return r.data.map(p=>p.full_name);`);
+  const names=await run(fakeAny+`const r=await sb.from('people').select('*'); return r.data.filter(p=>Number(p.clinic_id)===7 && p.position==='Врач-эндоскопист').map(p=>p.full_name);`);
   assert.ok(names.includes('Иванов Иван Иванович'),'сохранённый человек должен остаться в базе после перезагрузки: '+JSON.stringify(names));
 });
 
@@ -737,3 +737,42 @@ scenario(542,'Напоминание о звонке из результата �
 
 
 
+
+scenario(209,'Годовой план создаётся для выбранной клиники и обновляется без дубликата',async(run,page)=>{
+  await run(fakeAny+`__resetDB(); openPlanEditor(7,0);`);
+  for (const amount of [120000,135000]) {
+    await page.fill('#planInput',String(amount));
+    await page.click('#planSave');
+    await page.waitForFunction(()=>document.querySelector('#toast').textContent.includes('сохранён')||document.querySelector('#toast').textContent.includes('Не сохранилось'),null,{timeout:3500});
+    assert.match(await page.locator('#toast').textContent(),/План сохранён/);
+    await page.reload();
+    const rows=await run(fakeAny+`return __DB.notes.map(n=>[n.clinic_id,JSON.parse(n.text.slice(5)).plan]);`);
+    assert.deepEqual(rows,[[7,amount]]);
+    if(amount===120000)await run('openPlanEditor(7,120000);');
+  }
+});
+
+scenario(210,'Копия JSON: выгружаются все страницы, сбой не выдаёт неполный файл',async(run,page)=>{
+  await page.addScriptTag({content:readFileSync(new URL('../../js/backup.js',import.meta.url),'utf8')});
+  await page.evaluate(()=>{
+    localStorage.setItem('sb-test-auth-token',JSON.stringify({access_token:'dummy'}));
+    window.fetch=async input=>{
+      const url=new URL(input);
+      const offset=Number(url.searchParams.get('offset'));
+      const total=url.pathname.endsWith('/notes')?1001:0;
+      if(offset && window.failPage)return new Response('error',{status:503});
+      const rows=Array.from({length:Math.min(500,total-offset)},(_,i)=>({id:offset+i+1}));
+      return new Response(JSON.stringify(rows),{headers:{'content-range':total?offset+'-'+(offset+rows.length-1)+'/'+total:'*/0'}});
+    };
+  });
+  const downloads=[];
+  page.on('download',d=>downloads.push(d));
+  const pending=page.waitForEvent('download',{timeout:5000});
+  await page.evaluate(()=>window.exportAllData());
+  const file=await pending;
+  const {tables}=JSON.parse(readFileSync(await file.path(),'utf8'));
+  assert.equal(Object.keys(tables).length,8);
+  assert.deepEqual(tables.notes.map(r=>r.id),Array.from({length:1001},(_,i)=>i+1));
+  await assert.rejects(page.evaluate(()=>{window.failPage=true;return window.exportAllData();}),/503/);
+  assert.equal(downloads.length,1);
+});

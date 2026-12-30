@@ -2793,7 +2793,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.29.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.29.1';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -3264,6 +3264,16 @@ function setBusy(v) {
       : c.delete('/busy')).catch(() => {});
   } catch (_) {}
 }
+// 6.29.1: отметка /busy в sw.js живёт 5 минут. Пока форма открыта — продлеваем её
+// при вводе и раз в минуту, иначе долгий ввод съедает обновление версии.
+function refreshFormBusy() {
+  try {
+    const m = document.getElementById('modal');
+    if (m && !m.classList.contains('hidden')) setBusy(true);
+  } catch (_) {}
+}
+document.addEventListener('input', refreshFormBusy, true);
+setInterval(refreshFormBusy, 60000);
 function requestCloseModal() {
   if (__formDirty && !confirm('Закрыть форму без сохранения?')) return;
   __formDirty = false;
@@ -4521,6 +4531,7 @@ document.addEventListener('click', (e) => {
   if (!('serviceWorker' in navigator)) return;
   var KEY = 'crm-sw-reloaded';
   navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (__formDirty || document.querySelector('#modal:not(.hidden)')) return;
     try {
       if (sessionStorage.getItem(KEY)) return;
       sessionStorage.setItem(KEY, '1');
@@ -5457,7 +5468,10 @@ async function openClinicCardModal(id) {
 const SALES_CACHE = {};
 async function savePlanYear(clinicId, amount) {
   const body = '[[P]]' + JSON.stringify({ year: 2026, plan: Number(amount) || 0 });
-  const { data } = await sb.from('notes').select('id').eq('clinic_id', Number(clinicId)).like('text', '[[P]]%').limit(1);
+  const cid = Number(clinicId);
+  if (!Number.isSafeInteger(cid) || cid < 1) throw Error('Не выбрана клиника');
+  const { data, error: readError } = await sb.from('notes').select('id').eq('clinic_id', cid).like('text', '[[P]]%').limit(1);
+  if (readError) throw readError;
   if (data && data[0]) {
     const { error } = await sb.from('notes').update({ text: body }).eq('id', data[0].id);
     if (error) throw error;
@@ -8267,7 +8281,7 @@ async function renderDicts() {
     ${CURRENT_ROLE === 'admin' ? `<div class="detail-block">
       <div class="k">Резервная копия</div>
       <div class="account-row">
-        <span class="account-info">Вся база одним файлом JSON</span>
+        <span class="account-info">8 основных таблиц в JSON, без отдельных рабочих списков</span>
         <button class="btn ghost" id="backupBtn">Скачать копию базы</button>
       </div>
     </div>` : ''}
@@ -8302,7 +8316,7 @@ async function renderDicts() {
   }
   view.innerHTML = html;
   const bk = document.getElementById('backupBtn');
-  if (bk) bk.addEventListener('click', () => { try { window.exportAllData(); } catch (e) { toast('⚠️ ' + (e && e.message ? e.message : e)); } });
+  if (bk) bk.addEventListener('click', () => { bk.disabled = true; window.exportAllData().catch(e => alert('Копия не создана. ' + e.message)).finally(() => { bk.disabled = false; }); });
   const lo = document.getElementById('logoutBtn');
   if (lo) lo.addEventListener('click', async () => {
     if (!me) { showLogin(); return; }
@@ -11051,6 +11065,6 @@ placeSearch();
 init();
 
 </script>
-  <script src="js/backup.js?v=4.8.0" defer></script>
+  <script src="js/backup.js?v=6.29.1" defer></script>
 </body>
 </html>

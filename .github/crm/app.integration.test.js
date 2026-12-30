@@ -109,12 +109,7 @@ const seenList = (pg) => pg.evaluate(() => new Promise((res) => {
   navigator.serviceWorker.controller.postMessage({type: 'seen'});
 }));
 
-test('настоящее приложение: офлайн-заметка через интерфейс переживает закрытие и уходит сама', {timeout: 60000}, async () => {
-  const srv = await startServer();
-  const base = 'http://127.0.0.1:' + srv.address().port;
-  const browser = await chromium.launch({executablePath: process.env.CHROME});
-  try {
-    const ctx = await browser.newContext();
+async function openNoteFixture(ctx,base,errors) {
     await ctx.addInitScript(() => {
       try {
         if (location.origin.indexOf('127.0.0.1') === -1) return;
@@ -123,7 +118,7 @@ test('настоящее приложение: офлайн-заметка че�
       } catch (e) {}
     });
     const page = await ctx.newPage();
-    const errors = [];
+
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(base + '/blank.html');
     // регистрируем ИМЕННО тот URL, что и приложение (sw.js?v=offline-safe-24):
@@ -138,6 +133,17 @@ test('настоящее приложение: офлайн-заметка че�
     // карточка клиники (её заметки попадают в кэш приложения, пока сеть жива)
     await page.evaluate(() => openClinicCardModal(7));
     await page.waitForSelector('#noteNew', {timeout: 8000});
+    return page;
+}
+
+test('настоящее приложение: офлайн-заметка через интерфейс переживает закрытие и уходит сама', {timeout: 60000}, async () => {
+  const srv = await startServer();
+  const base = 'http://127.0.0.1:' + srv.address().port;
+  const browser = await chromium.launch({executablePath: process.env.CHROME});
+  try {
+    const ctx = await browser.newContext();
+    const errors = [];
+    const page = await openNoteFixture(ctx,base,errors);
     // --- сеть пропала: сохранение через настоящий интерфейс ---
     await netMode(page, 'offline');
     await page.click('#noteNew');
@@ -172,4 +178,57 @@ test('настоящее приложение: офлайн-заметка че�
     assert.deepEqual(errors, []);   // страница не падала ни на одном шаге
     await ctx.close();
   } finally { await browser.close(); srv.close(); }
+});
+
+test('Обновление приложения сохраняет введённый текст в открытой заметке', {timeout:60000}, async()=>{
+  const srv = await startServer();
+  const base = 'http://127.0.0.1:' + srv.address().port;
+  let browser;
+  try {
+    browser = await chromium.launch({executablePath:process.env.CHROME});
+    const ctx = await browser.newContext();
+    const errors = [];
+    const page = await openNoteFixture(ctx,base,errors);
+    await page.click('#noteNew');
+    await page.fill('#neModalTa','Черновик встречи');
+    await page.waitForFunction(async()=>!!await (await caches.open('crm-flags')).match('/busy'),null,{timeout:4000});
+    const second = await ctx.newPage();
+    await second.goto(base+'/blank.html');
+    await second.evaluate(async()=>{ await navigator.serviceWorker.register('/sw.js?upgrade=1',{updateViaCache:'none'}); });
+    await second.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.includes('upgrade=1'),null,{timeout:10000});
+    await page.waitForFunction(()=>document.querySelector('#swUpd') || sessionStorage.getItem('crm-sw-reloaded'),null,{timeout:6000});
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('crm-sw-reloaded')),null);
+    assert.ok(await page.locator('#neModalTa').isVisible());
+    assert.equal(await page.locator('#neModalTa').inputValue(),'Черновик встречи');
+    assert.deepEqual(errors,[]);
+  } finally { srv.close(); await browser?.close(); }
+});
+
+test('Долгий ввод (>5 минут): отметка формы продлевается, обновление не перезагружает вкладку', {timeout:60000}, async()=>{
+  const srv = await startServer();
+  const base = 'http://127.0.0.1:' + srv.address().port;
+  let browser;
+  try {
+    browser = await chromium.launch({executablePath:process.env.CHROME});
+    const ctx = await browser.newContext();
+    const errors = [];
+    const page = await openNoteFixture(ctx,base,errors);
+    await page.click('#noteNew');
+    await page.fill('#neModalTa','Длинный черновик');
+    // «время прошло»: отметка формы старше 5 минут
+    await page.evaluate(async()=>{ const c=await caches.open('crm-flags'); await c.put('/busy', new Response(String(Date.now() - 6*60*1000))); });
+    // продолжаем печатать — ввод должен продлить отметку
+    await page.type('#neModalTa','!');
+    await page.waitForTimeout(300);
+    const busy = await page.evaluate(async()=>{ const c=await caches.open('crm-flags'); const r=await c.match('/busy'); return Number(await r.text()); });
+    assert.ok(Date.now() - busy < 60*1000, 'отметка формы должна обновиться при вводе');
+    const second = await ctx.newPage();
+    await second.goto(base+'/blank.html');
+    await second.evaluate(async()=>{ await navigator.serviceWorker.register('/sw.js?upgrade=2',{updateViaCache:'none'}); });
+    await second.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.includes('upgrade=2'),null,{timeout:10000});
+    await page.waitForFunction(()=>document.querySelector('#swUpd') || sessionStorage.getItem('crm-sw-reloaded'),null,{timeout:6000});
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('crm-sw-reloaded')),null);
+    assert.equal(await page.locator('#neModalTa').inputValue(),'Длинный черновик!');
+    assert.deepEqual(errors,[]);
+  } finally { srv.close(); await browser?.close(); }
 });
