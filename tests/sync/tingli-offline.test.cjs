@@ -9,6 +9,10 @@ const manifest = JSON.parse(fs.readFileSync(root + '/tingli/' + MANIFEST_NAME));
 const TOTAL_FILES = manifest.shell.length + manifest.media.length;
 const workerSource = fs.readFileSync(root + '/tingli/sw.js', 'utf8');
 const html = fs.readFileSync(root + '/tingli/index.html', 'utf8');
+// имена клиентских файлов берём из страницы: они не переименовываются с каждой версией
+const OFFLINE_JS = /<script src="(offline\.[^"?]+\.js)/.exec(html)[1];
+const WRITING_JS = /<script src="(writing\.[^"?]+\.js)/.exec(html)[1];
+const WRITING_CSS = /<link rel="stylesheet" href="(writing\.[^"?]+\.css)/.exec(html)[1];
 function worker(stores = new Map()) {
   const handlers = {}, requests = [], rejected = new Set();
   let offline = false, hung = false, skipped = false, mediaQuota = false;
@@ -57,6 +61,15 @@ test('offline manifest includes every data-declared audio and image, including a
   assert.equal(manifest.media.length, expected.size);
   assert.equal(manifest.media.filter(x => x.url.startsWith('./img/')).length, expected.size - audioCount);
 });
+test('offline manifest shell matches the worker core assets and covers mandatory files', () => {
+  const core = /const CORE_ASSETS = \[([\s\S]*?)\];/.exec(workerSource)[1];
+  const shell = JSON.parse('[' + core.trim().replace(/,\s*$/, '') + ']');
+  assert.deepEqual(manifest.shell, shell);
+  const required = /const REQUIRED_ASSETS = \[([\s\S]*?)\];/.exec(workerSource)[1];
+  const requiredNames = [...required.matchAll(/'\.\/([^']+)'/g)].map(x => './' + x[1]);
+  for (const name of requiredNames) assert.ok(manifest.shell.includes(name), 'нет в shell: ' + name);
+  assert.ok(manifest.shell.includes('./' + MANIFEST_NAME), 'манифест не входит в shell');
+});
 test('offline cold start returns the pinned shell without making a network request', async () => {
   const w = worker(); await w.lifecycle('install'); w.hung();
   const before = w.requests.length, response = await w.fetchEvent('./?tab=sched').response;
@@ -69,16 +82,22 @@ test('an active worker without a saved shell gives an explicit offline page rath
 test('offline status keeps the complete manifest and never shrinks to shell-only', async () => {
   const w = worker(); await w.lifecycle('install'); const online = await w.message({ type: 'status' }); w.offline();
   const offline = await w.message({ type: 'verify' });
-  assert.equal(offline.total, online.total); assert.equal(offline.total, TOTAL_FILES); assert.equal(offline.have, 46); assert.equal(offline.ready, false);
+  assert.equal(offline.total, online.total); assert.equal(offline.total, TOTAL_FILES); assert.equal(offline.have, manifest.shell.length); assert.equal(offline.ready, false);
 });
-test('new shell activation migrates old query-versioned audio and retains a previous shell', async () => {
+test('new shell activation keeps listed media, prunes orphaned legacy audio and retains a previous shell', async () => {
   const w = worker(), old = w.cache('tingli-cache-v56911-full');
-  await old.put('./audio/1-1.mp3?v=5.69.11', new Response('saved audio', { headers: { 'content-encoding': 'br' } }));
+  const item = manifest.media.find(x => /\.mp3$/.test(x.url));
+  await w.cache('tingli-media-v1').put(item.url, new Response('saved audio', { headers: { 'x-tingli-revision': item.revision } }));
+  await old.put('./audio/1-1.mp3?v=5.69.11', new Response('orphan'));
   await old.put('./index.html', new Response('previous shell'));
   await w.lifecycle('install'); await w.lifecycle('activate');
-  const hit = await w.cache('tingli-media-v1').match('./audio/1-1.mp3');
-  assert.equal(await hit.text(), 'saved audio'); assert.equal(hit.headers.get('content-encoding'), null); assert.ok(w.stores.has('tingli-cache-v56911-full'));
-  w.offline(); const event = w.fetchEvent('./audio/1-1.mp3?v=5.77.0'); assert.equal(await (await event.response).text(), 'saved audio'); await Promise.all(event.tasks);
+  const hit = await w.cache('tingli-media-v1').match(item.url);
+  assert.equal(await hit.text(), 'saved audio'); assert.ok(w.stores.has('tingli-cache-v56911-full'));
+  // аудио, которого больше нет в списке материалов, не остаётся в медиа-кэше
+  const orphans = (await w.cache('tingli-media-v1').keys()).filter(r => /\/audio\/1-1\.mp3$/.test(new URL(r.url).pathname));
+  assert.equal(orphans.length, 0);
+  w.offline(); const st = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(st.have, 1); assert.equal(st.outdated, 0);
 });
 test('a quota failure during migration retains and can serve original audio', async () => {
   const w = worker(); await w.cache('tingli-cache-old').put('./audio/1-1.mp3?v=old', new Response('original'));
@@ -86,10 +105,13 @@ test('a quota failure during migration retains and can serve original audio', as
   assert.ok(w.stores.has('tingli-cache-old')); const event = w.fetchEvent('./audio/1-1.mp3'); assert.equal(await (await event.response).text(), 'original'); await Promise.all(event.tasks);
 });
 test('a second shell update leaves durable media untouched', async () => {
-  const w = worker(); await w.cache('tingli-media-v1').put('./audio/1-1.mp3', new Response('persistent'));
+  const w = worker(), item = manifest.media.find(x => /\.mp3$/.test(x.url));
+  await w.cache('tingli-media-v1').put(item.url, new Response('persistent', { headers: { 'x-tingli-revision': item.revision } }));
   await w.cache('tingli-shell-5.70.0').put('./index.html', new Response('older shell'));
   await w.lifecycle('install'); await w.lifecycle('activate');
-  assert.equal(await (await w.cache('tingli-media-v1').match('./audio/1-1.mp3')).text(), 'persistent');
+  assert.equal(await (await w.cache('tingli-media-v1').match(item.url)).text(), 'persistent');
+  const st = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(st.have, 1); assert.equal(st.outdated, 0);
 });
 test('partial download resumes by exact missing files, not cached count', async () => {
   const w = worker(); await w.lifecycle('install'); const items = manifest.media.slice(0, 3);
@@ -126,7 +148,7 @@ test('removing a lesson also removes old cached copies so a later update cannot 
 });
 test('missing mandatory dependency prevents activation and does not remove previous shell', async () => {
   const w = worker(); await w.cache('tingli-cache-old').put('./index.html', new Response('working'));
-  w.rejected.add('/tingli/offline.' + SW_VERSION + '.js'); await assert.rejects(w.lifecycle('install'), /shell missing/); assert.equal(w.skipped(), false); assert.ok(w.stores.has('tingli-cache-old'));
+  w.rejected.add('/tingli/' + OFFLINE_JS); await assert.rejects(w.lifecycle('install'), /shell missing/); assert.equal(w.skipped(), false); assert.ok(w.stores.has('tingli-cache-old'));
 });
 test('unknown deletion requests cannot touch dictionary files or data', async () => {
   const w = worker(); await w.lifecycle('install'); const result = await w.message({ type: 'remove-files', urls: ['../cidian/index.html'] });
@@ -142,7 +164,7 @@ test('downloader progress extends the inactivity deadline beyond 30 seconds', as
   const clearTimeout = id => timers.delete(id);
   class Channel { constructor() { this.port1 = { close() {} }; this.port2 = { receive: data => this.port1.onmessage({ data }) }; } }
   const context = { window: {}, navigator: { serviceWorker: { ready: Promise.resolve({ active: { postMessage(data, ports) { port = ports[0]; } } }) } }, MessageChannel: Channel, setTimeout, clearTimeout };
-  vm.runInNewContext(fs.readFileSync(root + '/tingli/offline.' + SW_VERSION + '.js', 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(root + '/tingli/' + OFFLINE_JS, 'utf8'), context);
   const result = context.window.TingliOffline.message({ type: 'precache' }); await Promise.resolve(); await Promise.resolve();
   for (const time of [20000, 40000, 60000, 80000]) { now = time; for (const [id, t] of [...timers]) if (t.at <= now) { timers.delete(id); t.fn(); } port.receive({ type: 'progress', done: time / 20000, total: 10 }); }
   port.receive({ type: 'done', ok: 10 }); assert.equal((await result).ok, 10); assert.equal(timers.size, 0);
@@ -156,13 +178,13 @@ test('a legacy worker 42/42 report cannot mark the new application ready', async
     addEventListener: (type, callback) => callbacks[type] = callback,
     ready: Promise.resolve({ active: { postMessage(data, ports) { Promise.resolve().then(() => ports[0].receive({ type: 'status', version, ready: true, have: version ? TOTAL_FILES : 42, total: version ? TOTAL_FILES : 42 })); } } })
   } }, MessageChannel: Channel, setTimeout, clearTimeout };
-  vm.runInNewContext(fs.readFileSync(root + '/tingli/offline.' + SW_VERSION + '.js', 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(root + '/tingli/' + OFFLINE_JS, 'utf8'), context);
   await context.window.TingliOffline.refresh(false); assert.match(status.textContent, /Подготавливаю/); assert.notEqual(button.textContent, '✓ Доступно без интернета');
   version = SW_VERSION; await callbacks.controllerchange(); await Promise.resolve(); await Promise.resolve();
   assert.equal(button.textContent, '✓ Доступно без интернета'); assert.match(status.textContent, new RegExp((TOTAL_FILES) + ' из ' + (TOTAL_FILES)));
 });
 
-for (const file of ['writing.' + SW_VERSION + '.js', 'writing.' + SW_VERSION + '.css']) test('writing screen dependency '+file+' is mandatory offline', async () => {
+for (const file of [WRITING_JS, WRITING_CSS]) test('writing screen dependency '+file+' is mandatory offline', async () => {
   const w = worker(); w.rejected.add('/tingli/'+file);
   await assert.rejects(w.lifecycle('install'), /shell missing/); assert.equal(w.skipped(), false);
   assert.ok(manifest.shell.includes('./'+file));
