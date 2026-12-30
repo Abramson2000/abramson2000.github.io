@@ -141,3 +141,12 @@ test('voice homework marks and meta survive an app restart', () => {
   const meta = JSON.parse(run(r, "localStorage.getItem('tingli-hwmeta-109-9')"));
   assert.equal(meta.answered, 1); assert.equal(meta.n, 2);
 });
+
+test('lesson payments and the finance balance survive an app restart', () => {
+  const s = fresh();
+  run(s, "var p={program:'mine',date:'2026-12-01',amount:24000,lessons:8,usedAtEntry:2,created:Date.now(),upd:Date.now()};var st=crsStore();st.payments['p20270105-mine']=p;crsSave(st);");
+  const r = reload(s);
+  const pays = JSON.parse(run(r, "JSON.stringify(crsPayList('mine').map(function(p){return {id:p.id,amount:p.amount,lessons:p.lessons,usedAtEntry:p.usedAtEntry};}))"));
+  assert.equal(pays.length, 1); assert.equal(pays[0].amount, 24000); assert.equal(pays[0].usedAtEntry, 2);
+  assert.equal(run(r, "crsPayLedger('mine').packs.length"), 1);
+});
