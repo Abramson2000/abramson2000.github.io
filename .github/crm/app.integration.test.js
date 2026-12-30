@@ -219,9 +219,7 @@ test('Долгий ввод (>5 минут): отметка формы прод�
     await page.evaluate(async()=>{ const c=await caches.open('crm-flags'); await c.put('/busy', new Response(String(Date.now() - 6*60*1000))); });
     // продолжаем печатать — ввод должен продлить отметку
     await page.type('#neModalTa','!');
-    await page.waitForTimeout(300);
-    const busy = await page.evaluate(async()=>{ const c=await caches.open('crm-flags'); const r=await c.match('/busy'); return Number(await r.text()); });
-    assert.ok(Date.now() - busy < 60*1000, 'отметка формы должна обновиться при вводе');
+    await page.waitForFunction(async()=>{ const c=await caches.open('crm-flags'); const r=await c.match('/busy'); if(!r) return false; const t=Number(await r.text()); return Date.now()-t < 60*1000; }, null, {timeout:5000});
     const second = await ctx.newPage();
     await second.goto(base+'/blank.html');
     await second.evaluate(async()=>{ await navigator.serviceWorker.register('/sw.js?upgrade=2',{updateViaCache:'none'}); });
