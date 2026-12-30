@@ -152,11 +152,10 @@
 }
 .rik-res { font-size: 15px; margin: 4px 2px 12px; }
 .rik-glyph { font-family: var(--f-kai); font-size: 26px; font-weight: 700; }
-.rik-locked { background: var(--danger-soft); box-shadow: inset 0 0 0 1px rgba(166,59,52,.14); }
-.rik-locked .unit-zh { color: var(--danger); }
-.rik-locked .unit-zh-sub { color: rgba(166,59,52,.75); }
-.rik-locked .unit-progress { color: var(--danger); }
-.rik-locked .unit-emoji { background: rgba(255,255,255,.7) !important; color: var(--danger); }
+.rik-locked { opacity: .55; }
+.rik-locked .unit-zh { color: var(--ink-2); }
+.rik-locked .unit-zh-sub { color: var(--muted); }
+.rik-locked .unit-progress { color: var(--muted); }
 .rik-today { box-shadow: inset 0 0 0 2px rgba(166,45,19,.35); }
 .rik-lock { font-size: 16px; opacity: .8; }
 /* пройденный урок: зелёная подсветка и галочка, как у законченных уроков */
@@ -663,7 +662,9 @@
 .crs-cols-one { grid-template-columns: 1fr; gap: 12px; }
 .crs-col { min-width: 0; }
 .crs-col-h { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 6px 0 10px; }
-.crs-day-h { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 14px 0 7px; }
+.crs-day-h { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--ink-2); margin: 14px 0 7px; }
+.crs-day-h i.dh-gap { display: inline-block; width: 6px; }
+.crs-range i.tz-gap { display: inline-block; width: 5px; }
 .crs-day:first-of-type .crs-day-h { margin-top: 2px; }
 .crs-day-h.sel { margin-top: 14px; }
 .crs-day.today .crs-day-h { color: var(--red); }
@@ -41698,7 +41699,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.142.1';
+const APP_VER = '6.143.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -44825,9 +44826,9 @@ function rikExamCard(to, p) {
     <div style="flex:1;min-width:0">
       <div class="unit-zh">Зачёт · уроки ${to - RIK_EXAM_EVERY + 1}–${to}</div>
       <div class="unit-zh-sub">测验 · 10 заданий вперемешку</div>
-      <div class="unit-meta"><div class="pbar"><i style="width:${done ? 100 : 0}%"></i></div><span class="unit-progress">${status}</span></div>
+      <div class="unit-meta">${done || ready ? `<div class="pbar"><i style="width:${done ? 100 : 0}%"></i></div>` : ''}<span class="unit-progress">${status}</span></div>
     </div>
-    <div class="unit-right">${done ? '<span class="rik-check" aria-hidden="true">✓</span>' : (ready ? '' : '<span class="rik-lock">🔒</span>')}</div>
+    <div class="unit-right">${done ? '<span class="rik-check" aria-hidden="true">✓</span>' : ''}</div>
   </div>`;
 }
 /* 6.35.1: дополнения из справочника Чжу Сяосина.
@@ -51684,7 +51685,7 @@ function renderRik() {
       : (okRevToday ? 'сегодня'
       : (errToday ? 'ошибка · завтра'
       : (due ? 'срок сегодня' : 'через ' + leftDays + ' дн.'))))
-      : (can ? (RIK_BETA ? 'открыт' : 'сегодня') : (limitHit ? 'закрыт · лимит дня' : 'закрыт'));
+      : (can ? (RIK_BETA ? 'открыт' : 'сегодня') : (limitHit ? 'лимит дня' : ''));
     const cls = ok ? ('unit-done rik-passed' + (due ? ' rik-review' : '')) : (can ? 'rik-today' : 'rik-locked');
     const click = ok ? `onclick="openRik(${u.n},true)"` : (can ? `onclick="openRik(${u.n})"` : '');
     const head = (u.n === 98) ? '<div style="margin:14px 4px 6px;padding:10px 12px;border-radius:12px;background:var(--ochre-soft);color:var(--ochre-ink);font-size:13px;line-height:1.35"><b>Курс: комплементы</b><br>Открывается после всех уроков курса. Уроки ' + rikCompFrom + '–' + rikCompTo + '</div>' : '';
@@ -51694,12 +51695,12 @@ function renderRik() {
         <div class="unit-zh">${rikPos[u.n]}. ${u.zh}</div>
         <div class="unit-zh-sub">${u.ru}</div>
         <div class="unit-meta">
-          <div class="pbar"><i style="width:${ok ? 100 : 0}%"></i></div>
+          ${ok || can ? `<div class="pbar"><i style="width:${ok ? 100 : 0}%"></i></div>` : ''}
           <span class="unit-progress">${status}</span>
           ${ok ? (due ? '<span class="done-badge badge-due">↻ к повтору</span>' : (okRevToday ? '<span class="done-badge badge-reviewed">✓ повторено</span>' : (errToday ? '<span class="done-badge badge-err">ошибка</span>' : '<span class="done-badge badge-done">готово</span>'))) : ''}
         </div>
       </div>
-      <div class="unit-right">${ok ? (due ? '<div class="unit-arrow rik-arrow-review">›</div>' : '<span class="rik-check" aria-hidden="true">✓</span>') : (can ? '' : '<span class="rik-lock">🔒</span>')}</div>
+      <div class="unit-right">${ok ? (due ? '<div class="unit-arrow rik-arrow-review">›</div>' : '<span class="rik-check" aria-hidden="true">✓</span>') : ''}</div>
     </div>`;
     const posN = rikPos[u.n];
     return head + card + (examAfter[posN] ? rikExamCard(posN, p) : '');
@@ -70103,7 +70104,7 @@ let crsBusy = false;
 function crsShell() {
   return '<div class="topbar">' +
     '<div class="logo"><img src="sched-logo.png?v=' + APP_VER + '" alt=""></div>' +
-    '<div class="top-title">课程</div><div class="sub">Расписание<br>и домашние задания</div>' +
+    '<div class="top-title">课程</div>' +
     '</div>' +
     '<div class="crs-top">' +
       '<div class="crs-seg" id="crsSeg">' +
@@ -70111,14 +70112,14 @@ function crsShell() {
         '<button data-m="hw" class="' + (crsMode === 'hw' ? 'on' : '') + '">作业</button>' +
         (RIK_BETA ? '' : '<button data-m="pay" class="' + (crsMode === 'pay' ? 'on' : '') + '">付钱</button>') +
       '</div>' +
-      '<button class="crs-add crs-top-icon" style="margin-left:auto" title="Напоминания и системные уведомления" onclick="crsPushStatusSheet(\'Настройки напоминаний\')">🔔</button>' +
+      '<button class="crs-add crs-top-icon" style="margin-left:auto" title="Напоминания и системные уведомления" aria-label="Напоминания" onclick="crsPushStatusSheet(\'Настройки напоминаний\')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>' +
       '<button class="crs-add crs-top-mini" style="margin-left:0" onclick="crsForm(\'\')">+课</button>' +
       (RIK_BETA ? '' : '<button class="crs-add crs-top-mini" style="margin-left:0" onclick="crsPayForm()">+钱</button>') +
     '</div>' +
     rikDueHomeLink() +
     '<div class="crs-bar" id="crsBar"></div>' +
     '<div id="crsBody"></div>' +
-    '<div class="crs-foot"><button class="crs-sync" onclick="crsRetry()" title="Синхронизировать сейчас">↻</button><span id="crsSave" class="crs-save"></span><span class="crs-ver">Abramson © ' + APP_VER + '</span></div>';
+    '<div class="crs-foot"><button class="crs-sync" onclick="crsRetry()" title="Синхронизировать сейчас">↻</button><span id="crsSave" class="crs-save"></span></div>';
 }
 /* 6.97.0: ссылка на повторы «Ежедневной грамматики» на главной — только если сегодня есть что повторять */
 function rikDueHomeLink() {
@@ -70180,7 +70181,7 @@ function crsWeekBar() {
   return '<div class="crs-nav">' +
     '<button class="crs-nb" onclick="crsWeekShift(-1)" title="Прошлая неделя">‹</button>' +
     '<div class="crs-range" onclick="crsGoToday()"><b>' + d1.getDate() + ' — ' + d2.getDate() + ' ' + CRS_MON[d2.getMonth() + 1] + '</b>' +
-      '<span>' + crsTzShort(CRS_LOCAL_TZ) + ' · ' + crsTzOffText(CRS_LOCAL_TZ) + '</span></div>' +
+      '<span>' + crsTzShort(CRS_LOCAL_TZ) + '<i class="tz-gap"></i>' + crsTzOffText(CRS_LOCAL_TZ) + '</span></div>' +
     '<button class="crs-nb" onclick="crsWeekShift(1)" title="Следующая неделя">›</button>' +
     '<button class="crs-today" onclick="crsGoToday()">Сегодня</button></div>';
 }
@@ -70190,7 +70191,7 @@ function crsMonthBar() {
   return '<div class="crs-nav">' +
     '<button class="crs-nb" onclick="crsMonthShift(-1)">‹</button>' +
     '<div class="crs-range" onclick="crsGoToday()"><b>' + CRS_MON_NOM[crsMonthD.getMonth() + 1] + ' ' + crsMonthD.getFullYear() + '</b>' +
-    '<span>' + crsTzShort(CRS_LOCAL_TZ) + ' · ' + crsTzOffText(CRS_LOCAL_TZ) + '</span></div>' +
+    '<span>' + crsTzShort(CRS_LOCAL_TZ) + '<i class="tz-gap"></i>' + crsTzOffText(CRS_LOCAL_TZ) + '</span></div>' +
     '<button class="crs-nb" onclick="crsMonthShift(1)">›</button>' +
     '<button class="crs-today" onclick="crsGoToday()">Сегодня</button></div>';
 }
@@ -70219,7 +70220,7 @@ function crsWeekHtml() {
     if (!list.length) continue;
     const isToday = ymd === crsYmd(new Date());
     days += '<div class="crs-day' + (isToday ? ' today' : '') + '" data-ymd="' + ymd + '">' +
-      '<div class="crs-day-h">' + CRS_DOW_FULL[crsDow(ymd)].toUpperCase() + ' · ' + d.getDate() + ' ' + CRS_MON[d.getMonth() + 1] + '</div>' +
+      '<div class="crs-day-h">' + CRS_DOW_FULL[crsDow(ymd)] + '<i class="dh-gap"></i>' + d.getDate() + ' ' + CRS_MON[d.getMonth() + 1] + '</div>' +
       list.map(crsLessonCard).join('') +
       '</div>';
   }
@@ -70701,7 +70702,7 @@ function crsMonthHtml() {
   }).join('');
   if (!list) list = '<div class="crs-empty">На этот день ничего нет — <a onclick="crsFormForDay(\'' + sel + '\')">добавить занятие</a></div>';
   return '<div class="crs-month">' + grid + '</div>' +
-    '<div class="crs-day-h sel">' + CRS_DOW_FULL[crsDow(sel)].toUpperCase() + ' · ' + crsParse(sel).getDate() + ' ' + CRS_MON[crsParse(sel).getMonth() + 1] + '</div>' +
+    '<div class="crs-day-h sel">' + CRS_DOW_FULL[crsDow(sel)] + '<i class="dh-gap"></i>' + crsParse(sel).getDate() + ' ' + CRS_MON[crsParse(sel).getMonth() + 1] + '</div>' +
     '<div class="crs-cols crs-cols-one">' + list + '</div>';
 }
 function crsPickDay(ymd) { crsSelDay = ymd; crsPaint(); }
@@ -71524,7 +71525,7 @@ try {
 // Service Worker: офлайн-режим
 try { localStorage.removeItem('tingli-offline-v1'); } catch (e) {}
 if ('serviceWorker' in navigator) {
-  const SW_BUILD = 'offline-6.142.1';
+  const SW_BUILD = 'offline-6.143.0';
 try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   /* Обновление приложения: проверяем новую версию при возврате и предлагаем обновить */
   function swUpdateBar() {
