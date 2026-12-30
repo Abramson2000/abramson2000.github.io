@@ -132,7 +132,13 @@
       // Поэтому запись целиком берётся по upd; проигравшая версия уходит в журнал конфликтов.
       if (key === 'tingli-schedule-v1') return JSON.stringify(mergeScheduleConflict(b, l, r));
       return JSON.stringify(threeWay(b, l, r));
-    } catch (_) { return localRaw; }
+    } catch (_) {
+      // Повреждённый JSON (сбой хранилища): целая сторона важнее битой.
+      // Раньше битый локальный уезжал в облако и затирал рабочую копию.
+      const ok = v => { try { JSON.parse(v); return true; } catch (_) { return false; } };
+      if (ok(remoteRaw) && !ok(localRaw)) return remoteRaw;
+      return localRaw;
+    }
   }
   function create(config) {
     const stateKey = config.stateKey;

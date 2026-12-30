@@ -43907,6 +43907,16 @@ function localKeys() { const keys=[]; for(let i=0;i<localStorage.length;i++) key
 function saveLocal(k,v) { localStorage.setItem(k,v); scheduleBackup(k); }
 function scheduleBackup(key) { if (!key || tingliSyncKey(key)) tingliSync.mark(); }
 function initialTingliMerge(k, local, remote) {
+  try { return initialTingliMergeSafe(k, local, remote); }
+  catch (e) {
+    // Повреждённый JSON в локальном хранилище не должен блокировать синхронизацию:
+    // целую копию из облака берём, битую — не пускаем в облако.
+    const ok = v => { try { JSON.parse(v); return true; } catch (_) { return false; } };
+    if (ok(remote) && !ok(local)) return remote;
+    return local || remote;
+  }
+}
+function initialTingliMergeSafe(k, local, remote) {
   if (k === 'tingli-schedule-v1') return JSON.stringify(CrmSyncCore.mergeSchedule(JSON.parse(remote), JSON.parse(local)));
   if (k === RIK_SKEY) return JSON.stringify(rikStripTodayProg(rikMergeMap(JSON.parse(local || '{}'), JSON.parse(remote || '{}'))));
   if (k === RIK_MIS_KEY) {                            // журнал ошибок: объединяем по вопросам
