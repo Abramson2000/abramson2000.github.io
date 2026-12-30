@@ -2,7 +2,7 @@
 const VERSION = '6.143.0';
 const CACHE = 'tingli-shell-' + VERSION;
 const MEDIA_CACHE = 'tingli-media-v1';
-const MANIFEST = './offline-manifest.6.44.0.json';
+const MANIFEST = './offline-manifest.6.144.0.json';
 const CORE_ASSETS = [
   "./favicon-20261010.ico",
   "./fonts/kai-cn.woff2",
@@ -50,7 +50,7 @@ const CORE_ASSETS = [
   "./offline.5.95.2.js",
   "./writing.5.95.2.js",
   "./writing.5.95.2.css",
-  "./offline-manifest.6.44.0.json"
+  "./offline-manifest.6.144.0.json"
 ];
 const REQUIRED_ASSETS = ['./index.html', './tingli-favicon-32-v3.png', './sync-transport.5.67.0.js', './sync-core.js?v=5.64.0',
   './word-sync.5.64.0.js', './offline.5.95.2.js', './writing.5.95.2.js', './writing.5.95.2.css', MANIFEST, './bg.jpg',

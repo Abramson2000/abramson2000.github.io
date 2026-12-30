@@ -47,8 +47,11 @@ function worker(stores = new Map()) {
 }
 test('offline manifest includes every data-declared audio and image, including all Sounds illustrations', () => {
   const AUDIO_BASE = 'https://raw.githubusercontent.com/Abramson2000/tingli-media/main/audio/';
-  const expected = new Set([...html.matchAll(/"audio"\s*:\s*"([^"]+)"/g)].map(x => AUDIO_BASE + x[1]));
+  // hsk23 аудио лежит рядом с приложением (media/), остальное — в репозитории tingli-media
+  const expected = new Set([...html.matchAll(/"audio"\s*:\s*"([^"]+)"/g)].map(x => x[1].startsWith('hsk23/') ? './media/' + x[1] : AUDIO_BASE + x[1]));
   for (const m of html.matchAll(/"image"\s*:\s*"([^"]+)"/g)) expected.add('./' + m[1]);
+  for (const m of html.matchAll(/"img"\s*:\s*"([^"]+)"/g)) expected.add('./' + m[1]);
+  for (const m of html.matchAll(/img\s*:\s*'([^']+)'/g)) expected.add('./' + m[1]);
   assert.deepEqual(new Set(manifest.media.map(x => x.url)), expected);
   const audioCount = new Set([...html.matchAll(/"audio"\s*:\s*"([^"]+)"/g)].map(x => x[1])).size;
   assert.equal(manifest.media.length, expected.size);
