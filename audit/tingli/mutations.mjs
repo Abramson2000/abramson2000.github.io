@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+// Мутационные проверки тестов Тингли: каждая поломка обязана быть поймана тестами.
+// Для каждой мутации: шаблон применяется ровно один раз, гоняется нужный тест
+// (node --test с явным TAP), снимается код выхода; файл восстанавливается.
+// Код выхода 1 — если baseline не зелёный, шаблон не применился или мутация выжила.
+// Запуск: node audit/tingli/mutations.mjs [--only=id,id]
+import {readFileSync, writeFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {dirname, join} from 'node:path';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const onlyArg = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7);
+const only = onlyArg ? new Set(onlyArg.split(',')) : null;
+const TIMEOUT_MS = 240000;
+
+const MUTATIONS = [
+  {id: 'schedule-field-merge', file: 'tingli/sync-core.js', name: 'расписание сливается по полям (фантом 11.01 12:00)',
+   find: "      if (key === 'tingli-schedule-v1') return JSON.stringify(mergeScheduleConflict(b, l, r));\n",
+   repl: "",
+   test: 'tests/sync/sync.test.cjs', pattern: 'conflicting move'},
+  {id: 'hw-remote-wins-off', file: 'tingli/sync-core.js', name: 'устаревший ответ ДЗ снова затирает новый',
+   find: "    if (/^tingli-hw-\\d+-\\d+-\\d+$/.test(key)) return remoteRaw;\n",
+   repl: "",
+   test: 'tests/sync/sync.test.cjs', pattern: 'stale homework answer'},
+  {id: 'conflict-journal-off', file: 'tingli/sync-core.js', name: 'движок не сообщает о конфликте двух версий',
+   find: "        const conflicted = local !== null && remote !== null && local !== remote && base !== undefined && local !== base && remote !== base;",
+   repl: "        const conflicted = false;",
+   test: 'tests/sync/sync.test.cjs', pattern: 'both versions of a conflicting'},
+  {id: 'manifest-drop-media', file: 'tingli/offline-manifest.6.144.0.json', name: 'из манифеста пропадает один файл',
+   find: '{\n   "url": "https://raw.githubusercontent.com/Abramson2000/tingli-media/main/audio/1-4.mp3",',
+   repl: '{\n   "url": "https://raw.githubusercontent.com/Abramson2000/tingli-media/main/audio/1-4.mp3", "x": 1,\n   "y": 2},\n  {\n   "url": "https://raw.githubusercontent.com/Abramson2000/tingli-media/main/audio/1-4.mp3",',
+   test: 'tests/sync/tingli-offline.test.cjs', pattern: 'offline manifest includes every'},
+  {id: 'status-ready-always', file: 'tingli/sw.js', name: 'готовность офлайна всегда true',
+   find: 'ready: have === total && !outdated',
+   repl: 'ready: true',
+   test: 'tests/sync/tingli-offline.test.cjs', pattern: 'offline status keeps the complete manifest'},
+  {id: 'rik-open-guard-off', file: 'tingli/index.html', name: 'синк снова выкидывает из открытого урока 日课',
+   find: '    if (window.RIK_OPEN) return;\n',
+   repl: '',
+   test: 'tests/sync/tingli-history-regressions.test.cjs', pattern: 'D-T-08'},
+  {id: 'ghost-marks-unconditional', file: 'tingli/index.html', name: 'чистка снова стирает свежие отметки 日课',
+   find: '        if (t && t < LIMIT) { delete raw[pair.n]; changed = true; }',
+   repl: '        if (t) { delete raw[pair.n]; changed = true; }',
+   test: 'tests/sync/tingli-history-regressions.test.cjs', pattern: 'ghost grammar marks'},
+  {id: 'rik-key-no-prefix', file: 'tingli/index.html', name: 'ключ прогресса 日课 без префикса tingli-',
+   find: "const RIK_SKEY = 'tingli-rik-v2';",
+   repl: "const RIK_SKEY = 'rik_progress_v2';",
+   test: 'tests/sync/tingli-history-regressions.test.cjs', pattern: 'D-T-11'},
+];
+
+function runTests(file, pattern) {
+  const args = ['--test'];
+  if (pattern) args.push('--test-name-pattern', pattern);
+  args.push(file);
+  const r = spawnSync('node', args, {cwd: root, timeout: TIMEOUT_MS, encoding: 'utf8'});
+  const out = (r.stdout || '') + (r.stderr || '');
+  const tests = +( /# tests (\d+)/.exec(out) || [])[1] || 0;
+  const pass = +( /# pass (\d+)/.exec(out) || [])[1] || 0;
+  const fail = +( /# fail (\d+)/.exec(out) || [])[1] || 0;
+  return {status: r.status, tests, pass, fail, out};
+}
+
+let bad = 0;
+for (const m of MUTATIONS) {
+  if (only && !only.has(m.id)) continue;
+  const path = join(root, m.file);
+  const orig = readFileSync(path, 'utf8');
+  const n = orig.split(m.find).length - 1;
+  if (n !== 1) { console.log(`[SKIP] ${m.id}: шаблон найден ${n} раз`); bad++; continue; }
+  const base = runTests(m.test, m.pattern);
+  if (base.status !== 0 || base.fail !== 0 || base.tests === 0) { console.log(`[BAD BASELINE] ${m.id}: ${JSON.stringify(base).slice(0, 200)}`); bad++; continue; }
+  writeFileSync(path, orig.replace(m.find, m.repl));
+  let r;
+  try { r = runTests(m.test, m.pattern); } finally { writeFileSync(path, orig); }
+  if (r.fail > 0) console.log(`[CAUGHT] ${m.id}: ${m.name} — упало ${r.fail} из ${r.tests}`);
+  else { console.log(`[SURVIVED] ${m.id}: ${m.name}`); bad++; }
+}
+console.log(bad ? `ПРОВАЛ: проблемных мутаций ${bad}` : 'Все мутации пойманы');
+process.exit(bad ? 1 : 0);
