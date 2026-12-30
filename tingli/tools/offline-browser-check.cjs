@@ -1,6 +1,8 @@
 /* Проверка офлайна Тингли в настоящем Chromium: precache всех 483 файлов, затем холодный старт без сети.
    Запуск: node tingli/tools/offline-browser-check.cjs (нужен локальный сервер на 8765 из корня репозитория). */
-const {chromium} = require('playwright');
+const path = require('node:path');
+let chromium;
+try { ({chromium} = require('playwright')); } catch (_) { ({chromium} = require(path.join(__dirname, '../../.github/crm/node_modules/playwright'))); }
 (async () => {
   const browser = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {});
   const context = await browser.newContext({serviceWorkers: 'allow'});
