@@ -232,3 +232,37 @@ test('Долгий ввод (>5 минут): отметка формы прод�
     assert.deepEqual(errors,[]);
   } finally { srv.close(); await browser?.close(); }
 });
+
+test('Две вкладки: закрытие карточки клиники во второй вкладке не снимает защиту черновика в первой', {timeout:90000}, async()=>{
+  const srv = await startServer();
+  const base = 'http://127.0.0.1:' + srv.address().port;
+  let browser;
+  try {
+    browser = await chromium.launch({executablePath: process.env.CHROME});
+    const ctx = await browser.newContext();
+    const errors = [];
+    const page = await openNoteFixture(ctx, base, errors);
+    // первая вкладка: начали писать заметку — отметка формы своя у вкладки
+    await page.click('#noteNew');
+    await page.fill('#neModalTa','Черновик в первой вкладке');
+    const keysOf = (pg) => pg.evaluate(async()=>{const c=await caches.open('crm-flags'); return (await c.keys()).map(r=>new URL(r.url).pathname);});
+    const before = await keysOf(page);
+    assert.ok(before.some(k => k.indexOf('/busy-') === 0), 'у вкладки должна быть своя отметка формы: ' + JSON.stringify(before));
+    // вторая вкладка того же браузера: открыли и закрыли карточку клиники
+    const tab2 = await ctx.newPage();
+    tab2.on('pageerror', (e) => errors.push(e.message));
+    await tab2.goto(base + '/index.html');
+    await tab2.waitForFunction(() => typeof CURRENT_EMAIL !== 'undefined' && CURRENT_EMAIL === 'owner@crm.ru', null, {timeout: 20000});
+    await tab2.waitForFunction(() => typeof rcHas === 'function' && rcHas('t:clinics'), null, {timeout: 15000});
+    await tab2.evaluate(() => openClinicCardModal(7));
+    await tab2.waitForSelector('#noteNew', {timeout: 8000});
+    await tab2.evaluate(() => closeModal());
+    await tab2.waitForTimeout(300);
+    // отметка первой вкладки должна остаться (и быть свежей)
+    const after = await keysOf(page);
+    assert.ok(after.some(k => k.indexOf('/busy-') === 0), 'закрытие формы во второй вкладке не должно снимать отметку первой: ' + JSON.stringify(after));
+    const fresh = await page.evaluate(async()=>{const c=await caches.open('crm-flags'); const ks=(await c.keys()).map(r=>new URL(r.url).pathname).filter(k=>k.indexOf('/busy-')===0); let ok=false; for(const k of ks){const r=await c.match(k); const t=Number(await r.text()); if (Date.now()-t < 5*60*1000) ok=true;} return ok;});
+    assert.equal(fresh, true, 'отметка первой вкладки должна быть свежей');
+    await tab2.close();
+  } finally { srv.close(); await browser?.close(); }
+});

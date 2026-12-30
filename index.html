@@ -2793,7 +2793,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.29.1';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.29.2';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -3257,11 +3257,24 @@ let __modalScrollY = 0, __closingModal = false, __formDirty = false;
 function markFormDirty(v) { __formDirty = !!v; }
 // 4.72.0: пока открыта форма, воркер не перезагружает страницу —
 // иначе обновление версии съедало бы несохранённый ввод
+// 6.29.2: отметка формы — своя на вкладку (/busy-<id>), чтобы закрытие карточки
+// во второй вкладке не снимало защиту несохранённого текста в первой.
+function busyTabKey() {
+  try {
+    let id = sessionStorage.getItem('crm-tab-id');
+    if (!id) {
+      id = (self.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(36).slice(2));
+      sessionStorage.setItem('crm-tab-id', id);
+    }
+    return '/busy-' + id;
+  } catch (_) { return ''; }
+}
 function setBusy(v) {
   try {
+    const tk = busyTabKey();
     caches.open('crm-flags').then(c => v
-      ? c.put('/busy', new Response(String(Date.now())))
-      : c.delete('/busy')).catch(() => {});
+      ? Promise.all([c.put('/busy', new Response(String(Date.now()))), tk ? c.put(tk, new Response(String(Date.now()))) : null])
+      : Promise.all([c.delete('/busy'), tk ? c.delete(tk) : null])).catch(() => {});
   } catch (_) {}
 }
 // 6.29.1: отметка /busy в sw.js живёт 5 минут. Пока форма открыта — продлеваем её

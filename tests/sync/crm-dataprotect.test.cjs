@@ -14,7 +14,7 @@ function makeWorker(sh,opt={}){
   const calls=[]; let network=opt.network||(async()=>new Response('[]',{status:200})); let online=true,skipped=false;
   const events={};
   const key=x=>new URL(typeof x==='string'?x:x.url,base).href;
-  function cache(n){if(!sh.caches.has(n)){const rows=new Map();sh.caches.set(n,{rows,match:async k=>{const v=rows.get(key(k));return v?v.clone():undefined;},put:async(k,r)=>{rows.set(key(k),r.clone());}});}return sh.caches.get(n);}
+  function cache(n){if(!sh.caches.has(n)){const rows=new Map();sh.caches.set(n,{rows,match:async k=>{const v=rows.get(key(k));return v?v.clone():undefined;},put:async(k,r)=>{rows.set(key(k),r.clone());},keys:async()=>[...rows.keys()].map(k=>new Request(k))});}return sh.caches.get(n);}
   class BrowserRequest extends Request{constructor(input,o){super(typeof input==='string'?new URL(input,base).href:input,o);}}
   const ctx={URL,Request:BrowserRequest,Response,Headers,AbortController,atob,setTimeout:(f,ms)=>setTimeout(f,Math.min(ms,25)),clearTimeout,
     navigator:{get onLine(){return online;}},
@@ -210,4 +210,15 @@ test('D-039 (4.72.0): пока открыта форма, активация н�
   await fl2.put('/busy', new Response(String(Date.now() - 6 * 60 * 1000)));
   await w2.activate();
   assert.deepEqual(nav2, [base + 'index.html'], 'просроченная отметка формы не должна блокировать перезагрузку');
+});
+
+test('6.29.2: отметка формы живёт на вкладку — свежая чужая держит перезагрузку', async () => {
+  const sh = store(), w = makeWorker(sh);
+  const fl = await w.ctx.caches.open('crm-flags');
+  await fl.put('/busy', new Response(String(Date.now() - 6 * 60 * 1000)));  // общая — просрочена
+  await fl.put('/busy-tab1', new Response(String(Date.now())));            // первая вкладка ещё пишет
+  const nav = [];
+  w.ctx.self.clients = {claim: async () => {}, matchAll: async () => [{url: base + 'index.html', postMessage() {}, navigate: async (u) => nav.push(u)}]};
+  await w.activate();
+  assert.deepEqual(nav, [], 'свежая отметка вкладки блокирует перезагрузку');
 });

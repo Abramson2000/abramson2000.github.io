@@ -5,9 +5,9 @@
 //      сразу применяются к кэшу (оптимистично) и отправляются в базу, как только появится связь;
 //   3) локальная оболочка (index.html, supabase-js, иконки) — тоже в кэше.
 // Онлайн-поведение НЕ меняется: при живой сети запросы идут напрямую, как раньше.
-// Имя кэша привязано к видимой версии: см. APP_VER в index.html (сейчас 6.29.1).
+// Имя кэша привязано к видимой версии: см. APP_VER в index.html (сейчас 6.29.2).
 // При выпуске новой версии поднимать оба числа вместе — иначе старый HTML останется в кэше.
-const APP_CACHE = 'crm-app-6.29.1';
+const APP_CACHE = 'crm-app-6.29.2';
 const DATA_CACHE = 'crm-data-v1';
 const SUPABASE_HOST = 'mkehzkobjxnjobkqeiwt.supabase.co';
 const SHELL = ['./', './index.html', './manifest.json', './supabase.v139.min.js?v=139', './icon.svg', './logo-192.png', './logo-512.png', './logo.jpg', './bg-wide.jpg', './bg-narrow.jpg'];
@@ -469,11 +469,17 @@ self.addEventListener('activate', (e) => {
       // при следующем открытии (сеть — первая).
       let busy = false;
       try {
+        // 6.29.2: отметка формы своя у каждой вкладки (/busy-<id>) плюс общая /busy;
+        // достаточно любой свежей — вкладку с открытой формой не перезагружаем.
         const fl = await caches.open('crm-flags');
-        const hit = await fl.match('/busy');
-        if (hit) {
+        const list = (fl.keys ? (await fl.keys()).map(r => { try { return new URL(r.url).pathname; } catch (_) { return ''; } }) : [])
+          .filter(p => p === '/busy' || p.indexOf('/busy-') === 0);
+        if (!list.length) list.push('/busy');
+        for (const p of list) {
+          const hit = await fl.match(p);
+          if (!hit) continue;
           const t = Number(await hit.text()) || 0;
-          busy = t && (Date.now() - t) < 5 * 60 * 1000;
+          if (t && (Date.now() - t) < 5 * 60 * 1000) { busy = true; break; }
         }
       } catch (_) {}
       if (!busy) {
