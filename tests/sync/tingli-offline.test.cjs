@@ -254,3 +254,24 @@ test('a corrupted copy in an old cache is not counted as available', async () =>
   const st = await w.message({ type: 'unit-status', urls: [item.url] });
   assert.equal(st.have, 0);
 });
+
+test('explicit verify re-checks cached content, drops the damaged copy and allows a fresh download', async () => {
+  const w = worker(); await w.lifecycle('install');
+  const item = manifest.media.find(x => x.url.startsWith('./img/') && /\.(jpg|webp)$/.test(x.url));
+  const first = await w.message({ type: 'download-files', urls: [item.url] });
+  assert.deepEqual(JSON.parse(JSON.stringify(first.failed)), []);
+  // порча на диске: тело подменено, заголовок с ревизией остался прежним
+  const hit = await w.cache('tingli-media-v1').match(item.url);
+  const good = Buffer.from(await hit.text());
+  await w.cache('tingli-media-v1').put(item.url, new Response(Buffer.concat([Buffer.from('X'), good.subarray(1)]), {headers: hit.headers}));
+  const shallow = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(shallow.have, 1, 'обычный статус смотрит только наличие и ревизию');
+  const verified = await w.message({ type: 'verify' });
+  assert.equal(verified.ready, false, 'явная проверка ловит порчу содержимого');
+  const after = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(after.have, 0, 'повреждённая копия удалена');
+  const again = await w.message({ type: 'download-files', urls: [item.url] });
+  assert.deepEqual(JSON.parse(JSON.stringify(again.failed)), []);
+  const restored = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(restored.have, 1, 'после возврата сети файл скачан заново');
+});

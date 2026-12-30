@@ -201,7 +201,7 @@
           // а ошибку не скрываем — пишем в состояние и сообщаем наружу. Ключ повторим,
           // только если пользователь изменит значение.
           state.bad = state.bad || {};
-          state.bad[key] = { local: merged, error: msg };
+          state.bad[key] = { local: merged, error: msg, rev: rev || 0 };
           checkpoint();
           if (config.error) { try { config.error(key, msg); } catch (_) {} }
         };
@@ -230,8 +230,11 @@
       const catalog = await config.request('/api/sync?list=1');
       if (!catalog.ok || !obj(catalog.revisions)) throw new Error('Нужен API синхронизации v2');
       const all = new Set([...Object.keys(catalog.revisions), ...config.keys()]);
-      const wanted = [...all].filter(config.allowed).filter(key =>
-        !(state.bad && state.bad[key] && state.bad[key].local === config.get(key)) &&
+      // Повторно не шлём только то же отвергнутое значение при той же ревизии облака.
+      // Если в облаке появилась новая ревизия — читаем её и разрешаем конфликт как обычно.
+      const badSkip = key => state.bad && state.bad[key] && state.bad[key].local === config.get(key) &&
+        (+state.bad[key].rev || 0) === (+catalog.revisions[key] || 0);
+      const wanted = [...all].filter(config.allowed).filter(key => !badSkip(key) &&
         (!own(state.base, key) || config.get(key) !== state.base[key] || catalog.revisions[key] !== state.rev[key]));
       for (let i = 0; i < wanted.length; i += 20) {
         const keys = wanted.slice(i, i + 20);
@@ -243,7 +246,11 @@
           await syncKey(key, record);
         }
       }
-      status('saved'); retry = 2000;
+      // Общий «сохранено» не ставим, если есть неотправленные (отвергнутые) изменения.
+      const badKeys = state.bad ? Object.keys(state.bad) : [];
+      if (badKeys.length) status('offline', 'не отправлено: ' + badKeys.length + (state.bad[badKeys[0]].error ? ' — ' + state.bad[badKeys[0]].error : ''));
+      else status('saved');
+      retry = 2000;
     }
     function run() {
       if (busy) { rerun = true; return busy; }
@@ -255,7 +262,7 @@
       });
       return busy;
     }
-    return { run, mark: () => { if (busy) rerun = true; else schedule(); }, stop: () => clearTimeout(timer), pending: () => config.keys().filter(config.allowed).filter(k => config.get(k) !== state.base[k]) };
+    return { run, retry: () => { state.bad = {}; checkpoint(); }, mark: () => { if (busy) rerun = true; else schedule(); }, stop: () => clearTimeout(timer), pending: () => config.keys().filter(config.allowed).filter(k => config.get(k) !== state.base[k]) };
   }
   const api = {create, threeWay, reconcile, mergeWords, mergeSchedule, mergeScheduleConflict, wordKey, mergeWordRecords};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

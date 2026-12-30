@@ -69581,13 +69581,13 @@ async function crsCloudFetchSchedule() {
   } catch(e) { crsNoteErr(e.message); return null; }
 }
 let crsPullBusy=false;
-function crsRetry() { return tingliSync.run(); }
+function crsRetry() { try { if (tingliSync && tingliSync.retry) tingliSync.retry(); } catch (e) {} return tingliSync.run(); }
 function crsCloudPull() { return tingliSync.run(); }
 function crsSaveStatus(s, detail) {
   const n = document.getElementById('crsSave');
   if (!n) return;
   n.textContent = s === 'saved' ? 'сохранено'
-    : (s === 'offline' ? ('сохранено на устройстве' + (detail ? ' — ' + detail : ''))
+    : (s === 'offline' ? ('сохранено только на устройстве' + (detail ? ' — ' + detail : ''))
     : 'сохраняю…');
   n.className = 'crs-save ' + (s || '');
 }

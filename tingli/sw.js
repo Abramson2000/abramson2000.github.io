@@ -275,7 +275,17 @@ self.addEventListener('fetch', event => {
   })());
 });
 function send(port, value) { try { if (port) port.postMessage(value); } catch (_) {} }
-async function status(selected) {
+// Явная проверка (verify) пересчитывает содержимое уже сохранённых файлов: повреждённая
+// копия удаляется и попадает в missing — её можно скачать заново после возврата сети.
+async function dropDamaged(url) {
+  const media = await caches.open(MEDIA_CACHE);
+  await media.delete(canonical(url));
+  for (const name of (await caches.keys()).filter(n => n.startsWith('tingli-cache-'))) {
+    const old = await caches.open(name);
+    for (const request of await old.keys()) if (canonical(request) === canonical(url)) await old.delete(request);
+  }
+}
+async function status(selected, deep) {
   const list = await manifest(), shell = await caches.open(CACHE), media = await caches.open(MEDIA_CACHE);
   const selection = selected && new Set(selected.map(canonical));
   const items = selection ? list.media.filter(x => selection.has(canonical(x.url))) : list.media;
@@ -288,8 +298,13 @@ async function status(selected) {
   for (const item of items) {
     totalBytes += item.bytes;
     const hit = await mediaHit(item.url);
-    if (hit) { have++; savedBytes += item.bytes; if (hit.headers.get('x-tingli-revision') !== item.revision) outdated++; }
-    else missing.push(item.url);
+    if (hit) {
+      let damaged = false;
+      if (deep) { try { await verifyAsset(hit.clone(), item.revision, item.bytes); } catch (_) { damaged = true; } }
+      if (damaged) { try { await dropDamaged(item.url); } catch (_) {} missing.push(item.url); continue; }
+      have++; savedBytes += item.bytes;
+      if (hit.headers.get('x-tingli-revision') !== item.revision) outdated++;
+    } else missing.push(item.url);
   }
   const total = items.length + (selection ? 0 : list.shell.length);
   return { type: 'status', version: VERSION, have, total, outdated, missing, totalBytes, savedBytes, ready: have === total && !outdated };
@@ -327,7 +342,7 @@ async function runDownload(selected, notify) {
 self.addEventListener('message', event => {
   const data = event.data || {}, port = event.ports && event.ports[0];
   const task = (async () => {
-    if (data.type === 'status' || data.type === 'verify') return status();
+    if (data.type === 'status' || data.type === 'verify') return status(null, data.type === 'verify');
     if (data.type === 'unit-status') return status(data.urls || []);
     if (data.type === 'remove-files') {
       if (job) return { type: 'busy', error: 'Сначала дождись завершения загрузки' };

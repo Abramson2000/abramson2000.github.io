@@ -75,6 +75,18 @@ const MUTATIONS = [
    find: "        if (rejection(msg)) { rejectKey(msg); return; }",
    repl: "        if (false) { rejectKey(msg); return; }",
    test: 'tests/sync/sync.test.cjs', pattern: 'rejected by the server'},
+  {id: 'status-saved-ignores-bad', file: 'tingli/sync-core.js', name: 'общий статус «сохранено» при неотправленных изменениях',
+   find: "      if (badKeys.length) status('offline', 'не отправлено: ' + badKeys.length + (state.bad[badKeys[0]].error ? ' — ' + state.bad[badKeys[0]].error : ''));\n      else status('saved');",
+   repl: "      status('saved');",
+   test: 'tests/sync/tingli-review-df9e949.test.cjs', pattern: '400 must not show full success'},
+  {id: 'bad-skip-forever', file: 'tingli/sync-core.js', name: 'отвергнутый ключ не перечитывается при новой ревизии облака',
+   find: "      const badSkip = key => state.bad && state.bad[key] && state.bad[key].local === config.get(key) &&\n        (+state.bad[key].rev || 0) === (+catalog.revisions[key] || 0);",
+   repl: "      const badSkip = key => state.bad && state.bad[key] && state.bad[key].local === config.get(key);",
+   test: 'tests/sync/tingli-review-df9e949.test.cjs', pattern: 'new remote value after 400'},
+  {id: 'verify-deep-off', file: 'tingli/sw.js', name: 'явная проверка не пересчитывает содержимое кэша',
+   find: "      if (deep) { try { await verifyAsset(hit.clone(), item.revision, item.bytes); } catch (_) { damaged = true; } }",
+   repl: "      if (false) { try { await verifyAsset(hit.clone(), item.revision, item.bytes); } catch (_) { damaged = true; } }",
+   test: 'tests/sync/tingli-offline.test.cjs', pattern: 'explicit verify re-checks'},
 ];
 
 function runTests(file, pattern) {
