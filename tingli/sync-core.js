@@ -78,12 +78,42 @@
     out.upd = Math.max(+a.upd || 0, +b.upd || 0);
     return out;
   }
+  // Конфликт расписания: запись целиком по upd, но независимые поля (материал, заметка,
+  // статус) объединяются. Перенос — это тройка date/time/movedFrom: если его меняли обе
+  // стороны, побеждает более новая запись целиком (иначе получится занятие-фантом).
+  function mergeScheduleConflict(b, l, r) {
+    const out = mergeSchedule(r, l);
+    try {
+      const MOVE = ['date', 'time', 'movedFrom'];
+      const lessons = {};
+      const ids = new Set([...Object.keys(b.lessons || {}), ...Object.keys(l.lessons || {}), ...Object.keys(r.lessons || {})]);
+      ids.forEach(id => {
+        const b0 = b.lessons && b.lessons[id], l0 = l.lessons && l.lessons[id], r0 = r.lessons && r.lessons[id];
+        if (!(l0 && r0 && b0) || JSON.stringify(l0) === JSON.stringify(r0)) return;
+        const lMoved = MOVE.some(k => JSON.stringify(l0[k]) !== JSON.stringify(b0[k]));
+        const rMoved = MOVE.some(k => JSON.stringify(r0[k]) !== JSON.stringify(b0[k]));
+        if (lMoved && rMoved) { lessons[id] = (+l0.upd || 0) > (+r0.upd || 0) ? l0 : r0; return; }
+        const pick = {};
+        new Set([...Object.keys(b0), ...Object.keys(l0), ...Object.keys(r0)]).forEach(k => {
+          const v = threeWay(b0[k], l0[k], r0[k]);
+          if (v !== undefined) pick[k] = v;
+        });
+        pick.upd = Math.max(+b0.upd || 0, +l0.upd || 0, +r0.upd || 0);
+        lessons[id] = pick;
+      });
+      Object.assign(out.lessons, lessons);
+    } catch (_) {}
+    return out;
+  }
   function reconcile(key, baseRaw, localRaw, remoteRaw, initialMerge) {
     if (localRaw === null) return remoteRaw;
     if (remoteRaw === null) return localRaw;
     if (baseRaw === undefined) return initialMerge(key, localRaw, remoteRaw);
     if (localRaw === baseRaw) return remoteRaw;
     if (remoteRaw === baseRaw || localRaw === remoteRaw) return localRaw;
+    // Ответы ДЗ — простые строки без отметок времени (не JSON): при одновременной
+    // правке серверная версия новее, она остаётся, локальная уходит в журнал конфликтов.
+    if (/^tingli-hw-\d+-\d+-\d+$/.test(key)) return remoteRaw;
     try {
       const b = JSON.parse(baseRaw), l = JSON.parse(localRaw), r = JSON.parse(remoteRaw);
       if (key === 'cidian-data-v3') return JSON.stringify(Object.values(threeWay(wordRecordMap(b),wordRecordMap(l),wordRecordMap(r))));
@@ -96,6 +126,11 @@
         const map = arr => Object.fromEntries((arr || []).map(x => [x.zh, x]));
         return JSON.stringify(Object.values(threeWay(map(b), map(l), map(r))));
       }
+      // Расписание: перенос занятия меняет и дату, и время одной записи. Полевое
+      // слияние склеивало дату с одного устройства со временем с другого
+      // (10.01 10:00 → 11.01 10:00 и 10.01 12:00 после синка давали 11.01 12:00).
+      // Поэтому запись целиком берётся по upd; проигравшая версия уходит в журнал конфликтов.
+      if (key === 'tingli-schedule-v1') return JSON.stringify(mergeScheduleConflict(b, l, r));
       return JSON.stringify(threeWay(b, l, r));
     } catch (_) { return localRaw; }
   }
@@ -118,8 +153,9 @@
       for (let attempt = 0; attempt < 8; attempt++) {
         const local = config.get(key), base = own(state.base, key) ? state.base[key] : undefined;
         const merged = reconcile(key, base, local, remote, config.initialMerge);
-        // Preserve both versions when a scalar has conflicting changes.
-        if (local !== null && remote !== null && local !== remote && merged !== remote && config.conflict) config.conflict(key, local, remote);
+        // Preserve both versions when both sides changed the same record since the last sync.
+        const conflicted = local !== null && remote !== null && local !== remote && base !== undefined && local !== base && remote !== base;
+        if (conflicted && config.conflict) config.conflict(key, local, remote, merged);
         apply(key, merged);
         state.base[key] = remote; state.rev[key] = rev; checkpoint();
         if (merged === remote || merged === null) return;
@@ -164,7 +200,7 @@
     }
     return { run, mark: () => { if (busy) rerun = true; else schedule(); }, stop: () => clearTimeout(timer), pending: () => config.keys().filter(config.allowed).filter(k => config.get(k) !== state.base[k]) };
   }
-  const api = {create, threeWay, reconcile, mergeWords, mergeSchedule, wordKey, mergeWordRecords};
+  const api = {create, threeWay, reconcile, mergeWords, mergeSchedule, mergeScheduleConflict, wordKey, mergeWordRecords};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.CrmSyncCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : self);

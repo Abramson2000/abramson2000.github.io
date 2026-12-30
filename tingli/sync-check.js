@@ -46,3 +46,37 @@ document.getElementById('copy').onclick=async()=>{const text=JSON.stringify(repo
 document.getElementById('again').onclick=run;
 run();
 })();
+
+/* Журнал конфликтов синхронизации: сохранены обе версии, любую можно вернуть. */
+(function(){
+ const mainEl=document.querySelector('main'); if(!mainEl) return;
+ const box=document.createElement('section'); box.id='conflicts';
+ function render(){
+  let list=[]; try{list=JSON.parse(localStorage.getItem('tingli-conflicts-v2')||'[]')||[];}catch(e){}
+  box.innerHTML='';
+  const h=document.createElement('h2'); h.textContent='Конфликты синхронизации'; box.appendChild(h);
+  if(!list.length){ const p=document.createElement('p'); p.textContent='Конфликтов нет.'; box.appendChild(p); return; }
+  const note=document.createElement('p'); note.textContent='Одну и ту же запись правили на двух устройствах. Сохранены обе версии — можно вернуть любую.'; box.appendChild(note);
+  const cut=v=>{ v=String(v==null?'':v); return v.length>240 ? v.slice(0,240)+'…' : v; };
+  list.slice().reverse().forEach(item=>{
+   const d=document.createElement('div'); d.className='cf';
+   const t=document.createElement('div'); t.className='cf-t'; t.textContent=item.key+' · '+new Date(item.ts).toLocaleString('ru-RU'); d.appendChild(t);
+   [['local','на этом устройстве'],['remote','в облаке']].forEach(([side,label])=>{
+    const row=document.createElement('div'); row.className='cf-v';
+    const b0=document.createElement('b'); b0.textContent=label+': '; row.appendChild(b0);
+    const pre=document.createElement('pre'); pre.textContent=cut(item[side]); row.appendChild(pre);
+    const b=document.createElement('button'); b.type='button'; b.textContent='Вернуть эту версию';
+    b.onclick=()=>{ if(!confirm('Заменить текущее значение этой версией?')) return;
+     try{ localStorage.setItem(item.key, item[side]);
+      const rest=(JSON.parse(localStorage.getItem('tingli-conflicts-v2')||'[]')||[]).filter(x=>!(x.key===item.key&&x.ts===item.ts&&x.local===item.local&&x.remote===item.remote));
+      localStorage.setItem('tingli-conflicts-v2',JSON.stringify(rest)); render();
+      alert('Вернули. Откройте Тингли — изменение уйдёт в облако.');
+     }catch(e){ alert('Не удалось: '+e.message); } };
+    row.appendChild(b); d.appendChild(row);
+   });
+   box.appendChild(d);
+  });
+ }
+ mainEl.appendChild(box); render();
+})();
+

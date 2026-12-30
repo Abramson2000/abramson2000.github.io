@@ -43938,11 +43938,16 @@ function initialTingliMerge(k, local, remote) {
   return local || remote;
 }
 function keepSyncConflict(k, local, remote) {
-  if (!/^tingli-(hw-|due-|record)/.test(k) || local===remote) return;
-  const key='tingli-conflicts-v2', list=JSON.parse(localStorage.getItem(key)||'[]');
+  if (!/^tingli-(hw-|due-|record|schedule-v1)/.test(k) || local===remote) return;
+  const key='tingli-conflicts-v2'; let list=[];
+  try { list=JSON.parse(localStorage.getItem(key)||'[]')||[]; } catch (e) {}
   if (list.some(x=>x.key===k&&x.local===local&&x.remote===remote)) return;
   list.push({key:k,local:local,remote:remote,ts:Date.now()});
-  localStorage.setItem(key,JSON.stringify(list));
+  while (list.length>40) list.shift();
+  // расписание большое: в журнале держим не больше трёх его версий
+  const sch=list.filter(x=>x.key==='tingli-schedule-v1');
+  if (sch.length>3) { let drop=sch.length-3; list=list.filter(x=>{ if(x.key!=='tingli-schedule-v1') return true; if(drop>0){drop--; return false;} return true; }); }
+  try { localStorage.setItem(key,JSON.stringify(list)); } catch (e) {}
 }
 let syncPaintTimer = null;
 function tingliSyncChanged(k) {

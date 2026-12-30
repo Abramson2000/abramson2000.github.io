@@ -107,6 +107,41 @@ test('Tingli: schedule preserves payments, done numbers, homework and tombstones
   const b={upd:2,payments:{q:{amount:200,upd:2}},done:{y:2000},hwstate:{h:{state:'todo',upd:2}},killed:{l:2,sid:2},hwdue:{h:{date:'2026-10-09',upd:2}},hwdel:{z:{upd:2}}};
   const m=Core.mergeSchedule(a,b);assert.deepEqual(Object.keys(m.payments),['p','q']);assert.deepEqual(m.done,{x:1000,y:2000});assert.equal(m.hwstate.h.state,'todo');assert.deepEqual(m.lessons,{});assert.equal(m.hwdue.h.date,'2026-10-09');assert.ok(m.hwdel.z);
 });
+test('Tingli: conflicting move of one lesson never mixes date of one device with time of another',()=>{
+  const base={upd:100,lessons:{l1:{date:'2027-01-10',time:'10:00',upd:100,material:{unit:5,part:''}}},series:{},hw:{},hwstate:{},hwdue:{},hwdel:{},payments:{},pay:{},done:{},killed:{}};
+  const a=JSON.parse(JSON.stringify(base));a.lessons.l1.date='2027-01-11';a.lessons.l1.upd=200;a.upd=200;
+  const b=JSON.parse(JSON.stringify(base));b.lessons.l1.time='12:00';b.lessons.l1.upd=150;b.upd=150;
+  for(const [local,remote,want] of [[a,b,{date:'2027-01-11',time:'10:00'}],[b,a,{date:'2027-01-11',time:'10:00'}]]){
+    const m=JSON.parse(Core.reconcile('tingli-schedule-v1',JSON.stringify(base),JSON.stringify(local),JSON.stringify(remote)));
+    assert.deepEqual({date:m.lessons.l1.date,time:m.lessons.l1.time},want);
+  }
+});
+test('Tingli: independent changes to one lesson are merged, conflicting moves are not',()=>{
+  const base={upd:100,lessons:{l1:{date:'2027-01-10',time:'10:00',upd:100,material:{unit:5,part:''}}},series:{},hw:{},hwstate:{},hwdue:{},hwdel:{},payments:{},pay:{},done:{},killed:{}};
+  const moved=JSON.parse(JSON.stringify(base));moved.lessons.l1.date='2027-01-11';moved.lessons.l1.upd=200;moved.upd=200;
+  const material=JSON.parse(JSON.stringify(base));material.lessons.l1.material={unit:7,part:'3'};material.lessons.l1.upd=150;material.upd=150;
+  const merged=JSON.parse(Core.reconcile('tingli-schedule-v1',JSON.stringify(base),JSON.stringify(moved),JSON.stringify(material)));
+  assert.deepEqual({date:merged.lessons.l1.date,material:merged.lessons.l1.material},{date:'2027-01-11',material:{unit:7,part:'3'}});
+});
+test('Tingli: a stale homework answer cannot overwrite the newer server answer',()=>{
+  assert.equal(Core.reconcile('tingli-hw-210-12-2','старое','устаревшее','новое'),'новое');
+  assert.equal(Core.reconcile('tingli-hw-210-12-2','старое','новое','старое'),'новое');
+});
+test('Tingli: both versions of a conflicting change are preserved in the conflict journal',async()=>{
+  const env=dbEnv(),key='tingli-hw-210-12-2';seed(env,key,'server-newer');
+  const seen=[];
+  const c=client(env,{request:(u,o)=>call(env,u,o)});
+  c.engine.stop();
+  // подменяем конфликт-колбэк: движок должен сообщить обе версии
+  const seenEngine=Core.create({stateKey:'tingli-sync-v2',storage:c.storage,get:k=>c.storage.getItem(k),set:(k,v)=>c.storage.setItem(k,v),
+    keys:()=>[...c.storage.data.keys()],allowed:k=>/^tingli-hw-/.test(k),request:(u,o)=>call(env,u,o),
+    conflict:(k,l,r)=>seen.push([k,l,r]),status:()=>{},changed:()=>{}});
+  c.storage.setItem('tingli-sync-v2',JSON.stringify({base:{[key]:'base-old'},rev:{}}));
+  c.storage.setItem(key,'stale-local');
+  assert.equal(await seenEngine.run(),true);seenEngine.stop();
+  assert.deepEqual(seen,[[key,'stale-local','server-newer']]);
+  assert.equal(value(env,key),'server-newer');
+});
 test('API: legacy schedule POST uses the same merge as the clients',async()=>{
   const env=dbEnv(),key='tingli-schedule-v1';seed(env,key,{payments:{p:{upd:2,amount:200}},done:{x:1000}});
   await call(env,'/api/backup',{method:'POST',body:json({[key]:json({payments:{q:{upd:3,amount:300}},done:{y:2000}})})});
