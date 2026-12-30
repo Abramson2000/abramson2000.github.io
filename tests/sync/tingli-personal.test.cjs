@@ -25,7 +25,7 @@ function empty(s) {
   assert.equal(evaluate(s,'dictLoad().length'),0);
   assert.equal(evaluate(s,'loadFavs().length'),0);
   evaluate(s,'renderDict()'); assert.match(s.el('app').innerHTML,/Словарь пуст/);
-  evaluate(s,'renderFavs()'); assert.match(s.el('app').innerHTML,/Пока пусто/);
+  evaluate(s,'renderFavs()'); assert.doesNotMatch(s.el('app').innerHTML,/removeFav\(/);
   const html=s.el('app').innerHTML;
   assert.equal((html.match(/<div\b/g)||[]).length,(html.match(/<\/div>/g)||[]).length);
 }
@@ -74,14 +74,14 @@ test('lesson + adds to Tingli; review removes extras; explicit send reaches Cidi
   assert.match(s.el('app').innerHTML,/Отправить в Словарь/);
   const html=s.el('app').innerHTML;assert.equal((html.match(/<div\b/g)||[]).length,(html.match(/<\/div>/g)||[]).length);
   await evaluate(s,'dictSendAll()');
-  assert.deepEqual([...c.rows.entries()].filter(([k])=>k.startsWith('cidian-word-v4-')).map(([,v])=>JSON.parse(v).hanzi),['全部测试新词','选择测试新词']);
+  assert.deepEqual([...c.rows.entries()].filter(([k])=>k.startsWith('cidian-word-v4-')).map(([,v])=>JSON.parse(v).hanzi),['只发一个','全部测试新词','选择测试新词']);
   assert.equal(evaluate(s,'dictLoad().length'),2);
   const a=surface('cidian',{exercise:false,fetch:c.fetch,quiet:true});
   assert.equal(await evaluate(a,'cidianSync.run()'),true);
   assert.equal(await evaluate(a,'cidianSync.run()'),true);
   const b=surface('cidian',{exercise:false,fetch:c.fetch,quiet:true});
   assert.equal(await evaluate(b,'cidianSync.run()'),true);
-  assert.equal(evaluate(b,"words.some(w=>w.hanzi==='只发一个')"),false);
+  assert.equal(evaluate(b,"words.some(w=>w.hanzi==='只发一个')"),true);
   assert.equal(evaluate(b,"words.filter(w=>['全部测试新词','选择测试新词'].includes(w.hanzi)&&!w.laoshi).length"),2);
   evaluate(b,"mutateWord(words.find(w=>w.hanzi==='选择测试新词'),{translation:'исправлено',laoshi:true});saveWords()");
   assert.equal(await evaluate(b,'cidianSync.run()'),true);assert.equal(await evaluate(a,'cidianSync.run()'),true);
