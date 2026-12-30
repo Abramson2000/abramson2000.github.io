@@ -1,8 +1,8 @@
 /* Tingli 5.95.2: pinned offline shell, durable media, resumable verified downloads. */
-const VERSION = '6.143.0';
+const VERSION = '6.144.0';
 const CACHE = 'tingli-shell-' + VERSION;
 const MEDIA_CACHE = 'tingli-media-v1';
-const MANIFEST = './offline-manifest.6.44.0.json';
+const MANIFEST = './offline-manifest.6.144.0.json';
 const CORE_ASSETS = [
   "./favicon-20261010.ico",
   "./fonts/kai-cn.woff2",
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   "./index.html",
   "./sync-check.html",
   "./sync-check.js?v=2",
+  "./conflicts-restore.js?v=6.144.0",
   "./sync-transport.5.67.0.js",
   "./manifest.json",
   "./sync-core.js?v=5.64.0",
@@ -50,7 +51,7 @@ const CORE_ASSETS = [
   "./offline.5.95.2.js",
   "./writing.5.95.2.js",
   "./writing.5.95.2.css",
-  "./offline-manifest.6.44.0.json"
+  "./offline-manifest.6.144.0.json"
 ];
 const REQUIRED_ASSETS = ['./index.html', './tingli-favicon-32-v3.png', './sync-transport.5.67.0.js', './sync-core.js?v=5.64.0',
   './word-sync.5.64.0.js', './offline.5.95.2.js', './writing.5.95.2.js', './writing.5.95.2.css', MANIFEST, './bg.jpg',
@@ -84,7 +85,24 @@ async function put(cache, key, response, revision, heartbeat) {
   if (!response || !response.ok || response.status === 206) throw Error('Файл получен не полностью');
   await cache.put(key, await cleanResponse(response, revision, heartbeat));
 }
-async function downloadAsset(cache, key, url, revision, progress) {
+// Целостность: размер и git-blob SHA-1 содержимого (та же ревизия, что в манифесте).
+// Битый или подменённый файл в кэш не попадает — иначе интерфейс говорил бы «готово».
+async function sha1Hex(buffer) {
+  const digest = await crypto.subtle.digest('SHA-1', buffer);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function verifyAsset(response, revision, bytes) {
+  if (!revision) return;
+  const buf = await response.arrayBuffer();
+  if (bytes && buf.byteLength !== bytes) throw Error('Размер файла не совпал с манифестом');
+  const content = new Uint8Array(buf);
+  const head = new TextEncoder().encode('blob ' + content.byteLength + '\0');
+  const all = new Uint8Array(head.length + content.byteLength);
+  all.set(head, 0); all.set(content, head.length);
+  const hex = await sha1Hex(all.buffer);
+  if (hex !== revision) throw Error('Файл повреждён: ревизия не совпала');
+}
+async function downloadAsset(cache, key, url, revision, progress, bytes) {
   const controller = new AbortController(); let timer;
   const heartbeat = () => {
     clearTimeout(timer); timer = setTimeout(() => controller.abort(), 30000);
@@ -93,8 +111,16 @@ async function downloadAsset(cache, key, url, revision, progress) {
   heartbeat();
   try {
     const response = await fetch(url, { cache: 'reload', signal: controller.signal });
+    if (!response || !response.ok || response.status === 206) throw Error('Файл получен не полностью');
+    if (revision) await verifyAsset(response.clone(), revision, bytes);
     await put(cache, key, response, revision, heartbeat);
   } finally { clearTimeout(timer); }
+}
+// Сверка тела ответа с манифестом (размер + git-blob SHA-1). Нет записи в манифесте — не проверяем.
+async function contentOk(entry, response) {
+  if (!entry || !entry.revision) return true;
+  try { await verifyAsset(response.clone(), entry.revision, entry.bytes); return true; }
+  catch (_) { return false; }
 }
 async function manifest() {
   if (!manifestPromise) manifestPromise = (async () => {
@@ -114,7 +140,10 @@ async function mediaHit(url) {
   const names = (await caches.keys()).filter(n => n.startsWith('tingli-cache-')).reverse();
   for (const name of names) {
     const old = await caches.open(name), result = await old.match(canonical(url), { ignoreSearch: true });
-    if (result) return cleanResponse(result, 'legacy');
+    if (!result) continue;
+    let entry = null; try { entry = await mediaEntry(url); } catch (_) {}
+    if (!(await contentOk(entry, result))) continue;   // битая старая копия не считается
+    return cleanResponse(result, 'legacy');
   }
 }
 async function fallbackShell(path) {
@@ -198,7 +227,7 @@ async function serveMedia(request, event) {
       if (entry && hit.headers.get('x-tingli-revision') !== entry.revision) {
         try {
           const response = await timedFetch(canonical(request) + '?offline=' + entry.revision, { cache: 'reload' });
-          await put(await caches.open(MEDIA_CACHE), canonical(request), response, entry.revision);
+          if (await contentOk(entry, response)) await put(await caches.open(MEDIA_CACHE), canonical(request), response, entry.revision);
         } catch (_) {}
       }
     })());
@@ -208,7 +237,7 @@ async function serveMedia(request, event) {
   try {
     const response = await timedFetch(request, {});
     if (!response.ok) throw Error('HTTP ' + response.status);
-    if (response.status !== 206) {
+    if (response.status !== 206 && await contentOk(entry, response)) {
       const saved = put(await caches.open(MEDIA_CACHE), canonical(request), response.clone(), entry && entry.revision);
       event.waitUntil(saved.catch(() => {}));
     }
@@ -246,7 +275,17 @@ self.addEventListener('fetch', event => {
   })());
 });
 function send(port, value) { try { if (port) port.postMessage(value); } catch (_) {} }
-async function status(selected) {
+// Явная проверка (verify) пересчитывает содержимое уже сохранённых файлов: повреждённая
+// копия удаляется и попадает в missing — её можно скачать заново после возврата сети.
+async function dropDamaged(url) {
+  const media = await caches.open(MEDIA_CACHE);
+  await media.delete(canonical(url));
+  for (const name of (await caches.keys()).filter(n => n.startsWith('tingli-cache-'))) {
+    const old = await caches.open(name);
+    for (const request of await old.keys()) if (canonical(request) === canonical(url)) await old.delete(request);
+  }
+}
+async function status(selected, deep) {
   const list = await manifest(), shell = await caches.open(CACHE), media = await caches.open(MEDIA_CACHE);
   const selection = selected && new Set(selected.map(canonical));
   const items = selection ? list.media.filter(x => selection.has(canonical(x.url))) : list.media;
@@ -259,8 +298,13 @@ async function status(selected) {
   for (const item of items) {
     totalBytes += item.bytes;
     const hit = await mediaHit(item.url);
-    if (hit) { have++; savedBytes += item.bytes; if (hit.headers.get('x-tingli-revision') !== item.revision) outdated++; }
-    else missing.push(item.url);
+    if (hit) {
+      let damaged = false;
+      if (deep) { try { await verifyAsset(hit.clone(), item.revision, item.bytes); } catch (_) { damaged = true; } }
+      if (damaged) { try { await dropDamaged(item.url); } catch (_) {} missing.push(item.url); continue; }
+      have++; savedBytes += item.bytes;
+      if (hit.headers.get('x-tingli-revision') !== item.revision) outdated++;
+    } else missing.push(item.url);
   }
   const total = items.length + (selection ? 0 : list.shell.length);
   return { type: 'status', version: VERSION, have, total, outdated, missing, totalBytes, savedBytes, ready: have === total && !outdated };
@@ -284,7 +328,7 @@ async function runDownload(selected, notify) {
         try {
           const url = item.shell ? item.url : canonical(item.url) + '?offline=' + item.revision;
           await downloadAsset(cache, key, url, item.revision,
-            () => notify({ type: 'progress', done, total: tasks.length, failed: failed.length }));
+            () => notify({ type: 'progress', done, total: tasks.length, failed: failed.length }), item.bytes);
           success = !!(await cache.match(key));
         } catch (_) {}
       }
@@ -298,7 +342,7 @@ async function runDownload(selected, notify) {
 self.addEventListener('message', event => {
   const data = event.data || {}, port = event.ports && event.ports[0];
   const task = (async () => {
-    if (data.type === 'status' || data.type === 'verify') return status();
+    if (data.type === 'status' || data.type === 'verify') return status(null, data.type === 'verify');
     if (data.type === 'unit-status') return status(data.urls || []);
     if (data.type === 'remove-files') {
       if (job) return { type: 'busy', error: 'Сначала дождись завершения загрузки' };

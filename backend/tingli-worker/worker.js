@@ -578,6 +578,14 @@ export default {
           if (text.length > KEY_MAX) return json({ok:false, error:'bad size'}, 413, origin);
           let input; try { input = JSON.parse(text); } catch (_) { return json({ok:false, error:'bad json'}, 400, origin); }
           if (!input || !isSafeKey(input.key) || typeof input.value !== 'string' || !(input.base === null || typeof input.base === 'string')) return json({ok:false, error:'bad mutation'}, 400, origin);
+          // Повреждённые структурированные данные не принимаем: клиент мог прислать битый JSON.
+          // Простые текстовые ключи (ответы ДЗ, сроки) JSON не обязаны быть.
+          // Текстовые ключи (ответы ДЗ, пропуски, сроки) хранят обычный текст; '' — очистка поля.
+          const plainKey = /^tingli-(hw-\d+-\d+-\d+|fill-\d+-\d+-\d+|due-\d+-\d+)$/.test(input.key);
+          if (!plainKey && input.value !== '') {
+            let okJson = true; try { JSON.parse(input.value); } catch (_) { okJson = false; }
+            if (!okJson) return json({ok:false, error:'bad value json'}, 400, origin);
+          }
           const changed = await compareAndSet(env, input.key, input.base, input.value);
           if (!changed) {
             const row = await env.DB.prepare('SELECT value, updated_at FROM kv WHERE key = ?').bind(input.key).first();

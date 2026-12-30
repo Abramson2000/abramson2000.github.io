@@ -41699,7 +41699,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.143.0';
+const APP_VER = '6.144.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -43907,6 +43907,22 @@ function localKeys() { const keys=[]; for(let i=0;i<localStorage.length;i++) key
 function saveLocal(k,v) { localStorage.setItem(k,v); scheduleBackup(k); }
 function scheduleBackup(key) { if (!key || tingliSyncKey(key)) tingliSync.mark(); }
 function initialTingliMerge(k, local, remote) {
+  // Первое подключение без базового снимка: если простой ответ ДЗ различается с облаком,
+  // молча его не перетираем — облачный остаётся, локальный сохраняем в журнал конфликтов.
+  if (/^tingli-(hw|fill)-\d+-\d+-\d+$/.test(k) && local !== null && remote !== null && local !== remote) {
+    try { keepSyncConflict(k, local, remote); } catch (_) {}
+    return remote;
+  }
+  try { return initialTingliMergeSafe(k, local, remote); }
+  catch (e) {
+    // Повреждённый JSON в локальном хранилище не должен блокировать синхронизацию:
+    // целую копию из облака берём, битую — не пускаем в облако.
+    const ok = v => { try { JSON.parse(v); return true; } catch (_) { return false; } };
+    if (ok(remote) && !ok(local)) return remote;
+    return local || remote;
+  }
+}
+function initialTingliMergeSafe(k, local, remote) {
   if (k === 'tingli-schedule-v1') return JSON.stringify(CrmSyncCore.mergeSchedule(JSON.parse(remote), JSON.parse(local)));
   if (k === RIK_SKEY) return JSON.stringify(rikStripTodayProg(rikMergeMap(JSON.parse(local || '{}'), JSON.parse(remote || '{}'))));
   if (k === RIK_MIS_KEY) {                            // журнал ошибок: объединяем по вопросам
@@ -43938,11 +43954,16 @@ function initialTingliMerge(k, local, remote) {
   return local || remote;
 }
 function keepSyncConflict(k, local, remote) {
-  if (!/^tingli-(hw-|due-|record)/.test(k) || local===remote) return;
-  const key='tingli-conflicts-v2', list=JSON.parse(localStorage.getItem(key)||'[]');
+  if (!/^tingli-(hw-|fill-|due-|record|schedule-v1)/.test(k) || local===remote) return;
+  const key='tingli-conflicts-v2'; let list=[];
+  try { list=JSON.parse(localStorage.getItem(key)||'[]')||[]; } catch (e) {}
   if (list.some(x=>x.key===k&&x.local===local&&x.remote===remote)) return;
   list.push({key:k,local:local,remote:remote,ts:Date.now()});
-  localStorage.setItem(key,JSON.stringify(list));
+  while (list.length>40) list.shift();
+  // расписание большое: в журнале держим не больше трёх его версий
+  const sch=list.filter(x=>x.key==='tingli-schedule-v1');
+  if (sch.length>3) { let drop=sch.length-3; list=list.filter(x=>{ if(x.key!=='tingli-schedule-v1') return true; if(drop>0){drop--; return false;} return true; }); }
+  try { localStorage.setItem(key,JSON.stringify(list)); } catch (e) {}
 }
 let syncPaintTimer = null;
 function tingliSyncChanged(k) {
@@ -43968,6 +43989,7 @@ const tingliSync = CrmSyncCore.create({
   stateKey:'tingli-sync-v2', storage:localStorage, keys:localKeys, allowed:tingliSyncKey,
   get:k=>localStorage.getItem(k), set:(k,v)=>localStorage.setItem(k,v),
   request:syncRequest, initialMerge:initialTingliMerge, conflict:keepSyncConflict,
+  error:(k,msg)=>{ try { localStorage.setItem('tingli-sync-err-v1', k+': '+msg); } catch(e) {} },
   changed:tingliSyncChanged, status:(s,e)=>crsSaveStatus(s,e)
 });
 function sendBackup() { return tingliSync.run(); }
@@ -69559,13 +69581,13 @@ async function crsCloudFetchSchedule() {
   } catch(e) { crsNoteErr(e.message); return null; }
 }
 let crsPullBusy=false;
-function crsRetry() { return tingliSync.run(); }
+function crsRetry() { try { if (tingliSync && tingliSync.retry) tingliSync.retry(); } catch (e) {} return tingliSync.run(); }
 function crsCloudPull() { return tingliSync.run(); }
 function crsSaveStatus(s, detail) {
   const n = document.getElementById('crsSave');
   if (!n) return;
   n.textContent = s === 'saved' ? 'сохранено'
-    : (s === 'offline' ? ('сохранено на устройстве' + (detail ? ' — ' + detail : ''))
+    : (s === 'offline' ? ('сохранено только на устройстве' + (detail ? ' — ' + detail : ''))
     : 'сохраняю…');
   n.className = 'crs-save ' + (s || '');
 }

@@ -1,16 +1,29 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs'), vm = require('node:vm');
+const fs = require('node:fs'), vm = require('node:vm'), nodeCrypto = require('node:crypto');
 const root = __dirname + '/../..', base = 'https://crmuro.ru/tingli/';
 const swSource = fs.readFileSync(root + '/tingli/sw.js', 'utf8');
 const SW_VERSION = /const VERSION = '([^']+)'/.exec(swSource)[1];
 const MANIFEST_NAME = /const MANIFEST = '\.\/([^']+)'/.exec(swSource)[1];
-const manifest = JSON.parse(fs.readFileSync(root + '/tingli/' + MANIFEST_NAME));
-const TOTAL_FILES = manifest.shell.length + manifest.media.length;
 const workerSource = fs.readFileSync(root + '/tingli/sw.js', 'utf8');
 const html = fs.readFileSync(root + '/tingli/index.html', 'utf8');
+// Стенд отдаёт синтетические тела 'file:<path>'; ревизии и размеры в манифесте пересчитываем
+// под эти тела, чтобы проверка целостности (SHA-1 содержимого) работала по-настоящему.
+function fakeBody(p) { return p.endsWith('index.html') ? html : p.endsWith('sync-check.html') ? 'diagnostic' : 'file:' + p; }
+const manifestRaw = JSON.parse(fs.readFileSync(root + '/tingli/' + MANIFEST_NAME));
+const manifest = {...manifestRaw, media: manifestRaw.media.map(m => {
+  const p = new URL(new URL(m.url, base).href).pathname;
+  const buf = Buffer.from(fakeBody(p));
+  const rev = nodeCrypto.createHash('sha1').update('blob ' + buf.length + '\0').update(buf).digest('hex');
+  return {...m, bytes: buf.length, revision: rev};
+})};
+const TOTAL_FILES = manifest.shell.length + manifest.media.length;
+// имена клиентских файлов берём из страницы: они не переименовываются с каждой версией
+const OFFLINE_JS = /<script src="(offline\.[^"?]+\.js)/.exec(html)[1];
+const WRITING_JS = /<script src="(writing\.[^"?]+\.js)/.exec(html)[1];
+const WRITING_CSS = /<link rel="stylesheet" href="(writing\.[^"?]+\.css)/.exec(html)[1];
 function worker(stores = new Map()) {
-  const handlers = {}, requests = [], rejected = new Set();
+  const handlers = {}, requests = [], rejected = new Set(), tampered = new Map();
   let offline = false, hung = false, skipped = false, mediaQuota = false;
   const absolute = x => new URL(typeof x === 'string' ? x : x.url, base).href;
   const path = x => new URL(absolute(x)).pathname;
@@ -31,11 +44,12 @@ function worker(stores = new Map()) {
     if (offline || rejected.has(path(url))) throw Error('offline');
     if (hung) return new Promise((_, reject) => options.signal?.addEventListener('abort', () => reject(Error('aborted'))));
     const p = path(url);
-    const body = p.endsWith(MANIFEST_NAME) ? JSON.stringify(manifest) : p.endsWith('index.html') ? html : p.endsWith('sync-check.html') ? 'diagnostic' : 'file:' + p;
+    const body = p.endsWith(MANIFEST_NAME) ? JSON.stringify(manifest) : tampered.has(p) ? tampered.get(p) : fakeBody(p);
     return new Response(body, { headers: { 'content-type': p.endsWith('.json') ? 'application/json' : 'text/plain', 'content-encoding': 'br', 'content-length': '9999' } });
   };
   class LocalRequest extends Request { constructor(url, options) { super(new URL(url, base), options); } }
   vm.runInNewContext(workerSource, { URL, Request: LocalRequest, Response, Headers, AbortController, setTimeout, clearTimeout, fetch,
+    crypto: nodeCrypto.webcrypto, TextEncoder,
     caches: { open: async n => cache(n), keys: async () => [...stores.keys()], delete: async n => stores.delete(n) },
     self: { location: { origin: 'https://crmuro.ru', href: base + 'sw.js?v=offline-' + SW_VERSION }, addEventListener: (type, fn) => handlers[type] = fn,
       skipWaiting: async () => { skipped = true; }, clients: { claim: async () => {} } }
@@ -43,16 +57,28 @@ function worker(stores = new Map()) {
   async function lifecycle(type) { let promise; handlers[type]({ waitUntil: p => promise = p }); await promise; }
   async function message(data) { const messages = []; let promise; handlers.message({ data, ports: [{ postMessage: x => messages.push(x) }], waitUntil: p => promise = p }); await promise; return messages[messages.length - 1]; }
   function fetchEvent(url) { let response; const tasks = []; handlers.fetch({ request: { url: absolute(url), method: 'GET', mode: 'navigate' }, respondWith: p => response = p, waitUntil: p => tasks.push(p) }); return { response, tasks }; }
-  return { cache, stores, requests, rejected, lifecycle, message, fetchEvent, offline: () => { offline = true; }, hung: () => { hung = true; }, quota: () => { mediaQuota = true; }, skipped: () => skipped };
+  return { cache, stores, requests, rejected, tampered, lifecycle, message, fetchEvent, offline: () => { offline = true; }, hung: () => { hung = true; }, quota: () => { mediaQuota = true; }, skipped: () => skipped };
 }
 test('offline manifest includes every data-declared audio and image, including all Sounds illustrations', () => {
   const AUDIO_BASE = 'https://raw.githubusercontent.com/Abramson2000/tingli-media/main/audio/';
-  const expected = new Set([...html.matchAll(/"audio"\s*:\s*"([^"]+)"/g)].map(x => AUDIO_BASE + x[1]));
+  // hsk23 аудио лежит рядом с приложением (media/), остальное — в репозитории tingli-media
+  const expected = new Set([...html.matchAll(/"audio"\s*:\s*"([^"]+)"/g)].map(x => x[1].startsWith('hsk23/') ? './media/' + x[1] : AUDIO_BASE + x[1]));
   for (const m of html.matchAll(/"image"\s*:\s*"([^"]+)"/g)) expected.add('./' + m[1]);
+  for (const m of html.matchAll(/"img"\s*:\s*"([^"]+)"/g)) expected.add('./' + m[1]);
+  for (const m of html.matchAll(/img\s*:\s*'([^']+)'/g)) expected.add('./' + m[1]);
   assert.deepEqual(new Set(manifest.media.map(x => x.url)), expected);
   const audioCount = new Set([...html.matchAll(/"audio"\s*:\s*"([^"]+)"/g)].map(x => x[1])).size;
   assert.equal(manifest.media.length, expected.size);
   assert.equal(manifest.media.filter(x => x.url.startsWith('./img/')).length, expected.size - audioCount);
+});
+test('offline manifest shell matches the worker core assets and covers mandatory files', () => {
+  const core = /const CORE_ASSETS = \[([\s\S]*?)\];/.exec(workerSource)[1];
+  const shell = JSON.parse('[' + core.trim().replace(/,\s*$/, '') + ']');
+  assert.deepEqual(manifest.shell, shell);
+  const required = /const REQUIRED_ASSETS = \[([\s\S]*?)\];/.exec(workerSource)[1];
+  const requiredNames = [...required.matchAll(/'\.\/([^']+)'/g)].map(x => './' + x[1]);
+  for (const name of requiredNames) assert.ok(manifest.shell.includes(name), 'нет в shell: ' + name);
+  assert.ok(manifest.shell.includes('./' + MANIFEST_NAME), 'манифест не входит в shell');
 });
 test('offline cold start returns the pinned shell without making a network request', async () => {
   const w = worker(); await w.lifecycle('install'); w.hung();
@@ -66,16 +92,22 @@ test('an active worker without a saved shell gives an explicit offline page rath
 test('offline status keeps the complete manifest and never shrinks to shell-only', async () => {
   const w = worker(); await w.lifecycle('install'); const online = await w.message({ type: 'status' }); w.offline();
   const offline = await w.message({ type: 'verify' });
-  assert.equal(offline.total, online.total); assert.equal(offline.total, TOTAL_FILES); assert.equal(offline.have, 46); assert.equal(offline.ready, false);
+  assert.equal(offline.total, online.total); assert.equal(offline.total, TOTAL_FILES); assert.equal(offline.have, manifest.shell.length); assert.equal(offline.ready, false);
 });
-test('new shell activation migrates old query-versioned audio and retains a previous shell', async () => {
+test('new shell activation keeps listed media, prunes orphaned legacy audio and retains a previous shell', async () => {
   const w = worker(), old = w.cache('tingli-cache-v56911-full');
-  await old.put('./audio/1-1.mp3?v=5.69.11', new Response('saved audio', { headers: { 'content-encoding': 'br' } }));
+  const item = manifest.media.find(x => /\.mp3$/.test(x.url));
+  await w.cache('tingli-media-v1').put(item.url, new Response('saved audio', { headers: { 'x-tingli-revision': item.revision } }));
+  await old.put('./audio/1-1.mp3?v=5.69.11', new Response('orphan'));
   await old.put('./index.html', new Response('previous shell'));
   await w.lifecycle('install'); await w.lifecycle('activate');
-  const hit = await w.cache('tingli-media-v1').match('./audio/1-1.mp3');
-  assert.equal(await hit.text(), 'saved audio'); assert.equal(hit.headers.get('content-encoding'), null); assert.ok(w.stores.has('tingli-cache-v56911-full'));
-  w.offline(); const event = w.fetchEvent('./audio/1-1.mp3?v=5.77.0'); assert.equal(await (await event.response).text(), 'saved audio'); await Promise.all(event.tasks);
+  const hit = await w.cache('tingli-media-v1').match(item.url);
+  assert.equal(await hit.text(), 'saved audio'); assert.ok(w.stores.has('tingli-cache-v56911-full'));
+  // аудио, которого больше нет в списке материалов, не остаётся в медиа-кэше
+  const orphans = (await w.cache('tingli-media-v1').keys()).filter(r => /\/audio\/1-1\.mp3$/.test(new URL(r.url).pathname));
+  assert.equal(orphans.length, 0);
+  w.offline(); const st = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(st.have, 1); assert.equal(st.outdated, 0);
 });
 test('a quota failure during migration retains and can serve original audio', async () => {
   const w = worker(); await w.cache('tingli-cache-old').put('./audio/1-1.mp3?v=old', new Response('original'));
@@ -83,10 +115,13 @@ test('a quota failure during migration retains and can serve original audio', as
   assert.ok(w.stores.has('tingli-cache-old')); const event = w.fetchEvent('./audio/1-1.mp3'); assert.equal(await (await event.response).text(), 'original'); await Promise.all(event.tasks);
 });
 test('a second shell update leaves durable media untouched', async () => {
-  const w = worker(); await w.cache('tingli-media-v1').put('./audio/1-1.mp3', new Response('persistent'));
+  const w = worker(), item = manifest.media.find(x => /\.mp3$/.test(x.url));
+  await w.cache('tingli-media-v1').put(item.url, new Response('persistent', { headers: { 'x-tingli-revision': item.revision } }));
   await w.cache('tingli-shell-5.70.0').put('./index.html', new Response('older shell'));
   await w.lifecycle('install'); await w.lifecycle('activate');
-  assert.equal(await (await w.cache('tingli-media-v1').match('./audio/1-1.mp3')).text(), 'persistent');
+  assert.equal(await (await w.cache('tingli-media-v1').match(item.url)).text(), 'persistent');
+  const st = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(st.have, 1); assert.equal(st.outdated, 0);
 });
 test('partial download resumes by exact missing files, not cached count', async () => {
   const w = worker(); await w.lifecycle('install'); const items = manifest.media.slice(0, 3);
@@ -123,7 +158,7 @@ test('removing a lesson also removes old cached copies so a later update cannot 
 });
 test('missing mandatory dependency prevents activation and does not remove previous shell', async () => {
   const w = worker(); await w.cache('tingli-cache-old').put('./index.html', new Response('working'));
-  w.rejected.add('/tingli/offline.' + SW_VERSION + '.js'); await assert.rejects(w.lifecycle('install'), /shell missing/); assert.equal(w.skipped(), false); assert.ok(w.stores.has('tingli-cache-old'));
+  w.rejected.add('/tingli/' + OFFLINE_JS); await assert.rejects(w.lifecycle('install'), /shell missing/); assert.equal(w.skipped(), false); assert.ok(w.stores.has('tingli-cache-old'));
 });
 test('unknown deletion requests cannot touch dictionary files or data', async () => {
   const w = worker(); await w.lifecycle('install'); const result = await w.message({ type: 'remove-files', urls: ['../cidian/index.html'] });
@@ -139,7 +174,7 @@ test('downloader progress extends the inactivity deadline beyond 30 seconds', as
   const clearTimeout = id => timers.delete(id);
   class Channel { constructor() { this.port1 = { close() {} }; this.port2 = { receive: data => this.port1.onmessage({ data }) }; } }
   const context = { window: {}, navigator: { serviceWorker: { ready: Promise.resolve({ active: { postMessage(data, ports) { port = ports[0]; } } }) } }, MessageChannel: Channel, setTimeout, clearTimeout };
-  vm.runInNewContext(fs.readFileSync(root + '/tingli/offline.' + SW_VERSION + '.js', 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(root + '/tingli/' + OFFLINE_JS, 'utf8'), context);
   const result = context.window.TingliOffline.message({ type: 'precache' }); await Promise.resolve(); await Promise.resolve();
   for (const time of [20000, 40000, 60000, 80000]) { now = time; for (const [id, t] of [...timers]) if (t.at <= now) { timers.delete(id); t.fn(); } port.receive({ type: 'progress', done: time / 20000, total: 10 }); }
   port.receive({ type: 'done', ok: 10 }); assert.equal((await result).ok, 10); assert.equal(timers.size, 0);
@@ -153,14 +188,90 @@ test('a legacy worker 42/42 report cannot mark the new application ready', async
     addEventListener: (type, callback) => callbacks[type] = callback,
     ready: Promise.resolve({ active: { postMessage(data, ports) { Promise.resolve().then(() => ports[0].receive({ type: 'status', version, ready: true, have: version ? TOTAL_FILES : 42, total: version ? TOTAL_FILES : 42 })); } } })
   } }, MessageChannel: Channel, setTimeout, clearTimeout };
-  vm.runInNewContext(fs.readFileSync(root + '/tingli/offline.' + SW_VERSION + '.js', 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(root + '/tingli/' + OFFLINE_JS, 'utf8'), context);
   await context.window.TingliOffline.refresh(false); assert.match(status.textContent, /Подготавливаю/); assert.notEqual(button.textContent, '✓ Доступно без интернета');
   version = SW_VERSION; await callbacks.controllerchange(); await Promise.resolve(); await Promise.resolve();
   assert.equal(button.textContent, '✓ Доступно без интернета'); assert.match(status.textContent, new RegExp((TOTAL_FILES) + ' из ' + (TOTAL_FILES)));
 });
 
-for (const file of ['writing.' + SW_VERSION + '.js', 'writing.' + SW_VERSION + '.css']) test('writing screen dependency '+file+' is mandatory offline', async () => {
+for (const file of [WRITING_JS, WRITING_CSS]) test('writing screen dependency '+file+' is mandatory offline', async () => {
   const w = worker(); w.rejected.add('/tingli/'+file);
   await assert.rejects(w.lifecycle('install'), /shell missing/); assert.equal(w.skipped(), false);
   assert.ok(manifest.shell.includes('./'+file));
+});
+
+test('a tampered media file is rejected by the content check and never marks readiness', async () => {
+  const w = worker(); await w.lifecycle('install');
+  const item = manifest.media.find(x => /\.webp$|\.jpg$/.test(x.url) && x.url.startsWith('./img/'));
+  w.tampered.set(new URL(item.url, base).pathname, 'tampered-bytes');
+  const result = await w.message({ type: 'download-files', urls: [item.url] });
+  assert.deepEqual(JSON.parse(JSON.stringify(result.failed)), [item.url]);
+  assert.equal(result.status.have, 0);
+  assert.equal(result.status.ready, false);
+  assert.equal(await w.cache('tingli-media-v1').match(item.url), undefined);
+});
+
+test('HSK 2-3 unit audio resolves to ./media/hsk23/ paths that exist in the manifest', () => {
+  const code = fs.readFileSync(root + '/tingli/' + OFFLINE_JS, 'utf8');
+  const ctx = {window: {}, navigator: {}, document: {getElementById: () => ({}), querySelectorAll: () => []}};
+  ctx.window = ctx; vm.createContext(ctx); vm.runInContext(code, ctx);
+  const names = ['hsk23/hsk23-01_U01_Text.mp3', 'hsk23/hsk23-03_U01_Upr1.mp3'];
+  const urls = ctx.TingliOffline.urls(names);
+  assert.ok(urls.every((u) => u.startsWith('./media/hsk23/')), 'адрес локальный: ' + urls.join(', '));
+  const have = new Set(manifest.media.map((x) => x.url));
+  for (const u of urls) assert.ok(have.has(u), 'такой файл есть в манифесте: ' + u);
+});
+
+test('wrong content of the right length is rejected by the hash check (not just the size)', async () => {
+  const w = worker(); await w.lifecycle('install');
+  const item = manifest.media.find(x => x.url.startsWith('./img/') && /\.(jpg|webp)$/.test(x.url));
+  const p = new URL(item.url, base).pathname;
+  const good = Buffer.from(fakeBody(p));
+  const bad = Buffer.concat([Buffer.from('X'), good.subarray(1)]);   // та же длина, другой байт
+  assert.equal(bad.length, good.length);
+  w.tampered.set(p, bad);
+  const result = await w.message({ type: 'download-files', urls: [item.url] });
+  assert.deepEqual(JSON.parse(JSON.stringify(result.failed)), [item.url]);
+  assert.equal(result.status.ready, false);
+});
+
+test('a tampered image served by the network is not cached as available', async () => {
+  const w = worker(); await w.lifecycle('install');
+  const item = manifest.media.find(x => x.url.startsWith('./img/') && /\.(jpg|webp)$/.test(x.url));
+  const p = new URL(item.url, base).pathname;
+  const good = Buffer.from(fakeBody(p));
+  w.tampered.set(p, Buffer.concat([Buffer.from('X'), good.subarray(1)]));
+  const event = w.fetchEvent(item.url);
+  await event.response; await Promise.all(event.tasks);
+  const st = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(st.have, 0); assert.equal(st.ready, false);
+});
+
+test('a corrupted copy in an old cache is not counted as available', async () => {
+  const w = worker(); await w.lifecycle('install');
+  const item = manifest.media.find(x => x.url.startsWith('./img/') && /\.(jpg|webp)$/.test(x.url));
+  await w.cache('tingli-cache-old').put(item.url + '?v=old', new Response('битая старая копия'));
+  const st = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(st.have, 0);
+});
+
+test('explicit verify re-checks cached content, drops the damaged copy and allows a fresh download', async () => {
+  const w = worker(); await w.lifecycle('install');
+  const item = manifest.media.find(x => x.url.startsWith('./img/') && /\.(jpg|webp)$/.test(x.url));
+  const first = await w.message({ type: 'download-files', urls: [item.url] });
+  assert.deepEqual(JSON.parse(JSON.stringify(first.failed)), []);
+  // порча на диске: тело подменено, заголовок с ревизией остался прежним
+  const hit = await w.cache('tingli-media-v1').match(item.url);
+  const good = Buffer.from(await hit.text());
+  await w.cache('tingli-media-v1').put(item.url, new Response(Buffer.concat([Buffer.from('X'), good.subarray(1)]), {headers: hit.headers}));
+  const shallow = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(shallow.have, 1, 'обычный статус смотрит только наличие и ревизию');
+  const verified = await w.message({ type: 'verify' });
+  assert.equal(verified.ready, false, 'явная проверка ловит порчу содержимого');
+  const after = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(after.have, 0, 'повреждённая копия удалена');
+  const again = await w.message({ type: 'download-files', urls: [item.url] });
+  assert.deepEqual(JSON.parse(JSON.stringify(again.failed)), []);
+  const restored = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(restored.have, 1, 'после возврата сети файл скачан заново');
 });

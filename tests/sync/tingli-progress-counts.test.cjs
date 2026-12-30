@@ -22,6 +22,9 @@ test('voice homework counts saved recordings and explicit completion',()=>{
  run(s,"crsHwSetState('u99001p6','done');");assert.deepEqual(stats(s),{done:2,total:2,pct:100});
 });
 test('schedule homework chip uses completed style only when every homework item is done',()=>{
- const s=scene();run(s,"crsHwForLesson=()=>[{state:'done'}];");assert.match(run(s,"crsLessonHwBlock({evId:'test',material:{unit:99001}})"),/crs-chip hw done/);
- run(s,"crsHwForLesson=()=>[{state:'done'},{state:'todo'}];");assert.doesNotMatch(run(s,"crsLessonHwBlock({evId:'test',material:{unit:99001}})"),/crs-chip hw done/);
+ const s=scene();run(s,"crsHwForLesson=()=>[{state:'done'}];");
+ assert.match(run(s,"crsLessonCard({evId:'test',material:{unit:99001}})"),/crs-c-hw ok">ДЗ сдано/);
+ run(s,"crsHwForLesson=()=>[{state:'done'},{state:'todo'}];");
+ assert.match(run(s,"crsLessonCard({evId:'test',material:{unit:99001}})"),/crs-c-hw">ДЗ не сдано/);
+ assert.doesNotMatch(run(s,"crsLessonCard({evId:'test',material:{unit:99001}})"),/crs-c-hw ok/);
 });

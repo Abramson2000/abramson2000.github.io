@@ -56,7 +56,7 @@ test('failed or missing homework answer storage is reported to navigation',()=>{
  for(const opts of [{reject:true},{missing:true}]){const s=homeworkSave(opts);assert.equal(s.save(),false);assert.deepEqual(s.writes,[]);assert.equal(s.refresh(),0);}
 });
 function checkClick({saved=true,check=true}={}){
- const path=html.match(/<script src="(writing\.[^"]+\.js)"><\/script>/)[1];
+ const path=html.match(/<script src="(writing\.[^"?]+\.js)(?:\?[^"]*)?"><\/script>/)[1];
  const js=fs.readFileSync(__dirname+'/../../tingli/'+path,'utf8');
  const start=js.indexOf("screen.addEventListener('click',e=>{");
  const end=js.indexOf('},true);',start);
@@ -82,7 +82,7 @@ test('homework heading follows the real course mapping, independent of the selec
  const heading=html.slice(html.indexOf('function TingliWritingHeading('),html.indexOf('function renderHw('));
  const ctx={curUnit:null,curPart:{title:'ДЗ 3 作业'},originTab:'sched'};vm.createContext(ctx);
  vm.runInContext('const CRS_PROGS='+programs+';'+mapper+prog+heading,ctx);
- for(const [src,title,ru] of [['extra','语法','Ли Лаоши'],['idv','口语','Люба'],['team','团队','Группа'],['biz','商务','Самоучёба'],[undefined,'听力','Самоучёба'],['yin','声音','Звуки']]){
+ for(const [src,title,ru] of [['extra','语法','Грамматика с Ли лаоши'],['idv','口语','Люба'],['team','团队','Группа'],['biz','商务','Самоучёба'],[undefined,'听力','Самоучёба'],['yin','声音','Звуки']]){
   ctx.curUnit={src};const h=ctx.TingliWritingHeading();assert.equal(h.title,title);assert.equal(h.subtitle,ru);assert.equal(h.label,'ДЗ 3 作业');
  }
  ctx.curUnit=null;ctx.curPart=null;assert.equal(ctx.TingliWritingHeading().title,'作业');
