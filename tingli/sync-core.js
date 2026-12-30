@@ -247,6 +247,15 @@
         }
       }
       // Общий «сохранено» не ставим, если есть неотправленные (отвергнутые) изменения.
+      // Ответ уже совпал с подтверждённым снимком, например после чтения новой ревизии.
+      let cleared = false;
+      for (const key of Object.keys(state.bad || {})) {
+        if (own(state.base, key) && config.get(key) === state.base[key]) {
+          delete state.bad[key];
+          cleared = true;
+        }
+      }
+      if (cleared) checkpoint();
       const badKeys = state.bad ? Object.keys(state.bad) : [];
       if (badKeys.length) status('offline', 'не отправлено: ' + badKeys.length + (state.bad[badKeys[0]].error ? ' — ' + state.bad[badKeys[0]].error : ''));
       else status('saved');
