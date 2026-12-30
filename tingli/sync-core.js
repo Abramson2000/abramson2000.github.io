@@ -118,29 +118,33 @@
     } catch (_) {}
     return out;
   }
-  const PLAIN_KEY = /^tingli-(hw-\d+-\d+-\d+|due-\d+-\d+)$/;
+  // Простые текстовые ключи (не JSON): ответы ДЗ, пропуски, сроки. Остальные — структурированные.
+  const PLAIN_KEY = /^tingli-(hw-\d+-\d+-\d+|fill-\d+-\d+-\d+|due-\d+-\d+)$/;
   const isStructured = key => !PLAIN_KEY.test(key);
   const validJson = v => { try { JSON.parse(v); return true; } catch (_) { return false; } };
+  // '' — очищенное поле: допустимо для любого ключа
+  const validValue = (key, v) => v === '' || !isStructured(key) || validJson(v);
   function reconcile(key, baseRaw, localRaw, remoteRaw, initialMerge) {
-    if (localRaw === null) return remoteRaw;
-    if (remoteRaw === null) return localRaw;
     // Повреждённые структурированные данные не должны ни уехать в облако, ни лечь поверх
-    // целой копии — ни при коротких выходах (remote === base), ни при первом обмене.
+    // целой копии — проверяем ДО выходов при null, совпадении с базой и первом обмене.
     if (isStructured(key)) {
-      const lOk = validJson(localRaw), rOk = validJson(remoteRaw);
+      const lOk = localRaw === null || validValue(key, localRaw);
+      const rOk = remoteRaw === null || validValue(key, remoteRaw);
       if (!lOk || !rOk) {
-        if (lOk && !rOk) return localRaw;
-        if (!lOk && rOk) return remoteRaw;
-        if (baseRaw !== undefined && validJson(baseRaw)) return baseRaw;   // испорчены обе стороны
-        return localRaw;
+        if (lOk && localRaw !== null) return localRaw;
+        if (rOk && remoteRaw !== null) return remoteRaw;
+        if (baseRaw !== undefined && baseRaw !== null && validValue(key, baseRaw)) return baseRaw;  // проверенный снимок
+        return null;   // целого нет — ничего не применяем
       }
     }
+    if (localRaw === null) return remoteRaw;
+    if (remoteRaw === null) return localRaw;
     if (baseRaw === undefined) return initialMerge(key, localRaw, remoteRaw);
     if (localRaw === baseRaw) return remoteRaw;
     if (remoteRaw === baseRaw || localRaw === remoteRaw) return localRaw;
-    // Ответы ДЗ — простые строки без отметок времени (не JSON): при одновременной
+    // Ответы ДЗ и пропуски — простые строки без отметок времени: при одновременной
     // правке серверная версия новее, она остаётся, локальная уходит в журнал конфликтов.
-    if (/^tingli-hw-\d+-\d+-\d+$/.test(key)) return remoteRaw;
+    if (/^tingli-(hw|fill)-\d+-\d+-\d+$/.test(key)) return remoteRaw;
     try {
       const b = JSON.parse(baseRaw), l = JSON.parse(localRaw), r = JSON.parse(remoteRaw);
       if (key === 'cidian-data-v3') return JSON.stringify(Object.values(threeWay(wordRecordMap(b),wordRecordMap(l),wordRecordMap(r))));
@@ -172,7 +176,7 @@
     let state = { base: {}, rev: {} }, busy = null, timer = null, retry = 2000, rerun = false;
     const readState = () => {
       const raw = config.storage.getItem(stateKey);
-      if (raw) { const s = JSON.parse(raw); if (obj(s.base) && obj(s.rev)) state = s; }
+      if (raw) { const s = JSON.parse(raw); if (obj(s.base) && obj(s.rev)) state = Object.assign({bad: {}}, s); }
     };
     const checkpoint = () => config.storage.setItem(stateKey, JSON.stringify(state));
     const status = (s, e) => { try { config.status(s, e); } catch (_) {} };
@@ -192,7 +196,26 @@
         apply(key, merged);
         state.base[key] = remote; state.rev[key] = rev; checkpoint();
         if (merged === remote || merged === null) return;
-        const ack = await config.request('/api/sync', { method: 'POST', body: JSON.stringify({key, base: remote, value: merged}) });
+        const rejectKey = (msg) => {
+          // Сервер отверг именно это значение (400): остальные ключи синхронизируем дальше,
+          // а ошибку не скрываем — пишем в состояние и сообщаем наружу. Ключ повторим,
+          // только если пользователь изменит значение.
+          state.bad = state.bad || {};
+          state.bad[key] = { local: merged, error: msg };
+          checkpoint();
+          if (config.error) { try { config.error(key, msg); } catch (_) {} }
+        };
+        const rejection = v => /bad value|bad mutation|bad size|bad key|HTTP 400/i.test(String(v || ''));
+        let ack;
+        try {
+          ack = await config.request('/api/sync', { method: 'POST', body: JSON.stringify({key, base: remote, value: merged}) });
+        } catch (e) {
+          const msg = String((e && e.message) || e);
+          if (rejection(msg)) { rejectKey(msg); return; }
+          throw e;
+        }
+        if (ack && ack.status === 400) { rejectKey(String(ack.error || 'HTTP 400')); return; }
+        if (state.bad && state.bad[key]) { delete state.bad[key]; checkpoint(); }
         if (ack.status === 409) { remote = ack.value; rev = ack.rev; continue; }
         if (!ack.ok || typeof ack.value !== 'string' || ack.value !== merged) throw new Error('Запись не подтверждена');
         // Edits made while the request was in flight remain dirty in local storage.
@@ -208,7 +231,8 @@
       if (!catalog.ok || !obj(catalog.revisions)) throw new Error('Нужен API синхронизации v2');
       const all = new Set([...Object.keys(catalog.revisions), ...config.keys()]);
       const wanted = [...all].filter(config.allowed).filter(key =>
-        !own(state.base, key) || config.get(key) !== state.base[key] || catalog.revisions[key] !== state.rev[key]);
+        !(state.bad && state.bad[key] && state.bad[key].local === config.get(key)) &&
+        (!own(state.base, key) || config.get(key) !== state.base[key] || catalog.revisions[key] !== state.rev[key]));
       for (let i = 0; i < wanted.length; i += 20) {
         const keys = wanted.slice(i, i + 20);
         const data = await config.request('/api/sync?keys=' + encodeURIComponent(keys.join(',')));

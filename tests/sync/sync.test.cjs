@@ -185,3 +185,39 @@ test('API: secret keys and unknown API paths are rejected',async()=>{
     const r=await worker.fetch(new Request('https://api.crmuro.ru'+u),env);assert.ok(r.status>=400);
   }
 });
+test('Tingli: a key rejected by the server does not block the others and the error is reported', async () => {
+  const env = dbEnv(), badKey = 'tingli-manual-v1';
+  const posts = [];
+  const errors = [];
+  const c = client(env, {request: async (u, o) => {
+    if (u === '/api/sync' && o && o.method === 'POST') {
+      const b = JSON.parse(o.body); posts.push(b.key);
+      if (b.key === badKey) return {ok: false, error: 'bad value json', status: 400};
+    }
+    return call(env, u, o);
+  }});
+  c.engine.stop();
+  const engine = Core.create({stateKey: 'tingli-sync-v2', storage: c.storage,
+    get: k => c.storage.getItem(k), set: (k, v) => c.storage.setItem(k, v), keys: () => [...c.storage.data.keys()],
+    allowed: k => k === badKey || k === 'tingli-hw-1-1-0' || k === 'tingli-dict-v1',
+    request: async (u, o) => {
+      if (u === '/api/sync' && o && o.method === 'POST') {
+        const b = JSON.parse(o.body); posts.push(b.key);
+        if (b.key === badKey) throw new Error('https://api.crmuro.ru: HTTP 400: bad value json');
+      }
+      return call(env, u, o);
+    },
+    error: (k, msg) => errors.push([k, msg]),
+    status: () => {}, changed: () => {}});
+  c.storage.setItem(badKey, '{"a":1}');
+  c.storage.setItem('tingli-hw-1-1-0', 'ответ');
+  c.storage.setItem('tingli-dict-v1', JSON.stringify([{zh: '词'}]));
+  const ok = await engine.run(); engine.stop();
+  assert.equal(ok, true, 'цикл не падает из-за одного отвергнутого ключа');
+  assert.equal(value(env, 'tingli-hw-1-1-0'), 'ответ', 'следующие ключи доехали до сервера');
+  assert.equal(value(env, 'tingli-dict-v1'), JSON.stringify([{zh: '词'}]));
+  assert.deepEqual(errors.map(e => e[0]), [badKey], 'ошибка не скрыта');
+  const before = posts.filter(k => k === badKey).length;
+  await engine.run(); engine.stop();
+  assert.equal(posts.filter(k => k === badKey).length, before, 'отвергнутый ключ не долбит сервер, пока значение не изменилось');
+});

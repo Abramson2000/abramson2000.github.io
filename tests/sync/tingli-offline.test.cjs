@@ -23,7 +23,7 @@ const OFFLINE_JS = /<script src="(offline\.[^"?]+\.js)/.exec(html)[1];
 const WRITING_JS = /<script src="(writing\.[^"?]+\.js)/.exec(html)[1];
 const WRITING_CSS = /<link rel="stylesheet" href="(writing\.[^"?]+\.css)/.exec(html)[1];
 function worker(stores = new Map()) {
-  const handlers = {}, requests = [], rejected = new Set(), tampered = new Set();
+  const handlers = {}, requests = [], rejected = new Set(), tampered = new Map();
   let offline = false, hung = false, skipped = false, mediaQuota = false;
   const absolute = x => new URL(typeof x === 'string' ? x : x.url, base).href;
   const path = x => new URL(absolute(x)).pathname;
@@ -44,7 +44,7 @@ function worker(stores = new Map()) {
     if (offline || rejected.has(path(url))) throw Error('offline');
     if (hung) return new Promise((_, reject) => options.signal?.addEventListener('abort', () => reject(Error('aborted'))));
     const p = path(url);
-    const body = p.endsWith(MANIFEST_NAME) ? JSON.stringify(manifest) : tampered.has(p) ? 'tampered-bytes' : fakeBody(p);
+    const body = p.endsWith(MANIFEST_NAME) ? JSON.stringify(manifest) : tampered.has(p) ? tampered.get(p) : fakeBody(p);
     return new Response(body, { headers: { 'content-type': p.endsWith('.json') ? 'application/json' : 'text/plain', 'content-encoding': 'br', 'content-length': '9999' } });
   };
   class LocalRequest extends Request { constructor(url, options) { super(new URL(url, base), options); } }
@@ -203,7 +203,7 @@ for (const file of [WRITING_JS, WRITING_CSS]) test('writing screen dependency '+
 test('a tampered media file is rejected by the content check and never marks readiness', async () => {
   const w = worker(); await w.lifecycle('install');
   const item = manifest.media.find(x => /\.webp$|\.jpg$/.test(x.url) && x.url.startsWith('./img/'));
-  w.tampered.add(new URL(item.url, base).pathname);
+  w.tampered.set(new URL(item.url, base).pathname, 'tampered-bytes');
   const result = await w.message({ type: 'download-files', urls: [item.url] });
   assert.deepEqual(JSON.parse(JSON.stringify(result.failed)), [item.url]);
   assert.equal(result.status.have, 0);
@@ -220,4 +220,37 @@ test('HSK 2-3 unit audio resolves to ./media/hsk23/ paths that exist in the mani
   assert.ok(urls.every((u) => u.startsWith('./media/hsk23/')), 'адрес локальный: ' + urls.join(', '));
   const have = new Set(manifest.media.map((x) => x.url));
   for (const u of urls) assert.ok(have.has(u), 'такой файл есть в манифесте: ' + u);
+});
+
+test('wrong content of the right length is rejected by the hash check (not just the size)', async () => {
+  const w = worker(); await w.lifecycle('install');
+  const item = manifest.media.find(x => x.url.startsWith('./img/') && /\.(jpg|webp)$/.test(x.url));
+  const p = new URL(item.url, base).pathname;
+  const good = Buffer.from(fakeBody(p));
+  const bad = Buffer.concat([Buffer.from('X'), good.subarray(1)]);   // та же длина, другой байт
+  assert.equal(bad.length, good.length);
+  w.tampered.set(p, bad);
+  const result = await w.message({ type: 'download-files', urls: [item.url] });
+  assert.deepEqual(JSON.parse(JSON.stringify(result.failed)), [item.url]);
+  assert.equal(result.status.ready, false);
+});
+
+test('a tampered image served by the network is not cached as available', async () => {
+  const w = worker(); await w.lifecycle('install');
+  const item = manifest.media.find(x => x.url.startsWith('./img/') && /\.(jpg|webp)$/.test(x.url));
+  const p = new URL(item.url, base).pathname;
+  const good = Buffer.from(fakeBody(p));
+  w.tampered.set(p, Buffer.concat([Buffer.from('X'), good.subarray(1)]));
+  const event = w.fetchEvent(item.url);
+  await event.response; await Promise.all(event.tasks);
+  const st = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(st.have, 0); assert.equal(st.ready, false);
+});
+
+test('a corrupted copy in an old cache is not counted as available', async () => {
+  const w = worker(); await w.lifecycle('install');
+  const item = manifest.media.find(x => x.url.startsWith('./img/') && /\.(jpg|webp)$/.test(x.url));
+  await w.cache('tingli-cache-old').put(item.url + '?v=old', new Response('битая старая копия'));
+  const st = await w.message({ type: 'unit-status', urls: [item.url] });
+  assert.equal(st.have, 0);
 });

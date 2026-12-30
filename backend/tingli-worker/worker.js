@@ -580,7 +580,9 @@ export default {
           if (!input || !isSafeKey(input.key) || typeof input.value !== 'string' || !(input.base === null || typeof input.base === 'string')) return json({ok:false, error:'bad mutation'}, 400, origin);
           // Повреждённые структурированные данные не принимаем: клиент мог прислать битый JSON.
           // Простые текстовые ключи (ответы ДЗ, сроки) JSON не обязаны быть.
-          if (!/^tingli-(hw-\d+-\d+-\d+|due-\d+-\d+)$/.test(input.key)) {
+          // Текстовые ключи (ответы ДЗ, пропуски, сроки) хранят обычный текст; '' — очистка поля.
+          const plainKey = /^tingli-(hw-\d+-\d+-\d+|fill-\d+-\d+-\d+|due-\d+-\d+)$/.test(input.key);
+          if (!plainKey && input.value !== '') {
             let okJson = true; try { JSON.parse(input.value); } catch (_) { okJson = false; }
             if (!okJson) return json({ok:false, error:'bad value json'}, 400, origin);
           }

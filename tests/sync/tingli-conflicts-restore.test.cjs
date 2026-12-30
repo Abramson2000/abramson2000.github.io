@@ -37,3 +37,27 @@ test('restoring a lesson deleted in the adopted version removes only that lesson
   assert.equal(out.lessons.one, undefined);
   assert.equal(out.lessons.two.date, '2027-01-12');
 });
+
+test('restoring one lesson keeps the other conflicts in the journal', () => {
+  const storage = {data: {}, getItem(k) { return this.data[k] ?? null; }, setItem(k, v) { this.data[k] = String(v); }};
+  const local = sch({x: {date: '2027-01-10', time: '10:00', upd: 1}, y: {date: '2027-01-10', time: '13:00', upd: 1}});
+  const remote = sch({x: {date: '2027-01-11', time: '11:00', upd: 2}, y: {date: '2027-01-10', time: '14:00', upd: 2}});
+  storage.setItem('tingli-schedule-v1', local);
+  const list = [{key: 'tingli-schedule-v1', local, remote, ts: 123}];
+  storage.setItem('tingli-conflicts-v2', JSON.stringify(list));
+  R.applyRestore(storage, list[0], 'remote', 'x');
+  const sched = JSON.parse(storage.getItem('tingli-schedule-v1'));
+  assert.equal(sched.lessons.x.time, '11:00', 'выбранное занятие заменено');
+  assert.equal(sched.lessons.y.time, '13:00', 'второе занятие не тронуто');
+  const log = JSON.parse(storage.getItem('tingli-conflicts-v2'));
+  assert.equal(log.length, 1, 'конфликт по второму занятию остался в журнале');
+  assert.equal(JSON.stringify(R.diffLessons(log[0].remote, log[0].local)), JSON.stringify(['y']));
+});
+
+test('lessonBrief shows date, time and material of the saved version', () => {
+  const v = sch({x: {date: '2027-01-11', time: '11:00', material: {unit: 4, part: 12}, upd: 2}});
+  assert.match(R.lessonBrief(v, 'x'), /2027-01-11/);
+  assert.match(R.lessonBrief(v, 'x'), /11:00/);
+  assert.match(R.lessonBrief(v, 'x'), /4\.12/);
+  assert.match(R.lessonBrief(v, 'nope'), /нет/);
+});

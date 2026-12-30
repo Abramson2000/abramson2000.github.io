@@ -116,6 +116,12 @@ async function downloadAsset(cache, key, url, revision, progress, bytes) {
     await put(cache, key, response, revision, heartbeat);
   } finally { clearTimeout(timer); }
 }
+// Сверка тела ответа с манифестом (размер + git-blob SHA-1). Нет записи в манифесте — не проверяем.
+async function contentOk(entry, response) {
+  if (!entry || !entry.revision) return true;
+  try { await verifyAsset(response.clone(), entry.revision, entry.bytes); return true; }
+  catch (_) { return false; }
+}
 async function manifest() {
   if (!manifestPromise) manifestPromise = (async () => {
     const cache = await caches.open(CACHE), hit = await cache.match(MANIFEST);
@@ -134,7 +140,10 @@ async function mediaHit(url) {
   const names = (await caches.keys()).filter(n => n.startsWith('tingli-cache-')).reverse();
   for (const name of names) {
     const old = await caches.open(name), result = await old.match(canonical(url), { ignoreSearch: true });
-    if (result) return cleanResponse(result, 'legacy');
+    if (!result) continue;
+    let entry = null; try { entry = await mediaEntry(url); } catch (_) {}
+    if (!(await contentOk(entry, result))) continue;   // битая старая копия не считается
+    return cleanResponse(result, 'legacy');
   }
 }
 async function fallbackShell(path) {
@@ -218,7 +227,7 @@ async function serveMedia(request, event) {
       if (entry && hit.headers.get('x-tingli-revision') !== entry.revision) {
         try {
           const response = await timedFetch(canonical(request) + '?offline=' + entry.revision, { cache: 'reload' });
-          await put(await caches.open(MEDIA_CACHE), canonical(request), response, entry.revision);
+          if (await contentOk(entry, response)) await put(await caches.open(MEDIA_CACHE), canonical(request), response, entry.revision);
         } catch (_) {}
       }
     })());
@@ -228,7 +237,7 @@ async function serveMedia(request, event) {
   try {
     const response = await timedFetch(request, {});
     if (!response.ok) throw Error('HTTP ' + response.status);
-    if (response.status !== 206) {
+    if (response.status !== 206 && await contentOk(entry, response)) {
       const saved = put(await caches.open(MEDIA_CACHE), canonical(request), response.clone(), entry && entry.revision);
       event.waitUntil(saved.catch(() => {}));
     }

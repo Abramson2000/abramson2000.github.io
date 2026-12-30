@@ -20,7 +20,7 @@ const MUTATIONS = [
    repl: "",
    test: 'tests/sync/sync.test.cjs', pattern: 'conflicting move'},
   {id: 'hw-remote-wins-off', file: 'tingli/sync-core.js', name: 'устаревший ответ ДЗ снова затирает новый',
-   find: "    if (/^tingli-hw-\\d+-\\d+-\\d+$/.test(key)) return remoteRaw;\n",
+   find: "    if (/^tingli-(hw|fill)-\\d+-\\d+-\\d+$/.test(key)) return remoteRaw;\n",
    repl: "",
    test: 'tests/sync/sync.test.cjs', pattern: 'stale homework answer'},
   {id: 'conflict-journal-off', file: 'tingli/sync-core.js', name: 'движок не сообщает о конфликте двух версий',
@@ -48,8 +48,8 @@ const MUTATIONS = [
    repl: "const RIK_SKEY = 'rik_progress_v2';",
    test: 'tests/sync/tingli-history-regressions.test.cjs', pattern: 'D-T-11'},
   {id: 'journal-write-off', file: 'tingli/index.html', name: 'журнал конфликтов не пишется',
-   find: "function keepSyncConflict(k, local, remote) {\n  if (!/^tingli-(hw-|due-|record|schedule-v1)/.test(k) || local===remote) return;",
-   repl: "function keepSyncConflict(k, local, remote) {\n  return;\n  if (!/^tingli-(hw-|due-|record|schedule-v1)/.test(k) || local===remote) return;",
+   find: "function keepSyncConflict(k, local, remote) {\n  if (!/^tingli-(hw-|fill-|due-|record|schedule-v1)/.test(k) || local===remote) return;",
+   repl: "function keepSyncConflict(k, local, remote) {\n  return;\n  if (!/^tingli-(hw-|fill-|due-|record|schedule-v1)/.test(k) || local===remote) return;",
    test: 'tests/sync/tingli-backup-restore.test.cjs', pattern: 'written to the conflict journal'},
   {id: 'restore-lesson-off', file: 'tingli/conflicts-restore.js', name: 'возврат версии занятия ничего не меняет',
    find: "  function restoreLesson(currentJSON, adoptedJSON, id) {\n    var cur = parse(currentJSON) || {}, ad = parse(adoptedJSON) || {};",
@@ -59,6 +59,22 @@ const MUTATIONS = [
    find: "async function verifyAsset(response, revision, bytes) {\n  if (!revision) return;",
    repl: "async function verifyAsset(response, revision, bytes) {\n  return;\n  if (!revision) return;",
    test: 'tests/sync/tingli-offline.test.cjs', pattern: 'tampered media file'},
+  {id: 'hex-compare-off', file: 'tingli/sw.js', name: 'сравнение SHA-1 с ревизией отключено (ловится только размер)',
+   find: "  if (hex !== revision) throw Error('Файл повреждён: ревизия не совпала');\n",
+   repl: "  /* mutant: hash compare off */\n",
+   test: 'tests/sync/tingli-offline.test.cjs', pattern: 'wrong content of the right length'},
+  {id: 'restore-setitem-off', file: 'tingli/conflicts-restore.js', name: 'возврат занятия не записывает расписание',
+   find: "    storage.setItem(item.key, next);\n",
+   repl: "    /* mutant: no write */\n",
+   test: 'tests/sync/tingli-conflicts-restore.test.cjs', pattern: 'restoring one lesson keeps'},
+  {id: 'fill-not-plain', file: 'backend/tingli-worker/worker.js', name: 'воркер не принимает текстовые пропуски tingli-fill',
+   find: "const plainKey = /^tingli-(hw-\\d+-\\d+-\\d+|fill-\\d+-\\d+-\\d+|due-\\d+-\\d+)$/.test(input.key);",
+   repl: "const plainKey = /^tingli-(hw-\\d+-\\d+-\\d+|due-\\d+-\\d+)$/.test(input.key);",
+   test: 'tests/sync/tingli-review-6598.test.cjs', pattern: 'Ввод иероглифов'},
+  {id: 'one-key-blocks-all', file: 'tingli/sync-core.js', name: 'отвергнутый ключ снова блокирует остальные',
+   find: "        if (rejection(msg)) { rejectKey(msg); return; }",
+   repl: "        if (false) { rejectKey(msg); return; }",
+   test: 'tests/sync/sync.test.cjs', pattern: 'rejected by the server'},
 ];
 
 function runTests(file, pattern) {
@@ -70,7 +86,7 @@ function runTests(file, pattern) {
   const tests = +( /# tests (\d+)/.exec(out) || [])[1] || 0;
   const pass = +( /# pass (\d+)/.exec(out) || [])[1] || 0;
   const fail = +( /# fail (\d+)/.exec(out) || [])[1] || 0;
-  return {status: r.status, tests, pass, fail, out};
+  return {status: r.status, tests, pass, fail, out, timedOut: !!(r.error && r.error.code === 'ETIMEDOUT')};
 }
 
 let bad = 0;
@@ -85,7 +101,8 @@ for (const m of MUTATIONS) {
   writeFileSync(path, orig.replace(m.find, m.repl));
   let r;
   try { r = runTests(m.test, m.pattern); } finally { writeFileSync(path, orig); }
-  if (r.fail > 0) console.log(`[CAUGHT] ${m.id}: ${m.name} — упало ${r.fail} из ${r.tests}`);
+  if (r.timedOut) { console.log(`[TIMEOUT] ${m.id}: ${m.name} — тест завис после поломки, это не «поймано»`); bad++; }
+  else if (r.fail > 0) console.log(`[CAUGHT] ${m.id}: ${m.name} — упало ${r.fail} из ${r.tests}`);
   else { console.log(`[SURVIVED] ${m.id}: ${m.name}`); bad++; }
 }
 console.log(bad ? `ПРОВАЛ: проблемных мутаций ${bad}` : 'Все мутации пойманы');
