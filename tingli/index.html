@@ -1335,14 +1335,8 @@ body.in-unit img, body.in-unit audio, body.in-unit video { max-width:100% !impor
 </style>
 <style>
 /* 6.95.2 */
-.tl95-ab{display:flex;align-items:center;justify-content:center;gap:5px;max-width:calc(100% - 24px);padding:3px 6px;border-radius:12px;background:var(--ink);color:var(--surface);pointer-events:auto;font:12px var(--f-ui);box-shadow:0 2px 8px #0002}
 .tl95-btn{font:inherit;min-height:36px;border:1px solid var(--line,#ddd);background:var(--surface);color:var(--ink);padding:5px 10px;border-radius:9px;cursor:pointer}
 .tl95-btn:disabled{opacity:.45;cursor:default}
-.tl95-ab .tl95-btn{min-height:34px;padding:3px 8px;border-color:#ffffff30;color:var(--surface);background:#ffffff14;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tl95-ab.active .tl95-btn:not(:last-child){background:var(--jade,#22755a);color:white}
-.tl95-ab-status{min-width:36px;text-align:center}
-.p-seek .tl95-range::-webkit-slider-runnable-track{background:linear-gradient(to right,#ffffff4d 0%,#ffffff4d var(--tl95-a),#66c99d var(--tl95-a),#66c99d var(--tl95-b),#ffffff4d var(--tl95-b),#ffffff4d 100%)}
-.p-seek .tl95-range::-moz-range-track{background:linear-gradient(to right,#ffffff4d 0%,#ffffff4d var(--tl95-a),#66c99d var(--tl95-a),#66c99d var(--tl95-b),#ffffff4d var(--tl95-b),#ffffff4d 100%)}
 body.has-player .app{padding-bottom:calc(195px + env(safe-area-inset-bottom))}
 .tl95-nav,.tl95-shadow{border:1px solid var(--line,#ddd);border-radius:14px;background:var(--surface);color:var(--ink);padding:12px;margin:12px 0;min-width:0}
 .tl95-nav{position:sticky;top:0;z-index:12;display:grid;gap:6px;box-shadow:0 2px 6px #0001}
@@ -1356,7 +1350,7 @@ body.has-player .app{padding-bottom:calc(195px + env(safe-area-inset-bottom))}
 .tl95-phrase{font-family:var(--f-kai);font-size:24px;line-height:1.55;padding:12px 0;overflow-wrap:anywhere}
 .tl95-shadow>.tl95-btn{margin-top:10px}
 .tl95-record{width:100%;margin-top:8px}
-@media(max-width:375px){.tl95-nav-controls{gap:4px}.tl95-btn{padding:5px 7px}.tl95-ab .tl95-btn{padding:3px 6px}}
+@media(max-width:375px){.tl95-nav-controls{gap:4px}.tl95-btn{padding:5px 7px}}
 </style>
 <style id="pron-6950">
 /* 6.95.0: «Моё произношение» — компактные элементы записи и разбора */
@@ -41818,7 +41812,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.144.1';
+const APP_VER = '6.145.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -71703,58 +71697,12 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
   navigator.serviceWorker.ready.then(() => offlineRefreshStatus()).catch(() => {});
 }
 
-/* 6.95.2: A–B repetition, shadowing practice and homework navigation. */
+/* 6.95.2: shadowing practice and homework navigation. */
 (function () {
   'use strict';
-  const player = document.getElementById('player');
-  const range = document.getElementById('pRange');
-  if (!player || !range || typeof MutationObserver !== 'function' || typeof player.insertBefore !== 'function' || typeof document.createElement('div').append !== 'function') return;
+  if (typeof MutationObserver !== 'function' || typeof document.createElement('div').append !== 'function') return;
   const make = (tag, cls, label) => { const el = document.createElement(tag); if (cls) el.className = cls; if (label != null) el.textContent = label; return el; };
   const button = (label, action) => { const b = make('button', 'tl95-btn', label); b.type = 'button'; b.addEventListener('click', action); return b; };
-  let a = null, b = null, active = false;
-  const group = make('div', 'tl95-ab');
-  const status = make('span', 'tl95-ab-status', 'A–B');
-  status.setAttribute('aria-live', 'polite');
-  const valid = () => Number.isFinite(audio.duration) && audio.duration > 0;
-  const stamp = t => Math.floor(t / 60) + ':' + (t % 60).toFixed(1).padStart(4,'0');
-  function paint() {
-    aBtn.textContent = a === null ? 'A' : 'A ' + stamp(a);
-    bBtn.textContent = b === null ? 'B' : 'B ' + stamp(b);
-    aBtn.disabled = !valid(); bBtn.disabled = !valid() || a === null;
-    clearBtn.disabled = a === null; status.textContent = active ? 'Повтор' : 'A–B';
-    group.classList.toggle('active', active);
-    bBtn.setAttribute('aria-pressed',String(active));
-    if (valid() && a !== null && b !== null) {
-      range.style.setProperty('--tl95-a', 100 * a / audio.duration + '%');
-      range.style.setProperty('--tl95-b', 100 * b / audio.duration + '%');
-      range.classList.add('tl95-range');
-    } else range.classList.remove('tl95-range');
-  }
-  function clear() { a = b = null; active = false; paint(); }
-  const aBtn = button('A', () => { if (!valid()) return; a = audio.currentTime; b = null; active = false; paint(); });
-  const bBtn = button('B', () => {
-    if (!valid() || a === null) return;
-    if (audio.currentTime - a < .4) { status.textContent = 'B позже A'; return; }
-    b = audio.currentTime; active = true;
-    audio.loop = false;
-    document.getElementById('loopBtn').classList.remove('loop-on');
-    audio.currentTime = a; paint();
-  });
-  const clearBtn = button('×', clear);
-  aBtn.setAttribute('aria-label','A — начало фрагмента'); bBtn.setAttribute('aria-label','B — конец и повтор фрагмента');
-  clearBtn.setAttribute('aria-label','Сбросить A–B');
-  group.append(status, aBtn, bBtn, clearBtn);
-  player.insertBefore(group, player.firstChild);
-  audio.addEventListener('loadedmetadata', paint);
-  audio.addEventListener('emptied', clear);
-  audio.addEventListener('loadstart', clear);
-  audio.addEventListener('timeupdate', () => { if (active && !audio.paused && (audio.currentTime >= b || audio.currentTime < a - .1)) audio.currentTime = a; });
-  audio.addEventListener('ended', () => { if (active && valid()) { audio.currentTime = a; audio.play().catch(() => {}); } });
-  // An intentional seek outside A–B cancels the loop instead of trapping the user.
-  audio.addEventListener('seeking', () => { if (active && (audio.currentTime < a - .1 || audio.currentTime > b + .1)) clear(); });
-  document.getElementById('loopBtn').addEventListener('click', () => { if (active) clear(); });
-  paint();
-
   let cleanupShadow = null;
   let hwView = null;
   function homework(u, part) {
@@ -71793,7 +71741,7 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
     const phrases = (source.dialogueLines || source.lines || (source.text ? source.text.split(/\n+/) : [])).map(x=>typeof x==='string'?x:x.zh || '').map(x=>x.trim()).filter(Boolean);
     const panel = make('section','tl95-shadow');
     const heading = make('div','tl95-shadow-heading','Практика шэдоуинга');
-    const message = make('p','tl95-note','Слушайте оригинал в плеере. Отмечайте A и B для повтора фрагмента. Запись голоса временная, не отправляется на сервер.');
+    const message = make('p','tl95-note','Слушайте оригинал в плеере. Запись голоса временная, не отправляется на сервер.');
     const txt = make('div','tl95-phrase'); const nav = make('div','tl95-nav-controls');
     let idx = 0, revealed = part.kind !== 'listen', rec = null, stream = null, disposed = false, waiting = false;
     const recordings = new Map(), chunks = [];
