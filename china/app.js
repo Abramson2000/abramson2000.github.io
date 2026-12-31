@@ -205,9 +205,65 @@
     return names.map(name => placeTopics[name] ? `<a href="books/geography.html#p${placeTopics[name]}">${esc(name)}</a>` : esc(name)).join(' · ');
   }
   const geographyTopics = {"XZ":[[56,"Гималайские горы"],[64,"Горы Куньлунь"],[66,"Цинхай-Тибетское нагорье"],[86,"Река Чанцзян (Янцзы)"],[91,"Река Ялуцзанбуцзян (Брахмапутра)"],[146,"Лхаса"],[190,"Дворец Потала (Тибет)"]],"SN":[[58,"Горы Циньлинь"],[70,"Лессовое нагорье (нагорье Хуанту)"],[88,"Река Хуанхэ (река Желтая)"],[112,"Сиань"],[159,"Великая Китайская стена"],[169,"Терракотовая армия (Шэньси)"]],"GS":[[58,"Горы Циньлинь"],[70,"Лессовое нагорье (нагорье Хуанту)"],[88,"Река Хуанхэ (река Желтая)"],[159,"Великая Китайская стена"],[171,"Пещеры Могао (Ганьсу)"]],"HA":[[58,"Горы Циньлинь"],[76,"Северо-китайская равнина"],[88,"Река Хуанхэ (река Желтая)"],[116,"Лоян"],[122,"Кайфэн"],[127,"Анъян"],[198,"Гора Суншань (Хэнань)"]],"JL":[[60,"Горы Чанбайшань"],[74,"Северо-восточная равнина"]],"XJ":[[62,"Горы Тяньшань"],[64,"Горы Куньлунь"],[80,"Таримская впадина"],[82,"Джунгарская впадина"]],"QH":[[64,"Горы Куньлунь"],[66,"Цинхай-Тибетское нагорье"],[83,"Чайтамская впадина"],[86,"Река Чанцзян (Янцзы)"],[88,"Река Хуанхэ (река Желтая)"],[97,"Озеро Цинхай"]],"NM":[[68,"Нагорье Внутренней Монголии"],[88,"Река Хуанхэ (река Желтая)"],[159,"Великая Китайская стена"]],"SX":[[70,"Лессовое нагорье (нагорье Хуанту)"],[88,"Река Хуанхэ (река Желтая)"],[159,"Великая Китайская стена"],[175,"Древний город Пинъяо (Шаньси)"],[210,"Гора Утайшань (Шаньси)"]],"NX":[[70,"Лессовое нагорье (нагорье Хуанту)"],[88,"Река Хуанхэ (река Желтая)"],[159,"Великая Китайская стена"]],"YN":[[72,"Юньнань-Гуйчжоуское нагорье"],[86,"Река Чанцзян (Янцзы)"],[138,"Куньмин"],[173,"Древний город Лицзян (Юньнань)"]],"GZ":[[72,"Юньнань-Гуйчжоуское нагорье"]],"HL":[[74,"Северо-восточная равнина"]],"LN":[[74,"Северо-восточная равнина"],[145,"Далянь"],[159,"Великая Китайская стена"]],"HE":[[76,"Северо-китайская равнина"],[93,"Великий канал (Бэйцзин-Ханчжоуский канал)"],[159,"Великая Китайская стена"],[166,"Горная резиденция Чэндэ (Хэбэй)"]],"SD":[[76,"Северо-китайская равнина"],[88,"Река Хуанхэ (река Желтая)"],[93,"Великий канал (Бэйцзин-Ханчжоуский канал)"],[144,"Циндао"],[192,"Цюйфу (Шаньдун)"],[195,"Гора Тайшань (Шаньдун)"]],"BJ":[[76,"Северо-китайская равнина"],[93,"Великий канал (Бэйцзин-Ханчжоуский канал)"],[108,"Пекин"],[156,"Запретный город (Пекин)"],[159,"Великая Китайская стена"],[162,"Храм Неба (Пекин)"],[164,"Летний дворец (Пекин)"],[168,"Гробницы императоров Мин (Пекин)"]],"TJ":[[76,"Северо-китайская равнина"],[93,"Великий канал (Бэйцзин-Ханчжоуский канал)"],[159,"Великая Китайская стена"]],"HB":[[78,"Равнина среднего и нижнего течения Янцзы"],[86,"Река Чанцзян (Янцзы)"],[209,"Горы Уданшань (Хубэй)"]],"HN":[[78,"Равнина среднего и нижнего течения Янцзы"],[86,"Река Чанцзян (Янцзы)"],[95,"Озеро Дунтинху"],[184,"Улинъюань (Хунань)"]],"JX":[[78,"Равнина среднего и нижнего течения Янцзы"],[86,"Река Чанцзян (Янцзы)"],[94,"Озеро Поянху"],[205,"Гора Лушань (Цзянси)"],[207,"Горы Уишань (Фуцзянь, Цзянси)"]],"AH":[[78,"Равнина среднего и нижнего течения Янцзы"],[86,"Река Чанцзян (Янцзы)"],[177,"Древние деревни южного Аньхоя (Аньхой)"],[201,"Горы Хуаншань (Аньхой)"],[217,"Гора Цзюхуашань (Аньхой)"]],"JS":[[78,"Равнина среднего и нижнего течения Янцзы"],[86,"Река Чанцзян (Янцзы)"],[93,"Великий канал (Бэйцзин-Ханчжоуский канал)"],[96,"Озеро Тайху"],[119,"Нанкин"],[141,"Сучжоу"]],"ZJ":[[78,"Равнина среднего и нижнего течения Янцзы"],[93,"Великий канал (Бэйцзин-Ханчжоуский канал)"],[96,"Озеро Тайху"],[124,"Ханчжоу"],[180,"Западное озеро (Сиху) (Чжэцзян)"],[215,"Гора Путошань (Чжэцзян)"]],"SH":[[78,"Равнина среднего и нижнего течения Янцзы"],[86,"Река Чанцзян (Янцзы)"],[130,"Шанхай"]],"SC":[[84,"Сычуаньская впадина"],[86,"Река Чанцзян (Янцзы)"],[88,"Река Хуанхэ (река Желтая)"],[186,"Хуанлун (Сычуань)"],[188,"Цзючжайгоу (Сычуань)"],[212,"Гора Эмэйшань (Сычуань)"],[214,"Большой Будда Лэшаня (Сычуань)"]],"CQ":[[84,"Сычуаньская впадина"],[86,"Река Чанцзян (Янцзы)"]],"TW":[[99,"Остров Тайвань"],[153,"Тайбэй"]],"HI":[[103,"Остров Хайнаньдао"],[105,"Острова Южно - Китайского моря"]],"GD":[[133,"Гуанчжоу"],[136,"Шэньчжен"]],"HK":[[149,"Сянган"]],"MO":[[151,"Аомын"]],"GX":[[182,"Пейзажи Гуйлиня (Гуанси)"]],"FJ":[[207,"Горы Уишань (Фуцзянь, Цзянси)"]]};
+  let marking = false;
+  const atlasIdeas = {
+    "MO": "Исторический центр пешком. Начать у руин собора Святого Павла, пройти до площади Сенаду и оставить вечер для вида с башни Макао.",
+    "HK": "День в Гонконге. Пик Виктория, Гонконгский парк и храм Мань Мо. Вечером на метро до набережной Цим Ша Цуй.",
+    "NX": "Иньчуань за один день. Пагода храма Чэнтянь, затем район мечети Наньгуань. Китайские названия и отель есть в заметке.",
+    "TJ": "Из Пекина на день. Пройти квартал Пяти авеню, затем выйти к реке Хайхэ.",
+    "HE": "Выделить два дня на Чэндэ. Летняя резиденция и прогулка по храмовым комплексам.",
+    "NM": "Хух-Хото и день в степи. Заранее подобрать легковой автомобиль для выезда за город.",
+    "LN": "Вернуться в Шэньян ради дворца и усадьбы Чжана. На Цяньшань оставить отдельный день.",
+    "JL": "Поездка к озеру Тяньчи на Чанбайшане. Оставить запасной день на случай тумана.",
+    "HL": "Харбин за выходные. Центральная улица, набережная Сунгари и старый железнодорожный мост.",
+    "SD": "Цзинань и Тайшань. Один день на городские источники, второй на гору.",
+    "HB": "Ухань. Башня Жёлтого журавля утром, прогулка вдоль Восточного озера после обеда.",
+    "GZ": "База в Гуйяне. Отдельный выезд к водопаду Хуангошу и день на старый город Цинъянь.",
+    "TW": "Из Тайбэя в Цзюфэнь. Погулять по старым улицам и встретить закат с видом на побережье.",
+    "YN": "Дали пешком. Утром три пагоды храма Чуншэн, днём старый город и вечером вид на озеро Эрхай."
+};
+  const atlasTrip = '<a class="at-trip" href="?section=trips&trip=YN"><b>Моя поездка · 29 апреля – 11 мая 2027</b><span>Куньмин → Дали → Лицзян → Шангри-Ла</span></a>';
+  function atlasPlaces(id) {
+    const g=window.ChinaGuide;
+    if(!g) return '';
+    const items=g.list(id).filter(e=>g.isPlace(e)&&g.cover(e)).slice(0,2);
+    return items.length ? '<h2>Что посмотреть</h2><div class="at-grid">'+items.map(e=>'<a href="'+esc(g.href(id,e.id))+'"><img loading="lazy" src="'+esc(g.cover(e))+'" alt=""><b>'+esc(e.title)+'</b><small>'+esc(e.city)+'</small></a>').join('')+'</div>' : '';
+  }
+  function atlasWish(){
+    const g=window.ChinaGuide;
+    if(!g)return '';
+    const list=g.list().filter(e=>g.status(e.id)==='want');
+    return '<details class="at-wish"><summary>♡ Хочу посетить · '+list.length+'</summary>'+(list.map(e=>'<a href="'+esc(g.href(e.regions[0],e.id))+'">'+esc(e.title)+' · '+esc(e.city)+'</a>').join('')||'<p>Отметьте интересное место в путеводителе, и оно появится здесь.</p>')+'</details>';
+  }
+  function atlasSelect(id){
+    if(!provinceById(id))return;
+    if(marking){toggleVisited(id);return}
+    state.selectedProvince=id;
+    history.replaceState(null,'','?section=guide&province='+id);
+    render();
+  }
+  function atlasDays(){
+    const days=[
+      ['29 апр','Москва','Вылет в Пекин'],['30 апр','Куньмин','Перелёт из Пекина и размещение'],
+      ['1 мая','Куньмин','Каменный лес Шилинь','石林'],['2 мая','Дали','Поезд из Куньмина'],
+      ['3 мая','Дали','Прогулка по Дали'],['4 мая','Дали','Озеро Эрхай','洱海'],
+      ['5 мая','Лицзян','Поезд из Дали'],['6 мая','Лицзян','Старый город Лицзян','丽江古城'],
+      ['7 мая','Лицзян','Нефритовая снежная гора','玉龙雪山'],['8 мая','Шангри-Ла','Ущелье Прыгающего тигра','虎跳峡'],
+      ['9 мая','Шангри-Ла','Старый город Дукэцзун','独克宗古城'],['10 мая','Чэнду','Перелёт из Шангри-Ла'],['11 мая','Москва','Вылет из Чэнду']
+    ];
+    const i=Math.max(0,days.findIndex((d,j)=>j===Number(params.get('day')??4)));
+    const [date,city,plan,cn]=days[i];
+    const stops=i===4?[['09:00','Три пагоды храма Чуншэн','崇圣寺三塔'],['12:30','Старый город Дали','大理古城'],['17:30','Вид на Эрхай с горы Чжэмошань','者摩山']]:[['',plan,cn]];
+    const tabs=days.map(([label],j)=>'<a '+(i===j?'aria-current="date" ':'')+'href="?section=trips&trip=YN&day='+j+'">'+label+'</a>').join('');
+    const lines=stops.map(([time,name,address],j)=>'<div class="at-stop"><b>'+time+' '+name+'</b>'+(i===4&&!j?'<img src="media/saved/extra/pagody-1.jpg" alt="Три пагоды">':'')+(address?'<p lang="zh">'+address+'</p><details><summary>Показать водителю</summary><strong lang="zh">请送我到<br>'+address+'。谢谢！</strong></details>':'')+'</div>').join('');
+    return '<section class="at-day"><a href="?section=trips">‹ Все поездки</a><p>Юньнань · 2027 · Проект маршрута</p><h1>'+city+' · '+date+'</h1><nav class="at-dates">'+tabs+'</nav>'+lines+'<a class="at-open" href="?section=guide&province=YN#province">Путеводитель по Юньнани ›</a></section>';
+  }
+
+
   function renderGuide(){
     const selected = provinceById(state.selectedProvince) || provinceById('YN');
     const map = `
+      <div class="at-tabs"><button id="atStudy" aria-pressed="${!marking}">Изучаю</button><button id="atMark" aria-pressed="${marking}">Где я был</button></div>
       <section class="library-map" aria-label="Карта посещённых регионов">
         <div class="map-inline" id="libMap"></div>
         <p id="visitedTotal" aria-live="polite">Посещено регионов: ${state.visited.length}</p>
@@ -224,16 +280,18 @@
     const picture = regionPictures[selected.id];
     const detailFavBase = { id:`province:${selected.id}`, type:'регион', title:`${selected.ru} · ${selected.cn}`, raw:`${selected.intro} Города: ${selected.cities.join(', ')}. Места: ${selected.places.join(', ')}. Маршрут: ${selected.routes.join('; ')}.`, source:`Путеводитель · ${selected.ru}` };
     const side = `
-      <div class="side-panel province-panel">
+      <div class="side-panel province-panel" id="province">
+        ${picture ? '<a class="at-cover" href="books/geography.html#p'+picture[2]+'"><img alt="'+esc(picture[1])+'" src="'+picture[0]+'"><span lang="zh">'+selected.cn+'</span><b>'+selected.ru+'</b></a>' : ''}
         <div class="province-head">
           <div>
-            ${picture ? `<figure class="region-picture"><a href="books/geography.html#p${picture[2]}"><img src="${picture[0]}" alt="${esc(picture[1])}"></a><figcaption>${esc(picture[1])}</figcaption></figure>` : ''}
-            <div class="province-cn-large">${selected.cn}</div>
-            <div class="province-ru-large">${selected.ru}</div>
+            ${picture?'':'<div class="province-cn-large">'+selected.cn+'</div><div class="province-ru-large">'+selected.ru+'</div>'}
             <p>${selected.intro}</p>
             <div class="hero-underline small"></div>
           </div>
         </div>
+        ${selected.id==='YN'?atlasTrip:''}
+        ${atlasPlaces(selected.id)}
+        <div class="at-idea"><b>Идея для поездки</b><p>${esc(atlasIdeas[selected.id] || [selected.cities[0],...selected.places.slice(0,2)].filter(Boolean).join(' → '))}</p></div>
         <nav class="guide-notes" aria-label="Заметки о путешествиях">
           ${notes.length ? `<details><summary>Заметки о регионе · ${notes.length}</summary>${notes.map(note=>`<a href="travel/${selected.id}.html#n${note.id}">${esc(note.title)}</a>`).join('')}</details>` : ''}
           <a href="travel/index.html">Все заметки о путешествиях</a>
@@ -270,7 +328,7 @@
 
       </div>`;
 
-    return pageChrome('Мой Китай','Личный атлас путешествий, культуры и открытий',map,side);
+    return pageChrome('Мой Китай','Личный атлас путешествий, культуры и открытий',map+`<div class="at-card">${picture?'<img src="'+picture[0]+'" alt="">':''}<div><span lang="zh">${selected.cn}</span><h2>${selected.ru}</h2><p>${esc(selected.cities.slice(0,4).join(' · '))}</p></div></div><a class="at-open" href="#province">Открыть путеводитель ›</a>${selected.id==='YN'?atlasTrip:''}${atlasWish()}`,side);
   }
 
   function renderLibrary(){
@@ -425,9 +483,10 @@
 
   
   function renderTrips(){
+    if(params.get('trip')==='YN')return atlasDays();
     const groups = [['plan','Планы'],['past','Прошедшие поездки']].map(([status,title]) => {
       const rows = data.trips.filter(t => t.status === status).map(t => `<article id="${t.id}" class="content-card trip-card"><div>
-        <h3>${esc(t.title)}</h3><small>${esc(t.dates)}</small><p>${esc(t.route)}</p><details><summary>О поездке</summary><p>${esc(t.summary)}</p></details>
+        <h3>${esc(t.title)}</h3>${t.id==='trip-1'?'<a class="at-open" href="?section=trips&trip=YN">По дням ›</a>':''}<small>${esc(t.dates)}</small><p>${esc(t.route)}</p><details><summary>О поездке</summary><p>${esc(t.summary)}</p></details>
         <a class="source-link" href="?section=guide&amp;province=${t.province}">${esc(provinceById(t.province).ru)} · Путеводитель</a></div>
         ${makeFavoriteButton({id:`trip:${t.id}`,type:'поездка',title:t.title,raw:`${t.route}. ${t.summary}`,source:'Поездки'})}</article>`).join('');
       return `<section><h2>${title}</h2><div class="cards-grid">${rows}</div></section>`;
@@ -503,12 +562,15 @@
   function applyVisited(root){
     root.querySelectorAll('[data-region]').forEach(function(p){
       p.dataset.visited = String(isVisited(p.dataset.region));
-      p.setAttribute('aria-pressed',p.dataset.visited);
+      p.classList.toggle('at-selected', !marking && p.dataset.region===state.selectedProvince);
+      p.setAttribute('aria-pressed',marking?p.dataset.visited:String(p.dataset.region===state.selectedProvince));
     });
   }
   function toggleVisited(id){
     if (isVisited(id)) state.visited = state.visited.filter(x => x !== id); else state.visited.push(id);
     saveVisited();
+    const box=document.getElementById('visitedRegion');
+    if(box)box.checked=isVisited(state.selectedProvince);
     document.querySelectorAll('[data-toggle-visited]').forEach(function(b){
       b.classList.toggle('active', isVisited(b.dataset.toggleVisited));
     });
@@ -531,9 +593,9 @@
           p.setAttribute('role','button');
           p.setAttribute('tabindex','0');
           p.style.cursor = 'pointer';
-          p.addEventListener('click', () => toggleVisited(p.dataset.region));
+          p.addEventListener('click', () => atlasSelect(p.dataset.region));
           p.addEventListener('keydown', e => {
-            if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleVisited(p.dataset.region); }
+            if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); atlasSelect(p.dataset.region); }
           });
         });
       });
@@ -581,7 +643,13 @@
     }));
     mountMaps();
     const picker = document.getElementById('regionPicker');
-    if(picker) picker.onchange = () => location.assign('?section=guide&province='+encodeURIComponent(picker.value));
+    if(picker){
+      picker.onchange=()=>{marking=false;atlasSelect(picker.value)};
+      document.getElementById('atStudy').onclick=()=>{marking=false;render()};
+      document.getElementById('atMark').onclick=()=>{marking=true;render()};
+    }
+    const dateLink=document.querySelector('.at-dates [aria-current]');
+    if(dateLink)dateLink.parentElement.scrollLeft=dateLink.offsetLeft-dateLink.parentElement.clientWidth/2+dateLink.offsetWidth/2;
     const visited = document.getElementById('visitedRegion');
     if(visited) visited.onchange = () => toggleVisited(state.selectedProvince);
     document.querySelectorAll('.fav-btn').forEach(btn => btn.onclick = (e) => {
