@@ -2243,7 +2243,7 @@ async function fetchAllRows(table, orderCol, tieCol) {
 // Деньги, следующий контакт и рабочая заметка лежат в отдельной таблице
 // clinic_private. Сервер отдаёт их только руководителю и ответственному
 // менеджеру — поэтому она либо пустая, либо без нужных строк.
-const MONEY_COLS = ['sales_2016', 'sales_2017', 'sales_2018', 'sales_2019', 'sales_2020', 'sales_2021', 'sales_2022', 'sales_2023', 'sales_2024', 'sales_2025', 'sales_2026', 'hugemed_2025', 'hugemed_2026'];
+const MONEY_COLS = ['sales_2016', 'sales_2017', 'sales_2018', 'sales_2019', 'sales_2020', 'sales_2021', 'sales_2022', 'sales_2023', 'sales_2024', 'sales_2025', 'sales_2026', 'sales_2027', 'hugemed_2025', 'hugemed_2026', 'hugemed_2027'];
 
 async function fetchClinicPrivateAll() {
   // 5.52.0: постранично — иначе клиент получает не больше 1000 строк и часть клиник остаётся без денег
@@ -2320,8 +2320,8 @@ async function mergeClinicPrivate(list) {
     // если строки нет — значит сервер её не отдал: значит прав нет
     MONEY_COLS.forEach(k => { c[k] = p ? p[k] : null; });
     // вкладка «Деньги» читает те же суммы в «camelCase» (c.sales2026, c.hugemed2026)
-    [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].forEach(y => { c['sales' + y] = c['sales_' + y]; });
-    [2025, 2026].forEach(y => { c['hugemed' + y] = c['hugemed_' + y]; });
+    [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027].forEach(y => { c['sales' + y] = c['sales_' + y]; });
+    [2025, 2026, 2027].forEach(y => { c['hugemed' + y] = c['hugemed_' + y]; });
     c.nextContact = p ? p.next_contact : null;
     c.actionType = p ? (p.action_type || null) : null;   // v3.14.0: call | visit | other | null(Контакт)
     c.privateNote = p ? p.note : null;
@@ -2793,9 +2793,9 @@ function applyAccent() {
 }
 
 // ---------- деньги ----------
-const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.31.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
-const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
+const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027'];
+const APP_VER = '6.31.1';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const HUGEMED_YEARS = ['2025', '2026', '2027'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
 function moneyVal(c, year) {  // выбранный источник суммы: both | boston | hugemed
@@ -6660,12 +6660,13 @@ function phoneLines(phone) {
 function moneyBlockHtml(mc) {
   if (isRefEdit()) return '';
   const rows = [];
-  ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'].forEach(y => {
+  ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027'].forEach(y => {
     const v = mc['sales_' + y];
     if (v) rows.push(`<div style="padding:2px 0"><b>${y}</b>: ${fmtMoney(v)} ₽</div>`);
   });
   if (mc.hugemed_2025) rows.push(`<div style="padding:2px 0"><b>HugeMed 2025</b>: ${fmtMoney(mc.hugemed_2025)} ₽</div>`);
   if (mc.hugemed_2026) rows.push(`<div style="padding:2px 0"><b>HugeMed 2026</b>: ${fmtMoney(mc.hugemed_2026)} ₽</div>`);
+  if (mc.hugemed_2027) rows.push(`<div style="padding:2px 0"><b>HugeMed 2027</b>: ${fmtMoney(mc.hugemed_2027)} ₽</div>`);
   if (!rows.length) return '';
   return `<div class="nastya-money"><div style="font-size:12px;color:#999;margin:12px 0 4px">Продажи</div>${rows.join('')}</div>`;
 }
@@ -10504,8 +10505,8 @@ function withPrivateFromCache(c) {
     if (!c || !rcHas('cp')) return c;
     const p = (RC.data['cp'] || []).find(x => Number(x.clinic_id) === Number(c.id));
     MONEY_COLS.forEach(k => { c[k] = p ? p[k] : null; });
-    [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].forEach(y => { c['sales' + y] = c['sales_' + y]; });
-    [2025, 2026].forEach(y => { c['hugemed' + y] = c['hugemed_' + y]; });
+    [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027].forEach(y => { c['sales' + y] = c['sales_' + y]; });
+    [2025, 2026, 2027].forEach(y => { c['hugemed' + y] = c['hugemed_' + y]; });
     c.nextContact = p ? p.next_contact : null;
     c.actionType = p ? (p.action_type || null) : null;
     c.privateNote = p ? p.note : null;
