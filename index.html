@@ -8823,8 +8823,12 @@ function salesFormFields(c, isRef) {
   const cell = (y, prefix) =>
     `<div class="money-cell"><label>${y}</label><input id="f_${prefix}${y}" type="text" inputmode="numeric" value="${c[prefix === 'hm' ? 'hugemed' + y : 'sales' + y] != null ? c[prefix === 'hm' ? 'hugemed' + y : 'sales' + y] : ''}" placeholder="—" /></div>`;
   const block = (years, prefix, label) => {
-    const now = years.filter(y => y === curY);
-    const hist = years.filter(y => y !== curY);
+    // 6.31.0: 1 января 2027 список лет ещё кончался 2026-м — «текущего года» в нём не было,
+    // и все поля продаж уезжали в свёрнутую «Историю». Если список отстал ровно на год — показываем последний год на виду.
+    const newest = years.length ? String(Math.max.apply(null, years.map(Number))) : '';
+    const yNow = years.includes(curY) ? curY : ((Number(curY) - Number(newest) === 1) ? newest : '');
+    const now = years.filter(y => y === yNow);
+    const hist = years.filter(y => y !== yNow);
     const nowHtml = now.length ? `<div class="money-grid">${now.map(y => cell(y, prefix)).join('')}</div>` : '';
     const histHtml = hist.length ? `<details class="fhist"><summary>Исторические продажи · ${hist.length} ${hist.length === 1 ? 'год' : 'года'}</summary><div class="money-grid">${hist.map(y => cell(y, prefix)).join('')}</div></details>` : '';
     return `<div class="field"><label>${label}</label>${nowHtml}${histHtml}</div>`;
