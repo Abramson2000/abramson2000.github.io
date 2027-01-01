@@ -1143,7 +1143,7 @@ body.detail-mode.card-open.swipe-drag #view { display: block; }
 .priv-block .priv-row.compact { margin: 0 0 8px; }
 .priv-block .priv-row.compact:last-child { margin-bottom: 0; }
 .priv-block .priv-row.compact .lbl { min-width: 72px; }
-.priv-block input.date-inp, .priv-block input[type=text].date-inp { flex: 1 1 auto; min-width: 0; }
+.priv-block input.date-inp, .priv-block input[type=text].date-inp { flex: 0 0 auto; width: 92px; min-width: 0; text-align: center; padding: 6px 4px; }  /* 6.31.0: на 466 px поле растягивалось и ✕ вылезал за блок */
 .type-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .seg-btn { padding: 5px 11px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
 .seg-btn:hover { border-color: #b9b9b9; }
@@ -2793,7 +2793,7 @@ function applyAccent() {
 
 // ---------- деньги ----------
 const MONEY_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-const APP_VER = '6.30.2';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
+const APP_VER = '6.31.0';  // при подъёме версии поднять и APP_CACHE в sw.js  // 3.0.0 — Справочники; 2-я цифра — структура таблиц; 3-я — добавление данных
 const HUGEMED_YEARS = ['2025', '2026'];  // HugeMed продажи только с 2025
 const YEAR_OPTIONS = MONEY_YEARS;
 function curYear() { return String(new Date().getFullYear()); }
@@ -9253,14 +9253,32 @@ function planLineHtml(c) {
 }
 function salesLineHtml(c) {
   // v4.37.0: план и продажи — одним блоком
+  // 6.31.0: на сложенном Duo (466 px) строка не влезала — год и «к 2025» ушли в подсказку title
   const pl = planCache ? planOf(planCache, Number(c.id), 2026) : 0;
-  const cmp = mnyCompare(c);
-  const planTxt = pl ? ` · план ${fmtMoney(pl)} ₽` : '';
-  return `<div class="detail-block sales-line" id="salesLine" data-clinic="${c.id}" title="Продажи и план">
+  const cmpFull = mnyCompare(c);
+  const cmp = mnyCompareShort(c);
+  const planTxt = pl ? ` план ${fmtMoney(pl)} ₽` : '';
+  const tip = cmpFull ? cmpFull.replace(/<[^>]+>/g, '') + (pl ? ` · план ${fmtMoney(pl)} ₽` : '') : '';
+  return `<div class="detail-block sales-line" id="salesLine" data-clinic="${c.id}" title="Продажи и план${tip ? ': ' + tip : ''}">
       <span class="sl-k">Продажи и план</span>
-      <span class="sl-v">${cmp || 'данных нет'}${planTxt}</span>
+      <span class="sl-v">${cmp ? cmp + planTxt : 'данных нет'}</span>
       <span class="sl-arrow">›</span>
     </div>`;
+}
+// 6.31.0: короткое сравнение для карточки — без года и без «к 2025»
+function mnyCompareShort(c, src) {
+  const ys = mnyYearsWith(c, src);
+  if (!ys.length) return '';
+  const y = ys[0], cur = mnySum(c, y, src);
+  let html = `<b>${fmtMoney(cur)} ₽</b>`;
+  if (ys.length > 1 && cur != null) {
+    const py = ys[1], prev = mnySum(c, py, src);
+    if (prev) {
+      const pct = Math.round((cur - prev) / prev * 100);
+      html += ` <span class="sl-tr ${pct > 0 ? 'up' : (pct < 0 ? 'down' : '')}">${pct > 0 ? '↑' : (pct < 0 ? '↓' : '')}${Math.abs(pct)}%</span>`;
+    }
+  }
+  return html;
 }
 function mnyHasMonths(c) {
   return (MNY_ROWS[c.id] || []).some(r => r.sale != null || r.buy != null);
