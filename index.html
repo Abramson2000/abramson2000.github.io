@@ -1138,12 +1138,13 @@ body.swipe-drag #hoverCard, body.swipe-drag #modal .modal-card, body.card-slidin
 body.card-sliding #hoverCard, body.card-sliding #modal .modal-card { transition: transform .19s ease-out; }
 body.detail-mode.card-open.swipe-drag #view { display: block; }
 /* v3.16.2: блок «Связаться» — узкий, по содержимому (был растянут на всю ширину) */
-.priv-block { padding: 7px 11px; margin-bottom: 8px; }
+.priv-block { padding: 7px 16px; margin-bottom: 8px; }  /* 6.31.0: боковые поля 16px, как у .detail-block — «Связаться» встаёт по краям вровень с «Каналом продаж» и ИНН */
 /* v4.14.2: «Тип» — аккуратные кнопки-переключатели, а не селект, прилипший к дате */
 .priv-block .priv-row.compact { margin: 0 0 8px; }
 .priv-block .priv-row.compact:last-child { margin-bottom: 0; }
 .priv-block .priv-row.compact .lbl { min-width: 72px; }
 .priv-block input.date-inp, .priv-block input[type=text].date-inp { flex: 0 0 auto; width: 92px; min-width: 0; text-align: center; padding: 6px 4px; }  /* 6.31.0: на 466 px поле растягивалось и ✕ вылезал за блок */
+.priv-block .date-wrap { margin-left: auto; }  /* 6.31.0: дата с календарём и ✕ — у правого края плашки, как кнопка «Изменить» в «Канале продаж» и ИНН */
 .type-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .seg-btn { padding: 5px 11px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
 .seg-btn:hover { border-color: #b9b9b9; }
