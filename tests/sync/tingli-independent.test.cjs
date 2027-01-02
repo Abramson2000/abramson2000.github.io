@@ -23,11 +23,11 @@ const schedule='tingli-schedule-v1',hw='tingli-hw-4-12-0';
 const run=s=>vm.runInContext('tingliSync.run()',s.ctx);
 async function lab(t) {
   await ready;
-  const env=dbEnv();
+  const env=dbEnv(); env.SYNC_KEY='test-sync-key';  // 2027-01-02: API работает только с ключом синхронизации
   t.after(()=>env.db.close());
   const fetch=async(url,o)=>{
     const u=new URL(url);
-    return worker.fetch(new Request('https://api.crmuro.ru'+u.pathname+u.search,o),env);
+    return worker.fetch(new Request('https://api.crmuro.ru'+u.pathname+u.search,Object.assign({},o,{headers:Object.assign({},(o&&o.headers)||{},{'X-Sync-Key':'test-sync-key'})})),env);
   };
   return {
     client:seed=>surface('tingli',{quiet:true,exercise:false,seed,fetch}),

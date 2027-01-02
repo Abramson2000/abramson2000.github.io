@@ -191,10 +191,22 @@ function cors(origin) {
   return {
     'Access-Control-Allow-Origin': o,
     'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Sync-Key',
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin'
   };
+}
+/* 2027-01-02 (security/audit-2027): доступ к API — только с ключом синхронизации.
+   Ключ лежит секретом воркера SYNC_KEY; клиент присылает его в заголовке X-Sync-Key
+   или параметром ?k=. Секрета нет — API закрыт целиком (fail-closed). */
+function syncKeyOk(request, url, env) {
+  const need = env.SYNC_KEY || '';
+  if (!need) return false;
+  const got = request.headers.get('X-Sync-Key') || url.searchParams.get('k') || '';
+  if (!got || got.length !== need.length) return false;
+  let d = 0;
+  for (let i = 0; i < need.length; i++) d |= need.charCodeAt(i) ^ got.charCodeAt(i);
+  return d === 0;
 }
 function json(body, status, origin) {
   return new Response(JSON.stringify(body), {
@@ -442,6 +454,13 @@ export default {
     /* Всё, что не /api/ — отдаём с GitHub Pages (сайт tingli/ и cidian/).
        Так crmuro.ru/api/... становится настоящим same-origin для приложений. */
     if (!/^\/api\//.test(url.pathname)) return proxyStatic(request, url);
+
+    /* 2027-01-02 (security/audit-2027): всё, что не закрыто собственным токеном, требует ключ синхронизации.
+       _backup-*, crm/task защищены своими токенами; остальное (sync, _report, ИИ-ручки, backup) — ключом. */
+    const SYNCFREE = { '/api/_backup-now': 1, '/api/_backup-check': 1, '/api/crm/task': 1 };
+    if (/^\/api\//.test(url.pathname) && !SYNCFREE[url.pathname]) {
+      if (!syncKeyOk(request, url, env)) return json({ ok: false, error: 'sync key required' }, 401, origin);
+    }
 
     if (url.pathname === '/api/_backup-now') {
       const token = url.searchParams.get('token') || '';

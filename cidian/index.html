@@ -5,4 +5,19 @@ if(!['/cidian','/cidian/','/cidian/index.html'].includes(url.pathname))return;
 if(url.pathname==='/cidian/'&&url.searchParams.get('v')===release)return;
 url.pathname='/cidian/';url.searchParams.set('v',release);
 history.replaceState(history.state,'',url.href);
-})();</script><meta name="theme-color" content="#f7f2eb"><link rel="icon" type="image/x-icon" href="/cidian/favicon-20261010.ico"><link rel="stylesheet" href="styles.2.24.1.css"></head><body><div class="landscape" aria-hidden="true"></div><main class="shell" id="content"></main><nav class="tabbar"><button class="tab on" data-tab="words"><b aria-hidden="true">词</b><span>Слова</span></button><button class="tab" data-tab="add"><b aria-hidden="true">＋</b><span>Добавить</span></button><button class="tab" data-tab="more"><b>•••</b><span>Ещё</span></button></nav><div class="modal hidden" id="modal"></div><script src="restore-2026-10-07.js"></script><script src="sync-transport.2.24.1.js"></script><script src="sync-core.2.24.1.js"></script><script src="word-sync.2.24.1.js"></script><script src="offline.2.24.1.js"></script><script src="pinyin-pro.2.24.1.js"></script><script src="app.2.24.1.js"></script></body></html>
+})();</script><meta name="theme-color" content="#f7f2eb"><link rel="icon" type="image/x-icon" href="/cidian/favicon-20261010.ico"><link rel="stylesheet" href="styles.2.24.1.css"></head><body><div class="landscape" aria-hidden="true"></div><main class="shell" id="content"></main><nav class="tabbar"><button class="tab on" data-tab="words"><b aria-hidden="true">词</b><span>Слова</span></button><button class="tab" data-tab="add"><b aria-hidden="true">＋</b><span>Добавить</span></button><button class="tab" data-tab="more"><b>•••</b><span>Ещё</span></button></nav><div class="modal hidden" id="modal"></div><script src="restore-2026-10-07.js"></script><script src="sync-transport.2.24.1.js?v=2.25.0"></script><script src="sync-core.2.24.1.js"></script><script src="word-sync.2.24.1.js"></script><script src="offline.2.24.1.js"></script><script src="pinyin-pro.2.24.1.js"></script><script src="app.2.24.1.js"></script><script>
+/* 2027-01-02 (security/audit-2027): ключ синхронизации вводится один раз на устройстве
+   и хранится в localStorage('crm-sync-key'); ссылка вида ?sync=КЛЮЧ подставляет его сама. */
+(function(){
+  try{
+    var u=new URL(location.href), m=u.searchParams.get('sync');
+    if(m){ localStorage.setItem('crm-sync-key', m.trim()); u.searchParams.delete('sync'); history.replaceState(null,'',u.toString()); }
+    if(!localStorage.getItem('crm-sync-key') && !localStorage.getItem('crm-sync-asked')){
+      var k=prompt('Ключ синхронизации (спроси у Саши, вводится один раз на этом устройстве):');
+      localStorage.setItem('crm-sync-asked','1');
+      if(k && k.trim()) localStorage.setItem('crm-sync-key', k.trim());
+    }
+  }catch(e){}
+})();
+</script>
+</body></html>

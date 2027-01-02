@@ -2,6 +2,9 @@
 (function(root){
   'use strict';
   const HOSTS=['https://api.crmuro.ru','https://crmuro-ru-api.abramson-mynote.workers.dev'];
+  /* 2027-01-02 (security/audit-2027): ключ синхронизации — один раз на устройстве,
+     лежит в localStorage('crm-sync-key') и уходит заголовком X-Sync-Key. */
+  function keyHeaders(){ try{ const k=root.localStorage&&root.localStorage.getItem('crm-sync-key'); return k? {'X-Sync-Key':k} : {}; }catch(e){ return {}; } }
   function create(config={}) {
     const hosts=config.hosts||HOSTS, fetcher=config.fetch||root.fetch.bind(root);
     const timeout=config.timeoutMs||20000, hedge=config.hedgeMs||700;
@@ -16,7 +19,7 @@
       try {
         const response=await fetcher(host+path,Object.assign({},options,{
           cache:'no-store',signal:ctrl.signal,
-          headers:Object.assign({},options.headers||{}, {'Content-Type':'text/plain;charset=UTF-8'})
+          headers:Object.assign({},options.headers||{}, keyHeaders(), {'Content-Type':'text/plain;charset=UTF-8'})
         }));
         entry.status=response.status;
         let data;
@@ -78,6 +81,6 @@
     }
     return {json,host:()=>preferred,attempts:()=>history.map(x=>Object.assign({},x))};
   }
-  root.CrmSyncTransport={create,HOSTS};
+  root.CrmSyncTransport={create,HOSTS,key:()=>{try{return root.localStorage.getItem('crm-sync-key')||''}catch(e){return ''}},setKey:(v)=>{try{ if(v) root.localStorage.setItem('crm-sync-key',String(v)); else root.localStorage.removeItem('crm-sync-key'); }catch(e){}}};
   if(typeof module!=='undefined'&&module.exports)module.exports=root.CrmSyncTransport;
 })(typeof globalThis!=='undefined'?globalThis:self);

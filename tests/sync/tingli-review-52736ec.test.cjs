@@ -20,11 +20,11 @@ function dbEnv() {
 }
 const {surface}=require('./app-smoke.cjs'),vm=require('node:vm');
 async function simulate(mode){
-await ready;const env=dbEnv(),k='tingli-fill-1-5-3',hw='tingli-hw-4-12-0';
+await ready;const env=dbEnv();env.SYNC_KEY='test-sync-key';const k='tingli-fill-1-5-3',hw='tingli-hw-4-12-0';
 let reject=true,n=0;
 const fetch=async(url,o={})=>{
  if(o.method==='POST'&&JSON.parse(o.body).key===k){n++;if(reject)return new Response('{"ok":false,"error":"bad value json"}',{status:400});}
- return worker.fetch(new Request('https://api.crmuro.ru'+new URL(url).pathname+new URL(url).search,o),env)
+ return worker.fetch(new Request('https://api.crmuro.ru'+new URL(url).pathname+new URL(url).search,Object.assign({},o,{headers:Object.assign({},(o&&o.headers)||{},{'X-Sync-Key':'test-sync-key'})})),env)
 };
 const make=seed=>surface('tingli',{quiet:true,exercise:false,seed,fetch});
 const row=key=>env.db.prepare('select value from kv where key=?').get(key)?.value;

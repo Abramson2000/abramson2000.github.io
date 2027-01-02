@@ -41682,7 +41682,7 @@ const BIZ_UNITS = [
 ];
 
 </script>
-<script src="sync-transport.5.67.0.js"></script>
+<script src="sync-transport.5.67.0.js?v=6.146.0"></script>
 <script src="sync-core.js?v=5.64.0"></script>
 <script src="word-sync.5.64.0.js"></script>
 <script>
@@ -41812,7 +41812,7 @@ const favKey = (u, part, ti) => u.unit + ':' + part.id + ':' + ti;
 const isFav = (u, part, ti) => loadFavs().includes(favKey(u, part, ti));
 const favKeyPart = (u, part) => u.unit + ':' + part.id;
 const isFavPart = (u, part) => loadFavs().includes(favKeyPart(u, part));
-const APP_VER = '6.145.0';
+const APP_VER = '6.146.0';
 /* 6.10.0: бета-режим для показа курса постороннему — ?beta=1
    всё открыто, свой ключ прогресса, в статистику владельца не пишет */
 const RIK_BETA = (function () {
@@ -72117,6 +72117,21 @@ try { crsReconcileManHw(); crsReconcileAnswered(); } catch (e) {}
     }
     if(btn) btn.disabled=false;
   };
+})();
+</script>
+<script>
+/* 2027-01-02 (security/audit-2027): ключ синхронизации вводится один раз на устройстве
+   и хранится в localStorage('crm-sync-key'); ссылка вида ?sync=КЛЮЧ подставляет его сама. */
+(function(){
+  try{
+    var u=new URL(location.href), m=u.searchParams.get('sync');
+    if(m){ localStorage.setItem('crm-sync-key', m.trim()); u.searchParams.delete('sync'); history.replaceState(null,'',u.toString()); }
+    if(!localStorage.getItem('crm-sync-key') && !localStorage.getItem('crm-sync-asked')){
+      var k=prompt('Ключ синхронизации (спроси у Саши, вводится один раз на этом устройстве):');
+      localStorage.setItem('crm-sync-asked','1');
+      if(k && k.trim()) localStorage.setItem('crm-sync-key', k.trim());
+    }
+  }catch(e){}
 })();
 </script>
 </body>
